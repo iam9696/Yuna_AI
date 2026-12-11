@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/professional_scientific_technical/translation_interpreting",
+  "contratos": [
+    {
+      "id": "traduccion-jurada-por-jurado-del-idioma",
+      "regla": "A translation is offered as sworn only when a sworn translator-interpreter appointed for that language, as the input declares, signs and seals it; no other translation is presented as sworn or as having official value.",
+      "dato": "each translation the artifact offers as sworn or official, and the translator and language it names for it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar el nombre y el idioma de cada traductor-intérprete jurado que nombra el artefacto con la lista de traductores-intérpretes jurados que publica el Ministerio de Asuntos Exteriores",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 2555/1977, Reglamento de la Oficina de Interpretación de Lenguas del Ministerio de Asuntos Exteriores, modificado por el Real Decreto 2002/2009 (traductores-intérpretes jurados: nombramiento por idioma; la traducción jurada lleva su firma y su sello); Orden AEC/2125/2014 (normas de exámenes de traductor-intérprete jurado; modelo de certificación y de sello)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "traduccion-automatica-declarada",
+      "regla": "Machine translation output, post-edited or not, is not presented as human translation, and a light post-edit is not presented as a full one.",
+      "dato": "how the artifact describes the way each translation service is produced",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 18587:2017, Translation services — Post-editing of machine translation output — Requirements (posedición completa y posedición ligera); Ley 3/1991, de Competencia Desleal (actos de engaño sobre la naturaleza y las características del servicio)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "revision-por-segunda-persona",
+      "regla": "A service presented as conforming to ISO 17100 includes revision of every translation by a person other than its translator; translation by a single person is not presented as conforming.",
+      "dato": "the steps the artifact describes for a translation service it presents as conforming to ISO 17100",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 17100:2015, Translation services — Requirements for translation services (revisión obligatoria por un revisor distinto del traductor)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "traducir-no-es-interpretar",
+      "regla": "Translation names the written service and interpreting the spoken or signed one, never interchangeably, also in the name of an interpreting mode: simultaneous interpreting, never simultaneous translation.",
+      "dato": "the names the artifact gives to each translation and interpreting service and to each interpreting mode",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del texto que señale los cruces de términos, como «traducción simultánea», «traducción consecutiva» o «interpretación de documentos»",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 20539, Translation, interpreting and related technology — Vocabulary (traducción: de lengua escrita; interpretación: de lengua oral o signada; nombres de las modalidades de interpretación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Language pairs, sworn translation, interpreting modes, per-word quotes, document upload, turnaround times and interpreting equipment appear only as the input declares them; being a translation or interpreting service adds none of them.",
+      "dato": "the languages, services and features the artifact shows, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

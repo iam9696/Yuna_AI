@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "content/content_strategist",
+  "contratos": [
+    {
+      "id": "necesidad-y-objetivo",
+      "regla": "Each piece of content answers a stated user need and a stated goal of the work; content with neither is not planned.",
+      "dato": "each piece of content in the content plan",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo del plan de contenidos que exija en cada pieza una necesidad de usuario y un objetivo no vacíos",
+      "exigencia": "GRADUABLE",
+      "fuente": "GOV.UK, Government Design Principles, principio «Start with user needs»; Kristina Halvorson y Melissa Rach, Content Strategy for the Web: componente de sustancia (qué contenido, para quién y para qué)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "dueno-y-revision",
+      "regla": "Each piece of content has one owner and a review date.",
+      "dato": "each entry of the content plan",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo del plan de contenidos que exija en cada entrada un dueño y una fecha de revisión",
+      "exigencia": "GRADUABLE",
+      "fuente": "Kristina Halvorson y Melissa Rach, Content Strategy for the Web: componente de gobierno (personas, políticas y mantenimiento del contenido)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "modelo-independiente-de-la-vista",
+      "regla": "Content is modeled by its types and their parts, independent of where and how it is displayed.",
+      "dato": "the content model: content types and their parts",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Sara Wachter-Boettcher, Content Everywhere: contenido estructurado y modelado de contenido; Kristina Halvorson y Melissa Rach, Content Strategy for the Web: componente de estructura",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "un-sitio-por-hecho",
+      "regla": "Each fact the content states is kept in one place, and every other piece that needs it reuses that one.",
+      "dato": "the facts the content states and where each is kept",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Sara Wachter-Boettcher, Content Everywhere: el modelo COPE (crear una vez, publicar en todas partes) de NPR",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "medida-declarada",
+      "regla": "Each goal of the content has a declared measure of success before the content is produced.",
+      "dato": "each goal of the content plan and its measure",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo del plan de contenidos que exija una medida declarada por objetivo",
+      "exigencia": "GRADUABLE",
+      "fuente": "GOV.UK Service Standard, punto 10 («Define what success looks like and publish performance data»)",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

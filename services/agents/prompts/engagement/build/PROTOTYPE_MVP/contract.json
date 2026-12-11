@@ -1,0 +1,71 @@
+{
+  "eje": "engagement",
+  "pieza": "build/PROTOTYPE_MVP",
+  "contratos": [
+    {
+      "id": "minimo-que-prueba",
+      "regla": "What is built is the least that lets the declared hypothesis be tested; a capability the hypothesis does not need is not built.",
+      "dato": "the capabilities the work builds, against the hypothesis the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Eric Ries, The Lean Startup (2011): el producto mínimo viable es la versión de un producto nuevo que permite obtener el máximo aprendizaje validado con el mínimo esfuerzo",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "funciona-de-punta-a-punta",
+      "regla": "What is built works end to end on the paths it covers; fewer paths, not broken ones.",
+      "dato": "each path the built product covers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Eric Ries, The Lean Startup (2011): el producto mínimo ha de ser viable, usable por el cliente para obtener aprendizaje validado",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "atajo-declarado",
+      "regla": "Each shortcut taken is declared where it is taken.",
+      "dato": "each shortcut in the built product",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, martinfowler.com/bliki/TechnicalDebtQuadrant.html (deuda deliberada y prudente: se contrae a sabiendas, con sus consecuencias asumidas); Ward Cunningham, «The WyCash Portfolio Management System», OOPSLA 1992",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-extensibilidad-especulativa",
+      "regla": "No configuration surface, abstraction layer or extension point is built for a need the input does not declare.",
+      "dato": "the configuration, abstraction and extension points the work introduces",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Frederick P. Brooks, The Mythical Man-Month (1975), cap. 11 «Plan to Throw One Away»",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "ausencia-no-es-hueco",
+      "regla": "The absence of a capability the hypothesis does not need is not a gap.",
+      "dato": "the gaps the work reports",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Eric Ries, The Lean Startup (2011)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

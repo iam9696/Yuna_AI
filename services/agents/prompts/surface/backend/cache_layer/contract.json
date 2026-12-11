@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "backend/cache_layer",
+  "contratos": [
+    {
+      "id": "caducidad",
+      "regla": "Every cache entry has an expiry time.",
+      "dato": "each write to the cache",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las escrituras en caché del código escrito y comprobar que todas fijan caducidad",
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft Azure Architecture Center, Cache-Aside pattern, consideraciones sobre el tiempo de vida de los datos en caché (learn.microsoft.com/azure/architecture/patterns/cache-aside)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "invalidar-al-escribir",
+      "regla": "A write to the source invalidates or updates every cache entry derived from the data it changes.",
+      "dato": "the cache entries derived from each piece of data the source changes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escribir un valor nuevo en la fuente y leerlo a través de la caché: debe devolverse el valor nuevo",
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft Azure Architecture Center, Cache-Aside pattern: al modificar el almacén se invalida la entrada correspondiente de la caché",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-completa",
+      "regla": "The cache key includes every input that changes the cached value, including the user or scope the value belongs to when it is not public.",
+      "dato": "the composition of each cache key",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir el mismo dato con dos usuarios de distinto alcance y comprobar que ninguno recibe la entrada del otro",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RFC 9111 (HTTP Caching): la directiva private impide servir una respuesta a otro usuario y Vary añade a la clave lo que hace variar la respuesta",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-estampida",
+      "regla": "When a heavily read entry expires, one caller recomputes it while the others wait for that result or receive the previous value.",
+      "dato": "the recomputation of an expired entry under concurrent reads",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Rajesh Nishtala et al., Scaling Memcache at Facebook (NSDI 2013): leases contra las estampidas (thundering herds)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fuente-de-verdad",
+      "regla": "The cache is never the only copy of a datum, and when it is unavailable reads go to the source.",
+      "dato": "the reads made while the cache is unavailable, and the data held only in the cache",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "con la caché caída, comprobar que las lecturas siguen respondiendo desde la fuente",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Microsoft Azure Architecture Center, Caching guidance: la caché no es el almacén de autoridad y la aplicación sigue con el almacén original si la caché no está disponible (learn.microsoft.com/azure/architecture/best-practices/caching)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

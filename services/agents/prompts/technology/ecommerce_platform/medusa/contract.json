@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "ecommerce_platform/medusa",
+  "contratos": [
+    {
+      "id": "mutaciones-por-workflow",
+      "regla": "With Medusa 2, an API route or subscriber that changes data runs a workflow, created with createWorkflow, instead of calling module services to write.",
+      "dato": "every write made from API routes, subscribers and scheduled jobs",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.medusajs.com, Workflows: las mutaciones desde rutas de API se hacen con workflows",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "paso-con-compensacion",
+      "regla": "Every step created with createStep that writes data declares a compensation function that undoes its write.",
+      "dato": "every workflow step that creates, updates or deletes data",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a createStep que escriben datos y no pasan una función de compensación como tercer argumento",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.medusajs.com, Workflows, Compensation function: deshace el paso cuando falla uno posterior",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "constructor-de-workflow-sin-logica",
+      "regla": "The function passed to createWorkflow only wires steps: values are computed with transform(), conditions are written with when(), and it holds no async code, no await and no direct operations on step results.",
+      "dato": "the body of every createWorkflow function",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el cuerpo de createWorkflow en busca de async, await, if, operadores o accesos a propiedades sobre resultados de pasos fuera de transform y when",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.medusajs.com, Workflows, Constraints on workflow constructor function y Data manipulation with transform",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "modulos-unidos-por-enlaces",
+      "regla": "Data models of different modules are related with module links declared with defineLink, and linked data is read with query.graph; a data model never references another module's model directly.",
+      "dato": "every relation between data models of different modules",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los modelos definidos con model.define en busca de relaciones hacia modelos de otro módulo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.medusajs.com, Module isolation y Module links: defineLink y query.graph",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "servicios-por-contenedor",
+      "regla": "Module services are resolved from the container, req.scope.resolve or container.resolve with the Modules key or the module's registration name, never instantiated by hand.",
+      "dato": "every use of a module service",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de new <Nombre>ModuleService(",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.medusajs.com, Medusa container: resolución de servicios de módulo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-publicable-en-la-store-api",
+      "regla": "Every request to the Store API carries a publishable API key in the x-publishable-api-key header.",
+      "dato": "every request a storefront makes to /store routes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las peticiones a /store sin la cabecera x-publishable-api-key; la Store API responde con error sin ella",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.medusajs.com, Store API reference, Publishable API key: obligatoria en las rutas /store",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

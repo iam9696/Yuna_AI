@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "mobile/react_native",
+  "contratos": [
+    {
+      "id": "sin-elementos-dom",
+      "regla": "The interface is built from React Native components (View, Text, Image, Pressable, TextInput); no DOM element (div, span, button, img) is rendered.",
+      "dato": "the elements every component renders",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el JSX en busca de elementos intrínsecos en minúscula (div, span, p, button, img…), que React Native no define",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "reactnative.dev/docs/components-and-apis (Core Components and APIs)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "texto-dentro-de-text",
+      "regla": "Every string the interface renders is a child of a Text component.",
+      "dato": "the text nodes of the rendered tree and their parent components",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el JSX en busca de texto literal o expresiones de cadena hijas directas de un componente que no sea Text; al renderizar, React Native lanza 'Text strings must be rendered within a <Text> component'",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "reactnative.dev/docs/text: todo el texto va dentro de un componente Text",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estilos-stylesheet",
+      "regla": "Styles are JavaScript objects, created with StyleSheet.create or as plain objects, with camelCase property names and unitless numbers for lengths; no CSS file, class name or unit string such as px is used.",
+      "dato": "the style values passed to components",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de imports de .css, props className y cadenas de medida con unidad (\"10px\") en los estilos",
+      "exigencia": "GRADUABLE",
+      "fuente": "reactnative.dev/docs/style y reactnative.dev/docs/height-and-width: las medidas no llevan unidad y son píxeles independientes de la densidad",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "listas-virtualizadas",
+      "regla": "A long or unbounded list of data is rendered with FlatList or SectionList, with a keyExtractor or a unique key per item, never by mapping it inside a ScrollView.",
+      "dato": "every list rendered from data",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el JSX en busca de .map() de colecciones dentro de un ScrollView y de FlatList sin keyExtractor",
+      "exigencia": "GRADUABLE",
+      "fuente": "reactnative.dev/docs/using-a-listview y reactnative.dev/docs/flatlist: FlatList renderiza solo los elementos visibles y usa keyExtractor para las claves",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "codigo-por-plataforma",
+      "regla": "Behavior that differs between iOS and Android is selected with Platform.OS, Platform.select or the .ios and .android file extensions.",
+      "dato": "the code paths that differ per platform",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "reactnative.dev/docs/platform-specific-code (Platform Specific Code)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

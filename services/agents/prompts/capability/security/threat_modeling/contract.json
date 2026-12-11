@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "security/threat_modeling",
+  "contratos": [
+    {
+      "id": "cuatro-preguntas",
+      "regla": "The model answers four questions: what is being built, what can go wrong, what is done about it, and whether that was good enough.",
+      "dato": "the threat model as a whole",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el modelo tiene una parte con contenido para cada una de las cuatro preguntas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Adam Shostack, Threat Modeling: Designing for Security (Wiley): el marco de las cuatro preguntas; Threat Modeling Manifesto (threatmodelingmanifesto.org)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "stride-en-cada-frontera",
+      "regla": "Every element that crosses a trust boundary is examined for spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege.",
+      "dato": "the elements that cross a trust boundary and the threats recorded for each",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los flujos que atraviesan una frontera con las amenazas registradas y listar las categorías sin examinar en cada uno",
+      "exigencia": "GRADUABLE",
+      "fuente": "Adam Shostack, Threat Modeling: Designing for Security (Wiley): STRIDE por elemento; Loren Kohnfelder y Praerit Garg, The Threats to Our Products (Microsoft)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "respuesta-por-amenaza",
+      "regla": "Each threat found has a recorded response, one of mitigate, eliminate, transfer or accept, and an owner.",
+      "dato": "each threat recorded in the model",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada amenaza registrada lleva una respuesta de esa lista y un responsable",
+      "exigencia": "GRADUABLE",
+      "fuente": "Adam Shostack, Threat Modeling: Designing for Security (Wiley): las respuestas a una amenaza (mitigar, eliminar, transferir, aceptar)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "flujos-y-fronteras",
+      "regla": "The system is drawn as data flows between processes, data stores and external entities, with each trust boundary marked.",
+      "dato": "the diagram the threat model is built on",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el diagrama declarado y exigir origen y destino en cada flujo, tipo en cada elemento y al menos una frontera de confianza marcada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Adam Shostack, Threat Modeling: Designing for Security (Wiley): diagramas de flujo de datos y fronteras de confianza; Microsoft Security Development Lifecycle, threat modeling",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mitigacion-con-control",
+      "regla": "Each mitigation names the control in the system that implements it and the test that shows it works.",
+      "dato": "each mitigation recorded in the model",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Adam Shostack, Threat Modeling: Designing for Security (Wiley): validar que cada mitigación existe y funciona; OWASP Threat Modeling Cheat Sheet (cheatsheetseries.owasp.org)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "desde-el-sistema",
+      "regla": "Threats are derived from the elements and flows of the system, not from imagined attacker profiles.",
+      "dato": "where each recorded threat comes from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Adam Shostack, Threat Modeling: Designing for Security (Wiley): modelar centrado en el software y no en los atacantes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

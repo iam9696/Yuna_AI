@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "regulation/card_security_pci_dss",
+  "contratos": [
+    {
+      "id": "sin-datos-sensibles-tras-autorizar",
+      "regla": "Sensitive authentication data, meaning full track data, the card verification code and the PIN or PIN block, is never kept after authorisation, not even encrypted.",
+      "dato": "everything the artifact stores about a card once the payment is authorised",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los almacenes, registros y mensajes que busque códigos de verificación, datos de banda y bloques PIN tras la autorización",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "PCI DSS v4.0.1 (PCI Security Standards Council), requisito 3.3.1 y sus subrequisitos 3.3.1.1 a 3.3.1.3",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "numero-enmascarado",
+      "regla": "Whenever the card number is displayed, it is masked: at most the issuer identification number and the last four digits are visible; showing more requires a declared business need.",
+      "dato": "every place the artifact displays a card number",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM y de las plantillas que busque secuencias de dígitos de tarjeta sin enmascarar",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "PCI DSS v4.0.1, requisito 3.4.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "numero-ilegible-al-guardar",
+      "regla": "Wherever the card number is stored, logs and messages included, it is rendered unreadable by truncation, one-way hashing of the whole number, tokens or strong cryptography.",
+      "dato": "every place the artifact stores a card number",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de almacenes, registros y mensajes que busque números de tarjeta válidos por la comprobación de Luhn",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "PCI DSS v4.0.1, requisito 3.5.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cifrado-en-transito",
+      "regla": "The card number is protected with strong cryptography whenever it travels over open, public networks.",
+      "dato": "every transmission of a card number the artifact performs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que todo destino al que se envían datos de tarjeta solo acepta conexiones cifradas con protocolos robustos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "PCI DSS v4.0.1, requisito 4.2.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "scripts-de-la-pagina-de-pago",
+      "regla": "Every script that runs in the consumer's browser on a page that collects card data is authorised, listed with its justification and checked for integrity, and unauthorised changes to that page are detected.",
+      "dato": "the scripts loaded on each page where card data is entered",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "listar los scripts que carga cada página de pago y compararlos con un inventario autorizado y sus huellas de integridad",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "PCI DSS v4.0.1, requisitos 6.4.3 y 11.6.1 (obligatorios desde el 31 de marzo de 2025)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Card data appears in the artifact only as far as the input declares it handles it; no card storage, saved cards or card fields are added.",
+      "dato": "the card data the artifact handles, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "realtime/ws",
+  "contratos": [
+    {
+      "id": "autenticacion-en-upgrade",
+      "regla": "The WebSocketServer is created with noServer, and the HTTP server's upgrade handler authenticates the request and destroys the socket on failure before calling handleUpgrade.",
+      "dato": "the upgrade handling of the server",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/websockets/ws, README: Client authentication (noServer, evento upgrade del servidor HTTP y handleUpgrade)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "oyente-de-error",
+      "regla": "Every WebSocket and the WebSocketServer have an error listener.",
+      "dato": "the event listeners of every socket and server",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido del AST que exija on('error', …) en cada WebSocket creado o recibido en connection y en el servidor",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "nodejs.org/api/events.html, Error events: un EventEmitter que emite error sin oyente lanza la excepción y el proceso termina",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "latido",
+      "regla": "The server pings every client at a fixed interval, marks it alive on pong, and terminates the clients that did not answer the previous ping.",
+      "dato": "the heartbeat of the server and the handling of unanswered pings",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/websockets/ws, README: How to detect and close broken connections?",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "enviar-si-abierto",
+      "regla": "A message is sent only to a socket whose readyState is WebSocket.OPEN.",
+      "dato": "every send call and the state checked before it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido del AST que exija la comprobación de readyState frente a WebSocket.OPEN antes de cada send fuera del manejador de message",
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/websockets/ws, README: Server broadcast (client.readyState === WebSocket.OPEN antes de send)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mensaje-como-buffer",
+      "regla": "With ws 8, the message handler takes (data, isBinary): data arrives as a Buffer, and a text message is decoded explicitly before it is read as a string.",
+      "dato": "every message handler",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/websockets/ws, notas de la versión 8.0.0: los mensajes de texto llegan como Buffer y el manejador recibe isBinary",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tamano-maximo",
+      "regla": "The server sets maxPayload to the largest message the application accepts, instead of the 100 MiB default.",
+      "dato": "the options the WebSocketServer is created with",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las opciones del constructor de WebSocketServer y exigir maxPayload",
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/websockets/ws, doc/ws.md: new WebSocketServer, opción maxPayload (por defecto 100 MiB)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

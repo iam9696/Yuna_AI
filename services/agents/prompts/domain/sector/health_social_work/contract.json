@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/health_social_work",
+  "contratos": [
+    {
+      "id": "profesional-y-centro-habilitados",
+      "regla": "A healthcare profession, reserved clinical activity or health establishment is attributed only to the qualification, registration and administrative authorisation the input declares for that professional or establishment.",
+      "dato": "each healthcare title, reserved activity, registration or establishment authorisation the artifact states",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 44/2003, de ordenación de las profesiones sanitarias (profesiones tituladas y requisitos de ejercicio); Ley 16/2003, de cohesión y calidad del Sistema Nacional de Salud; normativa autonómica de autorización de centros y servicios sanitarios. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "datos-de-salud-acotados",
+      "regla": "Health information is confined to the declared care purpose and the persons authorised to handle it; a clinical record is not exposed as public content and no unnecessary health detail is requested.",
+      "dato": "each health datum the artifact requests, displays or makes available, its purpose and its audience",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2016/679 (RGPD), limitación de finalidad, minimización, datos de salud y seguridad; Ley 41/2002, básica reguladora de la autonomía del paciente, historia clínica, intimidad, acceso y custodia. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-resultado-clinico-garantizado",
+      "regla": "Information about a healthcare service states its actual scope and never promises a diagnosis, cure, therapeutic outcome or recovery time as certain; published professional information does not replace individual clinical assessment.",
+      "dato": "every claim about diagnosis, treatment, cure, outcome, recovery time or individual assessment",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 41/2002, básica reguladora de la autonomía del paciente, información clínica, libertad de elección y consentimiento para actuaciones individualizadas; Real Decreto Legislativo 1/2007 (TRLGDCU), información veraz sobre características esenciales. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Appointments, patient portals, medical records, emergency coverage, care plans, testimonials and remote consultations appear only as the input declares them; health or social work adds none of them.",
+      "dato": "the care services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

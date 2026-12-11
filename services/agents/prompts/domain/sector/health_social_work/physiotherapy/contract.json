@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/health_social_work/physiotherapy",
+  "contratos": [
+    {
+      "id": "no-es-fisioterapia-sin-fisioterapeuta",
+      "regla": "Massage, chiromassage, osteopathy or another manual service delivered by someone the input does not declare a physiotherapist is not called physiotherapy, rehabilitation or treatment of a condition.",
+      "dato": "each manual or physical service the artifact offers and the professional it attributes it to",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 44/2003, de ordenación de las profesiones sanitarias (fisioterapeuta como profesión sanitaria titulada: tratamientos con medios y agentes físicos); Ley Orgánica 10/1995 (Código Penal), art. 403 (intrusismo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "orden-de-dispensacion-sin-receta",
+      "regla": "A physiotherapist does not prescribe medicines subject to medical prescription; the physiotherapist indicates only non-prescription medicines and medical devices related to physiotherapy, by a dispensing order.",
+      "dato": "every medicine or medical device the artifact presents a physiotherapist as prescribing or indicating",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2015, Ley de garantías y uso racional de los medicamentos y productos sanitarios (receta médica y orden de dispensación: los fisioterapeutas indican, usan y autorizan la dispensación de medicamentos no sujetos a prescripción médica y de productos sanitarios relacionados con su ejercicio profesional)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "equipo-con-su-finalidad-prevista",
+      "regla": "A device used in treatment, such as electrotherapy, ultrasound, shockwave, laser or radiofrequency equipment, is credited only with the intended purpose and effects its manufacturer declares, as the input gives them.",
+      "dato": "every effect the artifact attributes to a device used in treatment",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2017/745, sobre los productos sanitarios, art. 7 (prohibición de atribuir al producto funciones y propiedades que no posee y de inducir a error sobre su finalidad prevista)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Session packs, home visits, sports physiotherapy, pelvic floor units, exercise videos, online booking and insurer agreements appear only as the input declares them; being a physiotherapy clinic adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

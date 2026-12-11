@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/health_social_work/hospital",
+  "contratos": [
+    {
+      "id": "informe-de-alta",
+      "regla": "At the end of each care process, the patient, a relative or the person the patient authorises receives a discharge report.",
+      "dato": "each discharge the artifact records and the discharge report it issues for it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada alta registrada tiene enlazado un informe de alta entregado al paciente, a un familiar o a la persona autorizada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 41/2002, básica reguladora de la autonomía del paciente, art. 20 (informe de alta al finalizar el proceso asistencial)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "instrucciones-previas-en-la-historia",
+      "regla": "Advance directives the input declares for a patient are recorded in the patient's clinical record and consulted before acting when the patient cannot express their will.",
+      "dato": "the advance directives the artifact records for each patient and where it makes them available",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 41/2002, básica reguladora de la autonomía del paciente, art. 11 (instrucciones previas; constancia en la historia clínica); Real Decreto 124/2007, por el que se regula el Registro nacional de instrucciones previas",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cobertura-del-sistema-nacional-de-salud",
+      "regla": "A service is presented as covered by the National Health System only as the input declares the hospital provides it for the public system; a private or insurer-paid service is not presented as public care.",
+      "dato": "the funding the artifact attributes to each hospital service",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 16/2003, de cohesión y calidad del Sistema Nacional de Salud (cartera común de servicios); Real Decreto 1030/2006, por el que se establece la cartera de servicios comunes del Sistema Nacional de Salud",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Emergency waiting times, visitor rules, room booking, patient portals, specialist directories, private health check-ups and parking information appear only as the input declares them; being a hospital adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

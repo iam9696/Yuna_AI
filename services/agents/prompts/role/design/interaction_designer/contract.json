@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "design/interaction_designer",
+  "contratos": [
+    {
+      "id": "respuesta-a-cada-accion",
+      "regla": "Every user action gets visible feedback within a tenth of a second; an operation that takes seconds shows that it is working, and one that takes ten seconds or more shows how far it has got.",
+      "dato": "the feedback of each user action and the time it takes to appear",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una medida en un navegador sin interfaz del tiempo entre cada acción y el primer cambio visible, y de si las operaciones largas muestran que trabajan y, desde diez segundos, cuánto llevan",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, «10 Usability Heuristics», heurística 1: visibilidad del estado del sistema; Jakob Nielsen, «Response Times: The 3 Important Limits» (NN/g): 0,1 s, 1 s y 10 s; Katie Sherwin, «Progress Indicators Make a Slow System Less Insufferable» (NN/g): animación en bucle para esperas de segundos e indicador de porcentaje desde diez segundos",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "interaccion-entera-especificada",
+      "regla": "Each interaction is specified with its trigger, its rules, its feedback and what happens while it loads, when it is empty and when it fails.",
+      "dato": "the specification of each interaction",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de la especificación que exija por interacción el disparador, las reglas, la respuesta y los casos de carga, vacío y error",
+      "exigencia": "GRADUABLE",
+      "fuente": "Dan Saffer, Microinteractions: Designing with Details: disparador, reglas, retroalimentación, bucles y modos",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "deshacer-y-salir",
+      "regla": "The user can undo an action or leave a flow at any step; an action that cannot be undone asks for a confirmation that names its effect.",
+      "dato": "each action and each step of a flow",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, «10 Usability Heuristics», heurísticas 3 (control y libertad del usuario) y 5 (prevención de errores)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "prevenir-antes-que-avisar",
+      "regla": "The design removes the conditions for an error before it adds a message about it: constraints, safe defaults, input that accepts what users actually type.",
+      "dato": "the errors a flow allows and how each is prevented",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, «10 Usability Heuristics», heurística 5 (prevención de errores); Don Norman, The Design of Everyday Things: restricciones",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "aspecto-que-dice-lo-que-hace",
+      "regla": "A control looks like what it does and follows the conventions users already know; a departure from convention is a defect unless the input asks for it.",
+      "dato": "each control, against the conventions it departs from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Don Norman, The Design of Everyday Things: significantes; Jakob Nielsen, «10 Usability Heuristics», heurística 4 (coherencia y estándares)",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

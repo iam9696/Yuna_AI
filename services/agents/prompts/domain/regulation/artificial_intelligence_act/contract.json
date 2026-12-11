@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "regulation/artificial_intelligence_act",
+  "contratos": [
+    {
+      "id": "aviso-de-interaccion",
+      "regla": "A person who interacts with an AI system is told so clearly, at the latest at the first interaction, unless it is obvious from the context.",
+      "dato": "every point where a person interacts with an AI system in the artifact, and the notice shown there",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del primer mensaje o pantalla de cada interacción con el sistema que busque el aviso",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2024/1689 (Reglamento de Inteligencia Artificial), art. 50.1 y art. 50.5; aplicable desde el 2 de agosto de 2026 (art. 113)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ultrafalsificacion-declarada",
+      "regla": "Image, audio or video generated or manipulated with AI that resembles real persons, objects, places or events and would falsely appear authentic is disclosed as artificially generated or manipulated; in an evidently artistic, creative, satirical or fictional work, the disclosure states that such content exists without hampering the work.",
+      "dato": "every image, audio or video the artifact publishes that AI generated or manipulated",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2024/1689, art. 50.4, párrafo primero, y art. 3, punto 60 (ultrasuplantación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "texto-de-interes-publico",
+      "regla": "AI-generated or manipulated text published to inform the public on matters of public interest is disclosed as such, unless it has undergone human review or editorial control and a person or entity holds editorial responsibility for it.",
+      "dato": "the texts the artifact publishes on matters of public interest and how they were produced",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2024/1689, art. 50.4, párrafo segundo",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-manipulacion-ni-explotacion",
+      "regla": "No AI feature uses subliminal, manipulative or deceptive techniques, or exploits vulnerabilities due to age, disability or a social or economic situation, to materially distort a person's behaviour in a way that causes or is likely to cause significant harm.",
+      "dato": "the behaviour of every AI feature toward the people who use it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2024/1689, art. 5.1, letras a) y b); aplicable desde el 2 de febrero de 2025 (art. 113)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "emociones-y-biometria",
+      "regla": "People exposed to emotion recognition or biometric categorisation are informed of its operation, and emotions are never inferred in the workplace or in education except for medical or safety reasons.",
+      "dato": "every emotion recognition or biometric categorisation the artifact performs and the notice to the people exposed",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2024/1689, art. 50.3 y art. 5.1, letra f)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "AI features, the role of provider or deployer and any high-risk classification are those the input declares; no AI feature or classification is added.",
+      "dato": "the AI features and classifications the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

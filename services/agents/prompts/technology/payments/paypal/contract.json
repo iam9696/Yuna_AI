@@ -1,0 +1,76 @@
+{
+  "eje": "technology",
+  "pieza": "payments/paypal",
+  "contratos": [
+    {
+      "id": "secreto-de-cliente-en-servidor",
+      "regla": "The client secret is used only on the server, to obtain OAuth access tokens; the JavaScript SDK in the browser is loaded with the client-id alone.",
+      "dato": "every PayPal credential the code reads and the place where it runs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código de cliente y el paquete servido al navegador en busca de la variable del secreto de cliente o de una cabecera Basic con él",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.paypal.com/api/rest/authentication: el client ID y el secreto se cambian por un token de acceso OAuth 2.0 desde el servidor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "pedido-creado-en-servidor",
+      "regla": "createOrder of the JavaScript SDK buttons calls the work's server, which creates the order with POST /v2/checkout/orders; actions.order.create is not used.",
+      "dato": "the createOrder callback and the request that creates each order",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código de cliente en busca de actions.order.create",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.paypal.com/docs/checkout/standard/integrate: createOrder llama al servidor propio, que crea el pedido con la Orders API v2",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "pedido-capturado-en-servidor",
+      "regla": "onApprove calls the work's server, which captures the order with POST /v2/checkout/orders/{id}/capture; actions.order.capture is not used.",
+      "dato": "the onApprove callback and the request that captures each order",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código de cliente en busca de actions.order.capture",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.paypal.com/docs/checkout/standard/integrate: onApprove llama al servidor propio, que captura el pedido con la Orders API v2",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "webhook-verificado-por-api",
+      "regla": "A webhook event is verified before it is processed with POST /v1/notifications/verify-webhook-signature, sending the values of its PAYPAL-TRANSMISSION-ID, PAYPAL-TRANSMISSION-TIME, PAYPAL-TRANSMISSION-SIG, PAYPAL-CERT-URL and PAYPAL-AUTH-ALGO headers, the webhook_id and the event; only verification_status SUCCESS lets it through.",
+      "dato": "the handler that receives PayPal webhooks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que simule la respuesta FAILURE de la verificación y espere que el evento no se procese",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.paypal.com/docs/api/webhooks/v1 (Verify webhook signature): cabeceras de transmisión, webhook_id y webhook_event; respuesta verification_status SUCCESS o FAILURE",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "captura-completed",
+      "regla": "A payment is received when its capture has status COMPLETED; a PENDING capture waits for the PAYMENT.CAPTURE.COMPLETED webhook, and PAYMENT.CAPTURE.DENIED ends it.",
+      "dato": "the capture status the code reads and the capture events it handles",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.paypal.com/docs/api/orders/v2 (estado de la captura: COMPLETED, PENDING, DECLINED…); developer.paypal.com/api/rest/webhooks/event-names (PAYMENT.CAPTURE.COMPLETED, PAYMENT.CAPTURE.PENDING, PAYMENT.CAPTURE.DENIED)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "importe-value-con-decimales",
+      "regla": "Each amount carries currency_code and value, a string with the decimals of its currency: two for EUR and USD, none for JPY.",
+      "dato": "every amount object sent to the PayPal API",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que construya pedidos en varias monedas y compruebe que value es una cadena con los decimales de cada una",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.paypal.com/reference/currency-codes: decimales admitidos por moneda; JPY no admite decimales",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sandbox-y-live-separados",
+      "regla": "Sandbox requests go to api-m.sandbox.paypal.com with sandbox credentials and live requests to api-m.paypal.com with live credentials; the base URL and the credentials come from the same configuration.",
+      "dato": "the base URL and credentials of every PayPal API call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la construcción de las llamadas y comprobar que la URL base y las credenciales salen de la misma entrada de configuración, sin URL escrita en el código",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.paypal.com/api/rest (Get started): URL base de sandbox api-m.sandbox.paypal.com y de live api-m.paypal.com, cada una con sus credenciales",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

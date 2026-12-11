@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "code/usage_examples",
+  "contratos": [
+    {
+      "id": "ejecutable-tal-cual",
+      "regla": "Each example runs as written against the current release: it includes its imports and setup and needs no step it does not show.",
+      "dato": "the code of each usage example",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "extraer cada ejemplo y ejecutarlo en un entorno limpio con la versión actual instalada; un import, una variable o un paso ausente lo hace fallar",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.python.org/3/library/doctest.html: los ejemplos interactivos de la documentación se ejecutan y se comprueban; doc.rust-lang.org/rustdoc, Documentation tests: los ejemplos de la documentación se compilan y se ejecutan como tests",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "salida-real",
+      "regla": "The output an example shows is the output it produces.",
+      "dato": "the output shown with each example, against the output of running it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar cada ejemplo que muestra salida y compararla con la salida real",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.python.org/3/library/doctest.html: doctest compara la salida mostrada en el ejemplo con la que produce su ejecución",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fallos-tratados",
+      "regla": "Examples handle failure the way production code does; none ignores or silences an error to stay short.",
+      "dato": "the error handling inside each example",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Rust API Guidelines (rust-lang.github.io/api-guidelines/documentation.html), C-QUESTION-MARK: los ejemplos propagan los errores en vez de desenvolverlos sin tratarlos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nombres-vigentes",
+      "regla": "Examples use the current names of the interface and none that is deprecated.",
+      "dato": "the names of the interface each example uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los nombres que usa cada ejemplo con los marcados como obsoletos en la versión actual",
+      "exigencia": "GRADUABLE",
+      "fuente": "semver.org, Semantic Versioning 2.0.0, FAQ «How should I handle deprecating functionality?»: al marcar algo obsoleto se actualiza la documentación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "valores-de-ejemplo",
+      "regla": "Credentials in examples are visible placeholders, and hosts and addresses use the reserved example domains; no real secret or production address appears.",
+      "dato": "the credentials, hosts and addresses written in the examples",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las URL y los hosts de los ejemplos contra los dominios reservados y pasar un escáner de secretos sobre su texto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RFC 2606, sección 3: example.com, example.net y example.org reservados para documentación; MITRE CWE-798, Use of Hard-coded Credentials",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

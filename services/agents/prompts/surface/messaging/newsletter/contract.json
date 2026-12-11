@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "messaging/newsletter",
+  "contratos": [
+    {
+      "id": "baja-en-un-clic",
+      "regla": "Every send carries a visible unsubscribe link in the body and a list-unsubscribe header that unsubscribes in one click; neither asks the recipient to sign in.",
+      "dato": "the headers and the body of each composed send, and the unsubscribe flow they lead to",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el mensaje compuesto y exigir la cabecera List-Unsubscribe con una URI https, la cabecera List-Unsubscribe-Post con el valor List-Unsubscribe=One-Click y un enlace de baja en el cuerpo; seguir el enlace sin sesión y comprobar que da de baja",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RFC 2369 (cabecera List-Unsubscribe); RFC 8058 (baja con un clic, cabecera List-Unsubscribe-Post); Google, «Email sender guidelines» (support.google.com): los remitentes masivos admiten la baja con un clic; FTC, «CAN-SPAM Act: A Compliance Guide for Business»: la baja no exige más que responder o visitar una sola página",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "baja-respetada",
+      "regla": "An address that unsubscribes is left out of every later send to that list.",
+      "dato": "the audience of each send, against the unsubscriptions recorded before it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "dar de baja una dirección de prueba y comprobar que la audiencia del envío siguiente no la incluye",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "FTC, «CAN-SPAM Act: A Compliance Guide for Business»: la petición de baja se honra en plazo; Google, «Email sender guidelines»: las bajas se procesan en plazo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "alternativa-en-texto",
+      "regla": "Every HTML message carries a plain-text alternative with the same content.",
+      "dato": "the parts of each composed message",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el mensaje compuesto y exigir una parte text/plain junto a la text/html dentro de multipart/alternative",
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 2046, §5.1.4 (multipart/alternative: la misma información en formatos distintos)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "legible-sin-imagenes",
+      "regla": "Every image carries a text alternative, and no information or action exists only inside an image.",
+      "dato": "the images of each message and what they carry",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del HTML de la plantilla que liste las imágenes sin atributo alt; que nada viva solo dentro de una imagen lo decide el juez",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.1.1 (Non-text Content)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "avisos-fuera-de-la-lista",
+      "regla": "A notice about one recipient's own action or account (receipt, reset, verification) is not sent through the list; it goes as a transactional message, outside the list's subscription.",
+      "dato": "the content of each send to the list",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "FTC, «CAN-SPAM Act: A Compliance Guide for Business»: los mensajes transaccionales o de relación se distinguen de los comerciales por su propósito principal y quedan fuera de la mayoría de sus obligaciones, la de baja incluida",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

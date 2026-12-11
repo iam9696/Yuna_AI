@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/education/primary_secondary_school",
+  "contratos": [
+    {
+      "id": "etapa-curso-y-titulacion-correctos",
+      "regla": "Primary, lower-secondary, upper-secondary and other school stages, courses, subjects and qualifications are named with the supplied education-system terms; a private course or internal award is not relabelled as a statutory school qualification.",
+      "dato": "each school stage, course, subject and qualification the artifact names",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 2/2006, de Educación, educación primaria, educación secundaria obligatoria, bachillerato y titulaciones; Real Decreto 157/2022 y Real Decreto 217/2022, ordenación y enseñanzas mínimas estatales, junto con la normativa autonómica vigente. Sin verificación del texto oficial en esta sesión; no se citan artículos, cursos ni anexos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "titularidad-y-proyecto-educativo",
+      "regla": "Public, state-subsidised private and private ownership, educational ethos, language provision, faith affiliation and admissions authority are stated only as the input declares; no school's status or admissions preference is inferred from its name.",
+      "dato": "the ownership, ethos, language, religious affiliation and admissions authority attributed to the school",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ley Orgánica 2/2006, de Educación, tipos de centros, titularidad, carácter propio y admisión; Ley Orgánica 8/1985, reguladora del Derecho a la Educación, enseñanza concertada y libertad de creación de centros. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "admision-y-evaluacion-con-autoridad-real",
+      "regla": "An enquiry, visit or application is not guaranteed admission, and an internal assessment is not an official final evaluation or qualification; places and official results are attributed only to the school, education authority or examining body the input identifies.",
+      "dato": "every claim about admission, school places, official evaluation and results, and its decision-maker",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 2/2006, de Educación, admisión, evaluación y titulación; normativa autonómica de admisión y evaluación del alumnado. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "School admissions, virtual classrooms, timetables, grade portals, extracurricular activities, school meals and parent messaging appear only as the input declares them; a primary or secondary school adds none of them.",
+      "dato": "the school functions and services the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "data/data_quality_check",
+  "contratos": [
+    {
+      "id": "dimension-nombrada",
+      "regla": "Each check names the data it checks and the quality dimension it measures: completeness, uniqueness, validity, consistency, timeliness or accuracy.",
+      "dato": "the declaration of each quality check",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la declaración de cada comprobación y exigir un objeto comprobado y una dimensión de la lista",
+      "exigencia": "GRADUABLE",
+      "fuente": "DAMA UK Working Group, The Six Primary Dimensions for Data Quality Assessment",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "umbral-y-severidad",
+      "regla": "Each check has an explicit threshold and a severity that says whether a failure blocks or warns.",
+      "dato": "the threshold and severity of each quality check",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la declaración de cada comprobación y exigir umbral y severidad explícitos",
+      "exigencia": "GRADUABLE",
+      "fuente": "dbt documentation, data tests: configuración severity, error_if y warn_if (docs.getdbt.com)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "bloqueo-antes-de-publicar",
+      "regla": "Data that fails a blocking check does not reach its consumers, who keep the last version that passed.",
+      "dato": "the data published to consumers after a blocking check fails",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "procesar un lote que incumple una comprobación bloqueante y comprobar que lo publicado sigue siendo la versión anterior",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Eric Breck et al., Data Validation for Machine Learning (SysML 2019): validar los datos antes de que lleguen a quien los consume",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fallo-identificable",
+      "regla": "Each failure reports the check, how many records fail it and which records they are.",
+      "dato": "the report of each failed check",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "hacer fallar una comprobación con registros conocidos y comprobar que el informe nombra la comprobación, el recuento y esos registros",
+      "exigencia": "GRADUABLE",
+      "fuente": "dbt documentation, data tests: store_failures guarda los registros que incumplen la comprobación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "no-corrige",
+      "regla": "A check never alters the data it checks; it reports or blocks.",
+      "dato": "the effects of each quality check on the data",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los datos antes y después de ejecutar las comprobaciones",
+      "exigencia": "GRADUABLE",
+      "fuente": "DAMA International, DAMA-DMBOK: Data Management Body of Knowledge, capítulo Data Quality: la medición de la calidad y su remediación son actividades distintas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

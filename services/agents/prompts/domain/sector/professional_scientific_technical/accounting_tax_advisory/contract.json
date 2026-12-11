@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/professional_scientific_technical/accounting_tax_advisory",
+  "contratos": [
+    {
+      "id": "auditoria-solo-inscrita",
+      "regla": "Statutory audit of accounts is offered only by auditors or audit firms the input declares entered in the Official Register of Auditors (ROAC); bookkeeping, accounting and tax advice are not presented as audit.",
+      "dato": "the audit services the artifact offers and who it says provides them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 22/2015, de Auditoría de Cuentas (ejercicio de la auditoría reservado a los inscritos en el Registro Oficial de Auditores de Cuentas del ICAC)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "presentacion-en-nombre-del-cliente",
+      "regla": "A tax return or filing is submitted on a client's behalf only under the client's representation or the social collaboration agreement with the tax administration that the input declares.",
+      "dato": "each filing the artifact submits for a client and the title it submits under",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 58/2003, General Tributaria, art. 46 (representación voluntaria) y art. 92 (colaboración social en la aplicación de los tributos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cuentas-del-plan-declarado",
+      "regla": "Accounts, account codes and financial statements follow the Spanish accounting plan the input declares, the general plan or the plan for small and medium-sized companies, with the codes and headings of that plan.",
+      "dato": "the chart of accounts, entries and financial statements the artifact produces",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar cada código de cuenta y cada epígrafe contra el cuadro de cuentas y los modelos de cuentas anuales del plan declarado",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1514/2007 (Plan General de Contabilidad); Real Decreto 1515/2007 (Plan General de Contabilidad de Pequeñas y Medianas Empresas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "conservar-seis-anos",
+      "regla": "Accounting books, correspondence and supporting documents are kept for six years from the last entry, and nothing in the artifact deletes them earlier.",
+      "dato": "the retention the artifact applies to books, correspondence and supporting documents",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que ninguna purga ni retención configurada borra libros o justificantes antes de seis años desde el último asiento",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Código de Comercio, art. 30.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online filing, client portals, document upload, tax calculators, deadline calendars and fixed-fee plans exist only as the input declares them; being an accounting or tax practice adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "eje": "role",
+  "pieza": "business_model/marketplace/payments_escrow_engineer",
+  "contratos": [
+    {
+      "id": "dinero-de-otros",
+      "regla": "Money held on behalf of buyers or sellers is never treated as the marketplace's own: it is kept apart and never used to cover anything else.",
+      "dato": "the money held on behalf of buyers or sellers and every use the work makes of it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2015/2366 (PSD2), art. 10 (requisitos de salvaguarda de los fondos de los usuarios)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "liberacion-por-condicion",
+      "regla": "Held money is released only when its declared condition is met and recorded, never on a request alone.",
+      "dato": "each release of held money and the condition recorded before it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que pida la liberación de un importe retenido sin la condición registrada y espere el rechazo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Stripe Docs, Connect, Separate charges and transfers (docs.stripe.com/connect/separate-charges-and-transfers): el cobro y la transferencia al vendedor como operaciones distintas que la plataforma dispara",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "de-quien-es-cada-importe",
+      "regla": "At every moment the work can state whose each held amount is and in which state it is: held, due, released or returned.",
+      "dato": "the owner and the state of each held amount",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una consulta que liste cada importe retenido con su titular y su estado y falle ante el importe sin titular o con un estado fuera de la lista",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Martin Fowler, Analysis Patterns: Reusable Object Models (Addison-Wesley, 1996), patrones de contabilidad: cuentas por titular y transacciones que mueven importes entre ellas",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "disputa-congela",
+      "regla": "A dispute freezes the amount it concerns until it is resolved, and no path pays out money under dispute.",
+      "dato": "the amounts under dispute and the paths that could pay them out",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que abra una disputa sobre un importe retenido, intente liberarlo por cada vía de pago y espere el rechazo",
+      "exigencia": "GRADUABLE",
+      "fuente": "Stripe Docs, Disputes (docs.stripe.com/disputes): el importe disputado se retiene mientras la disputa sigue abierta",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

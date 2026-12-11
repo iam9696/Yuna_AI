@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "frontend/preact",
+  "contratos": [
+    {
+      "id": "hooks-desde-preact-hooks",
+      "regla": "Hooks are imported from preact/hooks, not from preact or react.",
+      "dato": "the import of each hook",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports escritos en busca de useState, useEffect y demás hooks importados de 'preact' o de 'react'",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "preactjs.com/guide/v10/hooks: los hooks se importan de preact/hooks",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "librerias-react-por-compat",
+      "regla": "A library written for React is used only when react and react-dom resolve to preact/compat through aliases the DATOS DE LA CORRIDA block declares.",
+      "dato": "the React libraries the work imports against the aliases declared for the run",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los paquetes importados que dependen de react con los alias de react y react-dom a preact/compat declarados en el bloque",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "preactjs.com/guide/v10/switching-to-preact: preact/compat sustituye a react y react-dom mediante alias en el empaquetador",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "oninput-para-texto",
+      "regla": "Text fields react to typing through onInput; onChange fires only when the value is committed.",
+      "dato": "the event handlers of text inputs and textareas",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el JSX escrito en busca de input de texto y textarea controlados con onChange y sin onInput",
+      "exigencia": "GRADUABLE",
+      "fuente": "preactjs.com/guide/v10/differences-to-react: Preact usa los eventos nativos del DOM; onInput se dispara en cada pulsación y onChange al confirmar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "montar-con-render",
+      "regla": "The application is mounted with render from preact, and prerendered HTML is taken over with hydrate.",
+      "dato": "the call that mounts the application into the page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el punto de entrada en busca de render o hydrate importados de preact y de createRoot",
+      "exigencia": "GRADUABLE",
+      "fuente": "preactjs.com/guide/v10/api-reference: render(vnode, parent) monta y hydrate(vnode, parent) reutiliza el HTML prerenderizado",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

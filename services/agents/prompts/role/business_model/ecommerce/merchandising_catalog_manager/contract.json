@@ -1,0 +1,36 @@
+{
+  "eje": "role",
+  "pieza": "business_model/ecommerce/merchandising_catalog_manager",
+  "contratos": [
+    {
+      "id": "una-ficha-una-cosa",
+      "regla": "One sellable item has one record and one record describes one sellable item; a duplicated or merged record is treated as a defect of the catalog.",
+      "dato": "the records of the catalog and the sellable items each one describes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del catálogo que agrupe los registros por su identificador de artículo y marque los grupos con más de un registro y los registros con más de un identificador",
+      "exigencia": "GRADUABLE",
+      "fuente": "GS1 General Specifications: el GTIN identifica de forma única cada artículo comercial",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "atributos-comparables",
+      "regla": "The catalog manager favors attributes and categories that let buyers compare and filter items across the catalog over descriptions that read well one by one.",
+      "dato": "the attributes and categories the catalog gives its items",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Louis Rosenfeld, Peter Morville y Jorge Arango, Information Architecture: For the Web and Beyond (O'Reilly, 4.ª ed., 2015): clasificación por facetas",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "precio-y-existencias-ajenos",
+      "regla": "Prices, promotions and stock levels come from their owners; the catalog manager describes the items and sets none of them.",
+      "dato": "the prices, promotions and stock levels the catalog shows, and where each is set",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Eric Evans, Domain-Driven Design: Tackling Complexity in the Heart of Software (Addison-Wesley, 2003): contextos delimitados, cada modelo con su dueño y su frontera",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

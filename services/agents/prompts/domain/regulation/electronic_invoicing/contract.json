@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "regulation/electronic_invoicing",
+  "contratos": [
+    {
+      "id": "contenido-de-la-factura-completa",
+      "regla": "Every full invoice carries its number within its series, its issue date, the issuer's and the recipient's name and address, the issuer's tax identification number and the recipient's where required, the description of the operations, the taxable base, the tax rate, the tax amount, and the date of the operation when it differs from the issue date.",
+      "dato": "the content of each full invoice the artifact issues",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de cada factura emitida que compruebe la presencia de cada dato obligatorio",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1619/2012 (Reglamento por el que se regulan las obligaciones de facturación), art. 6.1; Directiva 2006/112/CE (IVA), art. 226",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "numeracion-correlativa",
+      "regla": "Numbering is correlative within each series, with no gaps and no reused number, and rectifying invoices go in a series of their own.",
+      "dato": "the numbers and series of the invoices the artifact issues",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido de las facturas emitidas por serie que detecte saltos, números repetidos y rectificativas fuera de su serie",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1619/2012, art. 6.1, letra a); Directiva 2006/112/CE, art. 226, punto 2",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "rectificar-sin-editar",
+      "regla": "An issued invoice is never edited or deleted; a correction is a rectifying invoice that identifies the invoice it corrects and states what changes.",
+      "dato": "every change the artifact allows on an invoice already issued",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1619/2012, art. 15 (facturas rectificativas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "autenticidad-integridad-legibilidad",
+      "regla": "The authenticity of origin, the integrity of content and the legibility of each invoice are kept from its issue until the end of its storage period.",
+      "dato": "each invoice the artifact issues or stores, over its whole storage period",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2006/112/CE (IVA), art. 233.1 (en su redacción dada por la Directiva 2010/45/UE; el art. 246 de la redacción original ya exigía la autenticidad, la integridad y la legibilidad durante todo el período de conservación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "factura-a-la-administracion",
+      "regla": "An invoice addressed to a Spanish public administration is issued in a structured electronic format, signed with an advanced electronic signature based on a qualified certificate, and submitted through the general entry point of that administration.",
+      "dato": "the format, signature and submission channel of each invoice addressed to a public administration",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de la factura dirigida a la administración que valide el formato estructurado y la firma antes del envío",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 25/2013 (impulso de la factura electrónica en el Sector Público), art. 4 (obligación y presentación por el punto general de entrada) y art. 5.1 (formato estructurado y firma electrónica avanzada); Directiva 2014/55/UE, art. 7",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "These rules apply to the invoices the input declares; no invoicing, electronic issuance or submission to a public administration the input does not declare is added.",
+      "dato": "the invoices and invoicing channels the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

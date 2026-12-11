@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/trade/electronics_retail",
+  "contratos": [
+    {
+      "id": "etiqueta-energetica-en-la-oferta",
+      "regla": "A product of a group that has an energy label shows, at its offer, its energy efficiency class on the arrow of the label and gives access to the label and to the product information sheet, as the input gives them.",
+      "dato": "the energy label, class and product information sheet each offer of a labelled product shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada oferta de un producto que la entrada declara con etiqueta energética que busque la flecha con la clase junto al precio y el acceso a la etiqueta y a la ficha de información del producto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2017/1369, por el que se establece un marco para el etiquetado energético (obligaciones de los distribuidores); reglamentos delegados de etiquetado energético por grupo de productos (exhibición de la etiqueta y de la ficha en la venta a distancia)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "oferta-sin-cargador-con-pictograma",
+      "regla": "A device of a covered category is also offered without a charger, and its offer shows the pictogram that says whether a charger is included and the label with its minimum and maximum charging power in watts and whether it supports USB Power Delivery, as the input gives them.",
+      "dato": "the charger options, pictogram and charging label each offer of a device of a covered category shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada oferta de un dispositivo de las categorías cubiertas que busque la opción sin cargador, el pictograma y la etiqueta de potencia de carga",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2014/53/UE, relativa a los equipos radioeléctricos, en la redacción de la Directiva (UE) 2022/2380 (desagregación de la venta del cargador; pictograma y etiqueta de información sobre la capacidad de carga)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "recogida-uno-por-uno",
+      "regla": "When a household buys a new electrical or electronic appliance, the seller takes back free of charge a used appliance of equivalent type and function, in the shop or at the delivery of a home or distance sale, and tells the buyer so before the purchase.",
+      "dato": "the take-back of used appliances the artifact offers and announces with each sale of a new one",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 110/2015, sobre residuos de aparatos eléctricos y electrónicos (recogida gratuita por los distribuidores del aparato usado equivalente al adquirido, también en la entrega a domicilio y en la venta a distancia); Directiva 2012/19/UE, sobre residuos de aparatos eléctricos y electrónicos, art. 5",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "actualizaciones-de-bienes-con-elementos-digitales",
+      "regla": "For goods with digital elements, the seller ensures that the consumer is informed of and supplied with the updates, security updates included, that keep the goods in conformity for the period the consumer can reasonably expect.",
+      "dato": "the update information and supply the artifact gives for each product with digital elements sold to consumers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2019/771, relativa a los contratos de compraventa de bienes, art. 7.3 (actualizaciones de los bienes con elementos digitales, incluidas las de seguridad); Real Decreto Legislativo 1/2007 (TRLGDCU), en la redacción del Real Decreto-ley 7/2021",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Product comparators, extended warranties, installation services, trade-in, financing, repair booking and technical specification tables exist only as the input declares them; selling electronics adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

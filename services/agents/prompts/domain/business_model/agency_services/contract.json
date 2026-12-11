@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "business_model/agency_services",
+  "contratos": [
+    {
+      "id": "caracteristicas-y-precio",
+      "regla": "Each service offered states its main features and, when its price is fixed in advance, the price; otherwise the price is given on request, or the method to calculate it, or a sufficiently detailed estimate.",
+      "dato": "each service the artifact offers and its price information",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2006/123/CE (servicios en el mercado interior), art. 22.1, letras i) y j), y art. 22.3, letra a)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "condiciones-generales",
+      "regla": "The general conditions, and any clause on the applicable law or the competent courts, are available before the service is contracted.",
+      "dato": "the general conditions the artifact makes available and the moment they become available",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que la página de contacto o de contratación enlaza a un documento de condiciones generales que existe",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2006/123/CE, art. 22.1, letras f) y g), y art. 22.4 (información antes de celebrar el contrato o de prestar el servicio)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "trabajo-de-cliente-autorizado",
+      "regla": "Work made for a client, and the client's name or logo, appear in the portfolio only with the permission to show them that the input declares.",
+      "dato": "each portfolio item, client name and client logo the artifact shows",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/1996 (TRLPI), arts. 17, 18 y 48 (la cesión en exclusiva excluye al propio cedente); Ley 17/2001, de Marcas, art. 34",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "testimonios-reales",
+      "regla": "Testimonials come from real clients and reproduce what they said.",
+      "dato": "each testimonial the artifact shows",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 3/1991, de Competencia Desleal, art. 5 (actos de engaño); Directiva 2005/29/CE, anexo I, punto 23 quater (reseñas o recomendaciones falsas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Services, packages, prices, clients and testimonials appear only as the input declares them; being an agency adds none of them.",
+      "dato": "the services, clients and testimonials the artifact shows, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

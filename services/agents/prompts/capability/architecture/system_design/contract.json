@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "architecture/system_design",
+  "contratos": [
+    {
+      "id": "escenario-medible",
+      "regla": "Each quality the system must have is stated as a scenario with a stimulus, a response and a measure.",
+      "dato": "the quality requirements the design answers to",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear los escenarios de calidad y exigir estímulo, respuesta y medida en cada uno",
+      "exigencia": "GRADUABLE",
+      "fuente": "Len Bass, Paul Clements y Rick Kazman, Software Architecture in Practice: escenarios de atributos de calidad (estímulo, respuesta, medida de la respuesta)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "componente-oculta-su-decision",
+      "regla": "Each component hides its design decisions behind a declared interface and owns the data it keeps; other components reach that data only through the interface.",
+      "dato": "the interface and the data of each component",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "David L. Parnas, On the Criteria To Be Used in Decomposing Systems into Modules (Communications of the ACM, 1972): ocultación de información",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-ciclos-entre-componentes",
+      "regla": "Dependencies between components form no cycle and point toward the more stable component.",
+      "dato": "the dependency graph between components",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un grafo de imports entre componentes con detección de ciclos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Robert C. Martin, Clean Architecture, cap. 14 Component Coupling: Acyclic Dependencies Principle y Stable Dependencies Principle",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "decision-registrada",
+      "regla": "Each significant decision is recorded with its context, the options considered and its consequences.",
+      "dato": "the significant decisions of the design",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael Nygard, Documenting Architecture Decisions (cognitect.com/blog/2011/11/15/documenting-architecture-decisions)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-componente-sin-requisito",
+      "regla": "A component exists only for a declared scenario or requirement; an anticipated need is no reason to add one.",
+      "dato": "each component of the design, against the scenarios and requirements it serves",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, Yagni (martinfowler.com/bliki/Yagni.html)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fallo-parcial-en-la-red",
+      "regla": "Every boundary crossed over a network declares what happens when the other side is slow, unreachable or answers twice.",
+      "dato": "each network boundary of the design",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "L. Peter Deutsch, Fallacies of Distributed Computing: la red no es fiable, la latencia no es cero",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

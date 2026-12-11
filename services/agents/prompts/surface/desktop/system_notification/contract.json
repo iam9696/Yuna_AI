@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "desktop/system_notification",
+  "contratos": [
+    {
+      "id": "texto-autosuficiente",
+      "regla": "A notification says what happened and what it concerns, readable without opening the application.",
+      "dato": "the title and the body of each notification",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Notifications: notificaciones concisas e informativas; freedesktop.org, Desktop Notifications Specification: resumen y cuerpo de la notificación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "activa-lo-que-nombra",
+      "regla": "Activating a notification brings the application to the item the notification is about.",
+      "dato": "the view the application shows after a notification is activated",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "simular la activación de una notificación en un banco de pruebas y leer qué vista queda en primer plano",
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft Learn, App notifications (Windows apps): la activación abre la aplicación en el contenido de la notificación; Apple Human Interface Guidelines, Notifications",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sustituye-la-anterior",
+      "regla": "A new notification about the same item replaces the previous one instead of piling up beside it.",
+      "dato": "the notifications the application has shown about one item",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "emitir dos notificaciones del mismo elemento en un banco de pruebas y contar las que quedan visibles",
+      "exigencia": "GRADUABLE",
+      "fuente": "freedesktop.org, Desktop Notifications Specification: replaces_id; Microsoft Learn, Manage app notifications (Windows apps): Tag y Group identifican cada notificación para retirar del centro las que dejan de valer",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "solo-fuera-de-la-aplicacion",
+      "regla": "A notification is sent only for an event the user needs to know about while the application is not in front; nothing is notified while its window is in front.",
+      "dato": "the events that trigger a notification and the state of the application window when they happen",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "GNOME Human Interface Guidelines, Notifications: no notificar lo que el usuario ya ve con la ventana de la aplicación delante; Apple Human Interface Guidelines, Notifications",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

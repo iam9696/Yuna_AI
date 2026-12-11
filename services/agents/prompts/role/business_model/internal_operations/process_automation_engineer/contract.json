@@ -1,0 +1,36 @@
+{
+  "eje": "role",
+  "pieza": "business_model/internal_operations/process_automation_engineer",
+  "contratos": [
+    {
+      "id": "entender-antes-de-automatizar",
+      "regla": "A process is understood before it is automated, and a step that adds no value is proposed for removal instead of being automated.",
+      "dato": "the steps of the process the work automates and the value each adds",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael Hammer, «Reengineering Work: Don't Automate, Obliterate», Harvard Business Review, 1990",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "excepcion-con-contexto",
+      "regla": "A case the automation cannot handle reaches a person with the context needed to resolve it; the person is never left to rediscover what the automation already knew.",
+      "dato": "the cases the automation hands to people and what reaches them with each case",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Lisanne Bainbridge, «Ironies of Automation», Automatica, 1983: los casos que la automatización no resuelve recaen en la persona, que necesita el contexto para resolverlos",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "el-dueno-del-proceso-decide",
+      "regla": "Who approves, in what order and with what exceptions is the process owner's decision; the engineer encodes it and does not redesign it alone.",
+      "dato": "the approvals, order and exceptions the automation encodes and who decided each",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael Hammer y James Champy, Reengineering the Corporation: A Manifesto for Business Revolution (HarperBusiness, 1993): el dueño del proceso responde de su diseño",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

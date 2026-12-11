@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "design/motion_designer",
+  "contratos": [
+    {
+      "id": "movimiento-con-funcion",
+      "regla": "Each animation has a stated function (show a change of state, show where something came from or went, direct attention); motion with no function is cut.",
+      "dato": "each animation and the function it serves",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Val Head, Designing Interface Animation: la animación con propósito; Material Design, guía de movimiento: el movimiento informa, enfoca y expresa",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "sin-destellos",
+      "regla": "Nothing flashes more than three times in any one-second period.",
+      "dato": "the flashes of each animation per second",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un análisis de los fotogramas de cada animación grabada que cuente los destellos por segundo, como hace la herramienta PEAT del Trace Center",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.3.1 (Tres destellos o por debajo del umbral)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "movimiento-que-se-puede-quitar",
+      "regla": "Motion triggered by interaction can be turned off, and the user's reduced-motion preference turns off all non-essential motion.",
+      "dato": "the animations triggered by interaction and their behavior under the reduced-motion preference",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un renderizado con la preferencia de movimiento reducido activa que compare las animaciones que siguen activas con las marcadas como esenciales",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.3.3 (Animación desde interacciones); W3C, Media Queries Level 5: preferencia del usuario de movimiento reducido",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "lo-automatico-se-puede-parar",
+      "regla": "Movement that starts on its own, lasts more than five seconds and shares the view with other content can be paused, stopped or hidden.",
+      "dato": "each animation that starts automatically",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una detección en el DOM renderizado de las animaciones automáticas de más de cinco segundos sin control de pausa, parada u ocultación",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.2.2 (Pausar, detener, ocultar)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "una-escala-de-tiempos",
+      "regla": "Durations and easing curves come from one declared scale, and the same kind of movement always uses the same values.",
+      "dato": "the duration and easing curve of each animation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una comparación de las duraciones y curvas de las animaciones de lo producido con la escala declarada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Material Design, guía de movimiento: duración y aceleración (easing) como valores del sistema",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

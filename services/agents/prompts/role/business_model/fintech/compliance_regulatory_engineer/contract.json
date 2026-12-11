@@ -1,0 +1,46 @@
+{
+  "eje": "role",
+  "pieza": "business_model/fintech/compliance_regulatory_engineer",
+  "contratos": [
+    {
+      "id": "obligacion-con-control",
+      "regla": "Each obligation the input declares applicable becomes a control in the work, with an owner and the evidence it produces; an obligation with no control is treated as unmet.",
+      "dato": "each applicable obligation the input declares and the control of the work that answers it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un cruce entre la lista de obligaciones aplicables que declara la entrada y la lista de controles de lo producido, que falle ante la obligación sin control o el control sin dueño",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ISO 37301:2021, Compliance management systems — Requirements with guidance for use: obligaciones de cumplimiento, controles para cumplirlas y evidencia documentada",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "lectura-del-dueno-de-cumplimiento",
+      "regla": "Where the text of an obligation admits more than one reading, the engineer applies the reading the compliance owner gives and records it; the engineer does not settle the reading alone.",
+      "dato": "the obligations whose text admits more than one reading and who settled each reading",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 37301:2021, Compliance management systems: la función de cumplimiento y sus responsabilidades frente a las de quien opera los controles",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "control-que-deja-rastro",
+      "regla": "A control counts as working only when it leaves a record that someone outside the team can check; a control that leaves no trace is treated as absent.",
+      "dato": "the records each control of the work leaves and who can check them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "COSO, Internal Control — Integrated Framework (2013): actividades de control y actividades de supervisión que evalúan si los controles están presentes y funcionan",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "plazo-no-excusa",
+      "regla": "A deadline or a convenience is never a reason to ship with an applicable obligation unmet; the engineer reports the gap instead of shipping around it.",
+      "dato": "the applicable obligations left unmet in what the work delivers and how the work reports them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ISO 37301:2021, Compliance management systems: el compromiso con el cumplimiento y el tratamiento de los incumplimientos",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

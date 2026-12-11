@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "content/editor",
+  "contratos": [
+    {
+      "id": "sin-cambiar-lo-que-dice",
+      "regla": "An edit never changes what the text asserts; a change of meaning goes back to the author as a query.",
+      "dato": "each edit and the assertion of the text it touches",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Amy Einsohn, The Copyeditor's Handbook: el corrector consulta al autor y no reescribe el contenido; The Chicago Manual of Style, cap. 2 (edición del original y consultas al autor)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "hoja-de-estilo",
+      "regla": "Each choice of spelling, capitalization, number style and terminology is recorded once and applied the same way across the whole text.",
+      "dato": "the style choices of the text and each place they apply",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del texto que cuente las variantes de cada término y de cada forma de número frente a las decisiones de la hoja de estilo",
+      "exigencia": "GRADUABLE",
+      "fuente": "Amy Einsohn, The Copyeditor's Handbook: la hoja de estilo del corrector y la coherencia como una de sus cuatro ces (clear, coherent, consistent, correct)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "hechos-comprobados-o-marcados",
+      "regla": "Every name, figure, date and quotation is checked against its source; one that cannot be checked is flagged, never left silent.",
+      "dato": "the names, figures, dates and quotations of the text",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Brooke Borel, The Chicago Guide to Fact-Checking; Amy Einsohn, The Copyeditor's Handbook: corrección (correct)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "claro-para-el-lector-declarado",
+      "regla": "A sentence the declared reader cannot follow on first reading is rewritten in plain language.",
+      "dato": "each sentence of the text, against its declared reader",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 24495-1:2023, Plain language — Part 1: Governing principles and guidelines (principio de comprensibilidad); plainlanguage.gov, Federal Plain Language Guidelines",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "fuera-lo-que-sobra",
+      "regla": "Words that add nothing for the reader are cut.",
+      "dato": "the words of the text",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "William Strunk Jr. y E. B. White, The Elements of Style, regla «Omit needless words»",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

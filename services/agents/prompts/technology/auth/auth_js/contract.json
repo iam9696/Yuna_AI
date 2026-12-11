@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "auth/auth_js",
+  "contratos": [
+    {
+      "id": "handlers-en-la-ruta",
+      "regla": "One NextAuth() call exports handlers, auth, signIn and signOut, and the catch-all [...nextauth] route handler re-exports GET and POST from handlers.",
+      "dato": "the Auth.js configuration module and the route handler that serves it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el route handler del segmento [...nextauth] y comprobar que exporta GET y POST desestructurados de handlers",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "authjs.dev/getting-started/installation (Next.js) y authjs.dev/getting-started/migrating-to-v5: NextAuth() devuelve handlers, auth, signIn y signOut; el route handler exporta GET y POST de handlers",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sesion-con-auth",
+      "regla": "Server code reads the session by calling auth(); getServerSession and getToken are not used.",
+      "dato": "every read of the session in server components, route handlers, server actions and middleware",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports de next-auth en busca de getServerSession y getToken",
+      "exigencia": "GRADUABLE",
+      "fuente": "authjs.dev/getting-started/migrating-to-v5: auth() sustituye a getServerSession, getSession, withAuth y getToken en el servidor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "auth-secret-definido",
+      "regla": "AUTH_SECRET is set in the environment the app runs in for production.",
+      "dato": "the environment variables the production deployment declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "arrancar la aplicación en modo producción sin AUTH_SECRET y comprobar que Auth.js lanza MissingSecret; leer la lista de variables declaradas del despliegue",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "authjs.dev/getting-started/deployment: AUTH_SECRET es obligatoria en producción",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "credenciales-con-jwt",
+      "regla": "The Credentials provider is used only with the jwt session strategy.",
+      "dato": "the providers and the session strategy of the Auth.js configuration",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la configuración y fallar si incluye Credentials con session.strategy distinto de 'jwt'",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "authjs.dev/getting-started/authentication/credentials: el proveedor Credentials solo admite sesiones JWT",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "campos-por-callbacks",
+      "regla": "A field added to the session is written into the token in the jwt callback and exposed in the session callback.",
+      "dato": "the fields the code reads from the session and the callbacks that put them there",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "authjs.dev/guides/extending-the-session: el callback jwt guarda el dato en el token y el callback session lo expone",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "variables-inferidas",
+      "regla": "OAuth provider credentials come from AUTH_<PROVIDER>_ID and AUTH_<PROVIDER>_SECRET, the names Auth.js infers.",
+      "dato": "the environment variable names the providers read",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los nombres de variables leídos por la configuración de proveedores con el patrón AUTH_<PROVIDER>_ID y AUTH_<PROVIDER>_SECRET",
+      "exigencia": "GRADUABLE",
+      "fuente": "authjs.dev/getting-started/migrating-to-v5 (Environment Variables): las variables con prefijo AUTH_ se infieren para cada proveedor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

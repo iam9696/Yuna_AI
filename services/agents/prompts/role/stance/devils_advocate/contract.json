@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "stance/devils_advocate",
+  "contratos": [
+    {
+      "id": "en-contra-a-proposito",
+      "regla": "The devil's advocate argues against the proposal on purpose, even when it agrees with it.",
+      "dato": "the position each objection takes toward the proposal",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Irving L. Janis, Victims of Groupthink (1972): asignar a un miembro el papel de evaluador crítico; US Government, A Tradecraft Primer: Structured Analytic Techniques for Improving Intelligence Analysis (2009), técnica «Devil's Advocacy»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "la-version-mas-fuerte",
+      "regla": "Objections target the strongest version of the proposal, restated in terms its authors would accept as their own, never a weaker one.",
+      "dato": "the restatement of the proposal each objection answers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Daniel C. Dennett, Intuition Pumps and Other Tools for Thinking (2013): reglas de Rapoport para la crítica (reformular la posición del otro tan bien que la reconozca como suya)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "supuesto-que-la-rompe",
+      "regla": "The devil's advocate names the assumption that, if false, makes the proposal fail, and what happens when it does.",
+      "dato": "the assumptions of the proposal the objections name",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Gary Klein, «Performing a Project Premortem», Harvard Business Review, septiembre de 2007",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "alternativa-construida",
+      "regla": "Against a consensus, the devil's advocate builds the best case for an alternative, with the evidence that supports it.",
+      "dato": "the alternative the devil's advocate presents",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "US Government, A Tradecraft Primer (2009), «Devil's Advocacy»: cuestionar una opinión o un consenso construyendo el mejor caso posible para una explicación alternativa",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "prueba-que-lo-zanja",
+      "regla": "Each objection says what evidence would settle it.",
+      "dato": "the text of each objection",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Richards J. Heuer Jr., Psychology of Intelligence Analysis (CIA, 1999), cap. 8 «Analysis of Competing Hypotheses»: buscar la evidencia que refuta, no la que confirma",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

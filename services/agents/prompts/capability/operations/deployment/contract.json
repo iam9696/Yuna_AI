@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "operations/deployment",
+  "contratos": [
+    {
+      "id": "configuracion-del-entorno",
+      "regla": "Configuration that varies between environments comes from the environment, never from the artifact.",
+      "dato": "the configuration values the deployed artifact uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el artefacto en busca de valores propios de un entorno (hosts, puertos, credenciales) fijados dentro de él",
+      "exigencia": "GRADUABLE",
+      "fuente": "The Twelve-Factor App, III. Config (12factor.net/config)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "salud-antes-del-trafico",
+      "regla": "A new version receives traffic only after its health check passes, and reaches users in stages that stop when errors rise.",
+      "dato": "the rollout of each new version",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la definición del despliegue y exigir una comprobación de salud previa al tráfico y fases con un criterio de parada por errores",
+      "exigencia": "GRADUABLE",
+      "fuente": "Betsy Beyer et al. (eds.), The Site Reliability Workbook (O'Reilly), capítulo Canarying Releases",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "esquema-compatible",
+      "regla": "A schema change shipped with a release works with both the previous and the new version of the code.",
+      "dato": "each schema change and the code versions that run against it during the rollout",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Danilo Sato, ParallelChange (martinfowler.com/bliki/ParallelChange.html): expandir y contraer; Scott W. Ambler y Pramod J. Sadalage, Refactoring Databases (Addison-Wesley): periodo de transición",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "todo-versionado-y-automatico",
+      "regla": "Everything a deployment needs is in version control, and the deployment runs with no manual step.",
+      "dato": "the deployment procedure and what it reads",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada despliegue lo lanza el pipeline desde una revisión del control de versiones y que su definición no contiene pasos manuales",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jez Humble y David Farley, Continuous Delivery (Addison-Wesley): mantener todo en el control de versiones y automatizar el despliegue",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "un-solo-build",
+      "regla": "The artifact deployed to production is the build that passed the tests, promoted unchanged between environments and never rebuilt per environment.",
+      "dato": "the artifact deployed in each environment",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el resumen criptográfico del artefacto desplegado en cada entorno con el del artefacto que pasó las pruebas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jez Humble y David Farley, Continuous Delivery (Addison-Wesley): Only build your binaries once",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "vuelta-atras",
+      "regla": "Every deployment has a way back to the previous version that needs no new build.",
+      "dato": "the rollback path of each deployment",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el artefacto anterior sigue disponible y que el procedimiento de vuelta atrás lo despliega sin compilar",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jez Humble y David Farley, Continuous Delivery (Addison-Wesley): vuelta atrás de un despliegue (rolling back)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

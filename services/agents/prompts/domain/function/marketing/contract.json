@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "function/marketing",
+  "contratos": [
+    {
+      "id": "alegaciones-con-base",
+      "regla": "Claims about a product's features, results or advantages, superlatives and «number one» included, are made only as the input declares them, with the basis the input gives.",
+      "dato": "each claim the artifact's promotional content makes about a product, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2005/29/CE, relativa a las prácticas comerciales desleales, art. 6.1 (acciones engañosas sobre las características y los resultados del producto); Ley 3/1991, de Competencia Desleal, art. 5 (actos de engaño); Ley 34/1988, General de Publicidad, art. 3 (publicidad ilícita: la engañosa)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "urgencia-y-escasez-reales",
+      "regla": "Countdowns and messages such as «only N left» or «offer ends today» state only the deadlines and stock levels the input declares; none is invented, and none restarts for each visitor.",
+      "dato": "each urgency or scarcity message the artifact shows and the deadline or quantity it states",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cargar la página en dos sesiones distintas y en momentos distintos y fallar si la cuenta atrás reinicia o si el plazo o las existencias anunciadas difieren de los que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2005/29/CE, anexo I, punto 7 (afirmar falsamente que el producto solo estará disponible durante un período muy limitado para obtener una decisión inmediata)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "alegaciones-ambientales",
+      "regla": "A generic environmental claim (eco-friendly, green, climate-friendly, sustainable) or a sustainability label is used only as the input declares it backed by recognised excellent environmental performance, or by a certification scheme or a public authority; no claim of neutral, reduced or positive climate impact rests on offsetting emissions.",
+      "dato": "each environmental claim and sustainability label the artifact's promotional content uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del texto promocional que busque alegaciones medioambientales genéricas, etiquetas de sostenibilidad y menciones de neutralidad climática y falle ante la que la entrada no respalda",
+      "exigencia": "GRADUABLE",
+      "fuente": "Directiva (UE) 2024/825, por la que se modifican las Directivas 2005/29/CE y 2011/83/UE para empoderar a los consumidores en la transición ecológica (anexo I de la Directiva 2005/29/CE: alegaciones medioambientales genéricas, etiquetas de sostenibilidad y alegaciones basadas en la compensación de emisiones)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Newsletters, campaigns, social-media feeds, landing pages, discount codes, referral schemes and tracking pixels exist only as the input declares them; promoting a business adds none of them.",
+      "dato": "the marketing channels and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

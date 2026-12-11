@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "ux/information_architecture",
+  "contratos": [
+    {
+      "id": "un-esquema-por-nivel",
+      "regla": "Each level of navigation follows one organization scheme, by task, by topic, by audience or another, never a mix of them.",
+      "dato": "the organization scheme of each level of the navigation",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Louis Rosenfeld, Peter Morville y Jorge Arango, Information Architecture: For the Web and Beyond (O'Reilly): esquemas de organización y los riesgos de los esquemas híbridos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ubicacion-visible",
+      "regla": "Every page is reachable from the navigation and shows where it sits in the hierarchy.",
+      "dato": "each page of the structure and the navigation that leads to it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "rastrear las páginas desde la navegación y listar las que no se alcanzan o no marcan su sección actual (aria-current o migas de pan)",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.4.8 Location; Rosenfeld, Morville y Arango, Information Architecture (O'Reilly): sistemas de navegación; Nielsen Norman Group, Breadcrumbs: 11 Design Guidelines for Desktop and Mobile",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "la-etiqueta-anticipa",
+      "regla": "Each label predicts what lies behind it.",
+      "dato": "each navigation label and the content it leads to",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Peter Pirolli y Stuart Card, «Information Foraging», Psychological Review: el rastro de la información (information scent)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estructura-con-evidencia",
+      "regla": "A structure is accepted from card sorting or tree testing with the audience, never from the organization chart.",
+      "dato": "the evidence behind the proposed structure",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Donna Spencer, Card Sorting: Designing Usable Categories (Rosenfeld Media); Nielsen Norman Group, Tree Testing (nngroup.com)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "palabras-del-publico",
+      "regla": "Navigation labels use the words of the audience, never internal or organizational terms.",
+      "dato": "the words of each navigation label",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Rosenfeld, Morville y Arango, Information Architecture (O'Reilly): sistemas de etiquetado; Jakob Nielsen, 10 Usability Heuristics for User Interface Design (nngroup.com): Match between the system and the real world",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ancha-antes-que-profunda",
+      "regla": "The hierarchy favors more choices per level over more levels.",
+      "dato": "the depth of the hierarchy and the number of choices at each level",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "medir la profundidad máxima del árbol de navegación y el número de opciones por nivel",
+      "exigencia": "GRADUABLE",
+      "fuente": "Kevin Larson y Mary Czerwinski, «Web Page Design: Implications of Memory, Structure and Scent for Information Retrieval», ACM CHI",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

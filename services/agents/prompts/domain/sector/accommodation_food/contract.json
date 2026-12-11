@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/accommodation_food",
+  "contratos": [
+    {
+      "id": "categoria-oficial-declarada",
+      "regla": "The type and category of the establishment (hotel, hostal, tourist apartment, campsite, rural house; stars, keys, forks, cups or similar) and any quality mark appear only as the input declares them; none is assigned, raised or suggested with symbols.",
+      "dato": "the establishment type, category and quality marks the artifact shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM que extraiga el tipo, la categoría (estrellas, llaves, tenedores, tazas…) y los distintivos mostrados y los compare con los que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Leyes autonómicas de turismo (el tipo y la categoría de cada establecimiento turístico los otorga la administración turística de su comunidad autónoma); Ley 3/1991, de Competencia Desleal (actos de engaño sobre las características del establecimiento); Directiva 2005/29/CE, de prácticas comerciales desleales (exhibir un distintivo de calidad sin la autorización necesaria está entre las prácticas engañosas en cualquier circunstancia)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-desistimiento-con-fecha",
+      "regla": "A booking made at a distance of accommodation, or of food and drink service, for a specific date or period is not presented as carrying the legal right of withdrawal; any free cancellation is the business's own term, as the input declares it.",
+      "dato": "what the artifact says about withdrawing from or cancelling a dated booking",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, sobre los derechos de los consumidores (excepción al derecho de desistimiento para el alojamiento con fines distintos del de vivienda y el suministro de comida cuando el contrato prevé una fecha o un periodo de ejecución específicos); Real Decreto Legislativo 1/2007 (TRLGDCU), excepciones al derecho de desistimiento en los contratos a distancia",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "alergenos-de-cada-plato",
+      "regla": "Each dish or drink offered states which of the fourteen allergens of the EU list it contains, as the input gives them, and the information is available before the customer orders, at a distance too; no allergen is guessed from the name of the dish and none the input gives is left out.",
+      "dato": "the allergen information of each dish and drink the artifact offers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada plato y bebida, también en el flujo de pedido, que compare sus alérgenos con la lista cerrada de catorce y con los que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1169/2011, sobre la información alimentaria facilitada al consumidor (lista de sustancias que causan alergias o intolerancias; información obligatoria también en los alimentos no envasados y disponible antes de concluir la compra en la venta a distancia); Real Decreto 126/2015 (información alimentaria de los alimentos que se presentan sin envasar y de los suministrados a las colectividades)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "agua-no-envasada-gratuita",
+      "regla": "Non-bottled water is offered to the customer free of charge, in addition to the establishment's offer; no menu or drinks list puts a price on it.",
+      "dato": "the drinks offer and the prices the artifact shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de la carta de bebidas que busque el agua no envasada (del grifo) y falle si lleva precio",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 7/2022, de residuos y suelos contaminados para una economía circular (los establecimientos del sector de la hostelería y la restauración ofrecen siempre la posibilidad de consumir agua no envasada de forma gratuita y complementaria a su oferta)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "espacio-sin-humo",
+      "regla": "No enclosed common space of the establishment (dining room, bar, lounge, reception) is presented as a place to smoke, tobacco in water pipes included; a smoking area is only an open-air space, uncovered or enclosed by at most two walls.",
+      "dato": "the smoking areas and the spaces the artifact describes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 28/2005, de medidas sanitarias frente al tabaquismo, en la redacción de la Ley 42/2010 (prohibición de fumar en los espacios cerrados de hostelería y restauración; definición de espacio al aire libre)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online booking, availability calendars, room or table selection, online menus, ordering, delivery, reviews and loyalty schemes exist only as the input declares them; belonging to this sector adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

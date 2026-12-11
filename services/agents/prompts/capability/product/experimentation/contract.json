@@ -1,0 +1,76 @@
+{
+  "eje": "capability",
+  "pieza": "product/experimentation",
+  "contratos": [
+    {
+      "id": "experimento-unidad-aleatoria",
+      "regla": "Declare the unit randomized to a treatment in the experiment.",
+      "dato": "the unit of experimental randomization",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ron Kohavi, Diane Tang and Ya Xu, Trustworthy Online Controlled Experiments",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "experimento-asignacion-consistente",
+      "regla": "Keep treatment assignment consistent for each randomized unit during the experiment.",
+      "dato": "treatment assignment across an experiment",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ron Kohavi, Diane Tang and Ya Xu, Trustworthy Online Controlled Experiments",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "experimento-regla-decision-previa",
+      "regla": "Specify the experimental decision rule before interpreting treatment results.",
+      "dato": "predeclared experimental decision rule",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ron Kohavi, Diane Tang and Ya Xu, Trustworthy Online Controlled Experiments",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "experimento-asignacion-observada",
+      "regla": "Compare observed group allocation with the intended allocation before treating the experiment as valid.",
+      "dato": "allocation integrity in experimental evidence",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ron Kohavi, Diane Tang and Ya Xu, Trustworthy Online Controlled Experiments",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "experimento-no-parar-por-significacion",
+      "regla": "Repeatedly inspecting a fixed-horizon test and stopping at significance does not preserve that test's stated error guarantees.",
+      "dato": "claims of statistical validity under repeated peeking",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ron Kohavi, Diane Tang and Ya Xu, Trustworthy Online Controlled Experiments",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

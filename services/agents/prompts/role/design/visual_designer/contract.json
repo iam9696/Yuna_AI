@@ -1,0 +1,71 @@
+{
+  "eje": "role",
+  "pieza": "design/visual_designer",
+  "contratos": [
+    {
+      "id": "forma-al-servicio-del-contenido",
+      "regla": "Every visual decision serves what the content has to communicate; ornament that competes with the content is removed.",
+      "dato": "each visual decision of the work: its color, type, spacing, imagery and ornament",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Dieter Rams, «Ten principles for good design»: el buen diseño hace comprensible el producto y es tan poco diseño como sea posible («Weniger, aber besser»)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "construye-con-lo-recibido",
+      "regla": "The work is built from the identity, content and constraints received; a value that is missing is reported as missing, never invented.",
+      "dato": "the colors, typefaces, images and texts the work uses, against those it received",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los colores, las familias tipográficas y las imágenes de lo producido con los que declara la entrada y listar los que no figuran en ella",
+      "exigencia": "GRADUABLE",
+      "fuente": "Alla Kholmatova, Design Systems (Smashing Magazine): los patrones perceptivos (color, tipografía, espaciado) como lenguaje compartido del producto",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "contraste-legible",
+      "regla": "Text keeps a contrast ratio of at least 4.5:1 with its background, and large text (18 pt, or 14 pt bold) and graphics that carry meaning at least 3:1; no stylistic choice lowers it.",
+      "dato": "the contrast of each text and each meaningful graphic of the work against its background",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un navegador sin interfaz que calcule la razón de contraste de cada texto y de cada gráfico con significado frente a su fondo, con la fórmula de luminancia relativa de WCAG",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 1.4.3 (Contraste mínimo) y 1.4.11 (Contraste no textual)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "en-las-condiciones-de-uso",
+      "regla": "Each composition is judged at the sizes and in the media where it will be viewed, the smallest included, not on one large screen.",
+      "dato": "the sizes and media at which the designer checks each composition",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "capturas en un navegador sin interfaz a varios anchos, 320 px CSS entre ellos, que comprueben que no hay desplazamiento horizontal ni elementos solapados",
+      "exigencia": "GRADUABLE",
+      "fuente": "Ethan Marcotte, «Responsive Web Design» (A List Apart, 2010); WCAG 2.2, criterio 1.4.10 (Reflujo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "texto-como-texto",
+      "regla": "Text is set as live text, never inside an image, except in a logotype.",
+      "dato": "the images of the work and any text they contain",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "reconocimiento óptico de caracteres sobre las imágenes de lo producido para listar las que contienen texto que no es un logotipo",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.4.5 (Imágenes de texto), con la excepción de los logotipos",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/telecom_it/software_house",
+  "contratos": [
+    {
+      "id": "titularidad-del-codigo-entregado",
+      "regla": "Delivered software is presented as the client's property, or its exploitation rights as transferred to the client, only as the contract the input declares assigns them, with the rights, scope and term it states; otherwise the client holds only the use the contract grants.",
+      "dato": "what the artifact says about the ownership and the rights over the software it delivers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/1996, texto refundido de la Ley de Propiedad Intelectual, art. 97 (titularidad de los derechos sobre los programas de ordenador) y art. 43 (la transmisión queda limitada a los derechos, modalidades, ámbito y plazo que se expresan)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "copia-de-seguridad-e-interoperabilidad",
+      "regla": "Licence terms never forbid the lawful user of a program from making the backup copy its use needs, or from decompiling it within the legal limits when that is indispensable to obtain the information needed for interoperability with another program.",
+      "dato": "the restrictions the licence terms in the artifact place on backup copies and decompilation",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/1996, texto refundido de la Ley de Propiedad Intelectual, art. 100 (límites a los derechos de explotación de los programas de ordenador: copia de seguridad y descompilación para la interoperabilidad, no restringibles por contrato); Directiva 2009/24/CE, sobre la protección jurídica de programas de ordenador, arts. 5 y 6",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "aviso-de-vulnerabilidad-explotada",
+      "regla": "A manufacturer of a product with digital elements made available in the Union sends an early warning of each actively exploited vulnerability in it to the designated CSIRT and to ENISA within 24 hours of becoming aware of it, as the input declares the product within that scope.",
+      "dato": "the handling the artifact supports for actively exploited vulnerabilities in the products the input declares within the scope",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2024/2847, relativo a requisitos horizontales de ciberseguridad para los productos con elementos digitales (Reglamento de Ciberresiliencia), obligaciones de notificación de vulnerabilidades activamente explotadas (alerta temprana en 24 horas), aplicables desde el 11 de septiembre de 2026",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Product demos, free trials, release notes, roadmaps, maintenance plans, source code escrow and integrations exist only as the input declares them; being a software house adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

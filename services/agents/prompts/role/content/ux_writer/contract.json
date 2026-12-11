@@ -1,0 +1,66 @@
+{
+  "eje": "role",
+  "pieza": "content/ux_writer",
+  "contratos": [
+    {
+      "id": "palabras-de-quien-usa",
+      "regla": "Interface text uses the words its users use for things, not the internal names of the system.",
+      "dato": "the words of the interface text",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, «10 Usability Heuristics for User Interface Design» (NN/g), heurística 2: correspondencia entre el sistema y el mundo real",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "error-que-dice-que-hacer",
+      "regla": "Each error message says what went wrong and what the user can do next, in plain language and without blaming the user.",
+      "dato": "each error message of the interface",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, «10 Usability Heuristics», heurística 9: ayudar a reconocer, diagnosticar y recuperarse de los errores; NN/g, «Error-Message Guidelines»; WCAG 2.2, criterios 3.3.1 (Identificación de errores) y 3.3.3 (Sugerencias ante errores)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "mismo-nombre-misma-cosa",
+      "regla": "The same action or object has the same name everywhere in the interface.",
+      "dato": "the names given to each action and object across the interface",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un inventario de las etiquetas de la interfaz agrupadas por acción y por destino que detecte nombres distintos para la misma acción o el mismo destino",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.2.4 (Identificación coherente); Jakob Nielsen, «10 Usability Heuristics», heurística 4: coherencia y estándares",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "la-etiqueta-nombra-la-accion",
+      "regla": "A control's label names the action it performs; a generic label that fits any action is a defect.",
+      "dato": "the label of each control",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las etiquetas de los controles que detecte las genéricas («OK», «Submit», «Click here», «Yes»)",
+      "exigencia": "GRADUABLE",
+      "fuente": "Torrey Podmajersky, Strategic Writing for UX: los textos de acción nombran la acción; WCAG 2.2, criterio 2.4.6 (Encabezados y etiquetas)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "lo-justo-para-decidir",
+      "regla": "The information the user needs to act comes first, and the text is no longer than the decision needs.",
+      "dato": "the length and order of each interface text",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Steve Krug, Don't Make Me Think, cap. «Omit needless words»; Jakob Nielsen, «10 Usability Heuristics», heurística 8: diseño estético y minimalista",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "estado-que-es-cierto",
+      "regla": "A status message states only what the system has actually done.",
+      "dato": "each status and confirmation message",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, «10 Usability Heuristics», heurística 1: visibilidad del estado del sistema",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

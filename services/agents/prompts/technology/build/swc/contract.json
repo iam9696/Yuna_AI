@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "build/swc",
+  "contratos": [
+    {
+      "id": "sintaxis-del-parser",
+      "regla": "jsc.parser.syntax matches the source: typescript, with tsx enabled for files that contain JSX, or ecmascript, with jsx enabled for JSX.",
+      "dato": "the jsc.parser options of .swcrc against the source files it compiles",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar con swc: un fichero con JSX sin tsx o jsx activo cae con error de sintaxis",
+      "exigencia": "GRADUABLE",
+      "fuente": "swc.rs/docs/configuration/compilation (jsc.parser: syntax, tsx, jsx)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-comprobacion-de-tipos",
+      "regla": "SWC strips TypeScript types without checking them; type errors are caught by a separate tsc --noEmit step.",
+      "dato": "the scripts that build and check the TypeScript sources",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los scripts del package.json y comprobar que alguno ejecuta tsc --noEmit además de la compilación con swc",
+      "exigencia": "GRADUABLE",
+      "fuente": "swc.rs/docs/migrating-from-tsc (swc transpila y no comprueba tipos); typescriptlang.org/tsconfig#isolatedModules",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "modulos-aislados",
+      "regla": "Each file compiles in isolation: isolatedModules is on in tsconfig.json and type-only imports use import type.",
+      "dato": "the compiler options of tsconfig.json and the imports of each TypeScript file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "tsc --noEmit con isolatedModules activo marca cada construcción que no se compila fichero a fichero",
+      "exigencia": "GRADUABLE",
+      "fuente": "typescriptlang.org/tsconfig#isolatedModules: los transpiladores de un solo fichero no ven el sistema de tipos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "destino-unico",
+      "regla": "The output target comes from jsc.target or from env, never from both.",
+      "dato": "the jsc.target and env keys of .swcrc",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear .swcrc; swc rechaza la configuración que declara env y jsc.target a la vez",
+      "exigencia": "GRADUABLE",
+      "fuente": "swc.rs/docs/configuration/supported-browsers (env frente a jsc.target)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tipo-de-modulo",
+      "regla": "module.type matches the module system that loads the output: es6 for ES modules, commonjs for require.",
+      "dato": "the module.type of .swcrc against how the compiled output is loaded",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "swc.rs/docs/configuration/modules",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

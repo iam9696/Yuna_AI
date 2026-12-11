@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "application/internationalization",
+  "contratos": [
+    {
+      "id": "textos-en-catalogo",
+      "regla": "Every user-visible string comes from the translation catalogue by key; none is written into the markup or the code.",
+      "dato": "the user-visible strings of the interface",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del marcado y del código escritos en busca de literales visibles que no pasen por el catálogo",
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C Internationalization, «Localization vs. Internationalization» (w3.org/International/questions/qa-i18n): separar los elementos localizables del código y del contenido",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mensaje-entero",
+      "regla": "A sentence with variable parts is a single message with placeholders, never assembled by concatenating fragments.",
+      "dato": "each message that contains a variable value",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ICU User Guide, Formatting Messages (unicode-org.github.io/icu/userguide/format_parse/messages/): mensajes completos con argumentos, sin concatenar, porque el orden de palabras cambia entre lenguas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "plurales-por-lengua",
+      "regla": "Messages that depend on a count use the plural categories of each language, not a fixed singular and plural pair.",
+      "dato": "each message that depends on a number",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Unicode CLDR, Language Plural Rules (cldr.unicode.org): categorías zero, one, two, few, many y other según la lengua",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "formato-por-locale",
+      "regla": "Dates, times, numbers and currency amounts are formatted for the active locale, never by hand.",
+      "dato": "every date, time, number and amount the interface displays",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Unicode CLDR (datos de formato de fechas, números y monedas por locale); ECMA-402, ECMAScript Internationalization API Specification",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "idioma-declarado",
+      "regla": "The document declares the active language, and a passage in another language is marked with its own.",
+      "dato": "the declared language of the document and of passages in other languages",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM que compare el idioma declarado del documento con el idioma activo de la página",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 3.1.1 (Language of Page) y 3.1.2 (Language of Parts)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "regulation/electronic_identification_eidas",
+  "contratos": [
+    {
+      "id": "nivel-de-firma-nombrado",
+      "regla": "Each electronic signature the artifact offers is named by its level (simple, advanced or qualified), and only a qualified one is presented as equivalent to a handwritten signature.",
+      "dato": "the electronic signatures the artifact offers and how it describes their legal effect",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 910/2014 (eIDAS), modificado por el Reglamento (UE) 2024/1183, art. 3 (definiciones de firma electrónica, firma avanzada y firma cualificada), art. 25.1 (la firma no cualificada no pierde efecto jurídico por serlo) y art. 25.2 (equivalencia de la cualificada con la manuscrita)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "firma-avanzada-cuatro-requisitos",
+      "regla": "A signature presented as advanced is uniquely linked to the signer, identifies the signer, is created with data under the signer's sole control, and makes any later change to the signed data detectable.",
+      "dato": "the signature the artifact presents as advanced and the signed data",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 910/2014 (eIDAS), art. 26, letras a) a d)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cualificado-solo-en-lista",
+      "regla": "A trust service is called qualified only when its provider appears with that qualified service in the trusted list of its Member State.",
+      "dato": "each trust service the artifact uses or presents as qualified, and its provider",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar el proveedor y el servicio con la lista de confianza publicada del Estado miembro",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 910/2014 (eIDAS), art. 22 (listas de confianza) y art. 23 (etiqueta de confianza «UE»)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sello-de-tiempo-cualificado",
+      "regla": "A date and time are presented as presumed accurate only when a qualified electronic time stamp binds them to the data.",
+      "dato": "the dates and times the artifact attaches to signed or recorded data and the evidence it claims for them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 910/2014 (eIDAS), art. 41.1 y 41.2",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "The level of signature or identification is the one the input declares; no signature, identity wallet or identification step the input does not declare is added or raised.",
+      "dato": "the signature and identification steps the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

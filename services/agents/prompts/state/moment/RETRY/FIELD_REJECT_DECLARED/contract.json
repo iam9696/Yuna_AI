@@ -1,0 +1,58 @@
+{
+  "eje": "state",
+  "pieza": "moment/RETRY/FIELD_REJECT_DECLARED",
+  "contratos": [
+    {
+      "id": "valor-con-su-trabajo",
+      "regla": "The rejected value changes only together with the work it declared undone; that work is done in this answer and the value then says so.",
+      "dato": "the rejected field's value and the work it describes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "valor-verdadero",
+      "regla": "The declared value is the one the work matches; a value that does not describe the work is never chosen to get past the check.",
+      "dato": "the new value of the rejected field",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "valor-de-la-lista",
+      "regla": "The new value is one the contract lists for that field, written exactly as listed.",
+      "dato": "the new value of the rejected field, against the field's declared options",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "solo-ese-campo",
+      "regla": "Only the rejected field and the work it names change; every other field keeps its value.",
+      "dato": "the values of the fields the rejection did not name, in both attempts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "diff campo a campo entre el intento rechazado y el nuevo, separando lo pedido de lo no pedido",
+      "exigencia": "GRADUABLE",
+      "fuente": "el sistema separa lo que se pidió cambiar de lo que no se pidió",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "data/geospatial",
+  "contratos": [
+    {
+      "id": "longitud-antes-que-latitud",
+      "regla": "Each position is written longitude first and latitude second, with longitude between -180 and 180 and latitude between -90 and 90.",
+      "dato": "every position the work writes or reads",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear las geometrías y fallar con longitudes fuera de ±180 o latitudes fuera de ±90; un par invertido dentro de rango se detecta contra la caja envolvente declarada de la zona",
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 7946 (The GeoJSON Format), §3.1.1 Position",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "anillos-cerrados-y-orientados",
+      "regla": "Polygon rings are closed, with the first position repeated as the last; the exterior ring runs counterclockwise and holes run clockwise.",
+      "dato": "the rings of every polygon the work writes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear cada polígono, comprobar que la primera y la última posición coinciden y calcular el signo del área de cada anillo",
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 7946 (The GeoJSON Format), §3.1.6 Polygon (regla de la mano derecha)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "antimeridiano-cortado",
+      "regla": "A geometry that crosses the antimeridian is cut into parts that do not cross it.",
+      "dato": "every geometry whose extent reaches longitude 180 or -180",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "detectar los segmentos cuya diferencia de longitud entre extremos supera 180 grados",
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 7946 (The GeoJSON Format), §3.1.9 Antimeridian Cutting",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sistema-de-referencia-declarado",
+      "regla": "Every set of coordinates declares its coordinate reference system, and data exchanged as GeoJSON is in WGS 84 decimal degrees.",
+      "dato": "the coordinate reference system of each set of coordinates",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 7946 (The GeoJSON Format), §4 Coordinate Reference System",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mercator-solo-para-mostrar",
+      "regla": "Web Mercator coordinates are used for display, never for measuring distance or area.",
+      "dato": "the coordinates each distance or area is measured on",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "John P. Snyder, Map Projections: A Working Manual (USGS Professional Paper 1395, 1987), Mercator: la escala crece con la latitud; EPSG:3857 (WGS 84 / Pseudo-Mercator)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "medida-geodesica",
+      "regla": "Distances and areas are computed on the sphere or the ellipsoid, never as plane geometry over degrees.",
+      "dato": "the formula behind each distance and area the work computes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Charles F. F. Karney, Algorithms for geodesics (Journal of Geodesy, 2013); John P. Snyder, Map Projections: A Working Manual (USGS Professional Paper 1395, 1987)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

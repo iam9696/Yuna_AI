@@ -1,0 +1,58 @@
+{
+  "eje": "state",
+  "pieza": "mode/REMEDIATION/DIAGNOSTIC",
+  "contratos": [
+    {
+      "id": "por-su-numero",
+      "regla": "Each unresolved finding the directive cites is addressed by its own number; none is folded into a general fix.",
+      "dato": "the unresolved findings the remediation directive cites, by their ordinal",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "defecto-corregido",
+      "regla": "A confirmed defect is corrected in the work; an explanation of why it is acceptable does not resolve it.",
+      "dato": "the change the work makes for each confirmed defect cited",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "evidencia-producida",
+      "regla": "A finding of insufficient evidence is resolved by producing, in the work itself, the evidence it lacked.",
+      "dato": "the evidence the work adds for each insufficient-evidence finding cited",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "donde-lo-nombra",
+      "regla": "Each finding is resolved in the part of the work it names, not compensated somewhere else.",
+      "dato": "the place in the work where each cited finding is resolved",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las rutas que toca la remediación con las que nombra cada hallazgo citado",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

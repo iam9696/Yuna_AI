@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "language/html",
+  "contratos": [
+    {
+      "id": "doctype-html",
+      "regla": "Each document starts with <!DOCTYPE html>.",
+      "dato": "the start of each HTML document",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el comienzo de cada documento escrito; el validador Nu (validator.w3.org/nu) marca su ausencia",
+      "exigencia": "GRADUABLE",
+      "fuente": "html.spec.whatwg.org/multipage/syntax.html#the-doctype: sin DOCTYPE el documento se trata en modo quirks",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "codificacion-declarada",
+      "regla": "The document declares <meta charset=\"utf-8\"> within its first 1024 bytes.",
+      "dato": "the character encoding declaration of each document",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los primeros 1024 bytes de cada documento escrito en busca de la declaración",
+      "exigencia": "GRADUABLE",
+      "fuente": "html.spec.whatwg.org/multipage/semantics.html#charset: la declaración se serializa entera dentro de los primeros 1024 bytes, y la única codificación admitida es UTF-8",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "idioma-del-documento",
+      "regla": "The html element carries a lang attribute with the BCP 47 tag of the document's language, and a passage in another language carries its own lang.",
+      "dato": "the lang attributes of each document",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el documento y exigir un lang no vacío en el elemento html",
+      "exigencia": "GRADUABLE",
+      "fuente": "html.spec.whatwg.org/multipage/dom.html#the-lang-and-xml:lang-attributes; WCAG 2.2, criterios 3.1.1 (Language of Page) y 3.1.2 (Language of Parts)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tipo-de-boton",
+      "regla": "Every button element declares its type: submit for the one that submits its form, button for every other.",
+      "dato": "the type attribute of every button element",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el documento o la plantilla y exigir el atributo type en cada button",
+      "exigencia": "GRADUABLE",
+      "fuente": "html.spec.whatwg.org/multipage/form-elements.html#the-button-element: sin type, el botón es de envío",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "elementos-nativos",
+      "regla": "An action is a button element and a destination is a link; no div or span with a click handler stands in for either.",
+      "dato": "the interactive elements of each document",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el documento o la plantilla en busca de div y span con manejador de clic",
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C, Using ARIA (w3.org/TR/using-aria), first rule of ARIA use: usar el elemento HTML nativo con la semántica y el comportamiento que se necesitan",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ids-unicos",
+      "regla": "Every id value is unique in its document.",
+      "dato": "the id attributes of each document",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el documento y contar los valores de id repetidos; el validador Nu lo marca como error",
+      "exigencia": "GRADUABLE",
+      "fuente": "html.spec.whatwg.org/multipage/dom.html#the-id-attribute: el valor debe ser único entre los ID del árbol del elemento",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "runtime/wasm",
+  "contratos": [
+    {
+      "id": "compilacion-asincrona",
+      "regla": "Modules are compiled and instantiated with the asynchronous API; the synchronous WebAssembly.Module and WebAssembly.Instance constructors are not used on the main thread.",
+      "dato": "every place the code compiles or instantiates a module",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de new WebAssembly.Module( y new WebAssembly.Instance( fuera del código de un worker",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.mozilla.org, WebAssembly.Module() constructor (la compilación síncrona solo cuando es imprescindible; compileStreaming en los demás casos) y WebAssembly.instantiateStreaming()",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tipo-mime",
+      "regla": "A .wasm file fetched for streaming compilation is served with Content-Type: application/wasm.",
+      "dato": "the response that serves each .wasm file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir cada .wasm al servidor de la build y leer la cabecera Content-Type; instantiateStreaming y compileStreaming rechazan con TypeError cualquier otro tipo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "WebAssembly Web API (webassembly.github.io/spec/web-api/), compileStreaming: la respuesta debe tener el tipo MIME application/wasm; developer.mozilla.org, WebAssembly.instantiateStreaming()",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "imports-completos",
+      "regla": "The import object supplies every import the module declares, under the same module and field names and with the matching kind.",
+      "dato": "the import object passed at instantiation, against the imports of the module",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar WebAssembly.Module.imports(módulo) con las claves del objeto de imports; instanciar con uno ausente o de otro tipo rechaza con TypeError o LinkError",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "WebAssembly JavaScript Interface (webassembly.github.io/spec/js-api/), lectura de los imports al instanciar; developer.mozilla.org, WebAssembly.Module.imports() y WebAssembly.LinkError",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "valores-en-la-frontera",
+      "regla": "Functions across the boundary exchange numbers, with i64 as BigInt, and references; strings, arrays and objects pass through linear memory or through the bindings the toolchain generates.",
+      "dato": "the values passed to and returned from exported and imported functions",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WebAssembly JavaScript Interface (webassembly.github.io/spec/js-api/), ToJSValue y ToWebAssemblyValue: i64 se convierte en BigInt; developer.mozilla.org, Exported WebAssembly functions",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "vistas-tras-crecer",
+      "regla": "A typed-array view over memory.buffer is re-created after any call that can grow the memory; a view taken before the growth is not reused.",
+      "dato": "the typed-array views the code keeps over the memory of a module",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.mozilla.org, WebAssembly.Memory.prototype.grow(): el ArrayBuffer anterior queda separado (detached)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "memoria-compartida-aislada",
+      "regla": "Shared memory is used only in a cross-origin isolated context: the document is served with Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Embedder-Policy: require-corp or credentialless.",
+      "dato": "the modules that use shared memory and the headers of the document that loads them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las cabeceras de respuesta del documento servido, o evaluar crossOriginIsolated en un navegador sin interfaz",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.mozilla.org, SharedArrayBuffer (requisitos de seguridad: aislamiento entre orígenes) y Window.crossOriginIsolated; developer.mozilla.org, WebAssembly.Memory() con shared: true",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

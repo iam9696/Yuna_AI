@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "code/public_api",
+  "contratos": [
+    {
+      "id": "argumentos-comprobados",
+      "regla": "Each public function checks its arguments when it is called and reports an invalid one with the name of the parameter.",
+      "dato": "the arguments each public function receives and the error it reports for an invalid one",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "llamar a cada función pública con un argumento inválido y comprobar que falla en la llamada y que el error nombra el parámetro",
+      "exigencia": "GRADUABLE",
+      "fuente": "Joshua Bloch, Effective Java (3.ª ed.), «Check parameters for validity»; James Shore, «Fail Fast», IEEE Software, septiembre-octubre de 2004",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "exportado-documentado",
+      "regla": "Every exported name is documented with what it does, its parameters, its result and the failures it reports.",
+      "dato": "the documentation of each exported name",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer lo que exporta el punto de entrada y comprobar que cada nombre lleva su comentario de documentación con parámetros, resultado y fallos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Joshua Bloch, Effective Java (3.ª ed.), «Write doc comments for all exposed API elements»; semver.org, Semantic Versioning 2.0.0, punto 1: la API pública declarada ha de ser precisa y completa",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "incompatible-solo-en-mayor",
+      "regla": "Removing or renaming an exported name, adding a required parameter, or changing the type of a parameter or of the result is an incompatible change and ships only in a major release.",
+      "dato": "the differences between the exported interface of this release and of the previous one",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la superficie exportada de la versión publicada con la nueva y cruzar cada cambio incompatible con la versión declarada",
+      "exigencia": "GRADUABLE",
+      "fuente": "semver.org, Semantic Versioning 2.0.0, punto 8: un cambio incompatible de la API pública sube la versión mayor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "obsoleto-antes-de-quitar",
+      "regla": "A name that will be removed is first marked deprecated, with its replacement, in a minor release before the major release that removes it.",
+      "dato": "the exported names that a later release removes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "semver.org, Semantic Versioning 2.0.0, punto 7 y FAQ «How should I handle deprecating functionality?»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "superficie-en-un-punto",
+      "regla": "The public interface is what one entry point exports; whatever that entry point does not export is internal and can change in any release.",
+      "dato": "the entry point of the code and what it exports",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "listar lo que exporta el punto de entrada y buscar, en los ejemplos y en la documentación, importaciones de módulos que no pasan por él",
+      "exigencia": "GRADUABLE",
+      "fuente": "semver.org, Semantic Versioning 2.0.0, punto 1: el software declara su API pública; David L. Parnas, «On the Criteria To Be Used in Decomposing Systems into Modules», Communications of the ACM (ocultación de información)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

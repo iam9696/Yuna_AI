@@ -1,0 +1,36 @@
+{
+  "eje": "role",
+  "pieza": "business_model/ecommerce/promotions_pricing_engineer",
+  "contratos": [
+    {
+      "id": "combinada-con-las-demas",
+      "regla": "Each promotion is judged by how it combines with every other promotion that can apply at the same time, never alone.",
+      "dato": "the promotions the work defines and the combinations among them it allows or refuses",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "PortSwigger Web Security Academy, Business logic vulnerabilities: aplicación defectuosa de las reglas de negocio, cupones que se alternan y se acumulan sin límite",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "limite-declarado",
+      "regla": "A promotion with no declared limit of time, quantity or beneficiaries is treated as unfinished.",
+      "dato": "each promotion and the limits of time, quantity and beneficiaries it declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las definiciones de promoción que falle ante la que no declara fecha de fin, tope de usos ni a quién se aplica",
+      "exigencia": "GRADUABLE",
+      "fuente": "PortSwigger Web Security Academy, Business logic vulnerabilities: el beneficio que se puede repetir sin límite como fallo de lógica",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "decision-comercial-ajena",
+      "regla": "Which discounts exist, for whom and how much is a business decision the engineer receives; the engineer makes it exact and bounded, and does not choose it.",
+      "dato": "the discounts the work applies and where each was decided",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Eric Evans, Domain-Driven Design: Tackling Complexity in the Heart of Software (Addison-Wesley, 2003): las reglas del negocio se destilan con los expertos del dominio y el código las expresa",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

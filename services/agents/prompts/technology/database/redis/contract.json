@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "database/redis",
+  "contratos": [
+    {
+      "id": "scan-en-lugar-de-keys",
+      "regla": "Application code walks the keyspace with SCAN and its MATCH and COUNT options; KEYS is never called.",
+      "dato": "every command that lists keys",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de llamadas al comando KEYS",
+      "exigencia": "GRADUABLE",
+      "fuente": "redis.io/docs/latest/commands/keys/: KEYS recorre todo el espacio de claves y bloquea el servidor; para producción se usa SCAN",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "caducidad-en-el-set",
+      "regla": "A key that must expire is written with its expiry in the same command, SET with EX or PX; SET followed by a separate EXPIRE is not used.",
+      "dato": "every write of a key that has a lifetime",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de un SET seguido de EXPIRE sobre la misma clave",
+      "exigencia": "GRADUABLE",
+      "fuente": "redis.io/docs/latest/commands/set/: opciones EX, PX, NX y XX; SETEX y SETNX quedan sustituidos por SET con opciones",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "lectura-y-escritura-atomicas",
+      "regla": "A change computed from a value just read runs atomically, in a Lua script or function, or under WATCH with MULTI and EXEC; a GET followed by a separate SET does not.",
+      "dato": "every read-then-write on the same key",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "redis.io/docs/latest/develop/interact/transactions/ (MULTI, EXEC y WATCH; Redis no deshace una transacción); redis.io/docs/latest/develop/interact/programmability/eval-intro/ (un script se ejecuta de forma atómica)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cerrojo-con-propietario",
+      "regla": "A lock is taken with SET key token NX PX ttl, where token is a random value of its holder, and is released by a script that deletes the key only when it still holds that token.",
+      "dato": "every lock the code takes and releases",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "redis.io/docs/latest/develop/use/patterns/distributed-locks/ (instancia única: SET NX PX con valor aleatorio y liberación por script que compara el valor)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "conexion-propia-para-suscribirse",
+      "regla": "Subscribing to channels uses a connection of its own; the connection that runs other commands never enters subscribed mode.",
+      "dato": "the connections that call SUBSCRIBE or PSUBSCRIBE and the commands sent on them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "redis.io/docs/latest/develop/interact/pubsub/: con RESP2, un cliente suscrito solo envía comandos de suscripción, PING y QUIT",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "pubsub-sin-entrega-garantizada",
+      "regla": "A message that must not be lost goes through a stream with a consumer group (XADD, XREADGROUP, XACK); Pub/Sub carries only messages a disconnected subscriber may miss.",
+      "dato": "every message the code publishes and whether its loss is acceptable",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "redis.io/docs/latest/develop/interact/pubsub/ (entrega como mucho una vez); redis.io/docs/latest/develop/data-types/streams/ (grupos de consumidores y confirmación con XACK)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

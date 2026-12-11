@@ -1,0 +1,76 @@
+{
+  "eje": "capability",
+  "pieza": "product/analytics_instrumentation",
+  "contratos": [
+    {
+      "id": "analitica-evento-disparador",
+      "regla": "Define the precise occurrence that emits each analytics event.",
+      "dato": "the occurrence represented by each analytics event",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Segment documentation, Tracking plans and event tracking specifications",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "analitica-significado-de-propiedad",
+      "regla": "Define the meaning of each event property in the tracking plan.",
+      "dato": "meaning of analytics-event properties",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Segment documentation, Tracking plans and event tracking specifications",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "analitica-representacion-de-propiedad",
+      "regla": "Specify the allowed value representation of each event property in the tracking plan.",
+      "dato": "allowed representations of analytics-event property values",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Segment documentation, Tracking plans and event tracking specifications",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "analitica-reconciliacion-con-acciones",
+      "regla": "Validate instrumentation by matching a controlled sequence of user actions to the emitted events.",
+      "dato": "evidence that actions generate the intended analytics events",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Segment documentation, Tracking plans and event tracking specifications",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "analitica-exito-de-envio-no-medicion",
+      "regla": "An accepted analytics request is not evidence that the event represents the intended user action.",
+      "dato": "claims of analytics measurement correctness",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Segment documentation, Tracking plans and event tracking specifications",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "eje": "capability",
+  "pieza": "planning/task_decomposition",
+  "contratos": [
+    {
+      "id": "descomposicion-cobertura-total",
+      "regla": "Account for all of a parent work package's required work in its children.",
+      "dato": "coverage of parent work by child packages",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, Practice Standard for Work Breakdown Structures",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "descomposicion-sin-doble-conteo",
+      "regla": "Assign each portion of work to one child package rather than counting it in overlapping siblings.",
+      "dato": "overlap among sibling work packages",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, Practice Standard for Work Breakdown Structures",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "descomposicion-cierre-observable",
+      "regla": "Give each leaf work package an observable completion condition.",
+      "dato": "completion of leaf work packages",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, Practice Standard for Work Breakdown Structures",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "descomposicion-organigrama-no-entrega",
+      "regla": "A list of departments is not evidence that the deliverable has been decomposed into complete work packages.",
+      "dato": "claims of deliverable decomposition",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, Practice Standard for Work Breakdown Structures",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "business_model/subscription",
+  "contratos": [
+    {
+      "id": "condiciones-junto-al-pedido",
+      "regla": "Right before the order, clearly and prominently, the subscriber sees the main characteristics, the price per billing period, the duration, the renewal terms and any minimum duration.",
+      "dato": "the subscription conditions shown next to the order control",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del paso de pedido que busque, junto al control, precio por período, duración, renovación y duración mínima",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 8.2 y art. 6.1, letras a), e), o) y p); Real Decreto Legislativo 1/2007 (TRLGDCU), art. 98.2",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "alta-inequivoca",
+      "regla": "No one is enrolled in a subscription through a one-off purchase or a pre-selected option; enrolment is an unequivocal act of the subscriber.",
+      "dato": "every path in the artifact that starts a subscription",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de las compras puntuales que compruebe que ninguna casilla de suscripción viene marcada de inicio",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "TRLGDCU, art. 62.1 y art. 60 bis; Directiva 2011/83/UE, art. 22",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "baja-como-el-alta",
+      "regla": "The subscriber can cancel in the same way the subscription was taken out, with no penalty and no onerous or disproportionate burden, and no clause sets an excessive duration that blocks cancelling.",
+      "dato": "the way to cancel the subscription, against the way it was taken out",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el canal y el número de pasos del alta con los de la baja",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "TRLGDCU, art. 62.3",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cambio-de-precio-con-aviso",
+      "regla": "A price change in a subscription of indefinite duration is notified with reasonable notice, and the subscriber can cancel before it applies.",
+      "dato": "the price-change notices the artifact sends and the cancel option they carry",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 93/13/CEE, sobre cláusulas abusivas, anexo, punto 1, letra j), y punto 2, letra b); TRLGDCU, art. 85",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Plans, trials, pauses, gift subscriptions, renewal reminders and loyalty discounts exist only as the input declares them; being a subscription adds none of them.",
+      "dato": "the subscription features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

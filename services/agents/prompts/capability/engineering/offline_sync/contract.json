@@ -1,0 +1,56 @@
+{
+  "eje": "capability",
+  "pieza": "engineering/offline_sync",
+  "contratos": [
+    {
+      "id": "cola-duradera",
+      "regla": "A change made without connection is recorded as an operation in a durable local queue and sent when the connection returns.",
+      "dato": "each change the work accepts while it has no connection",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Martin Kleppmann, Adam Wiggins, Peter van Hardenberg y Mark McGranaghan, Local-first software (Ink & Switch, 2019); Martin Kleppmann, Designing Data-Intensive Applications, cap. 5, clientes con operación sin conexión",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "conflicto-con-regla",
+      "regla": "Each kind of data declares how concurrent changes to it are resolved; last-writer-wins applies only where the input accepts losing one of the concurrent changes.",
+      "dato": "the conflict resolution rule of each kind of synced data",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications, cap. 5 Handling Write Conflicts: last write wins converge a costa de perder escrituras; Marc Shapiro et al., Conflict-free Replicated Data Types (2011)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "confirmacion-por-identificador",
+      "regla": "A change counts as synced only when the server acknowledges the unique identifier of its operation, and the server applies the same identifier only once.",
+      "dato": "the identifier of each queued operation and the server's acknowledgment of it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que envíe dos veces la misma operación y compruebe que el servidor la aplica una sola vez",
+      "exigencia": "GRADUABLE",
+      "fuente": "Malcolm Featonby, Making retries safe with idempotent APIs (Amazon Builders' Library, aws.amazon.com/builders-library)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "orden-sin-reloj-del-dispositivo",
+      "regla": "The order of changes comes from version or sequence information, never from the device's clock.",
+      "dato": "the information used to order changes from different devices",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications, cap. 8 Unreliable Clocks; Leslie Lamport, Time, Clocks, and the Ordering of Events in a Distributed System (Communications of the ACM, 1978)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estado-de-sincronizacion-visible",
+      "regla": "Each change shows whether it is saved only locally, synced, or failed.",
+      "dato": "what the interface shows about the sync state of each change",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, 10 Usability Heuristics for User Interface Design (nngroup.com/articles/ten-usability-heuristics), heurística 1 Visibility of system status",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

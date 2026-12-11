@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "backend/authentication_service",
+  "contratos": [
+    {
+      "id": "respuesta-igual",
+      "regla": "A failed sign-in and a password reset request get the same response whether the account exists or not.",
+      "dato": "the responses to sign-in and password reset requests, for existing and non-existing accounts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar cuerpo, código y tiempo de respuesta para una cuenta existente y otra inexistente, en el inicio de sesión fallido y en la petición de restablecimiento",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Authentication Cheat Sheet, Authentication and Error Messages; OWASP Forgot Password Cheat Sheet: respuesta uniforme para cuentas existentes e inexistentes; MITRE CWE-204, Observable Response Discrepancy",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contrasena-con-hash",
+      "regla": "Passwords are stored only as salted hashes from a deliberately slow password-hashing function, never in plain text or reversibly encrypted.",
+      "dato": "the stored form of each password",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "registrar una cuenta con una contraseña conocida y comprobar que el valor almacenado no la contiene y tiene la forma de un hash de contraseña con sal",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Password Storage Cheat Sheet (cheatsheetseries.owasp.org)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reglas-de-contrasena",
+      "regla": "Password rules check a minimum length and a list of known compromised passwords; they impose no character-composition rules and no periodic forced change.",
+      "dato": "the rules a new password is checked against",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "NIST SP 800-63B, Digital Identity Guidelines: Authentication and Lifecycle Management, requisitos de los verificadores de secretos memorizados",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "intentos-limitados",
+      "regla": "Repeated failed sign-in attempts are throttled per account and per source.",
+      "dato": "the handling of consecutive failed sign-in attempts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "lanzar intentos fallidos seguidos contra una cuenta y desde un mismo origen y comprobar que se frenan",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "NIST SP 800-63B, limitación de intentos fallidos (rate limiting); OWASP Authentication Cheat Sheet, protección frente a ataques automatizados; OWASP Credential Stuffing Prevention Cheat Sheet",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sesion-renovada",
+      "regla": "Sign-in issues a new session identifier, and sign-out invalidates the session on the server.",
+      "dato": "the session identifier before and after sign-in, and the session after sign-out",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el identificador de sesión antes y después de iniciar sesión, y reutilizar el identificador tras cerrarla",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Session Management Cheat Sheet: renovar el identificador tras autenticarse e invalidar la sesión en el servidor al salir; MITRE CWE-384, Session Fixation",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "token-de-restablecimiento",
+      "regla": "A password reset token is random, single-use and expires.",
+      "dato": "each password reset token",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "usar dos veces el mismo token y uno caducado y comprobar que ambos se rechazan",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Forgot Password Cheat Sheet: tokens aleatorios, de un solo uso y con caducidad",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "identidad-no-permisos",
+      "regla": "The service establishes who the caller is and does not decide what that identity may do.",
+      "dato": "the decisions the authentication service takes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "OWASP Authorization Cheat Sheet: la autorización es un control distinto de la autenticación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

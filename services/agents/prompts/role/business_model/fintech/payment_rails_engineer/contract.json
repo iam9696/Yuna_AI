@@ -1,0 +1,46 @@
+{
+  "eje": "role",
+  "pieza": "business_model/fintech/payment_rails_engineer",
+  "contratos": [
+    {
+      "id": "resultado-desconocido",
+      "regla": "A payment instruction that times out or gets no answer has an unknown outcome and is held as unknown until the network confirms it; it is never taken as failed and sent again blind.",
+      "dato": "the payment instructions without a final answer and the state the work gives them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), capítulo «The Trouble with Distributed Systems»: un tiempo agotado no dice si la petición se procesó; Michael T. Nygard, Release It! (Pragmatic Bookshelf, 2.ª ed.): puntos de integración",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "dinero-en-transito-aparte",
+      "regla": "Money sent and not yet confirmed is kept as in transit, apart from confirmed money; it is never counted as arrived or as still available.",
+      "dato": "the state the work gives to money between sending and confirmation",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 20022, Financial services — Universal financial industry message scheme: los mensajes de estado del pago, distintos de la orden y del extracto",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "reglas-de-la-red-dadas",
+      "regla": "The cut-off times, formats and limits of each payment network are taken from its rulebook as the input gives it, never from memory or habit.",
+      "dato": "the cut-off times, formats and limits the work applies to each network and where each comes from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "European Payments Council, SEPA Credit Transfer Scheme Rulebook: cada esquema fija en su reglamento los plazos, los formatos y los límites que obligan a sus participantes",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "cada-red-falla-sola",
+      "regla": "Each payment network is treated as a separate dependency that fails on its own; a failure of one never stops payments that can go through another.",
+      "dato": "the dependencies between the networks the work uses and what a failure of one stops",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael T. Nygard, Release It! Design and Deploy Production-Ready Software (Pragmatic Bookshelf, 2.ª ed.): patrón Bulkheads, compartimentos que impiden que el fallo de una dependencia arrastre a las demás",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "monitoring/sentry",
+  "contratos": [
+    {
+      "id": "inicio-temprano",
+      "regla": "Sentry.init runs before any other application module: in Node, in an instrument file loaded first, through --import for ES modules; in the browser, before the application mounts.",
+      "dato": "where Sentry.init is called and the order in which the entry point loads modules",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el fichero de entrada y el comando de arranque y exigir que el fichero que llama a Sentry.init se cargue antes que cualquier otro módulo de la aplicación",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.sentry.io/platforms/javascript/guides/node/install: Sentry.init en un fichero instrument cargado antes que el resto, con --import para ESM",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "token-de-autenticacion-secreto",
+      "regla": "The DSN may reach clients; the auth token that uploads source maps and creates releases lives only in the build environment, as SENTRY_AUTH_TOKEN, and is never committed or bundled.",
+      "dato": "the committed files, the client bundles and the build configuration that use a Sentry auth token",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los ficheros versionados y los paquetes de cliente en busca de tokens de Sentry (prefijos sntrys_ y sntryu_)",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.sentry.io/concepts/key-terms/dsn-explainer: el DSN puede ser público; docs.sentry.io/account/auth-tokens: los tokens de autenticación son secretos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mapas-de-fuente-subidos",
+      "regla": "Production builds upload their source maps to Sentry, with the Sentry bundler plugin or sentry-cli, under the same release the SDK reports.",
+      "dato": "the production build configuration and the release the SDK reports",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la configuración del bundler en busca del plugin de Sentry o de sentry-cli sourcemaps upload, y comparar su release con la que pasa Sentry.init",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.sentry.io/platforms/javascript/sourcemaps: subida de source maps con los plugins de bundler o sentry-cli, asociados a la release",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "api-vigente-v8",
+      "regla": "No API removed in version 8 of the JavaScript SDK is called: startTransaction, configureScope and the integration classes under Sentry.Integrations; spans start with startSpan and integrations are functions such as browserTracingIntegration().",
+      "dato": "the Sentry calls of the code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar contra los tipos del SDK instalado y escanear en busca de startTransaction, configureScope y new Sentry.Integrations",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.sentry.io/platforms/javascript/migration/v7-to-v8: retirada de startTransaction, configureScope y de las clases de integración",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "vaciado-antes-de-salir",
+      "regla": "A short-lived process, such as a script or a serverless function, awaits Sentry.flush() or Sentry.close() before it exits.",
+      "dato": "the exit paths of short-lived processes that report to Sentry",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.sentry.io/platforms/javascript/configuration/draining: flush y close esperan a que se envíen los eventos pendientes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

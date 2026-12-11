@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "runtime/cargo",
+  "contratos": [
+    {
+      "id": "lock-y-locked",
+      "regla": "Cargo.lock is committed, and CI builds and tests with --locked.",
+      "dato": "the committed files and the cargo commands of CI",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre Cargo.lock y una lectura de las órdenes cargo del CI; con --locked, cargo sale con error si Cargo.lock falta o hay que actualizarlo",
+      "exigencia": "GRADUABLE",
+      "fuente": "doc.rust-lang.org/cargo/faq.html#why-have-cargolock-in-version-control; doc.rust-lang.org/cargo/commands/cargo-build.html (--locked)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "edicion-declarada",
+      "regla": "Cargo.toml declares edition in [package]; without it, Cargo compiles with the 2015 edition.",
+      "dato": "the [package] table of each Cargo.toml",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear Cargo.toml y exigir package.edition; sin ella cargo solo avisa de que usa la edición 2015",
+      "exigencia": "GRADUABLE",
+      "fuente": "doc.rust-lang.org/cargo/reference/manifest.html#the-edition-field: sin el campo edition se asume 2015",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "dependencias-por-seccion",
+      "regla": "Crates used only by tests, examples and benchmarks go in [dev-dependencies], and crates used only by the build script in [build-dependencies].",
+      "dato": "the dependency tables of Cargo.toml against where each crate is used",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los use y extern crate de src/, tests/, examples/, benches/ y build.rs con las tablas de dependencias; una dev-dependency usada en src/ ya hace fallar cargo build",
+      "exigencia": "GRADUABLE",
+      "fuente": "doc.rust-lang.org/cargo/reference/specifying-dependencies.html#development-dependencies y #build-dependencies",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fmt-y-clippy",
+      "regla": "The code passes cargo fmt --check and cargo clippy with warnings denied.",
+      "dato": "the Rust sources of the crate",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar cargo fmt --check y cargo clippy -- -D warnings y leer su código de salida; ningún runner del repositorio lo hace hoy",
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/rust-lang/rustfmt (cargo fmt --check sale con código distinto de cero si algo no está formateado); doc.rust-lang.org/clippy/usage.html (-D warnings para fallar ante avisos)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "features-aditivas",
+      "regla": "Features only add functionality: enabling a feature never removes or changes what the default build or another feature provides.",
+      "dato": "the [features] table and the code each feature gates",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "doc.rust-lang.org/cargo/reference/features.html#feature-unification: Cargo unifica las features y estas deben ser aditivas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "function/procurement",
+  "contratos": [
+    {
+      "id": "plazo-de-pago-maximo",
+      "regla": "The payment term agreed with a supplier in a commercial transaction between businesses does not exceed 60 calendar days from receipt of the goods or services; with no term agreed, it is 30 days.",
+      "dato": "the payment term of each purchase and supplier the artifact records or applies",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la fecha de vencimiento de cada factura de proveedor con la de recepción de los bienes o servicios y fallar si la separan más de 60 días naturales, o más de 30 sin plazo pactado",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 3/2004, por la que se establecen medidas de lucha contra la morosidad en las operaciones comerciales, art. 4 (plazo de pago de 30 días sin pacto; ampliable por pacto sin superar 60 días naturales)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "separacion-de-funciones",
+      "regla": "Requesting, approving and paying a purchase are assigned to different people; no single user carries a purchase from request to payment alone.",
+      "dato": "the users who request, approve and pay each purchase",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer las compras y fallar ante la que tiene el mismo usuario en dos de los pasos de solicitud, aprobación y pago",
+      "exigencia": "GRADUABLE",
+      "fuente": "COSO, Internal Control — Integrated Framework (2013), principio 10 (actividades de control: segregación de funciones)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cotejo-pedido-recepcion-factura",
+      "regla": "A supplier invoice is approved for payment only once its items, quantities and prices match the purchase order and what was received; a difference is held for review.",
+      "dato": "each supplier invoice approved for payment, against its purchase order and its receipt",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar línea a línea cada factura aprobada con su pedido y su albarán de recepción y fallar ante la que se aprueba con diferencias de artículo, cantidad o precio",
+      "exigencia": "GRADUABLE",
+      "fuente": "COSO, Internal Control — Integrated Framework (2013), actividades de control (verificaciones y conciliaciones de las transacciones)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "contratista-al-corriente",
+      "regla": "Before works or services belonging to the business's own activity are contracted, the contractor's certificates of being up to date with Social Security contributions and with tax obligations are obtained, as the input declares the contracting.",
+      "dato": "the certificates the artifact asks for and records for each contractor of works or services of the business's own activity",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada contratación declarada de la propia actividad tiene registrados los dos certificados con fecha anterior a su inicio",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 2/2015 (Estatuto de los Trabajadores), art. 42.1 (comprobar que los contratistas están al corriente en el pago de las cuotas de la Seguridad Social); Ley 58/2003, General Tributaria, art. 43.1, letra f) (responsabilidad subsidiaria salvo que se aporte el certificado de estar al corriente de las obligaciones tributarias)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Supplier portals, tenders, purchase catalogues, requisition workflows, budget checks and supplier ratings exist only as the input declares them; buying for a business adds none of them.",
+      "dato": "the purchasing features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

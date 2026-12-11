@@ -1,0 +1,71 @@
+{
+  "eje": "state",
+  "pieza": "source/SYSTEM_GATE",
+  "contratos": [
+    {
+      "id": "se-cura-en-el-trabajo",
+      "regla": "The gate reads the work, not an explanation of it; its finding is cleared only by a change in the work.",
+      "dato": "the part of the work the gate's finding names, in the new answer",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "dato-recibido-tal-cual",
+      "regla": "What the gate compared the work against is something the producer received, its contract or a block of its input; the fix takes each value from there, written exactly as it is written there.",
+      "dato": "each value of the fix that the gate compares against the producer's contract or input",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "todas-sus-reglas",
+      "regla": "The new answer meets every rule the gate checks, not only the one this finding names; the gate checks all of them again.",
+      "dato": "the new answer, against every rule the same gate checks",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "no-evaluada-no-es-aprobada",
+      "regla": "A rule the gate reports it could not evaluate is still met; not being checked is not passing.",
+      "dato": "the rules the gate's finding declares not evaluated",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-esquivar-la-comprobacion",
+      "regla": "The checked part is not dropped, renamed or reclassified only so the check no longer applies; it is made to meet the rule.",
+      "dato": "the part of the work the finding names, in the failed answer and in the new one",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "frontend/svelte",
+  "contratos": [
+    {
+      "id": "estado-con-state",
+      "regla": "Reactive state is declared with the $state rune.",
+      "dato": "the variables of each component whose change must update the markup",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "svelte.dev/docs/svelte/$state: en Svelte 5 el estado reactivo se declara con $state",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "derivado-con-derived",
+      "regla": "A value computed from other state is declared with $derived, not assigned inside $effect.",
+      "dato": "the values each component computes from its state",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los bloques $effect escritos en busca de asignaciones a variables de $state",
+      "exigencia": "GRADUABLE",
+      "fuente": "svelte.dev/docs/svelte/$derived y svelte.dev/docs/svelte/$effect (When not to use $effect): lo derivado del estado se declara con $derived",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "props-con-props",
+      "regla": "Props are read with let { … } = $props(); a component that uses runes declares no export let.",
+      "dato": "the props declaration of each component",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar los componentes con svelte-check o la build: export let en modo runas es error de compilación; ningún runner lo ejecuta hoy",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "svelte.dev/docs/svelte/$props y svelte.dev/docs/svelte/v5-migration-guide: $props sustituye a export let, que no se admite en modo runas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "eventos-como-atributos",
+      "regla": "DOM event handlers are attributes such as onclick={…}; the on: directive is not used.",
+      "dato": "the event handlers of each element",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los .svelte escritos en busca de la directiva on:",
+      "exigencia": "GRADUABLE",
+      "fuente": "svelte.dev/docs/svelte/v5-migration-guide, Event changes: los manejadores son propiedades como onclick y on: queda obsoleta",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "eventos-de-componente-por-props",
+      "regla": "A component tells its parent about an event by calling a callback prop, not through createEventDispatcher.",
+      "dato": "how each component notifies its parent",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los .svelte escritos en busca de createEventDispatcher",
+      "exigencia": "GRADUABLE",
+      "fuente": "svelte.dev/docs/svelte/v5-migration-guide, Component events: createEventDispatcher queda obsoleto en favor de las props de callback",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "snippets-en-vez-de-slots",
+      "regla": "Content passed into a component is a snippet rendered with {@render …}; slot elements are not used.",
+      "dato": "the content each component receives from its parent and how it renders it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los .svelte escritos en busca de <slot> y de let: en el consumidor",
+      "exigencia": "GRADUABLE",
+      "fuente": "svelte.dev/docs/svelte/snippet y svelte.dev/docs/svelte/v5-migration-guide (Snippets instead of slots): los snippets y {@render} sustituyen a los slots",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

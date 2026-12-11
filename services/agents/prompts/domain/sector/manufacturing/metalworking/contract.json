@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/manufacturing/metalworking",
+  "contratos": [
+    {
+      "id": "clase-de-ejecucion-estructural",
+      "regla": "A structural steel or aluminium component is offered with the execution class (EXC1 to EXC4) and the declaration of performance the input gives for it; no execution class is assumed or raised.",
+      "dato": "the execution class and the declaration of performance each structural metal component the artifact offers states",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada ficha de componente estructural que busque una clase de ejecución de la lista cerrada EXC1 a EXC4 y la referencia a la declaración de prestaciones, y las compare con las que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "UNE-EN 1090-1, ejecución de estructuras de acero y aluminio: requisitos para la evaluación de la conformidad de los componentes estructurales; UNE-EN 1090-2, requisitos técnicos para la ejecución de estructuras de acero (clases de ejecución); Reglamento (UE) n.º 305/2011, de productos de construcción (declaración de prestaciones); Reglamento (UE) 2024/3110, que lo sustituye de forma progresiva",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "designacion-del-material",
+      "regla": "A steel or alloy grade is named by its designation under its standard (such as the EN number of a stainless steel) as the input gives it; an equivalence with another designation system is stated only as the input declares it.",
+      "dato": "the material designation and any equivalence each product or quotation the artifact shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de cada designación que valide su forma numérica o simbólica y la compare con la que da la entrada, y que falle ante la equivalencia que la entrada no declara",
+      "exigencia": "GRADUABLE",
+      "fuente": "UNE-EN 10027-1 y UNE-EN 10027-2, sistemas de designación de los aceros (designación simbólica y numérica); UNE-EN 10088-1, aceros inoxidables: relación de aceros inoxidables",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "documento-de-inspeccion-por-tipo",
+      "regla": "An inspection document is named by its type (2.1, 2.2, 3.1 or 3.2) as the input gives it; a declaration of compliance or a test report is never presented as an inspection certificate.",
+      "dato": "each inspection document the artifact offers, issues or attaches, and the type it names",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el tipo que nombra cada documento con el que da la entrada y fallar ante el 2.1 o 2.2 presentado como certificado de inspección",
+      "exigencia": "GRADUABLE",
+      "fuente": "UNE-EN 10204, productos metálicos: tipos de documentos de inspección",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Custom fabrication quotes, machine capacity lists, online shops, installation services, metal price tickers and 3D configurators exist only as the input declares them; working metal adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

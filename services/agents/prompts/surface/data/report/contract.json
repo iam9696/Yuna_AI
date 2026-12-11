@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "data/report",
+  "contratos": [
+    {
+      "id": "alcance-declarado",
+      "regla": "Each report states the period it covers and the filters applied to its data.",
+      "dato": "the title and heading of each report, against the period and filters of its data",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el periodo y los filtros que declara el informe con los parámetros con los que se generó",
+      "exigencia": "GRADUABLE",
+      "fuente": "IBCS Standards (ibcs.com), regla UNIFY: el título identifica quién, qué y cuándo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "unidad-y-escala",
+      "regla": "Every figure states its unit and its scale.",
+      "dato": "the unit and scale of each figure in the report",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "IBCS Standards (ibcs.com), regla UNIFY: unidades y escalas indicadas de forma uniforme",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reproducible",
+      "regla": "Generating the report again for the same period on the same data gives the same figures.",
+      "dato": "the figures of two generations of the report over the same period and data",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "generar el informe dos veces sobre la misma instantánea de datos y el mismo periodo y comparar las cifras",
+      "exigencia": "GRADUABLE",
+      "fuente": "Maxime Beauchemin, Functional Data Engineering: a modern paradigm for batch data processing (reproducibilidad a partir de entradas inmutables)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "definicion-unica",
+      "regla": "A measure that appears more than once in the report uses one definition everywhere, and the report states that definition.",
+      "dato": "the definition of each measure the report shows",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ralph Kimball y Margy Ross, The Data Warehouse Toolkit: hechos conformados, una sola definición por medida",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

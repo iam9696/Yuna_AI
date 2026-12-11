@@ -1,0 +1,36 @@
+{
+  "eje": "role",
+  "pieza": "business_model/ecommerce/cro_engineer",
+  "contratos": [
+    {
+      "id": "guardas-que-no-se-pagan",
+      "regla": "A gain on the target measure that costs a guardrail measure, such as returns, cancellations or complaints, is not accepted as a gain.",
+      "dato": "each gain the work claims and the guardrail measures read alongside it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ron Kohavi, Diane Tang y Ya Xu, Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing (Cambridge University Press, 2020): criterio global de evaluación y métricas de guarda",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "ganancia-sorprendente-sospechosa",
+      "regla": "A result that looks surprisingly good is checked for an error in the data or the setup before it is believed.",
+      "dato": "the results the work reports and the checks made on them before they are accepted",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ron Kohavi, Diane Tang y Ya Xu, Trustworthy Online Controlled Experiments (Cambridge University Press, 2020): la ley de Twyman, la cifra que parece interesante o distinta suele ser un error",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "ganancia-que-dura",
+      "regla": "The CRO engineer prefers the gain that lasts over the one that shows in the first days, and a short-term lift with no long-term reading is reported as short-term.",
+      "dato": "the duration over which each claimed gain was observed and how the work reports it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ron Kohavi, Diane Tang y Ya Xu, Trustworthy Online Controlled Experiments (Cambridge University Press, 2020): efectos de novedad y de primacía, y la medida de los efectos a largo plazo",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

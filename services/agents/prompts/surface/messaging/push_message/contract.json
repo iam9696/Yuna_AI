@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "messaging/push_message",
+  "contratos": [
+    {
+      "id": "permiso-tras-un-gesto",
+      "regla": "Permission to notify is asked only after a user action tied to what the notifications offer, never on first load or launch.",
+      "dato": "the moment and the trigger of each request for notification permission",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cargar la página o arrancar la aplicación sin interactuar y comprobar que no aparece la petición de permiso",
+      "exigencia": "GRADUABLE",
+      "fuente": "web.dev, «Permission UX» de las notificaciones push: pedir el permiso en contexto, tras un gesto del usuario; Apple Human Interface Guidelines, «Privacy»: pedir el permiso cuando la función lo necesita",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contenido-autosuficiente",
+      "regla": "Title and body state what happened in short text that is understood without opening the product.",
+      "dato": "the title and body of each notification",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, «Notifications»: contenido breve e informativo; Android Developers, «Create a notification» (developer.android.com/develop/ui/views/notifications/build-notification): título y texto de la notificación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "abre-su-destino",
+      "regla": "Tapping the notification opens the screen of the item it announces.",
+      "dato": "the destination each notification carries",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada carga de notificación lleva un destino y que resuelve a una pantalla existente del producto",
+      "exigencia": "GRADUABLE",
+      "fuente": "Android Developers, «Create a notification»: toda notificación responde al toque, normalmente abriendo la actividad de la aplicación que le corresponde",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-datos-sensibles-visibles",
+      "regla": "The visible text, lock screen included, carries no personal, sensitive or confidential content.",
+      "dato": "the visible text of each notification",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Apple Human Interface Guidelines, «Notifications»: no incluir información sensible, personal o confidencial; Android Developers, «Create a notification»: visibilidad en la pantalla de bloqueo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

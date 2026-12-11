@@ -1,0 +1,90 @@
+{
+  "eje": "technology",
+  "pieza": "testing/jest",
+  "contratos": [
+    {
+      "id": "nombre-de-fichero",
+      "regla": "Test file names end in .test.ts or .spec.ts, or .test.tsx or .spec.tsx when they contain JSX, or the file sits in a __tests__ folder.",
+      "dato": "the test files the work writes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre los ficheros de test escritos; jest no avisa de un fichero que su testMatch no recoge, lo salta",
+      "exigencia": "GRADUABLE",
+      "fuente": "jestjs.io/docs/configuration#testmatch-arraystring: por defecto **/__tests__/**/*.[jt]s?(x) y **/?(*.)+(spec|test).[jt]s?(x)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "mock-elevado",
+      "regla": "jest.mock is hoisted to the top of the file, ahead of the imports; its factory references only the mocked module, globals and variables whose names start with mock.",
+      "dato": "every jest.mock call and its factory",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "jestjs.io/docs/jest-object#jestmockmodulename-factory-options (las llamadas a jest.mock se elevan al principio del bloque de código); jestjs.io/docs/es6-class-mocks (la fábrica solo admite variables fuera de ámbito cuyo nombre empieza por mock)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "entorno-dom-declarado",
+      "regla": "Tests run in the Node environment; a test that needs document or window declares a DOM environment, and only one the DATOS DE LA CORRIDA block lists among the dependencies.",
+      "dato": "the environment each test file runs in, against the dependency list of the run",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "jestjs.io/docs/configuration#testenvironment-string (node por defecto desde Jest 27; comentario @jest-environment por fichero); entrada de blog de Jest 28: jest-environment-jsdom deja de venir con jest y se instala aparte",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-estado-entre-tests",
+      "regla": "Each test restores the mocks, spies and fake timers it sets before the next test runs.",
+      "dato": "the setup and teardown of each test",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "jestjs.io/docs/jest-object: jest.restoreAllMocks y jest.useRealTimers deshacen lo que instalan jest.spyOn, jest.fn y jest.useFakeTimers; jestjs.io/docs/configuration#restoremocks-boolean",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "asincronia-esperada",
+      "regla": "A test that does asynchronous work awaits it or returns its promise, and an assertion on a promise is awaited with resolves or rejects.",
+      "dato": "the asynchronous calls and promise assertions inside each test",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del AST de los tests en busca de expect(...).resolves o .rejects sin await ni return, y de llamadas que devuelven promesa sin esperar dentro del cuerpo de un test",
+      "exigencia": "GRADUABLE",
+      "fuente": "jestjs.io/docs/asynchronous: sin el return o el await, el test termina antes de que la promesa se resuelva; .resolves y .rejects",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ci-sin-watch",
+      "regla": "Automated runs call jest --ci, never --watch or --watchAll.",
+      "dato": "the test commands of package.json scripts and CI",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los scripts y las órdenes de CI que lanzan jest en busca de --ci, --watch y --watchAll",
+      "exigencia": "GRADUABLE",
+      "fuente": "jestjs.io/docs/cli#--ci (con --ci, un snapshot nuevo hace fallar el test en lugar de escribirse); jestjs.io/docs/cli#--watch",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

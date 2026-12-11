@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "operations/observability",
+  "contratos": [
+    {
+      "id": "cuatro-senales",
+      "regla": "Each user-facing service measures latency, traffic, errors and saturation.",
+      "dato": "the metrics each user-facing service emits",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "listar las métricas que exporta cada servicio y exigir una de latencia, una de tráfico, una de errores y una de saturación",
+      "exigencia": "GRADUABLE",
+      "fuente": "Betsy Beyer et al. (eds.), Site Reliability Engineering (O'Reilly), capítulo Monitoring Distributed Systems: The Four Golden Signals",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contexto-propagado",
+      "regla": "A request carries its trace context to every service it reaches.",
+      "dato": "the outgoing calls each service makes while handling a request",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que siga una petición y compruebe que cada llamada saliente lleva la cabecera traceparent con el mismo trace-id",
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C Recommendation, Trace Context (w3.org/TR/trace-context): cabeceras traceparent y tracestate",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-secretos-en-los-registros",
+      "regla": "Logs carry no passwords, tokens, session identifiers, keys or personal data the purpose of the log does not need.",
+      "dato": "the fields and messages each log event carries",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas de registro en busca de campos con nombres sensibles y los registros emitidos en las pruebas en busca de patrones de secretos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Logging Cheat Sheet (cheatsheetseries.owasp.org): datos que se excluyen de los registros; CWE-532, Insertion of Sensitive Information into Log File",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "registros-estructurados",
+      "regla": "Logs are structured events with named fields, each carrying a timestamp, a severity and the identifier of the trace or request it belongs to.",
+      "dato": "each log event the system emits",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear como objeto cada evento de registro emitido en las pruebas y exigir los campos de hora, severidad e identificador de traza o de petición",
+      "exigencia": "GRADUABLE",
+      "fuente": "OpenTelemetry, Logs Data Model (opentelemetry.io/docs/specs/otel/logs/data-model): campos Timestamp, SeverityText, TraceId y SpanId",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "latencia-en-percentiles",
+      "regla": "Latency is reported as percentiles of its distribution, never only as an average.",
+      "dato": "how each latency metric is aggregated and reported",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la definición de las métricas de latencia y exigir un histograma o percentiles declarados",
+      "exigencia": "GRADUABLE",
+      "fuente": "Beyer et al. (eds.), Site Reliability Engineering, capítulo Service Level Objectives (agregación por distribución y percentiles) y capítulo Monitoring Distributed Systems (la cola de la latencia)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "alerta-accionable",
+      "regla": "An alert fires on a symptom users feel and calls for an action; a condition that needs no action is not an alert.",
+      "dato": "each alert rule and the condition it fires on",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Beyer et al. (eds.), Site Reliability Engineering, capítulo Monitoring Distributed Systems: síntomas frente a causas y avisos accionables; Rob Ewaschuk, My Philosophy on Alerting",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

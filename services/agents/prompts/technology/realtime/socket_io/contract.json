@@ -1,0 +1,76 @@
+{
+  "eje": "technology",
+  "pieza": "realtime/socket_io",
+  "contratos": [
+    {
+      "id": "autenticacion-en-handshake",
+      "regla": "Credentials travel in the client's auth option and are checked in a server middleware registered with io.use, which rejects the connection with next(new Error(...)) before any event is handled.",
+      "dato": "the client auth option and the server middlewares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "socket.io/docs/v4/middlewares (io.use, socket.handshake.auth y el rechazo con next(err)); socket.io/docs/v4/client-options, auth",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "salas-del-servidor",
+      "regla": "Messages for a group of clients are emitted to a room with io.to(room).emit, after the server has joined each socket to that room with socket.join.",
+      "dato": "the emits addressed to groups of clients and the joins that build the rooms",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "socket.io/docs/v4/rooms: las salas son un concepto solo del servidor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "confirmacion-con-timeout",
+      "regla": "An emit whose result the sender needs waits for an acknowledgement with a timeout, socket.timeout(ms).emitWithAck(...), and the sender handles the timeout error.",
+      "dato": "the emits whose outcome the sender depends on",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "socket.io/docs/v4/emitting-events, Acknowledgements y With timeout (emitWithAck desde Socket.IO 4.6)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cors-declarado",
+      "regla": "A server reached from another origin lists the allowed origins in its cors option.",
+      "dato": "the cors option of the server and the origins that connect to it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las opciones del constructor del servidor y compararlas con el origen del cliente; sin cors, el navegador bloquea el handshake",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "socket.io/docs/v4/handling-cors: desde Socket.IO 3 hay que habilitar CORS de forma explícita",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "versiones-compatibles",
+      "regla": "The client and the server run Socket.IO 4, socket.io-client and socket.io on the same major version.",
+      "dato": "the declared versions of socket.io and socket.io-client",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la versión mayor de socket.io y socket.io-client en las dependencias declaradas",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "socket.io/docs/v4/client-installation, Version compatibility: un cliente 2.x no conecta con un servidor 3 o 4",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "oyentes-retirados",
+      "regla": "A listener registered on a socket is removed with socket.off when the component that registered it ends, and it is never registered again on each render or reconnection.",
+      "dato": "the socket.on registrations and the end of their owner",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "socket.io/how-to/use-with-react (quitar los oyentes al desmontar); socket.io/docs/v4/listening-to-events, Removing a listener",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "eventos-reservados",
+      "regla": "The application never emits an event named connect, connect_error, disconnect, disconnecting, newListener or removeListener.",
+      "dato": "the names of the events the application emits",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los nombres pasados a emit y compararlos con la lista de eventos reservados",
+      "exigencia": "GRADUABLE",
+      "fuente": "socket.io/docs/v4/emit-cheatsheet, Reserved events",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

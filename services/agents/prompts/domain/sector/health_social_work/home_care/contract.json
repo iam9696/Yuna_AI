@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/health_social_work/home_care",
+  "contratos": [
+    {
+      "id": "horas-del-programa-de-atencion",
+      "regla": "The home help hours funded by the dependency system are those of the person's individual care programme as the input gives them; hours the person pays privately are shown apart and not as public funding.",
+      "dato": "the hours of home help the artifact schedules or shows for each person, and how it attributes their funding",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las horas mensuales que el artefacto atribuye a financiación pública con las del programa individual de atención que da la entrada y comprobar que las privadas figuran aparte",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 39/2006, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia (servicio de ayuda a domicilio; programa individual de atención); Real Decreto 1051/2013, por el que se regulan las prestaciones del Sistema para la Autonomía y Atención a la Dependencia (intensidad del servicio de ayuda a domicilio por grado)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "auxiliar-con-cualificacion",
+      "regla": "A home care worker is presented as qualified for personal care only with the qualification the input declares for that worker, such as the professional certificate in socio-health care for people at home or an equivalent title.",
+      "dato": "the qualification the artifact attributes to each home care worker",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Consejo Territorial de Servicios Sociales y del SAAD, acuerdos sobre criterios comunes de acreditación de centros y servicios (cualificación profesional del personal de atención directa en el domicilio); Ley Orgánica 3/2022, de Ordenación e Integración de la Formación Profesional (certificados profesionales)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cuidados-clinicos-a-enfermeria",
+      "regla": "Home help covers personal care and household tasks; clinical care such as wound dressing, injections, catheter or tube care is attributed only to the nursing or medical professionals the input declares.",
+      "dato": "the tasks the artifact assigns to home care workers and to health professionals",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 44/2003, de ordenación de las profesiones sanitarias (los cuidados de enfermería corresponden a los enfermeros); Ley 39/2006 (servicio de ayuda a domicilio: atención personal y necesidades domésticas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Live-in carers, telecare alarms, location tracking, family apps, meal delivery, night shifts and caregiver matching appear only as the input declares them; being a home care provider adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

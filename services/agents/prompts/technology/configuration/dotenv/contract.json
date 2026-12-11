@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "configuration/dotenv",
+  "contratos": [
+    {
+      "id": "env-sin-versionar",
+      "regla": "The .env file is never committed: .gitignore lists it.",
+      "dato": "the files the work commits and the entries of .gitignore",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre los ficheros escritos en busca de .env y una lectura de .gitignore que exija la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/motdotla/dotenv (README, «Should I commit my .env file?»: no; se recomienda no versionarlo)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "carga-antes-de-leer",
+      "regla": "dotenv loads before any module reads process.env; in ESM, import 'dotenv/config' is the first import of the entry file.",
+      "dato": "the entry file and the order of its imports",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/motdotla/dotenv (README, «How do I use dotenv with import?»: los import de ESM se evalúan antes del cuerpo; import 'dotenv/config' carga en su sitio)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-pisar-el-entorno",
+      "regla": "A variable already set in the process environment keeps its value; .env does not replace it, and override stays off.",
+      "dato": "the options passed to dotenv and what the code expects when a variable is set twice",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a config() en busca de override: true",
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/motdotla/dotenv (README, opción override: false por defecto; el valor del entorno gana al del .env)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "valores-como-texto",
+      "regla": "Every value read from process.env is a string or undefined: numbers and booleans are converted and checked explicitly, and a missing key is handled where it is read.",
+      "dato": "every read of process.env in the code",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "nodejs.org/api/process.html#processenv: asignar a process.env convierte el valor en cadena; una clave ausente es undefined",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-mensaje-de-carga",
+      "regla": "dotenv 17 prints a line when it loads; where stdout carries data, config is called with quiet: true.",
+      "dato": "the dotenv calls of processes whose stdout carries data",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar el proceso y comprobar que la salida estándar no lleva la línea «[dotenv@…] injecting env»",
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/motdotla/dotenv, CHANGELOG 17.0.0: quiet pasa a false por defecto y la carga escribe un mensaje informativo; versión 17.4.2 en la sección dependencias de las mallas web-comercial-catalogo y web-pedidos-reserva",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

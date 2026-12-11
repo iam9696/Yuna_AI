@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "security/secrets_management",
+  "contratos": [
+    {
+      "id": "alcance-minimo",
+      "regla": "Each secret is scoped to one environment and one consumer, with the least privilege that consumer needs.",
+      "dato": "each secret, the environments and consumers that use it and the permissions it grants",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "OWASP Secrets Management Cheat Sheet (cheatsheetseries.owasp.org): mínimo privilegio y separación por entorno; NIST SP 800-53 Rev. 5, control AC-6 Least Privilege",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "rotable-y-revocable",
+      "regla": "Every secret can be rotated without a code change, and a leaked one is revoked and replaced at once.",
+      "dato": "the rotation and revocation path of each secret",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "OWASP Secrets Management Cheat Sheet: rotación y revocación; NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management: periodos de uso de las claves",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fuera-de-registros-y-urls",
+      "regla": "Secrets are never written to logs, error messages or URLs.",
+      "dato": "the logs, error messages and URLs the system produces",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los registros y mensajes de error emitidos en las pruebas y las URLs construidas por el código en busca de valores o patrones de secretos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "CWE-532, Insertion of Sensitive Information into Log File; CWE-598, Use of GET Request Method With Sensitive Query Strings",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "leido-en-ejecucion",
+      "regla": "Secrets reach the running process at runtime, from a secret store or the environment.",
+      "dato": "how the running process obtains each secret",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "The Twelve-Factor App, III. Config (12factor.net/config); OWASP Secrets Management Cheat Sheet: inyección de secretos en tiempo de ejecución",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-secretos-en-el-codigo",
+      "regla": "No secret appears in source code, version control history or build artifacts.",
+      "dato": "the source files, the version control history and the build artifacts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de patrones y entropía de secretos sobre los ficheros escritos, el historial del control de versiones y los artefactos de build",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "CWE-798, Use of Hard-coded Credentials; OWASP Secrets Management Cheat Sheet: detección de secretos en el código",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nada-secreto-al-cliente",
+      "regla": "No secret is shipped to a browser or a client app; everything delivered to a client device is readable by its user.",
+      "dato": "the code and configuration delivered to client devices",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el paquete servido al navegador o distribuido a la aplicación cliente en busca de patrones de secretos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "CWE-798, Use of Hard-coded Credentials (credenciales en el código del cliente); OWASP Secrets Management Cheat Sheet",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

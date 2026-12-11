@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "styling/material_ui",
+  "contratos": [
+    {
+      "id": "tema-con-createtheme",
+      "regla": "Theme customization goes through createTheme and ThemeProvider, with per-component defaults and overrides in theme.components (defaultProps, styleOverrides), not through global overrides of the .Mui* class names.",
+      "dato": "where the work changes the defaults and the look of Material UI components",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las hojas de estilo globales escritas en busca de selectores .Mui*",
+      "exigencia": "GRADUABLE",
+      "fuente": "mui.com/material-ui/customization/theming y mui.com/material-ui/customization/theme-components (defaultProps y styleOverrides)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ajustes-con-sx",
+      "regla": "A one-off style adjustment on a Material UI component uses the sx prop; a reusable styled variant is created once with styled().",
+      "dato": "the style adjustments the work applies to Material UI components",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "mui.com/material-ui/customization/how-to-customize: sx para cambios puntuales, styled() para componentes reutilizables",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "imports-de-dos-niveles",
+      "regla": "Material UI is imported through named imports from @mui/material or through one-level paths (@mui/material/Button); no deeper path is imported.",
+      "dato": "the import paths of @mui packages",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports con más de un nivel bajo el paquete (@mui/material/x/y)",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "mui.com/material-ui/guides/minimizing-bundle-size: los imports de más de un nivel son privados",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "grid-con-size",
+      "regla": "In Material UI 7, Grid takes its column spans in the size prop (size={{ xs: 12, md: 6 }}) and has no item prop; the xs, sm, md, lg and xl props of the legacy Grid are not used.",
+      "dato": "the props of every Grid",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el JSX de Grid en busca de las props item, xs, sm, md, lg y xl",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "mui.com/material-ui/migration/upgrade-to-grid-v2: el Grid nuevo usa size y retira item; en Material UI 7 pasa a ser el Grid por defecto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

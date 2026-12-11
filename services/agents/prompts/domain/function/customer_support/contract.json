@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "function/customer_support",
+  "contratos": [
+    {
+      "id": "resolucion-alternativa-al-no-resolver",
+      "regla": "When a consumer complaint is not settled directly, the business's answer, on paper or another durable medium, names the alternative dispute resolution entity competent for it, as the input gives it, and states whether the business will take part in that procedure.",
+      "dato": "the answer the artifact gives to each consumer complaint that is not settled",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2013/11/UE, relativa a la resolución alternativa de litigios en materia de consumo, art. 13.3; Ley 7/2017, por la que se incorpora esa directiva, art. 40 (obligación de información de los empresarios sobre las entidades de resolución alternativa)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "una-solicitud-un-historial",
+      "regla": "Each request keeps one identifier, a state from a declared list and its full history of messages and changes, whatever channel each message arrives through.",
+      "dato": "the identifier, state and history of each support request the artifact holds",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada solicitud tiene un identificador único, un estado de la lista declarada y que todos sus mensajes, de cualquier canal, cuelgan de ese identificador",
+      "exigencia": "GRADUABLE",
+      "fuente": "AXELOS, ITIL 4, prácticas «Service desk» e «Incident management» (registro de cada incidencia o solicitud y seguimiento a lo largo de su ciclo de vida)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "prioridad-por-impacto-y-urgencia",
+      "regla": "The priority of each request is derived from its impact and its urgency by a declared rule, not from its order of arrival alone.",
+      "dato": "the priority given to each support request and the rule that sets it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "AXELOS, ITIL 4, práctica «Incident management» (prioridad a partir del impacto y la urgencia)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Live chat, chatbots, knowledge bases, satisfaction surveys, service-level timers, phone lines and social-media inboxes exist only as the input declares them; supporting customers adds none of them.",
+      "dato": "the support channels and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

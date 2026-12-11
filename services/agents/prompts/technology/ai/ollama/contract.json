@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "ai/ollama",
+  "contratos": [
+    {
+      "id": "stream-decidido",
+      "regla": "A request to /api/chat or /api/generate either sets stream to false and reads one JSON object, or reads the response as newline-delimited JSON chunks until the one with done true; streaming is the default.",
+      "dato": "every request to /api/chat or /api/generate and the reading of its response",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las peticiones que no fijan stream: false y leen la respuesta con un único parseo JSON; sobre la respuesta en trozos ese parseo falla",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/ollama/ollama, docs/api.md: las respuestas de generate y chat se transmiten en trozos por defecto; stream: false devuelve un solo objeto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "parametros-en-options",
+      "regla": "Model parameters such as temperature, seed and num_ctx go inside the options object of the request, not at its top level.",
+      "dato": "the model parameters of every request",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los cuerpos de petición con temperature, seed, top_p o num_ctx en el primer nivel",
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/ollama/ollama, docs/api.md: options lleva los parámetros del modelo del Modelfile (temperature, seed, num_ctx…)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contexto-fijado",
+      "regla": "A request whose prompt and history may exceed the server's default context sets options.num_ctx to a window that holds them; the server truncates what does not fit without an error.",
+      "dato": "the context window of every request with a long prompt or history",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/ollama/ollama, docs/faq.md, How can I specify the context window size? (num_ctx)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "formato-con-esquema",
+      "regla": "Output the code parses as JSON is requested with the format parameter set to a JSON schema.",
+      "dato": "every request whose output the code parses as JSON",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/ollama/ollama, docs/api.md: format admite \"json\" o un esquema JSON (salidas estructuradas)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "embeddings-por-api-embed",
+      "regla": "Embeddings are requested from /api/embed with input, a string or a list of strings; /api/embeddings is superseded.",
+      "dato": "every embedding request",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las peticiones a /api/embeddings",
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/ollama/ollama, docs/api.md, Generate Embeddings (/api/embed) y Generate Embedding (/api/embeddings, sustituido por /api/embed)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "servidor-sin-exponer",
+      "regla": "The Ollama server listens only on the loopback address unless an authenticating proxy stands in front of it; its API has no authentication of its own.",
+      "dato": "the address the server binds to and what stands in front of it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el valor de OLLAMA_HOST en la definición de despliegue y fallar con 0.0.0.0 sin un proxy con autenticación delante",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/ollama/ollama, docs/faq.md, How do I configure Ollama server? y How can I expose Ollama on my network? (OLLAMA_HOST, 127.0.0.1:11434 por defecto)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

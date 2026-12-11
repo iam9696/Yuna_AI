@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "operations/backup_recovery",
+  "contratos": [
+    {
+      "id": "objetivos-declarados",
+      "regla": "Each data store has a declared recovery point objective and recovery time objective, and its backup frequency meets the recovery point objective.",
+      "dato": "each data store, its recovery objectives and its backup schedule",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la frecuencia programada de las copias de cada almacén con el objetivo de punto de recuperación declarado para él",
+      "exigencia": "GRADUABLE",
+      "fuente": "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems: definiciones de recovery point objective y recovery time objective",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "copia-cifrada",
+      "regla": "Backups are encrypted, and access to them is restricted as tightly as access to the data they hold.",
+      "dato": "each backup destination and who can read it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la configuración de cada destino de copia y exigir el cifrado activo y una política de acceso no más amplia que la del almacén de origen",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "CISA, #StopRansomware Guide: copias cifradas y fuera de línea; ISO/IEC 27002:2022, control 8.13 Information backup",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "retencion-declarada",
+      "regla": "Each backup has a declared retention period, and copies past it are deleted.",
+      "dato": "the retention of each backup and the copies that exist",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "listar las copias de cada destino y comprobar que ninguna supera la retención declarada",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO/IEC 27002:2022, control 8.13 Information backup: periodo de retención de las copias",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "procedimiento-escrito",
+      "regla": "The restore procedure of each store is written down in ordered steps that someone other than its author can follow.",
+      "dato": "the restore procedure of each data store",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "NIST SP 800-34 Rev. 1: procedimientos de recuperación documentados en el plan de contingencia del sistema",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "restauracion-probada",
+      "regla": "A backup counts as recovery only after a restore from it has been tested and timed against the recovery time objective.",
+      "dato": "the evidence that each backup can be restored",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "exigir, por almacén, un registro de restauración de prueba posterior a la última copia, con su duración comparada con el objetivo de tiempo de recuperación",
+      "exigencia": "GRADUABLE",
+      "fuente": "NIST SP 800-34 Rev. 1: pruebas y ejercicios del plan; Beyer, Jones, Petoff y Murphy (eds.), Site Reliability Engineering (O'Reilly), capítulo Data Integrity: What You Read Is What You Write",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "copia-fuera-de-alcance",
+      "regla": "At least one copy lives outside the primary site and out of reach of the credentials that can delete or alter the primary data.",
+      "dato": "the locations of the backups and the credentials that can delete them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los destinos de copia y sus políticas de acceso y comprobar que hay uno fuera del sitio primario que ninguna credencial de producción puede borrar ni modificar",
+      "exigencia": "GRADUABLE",
+      "fuente": "CISA, #StopRansomware Guide: copias fuera de línea; ISO/IEC 27002:2022, control 8.13 Information backup: copias en un lugar remoto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "realtime/pusher",
+  "contratos": [
+    {
+      "id": "datos-en-canal-privado",
+      "regla": "Data meant only for some users travels on private- or presence- channels; a public channel carries only data anyone may read.",
+      "dato": "the channel each event is published on and who may read its data",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "pusher.com/docs/channels/using_channels/private-channels: los canales públicos admiten la suscripción de cualquiera; los private- exigen autorización",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "autorizacion-en-servidor",
+      "regla": "The server's channel authorization endpoint signs a subscription only after checking that the authenticated user may join that channel.",
+      "dato": "the channel authorization endpoint and the check it makes before signing",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "pusher.com/docs/channels/server_api/authorizing-users: el endpoint de autorización decide si el usuario puede suscribirse al canal",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "eventos-de-cliente",
+      "regla": "Client events are named with the client- prefix and triggered only on private or presence channels, once the subscription has succeeded.",
+      "dato": "every event the client triggers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a trigger del cliente: nombre con prefijo client-, canal private- o presence-, dentro del manejo de pusher:subscription_succeeded",
+      "exigencia": "GRADUABLE",
+      "fuente": "pusher.com/docs/channels/using_channels/events, Triggering client events",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tamano-de-evento",
+      "regla": "An event payload stays within 10 KB; larger data is fetched from the server by the receiver.",
+      "dato": "the payload of every event published",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "medir el tamaño serializado de cada carga publicada en las pruebas; la API de Pusher rechaza la que supera el límite",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "pusher.com/docs/channels, referencia de la HTTP API (trigger events): los datos de un evento están limitados a 10 KB",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "excluir-emisor",
+      "regla": "When the server broadcasts the result of an action a client made, it excludes that client by passing its socket_id.",
+      "dato": "the server triggers that echo a client's action",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "pusher.com/docs/channels/server_api/excluding-event-recipients",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "desuscripcion",
+      "regla": "A component that binds events unbinds them, and unsubscribes from the channels it no longer needs, when it ends.",
+      "dato": "the bindings and subscriptions and the end of their owner",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/pusher/pusher-js (README: unbind y unsubscribe)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

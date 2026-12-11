@@ -1,0 +1,58 @@
+{
+  "eje": "state",
+  "pieza": "moment/ROLLBACK/ANCHOR_NOT_FOUND",
+  "contratos": [
+    {
+      "id": "existente-tal-cual",
+      "regla": "A path cited as existing is copied exactly as the received index or listing shows it.",
+      "dato": "each path the answer cites as existing",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "clase-segun-existencia",
+      "regla": "A path declared new does not exist yet; a path declared as existing, to add to or to change, is in the received index or listing.",
+      "dato": "the class of each cited path, against its existence in the index or listing",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "la-capa-no-hace-existir",
+      "regla": "A layer of the structure law does not make a path exist; only the index or the listing does.",
+      "dato": "each path cited as existing that only a declared layer backs",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "nueva-dentro-de-la-ley",
+      "regla": "A path declared new falls inside a layer of the structure law.",
+      "dato": "each path the answer declares new, against the layers of the structure law",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

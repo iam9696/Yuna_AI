@@ -1,0 +1,90 @@
+{
+  "eje": "capability",
+  "pieza": "research/data_exploration",
+  "contratos": [
+    {
+      "id": "grano-antes-de-agregar",
+      "regla": "What one row represents is established before any count or aggregate, and rows that repeat that unit are counted.",
+      "dato": "the unit each row of the data stands for, and the duplicates of that unit",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar la unicidad de la clave que define una fila sobre el conjunto de la entrada y contar las filas que la repiten",
+      "exigencia": "GRADUABLE",
+      "fuente": "Hadley Wickham, Tidy Data (Journal of Statistical Software, vol. 59, núm. 10): cada fila es una observación y cada columna una variable",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ausentes-contados",
+      "regla": "Missing values are counted per field and reported; dropping or filling them is stated with the number of rows it touches.",
+      "dato": "the missing values of each field and what the exploration does with them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "contar los valores ausentes por columna del conjunto de la entrada y compararlo con lo que la exploración declara",
+      "exigencia": "GRADUABLE",
+      "fuente": "Roderick J. A. Little y Donald B. Rubin, Statistical Analysis with Missing Data: descartar los casos incompletos solo es neutro cuando los datos faltan completamente al azar",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "asociacion-no-causa",
+      "regla": "A relation found in observational data is reported as an association; a cause is claimed only when the input describes an experiment or a design that supports it.",
+      "dato": "each relation between variables that the exploration reports",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "David Freedman, Robert Pisani y Roger Purves, Statistics: la asociación no es causalidad; estudios observacionales frente a experimentos controlados",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cifras-calculadas",
+      "regla": "Every figure stated about the data is computed from the data in the input; a figure that cannot be computed from it is not stated.",
+      "dato": "each figure the exploration states",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recalcular cada cifra declarada sobre el conjunto de la entrada y comparar",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "distribucion-no-solo-resumen",
+      "regla": "A conclusion about a distribution or a relation is not drawn from summary statistics alone; the values themselves are examined.",
+      "dato": "the basis of each conclusion about a distribution or a relation",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "F. J. Anscombe, Graphs in Statistical Analysis (The American Statistician, vol. 27, núm. 1): cuatro conjuntos con los mismos estadísticos resumen y relaciones distintas",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "exploracion-no-confirma",
+      "regla": "A pattern found while exploring is reported as a hypothesis; it is confirmed only on data not used to find it.",
+      "dato": "each pattern the exploration reports and the data it was checked on",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "John W. Tukey, We Need Both Exploratory and Confirmatory (The American Statistician): la exploración propone hipótesis y la confirmación las contrasta",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

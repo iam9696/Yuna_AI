@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "function/reporting_analytics",
+  "contratos": [
+    {
+      "id": "escenarios-separados",
+      "regla": "Actual, plan, budget and forecast figures are each labelled as such, and no series or total mixes them without saying which periods are which.",
+      "dato": "the scenario of each figure, series and total a report shows",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "IBCS Association, International Business Communication Standards (IBCS), reglas «Unify»: notación de escenarios (real, plan, previsión)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "desviacion-sobre-su-referencia",
+      "regla": "A variance is the figure minus the reference it is compared with, that reference (plan, budget, previous period or forecast) is named, and a percentage variance is relative to that reference.",
+      "dato": "each variance, absolute or percentage, a report shows and the reference it uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recalcular cada desviación desde la cifra y su referencia declarada y fallar ante la que no coincide, toma otra base para el porcentaje o no nombra su referencia",
+      "exigencia": "GRADUABLE",
+      "fuente": "IBCS Association, International Business Communication Standards (IBCS), análisis de desviaciones absolutas y relativas frente a un escenario de referencia",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "agregados-sin-reidentificar",
+      "regla": "A report shown to people not authorised to access the underlying personal data gives only aggregates from which no individual can be singled out, and it is not called anonymous while a small group or a combination of attributes still identifies someone.",
+      "dato": "the groups, counts and attributes of each report shown outside those authorised to access the personal data behind it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2016/679 (RGPD), considerando 26 (datos anónimos: los que no permiten identificar a la persona por medios razonablemente probables); Grupo de Trabajo del Artículo 29, Dictamen 05/2014 sobre técnicas de anonimización (singularización, vinculabilidad e inferencia)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Dashboards, real-time refresh, scheduled reports, exports, drill-down, forecasts and alerts exist only as the input declares them; reporting on a business adds none of them.",
+      "dato": "the reports and reporting features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

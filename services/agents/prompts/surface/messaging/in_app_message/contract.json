@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "messaging/in_app_message",
+  "contratos": [
+    {
+      "id": "foco-a-la-vista",
+      "regla": "A message never hides the element that holds the keyboard focus.",
+      "dato": "the position of each message on screen against the focused element",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un navegador sin interfaz, recorrer los controles con el tabulador con el mensaje visible y comprobar que la caja del elemento con foco no queda bajo la del mensaje",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.4.11 (Focus Not Obscured (Minimum))",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "anunciado-sin-mover-el-foco",
+      "regla": "A status message is announced to assistive technology without moving the focus.",
+      "dato": "the container of each message and the focus when it appears",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: el contenedor del mensaje lleva role=status, role=alert o aria-live, y su aparición no cambia document.activeElement",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 4.1.3 (Status Messages)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "accion-no-caduca",
+      "regla": "A message that carries an action does not close on its own.",
+      "dato": "the closing behaviour of each message that carries an action",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "mostrar un mensaje con acción, esperar sin interactuar y comprobar que sigue visible y operable",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.2.1 (Timing Adjustable)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contenido-como-texto",
+      "regla": "Text that comes from users or other systems is shown as text, never interpreted as markup.",
+      "dato": "each variable field a message renders",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "inyectar marcado en cada campo variable del mensaje y comprobar que se muestra literal, sin crear elementos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Cross Site Scripting Prevention Cheat Sheet (cheatsheetseries.owasp.org); MITRE CWE-79, Improper Neutralization of Input During Web Page Generation",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

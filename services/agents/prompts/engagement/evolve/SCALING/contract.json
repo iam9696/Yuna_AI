@@ -1,0 +1,71 @@
+{
+  "eje": "engagement",
+  "pieza": "evolve/SCALING",
+  "contratos": [
+    {
+      "id": "resultados-iguales",
+      "regla": "Scaling changes capacity, not results; the same request gets the same answer as before.",
+      "dato": "the answers of the system before and after each change",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "correr la misma suite de pruebas del proyecto antes y después del cambio y comparar resultados",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "cuello-medido",
+      "regla": "Each change addresses a bottleneck a measurement or the input names, toward the capacity target the input declares.",
+      "dato": "each change of the work and the bottleneck it addresses",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Brendan Gregg, Systems Performance (2.ª ed., 2020), cap. 2 «Methodologies»: los antimétodos de la farola y del cambio al azar frente al análisis guiado por medida",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "procesos-sin-estado",
+      "regla": "State that must survive between requests lives in a backing service, never in the memory of a single process.",
+      "dato": "the state the system keeps between requests",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "The Twelve-Factor App, 12factor.net/processes (los procesos no guardan estado ni comparten nada; lo que persiste va a un servicio de respaldo con estado)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "esperas-acotadas",
+      "regla": "Every call to another service has an explicit timeout and every wait has a bound.",
+      "dato": "each call the system makes to another service and each wait it performs",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael T. Nygard, Release It! (2.ª ed., 2018), patrón «Timeouts» y antipatrón «Integration Points»",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-funcion-nueva",
+      "regla": "No new feature or refactoring beyond what the bottleneck requires; other weaknesses are reported as evidence.",
+      "dato": "the changes the work makes beyond the bottlenecks it addresses",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "los problemas adyacentes son evidencia, no trabajo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

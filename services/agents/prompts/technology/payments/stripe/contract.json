@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "payments/stripe",
+  "contratos": [
+    {
+      "id": "clave-secreta-en-servidor",
+      "regla": "Secret keys (sk_) and restricted keys (rk_) are used only on the server; browser and app code receive only the publishable key (pk_).",
+      "dato": "every Stripe key the code reads and the place where it runs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código de cliente y el paquete servido al navegador en busca de cadenas sk_live_, sk_test_, rk_live_ o rk_test_ y de lecturas de la variable de la clave secreta",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.stripe.com/keys: la clave publicable va en el código de cliente; la secreta y las restringidas solo en el servidor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "stripe-js-desde-su-dominio",
+      "regla": "Stripe.js is loaded from https://js.stripe.com, by its script tag or through loadStripe of @stripe/stripe-js; it is never bundled or served from the work's own host.",
+      "dato": "how the browser code obtains Stripe.js",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las etiquetas script y las importaciones del código de cliente y fallar con una copia de Stripe.js dentro del paquete o servida desde otro origen",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.stripe.com/js/including: Stripe.js se carga siempre desde https://js.stripe.com para cumplir PCI; no se empaqueta ni se aloja en el propio servidor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "webhook-con-construct-event",
+      "regla": "A webhook request is verified with stripe.webhooks.constructEvent over its raw body, its Stripe-Signature header and the endpoint's signing secret (whsec_) before its event is processed; the body is not parsed as JSON before that call.",
+      "dato": "the handler that receives Stripe webhooks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que envíe al manejador un cuerpo con una firma inválida y espere el rechazo sin efecto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.stripe.com/webhooks (Verify webhook signatures with official libraries): constructEvent necesita el cuerpo crudo de la petición, la cabecera Stripe-Signature y el secreto del endpoint",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "return-url-al-confirmar",
+      "regla": "stripe.confirmPayment always receives confirmParams.return_url, the page the customer comes back to after a redirect-based payment method.",
+      "dato": "every stripe.confirmPayment call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a confirmPayment y fallar con las que no pasan confirmParams.return_url",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.stripe.com/js/payment_intents/confirm_payment: confirmParams.return_url es la URL a la que vuelve el cliente tras completar el pago",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "checkout-por-estado-de-pago",
+      "regla": "A Checkout Session is fulfilled on checkout.session.completed with payment_status paid, or on checkout.session.async_payment_succeeded; a completed session with payment_status unpaid waits, and checkout.session.async_payment_failed ends it.",
+      "dato": "the Checkout events the webhook handler acts on and the payment_status it reads",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.stripe.com/checkout/fulfillment: con métodos de pago diferidos la sesión se completa sin pagar; el pago llega en checkout.session.async_payment_succeeded",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

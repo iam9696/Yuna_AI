@@ -1,0 +1,62 @@
+{
+  "eje": "surface",
+  "pieza": "mobile/profile",
+  "contratos": [
+    {
+      "id": "proposito-del-campo",
+      "regla": "Each editable field about the user declares the purpose of its value, such as name, email, phone or address.",
+      "dato": "each editable field of the profile and its declared purpose",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del código de la pantalla: cada campo sobre el usuario con su tipo de contenido o de autorrelleno declarado",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.3.5 (Identify Input Purpose)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "reautenticar-lo-sensible",
+      "regla": "Changing the email, the phone or the password asks the user to authenticate again first.",
+      "dato": "the flow that changes the email, the phone or the password",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Authentication Cheat Sheet (cheatsheetseries.owasp.org), «Require Re-authentication for Sensitive Features»",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cerrar-sesion-completo",
+      "regla": "Sign out is reachable from the profile, ends the session on the server and clears the account's tokens and cached data from the device.",
+      "dato": "the sign-out control and what sign-out leaves on the server and on the device",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Session Management Cheat Sheet: al cerrar sesión, la sesión se invalida en el servidor; OWASP MASVS, control MASVS-STORAGE-2 (The app prevents leakage of sensitive data)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "borrar-cuenta-desde-la-app",
+      "regla": "The user can start the deletion of the account from inside the app.",
+      "dato": "the way to delete the account",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Apple App Store Review Guidelines, 5.1.1(v) (Account Sign-In): la app que permite crear una cuenta permite iniciar su borrado desde la app",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

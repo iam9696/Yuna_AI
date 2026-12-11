@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "data/airflow",
+  "contratos": [
+    {
+      "id": "airflow-importacion-ligera",
+      "regla": "Keep database queries and network requests out of DAG module top-level execution.",
+      "dato": "DAG module import-time operations",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "airflow.apache.org documentation, Best Practices: Top level Python Code",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "airflow-xcom-pequeno",
+      "regla": "Use XCom for small serializable task messages, not entire data frames.",
+      "dato": "values passed through Airflow XCom",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "airflow.apache.org documentation, Core Concepts: XComs",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "airflow-identificador-tarea",
+      "regla": "Give each task a unique effective task_id within its DAG, including TaskGroup prefixes.",
+      "dato": "effective identifiers of Airflow tasks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Cargar el DAG con Airflow y detectar identificadores efectivos duplicados.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "airflow.apache.org documentation, Core Concepts: Tasks and TaskGroups",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "airflow-plantillas-admitidas",
+      "regla": "Place Jinja expressions only in operator arguments listed in that operator's template_fields when runtime rendering is required.",
+      "dato": "operator arguments containing runtime Jinja templates",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "airflow.apache.org documentation, Core Concepts: Operators, Jinja Templating",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

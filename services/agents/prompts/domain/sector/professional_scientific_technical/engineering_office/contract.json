@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/professional_scientific_technical/engineering_office",
+  "contratos": [
+    {
+      "id": "proyecto-por-titulado-segun-uso",
+      "regla": "The project of a building for aeronautical, agricultural, energy, hydraulic, mining, telecommunications, transport, forestry, industrial, naval or sanitation engineering use is drawn up by the engineer, technical engineer or architect whose specialty covers it.",
+      "dato": "the building projects the artifact offers or shows and the qualification it gives their author",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 38/1999, de Ordenación de la Edificación (LOE), art. 2.1, letra b), y art. 10.2, letra b)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "inspeccion-reglamentaria-por-organismo-de-control",
+      "regla": "Mandatory regulatory inspections of industrial installations are attributed only to an authorised control body (organismo de control); the office is not presented as performing them unless the input declares it authorised as one.",
+      "dato": "the inspection services the artifact offers and who it says performs them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 21/1992, de Industria (organismos de control); Real Decreto 2200/1995 (Reglamento de la Infraestructura para la Calidad y la Seguridad Industrial)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "unidades-legales",
+      "regla": "Quantities are given in the legal units of measurement, with the symbols of the International System written as it writes them, such as kW, kWh, m² and °C, and a space between the number and the symbol.",
+      "dato": "every quantity and unit symbol the artifact writes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del texto que señale símbolos mal escritos (KW, Kwh, mts, Kg) y cifras pegadas a su símbolo",
+      "exigencia": "GRADUABLE",
+      "fuente": "Real Decreto 2032/2009 (unidades legales de medida); BIPM, The International System of Units (folleto del SI), capítulo 5 (escritura de los símbolos y de los valores de las magnitudes)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Project lists, calculation tools, certifications, specialties, permit management and inspection services appear only as the input declares them; being an engineering office adds none of them.",
+      "dato": "the projects, services and tools the artifact shows, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

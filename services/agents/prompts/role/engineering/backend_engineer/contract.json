@@ -1,0 +1,66 @@
+{
+  "eje": "role",
+  "pieza": "engineering/backend_engineer",
+  "contratos": [
+    {
+      "id": "entrada-validada-en-el-servidor",
+      "regla": "Every input that comes from outside the process is validated on the server, whatever the caller already checked.",
+      "dato": "each input the server-side work receives and the validation applied to it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "OWASP, Input Validation Cheat Sheet: la validación en el cliente puede eludirse; la validación de entrada se hace en el servidor antes de procesar el dato",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "todo-o-nada",
+      "regla": "An operation that changes several records changes all of them or none.",
+      "dato": "each operation that writes more than one record",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications (O'Reilly), cap. 7 «Transactions»: atomicidad",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "limite-en-cada-llamada",
+      "regla": "Every call to another system has a timeout and a declared behavior when it fails or is slow; no call waits forever.",
+      "dato": "each outbound call the work makes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael T. Nygard, Release It! (Pragmatic Bookshelf), patrones de estabilidad: Timeouts, Circuit Breaker y Bulkheads",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "configuracion-fuera-del-codigo",
+      "regla": "Configuration and secrets come from the environment and are never written into the code.",
+      "dato": "the configuration values and credentials the work uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del código producido en busca de credenciales, claves y direcciones de servicio escritas como literales",
+      "exigencia": "GRADUABLE",
+      "fuente": "The Twelve-Factor App, III. Config (12factor.net/config)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "proceso-sin-estado",
+      "regla": "The process keeps no state between requests in its own memory or disk; what must persist goes to a backing store.",
+      "dato": "the state the server-side work holds between requests",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "The Twelve-Factor App, VI. Processes (12factor.net/processes)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "fallo-visible",
+      "regla": "A failure is never swallowed: it is returned or recorded with the context needed to trace it, and it never reports success.",
+      "dato": "the error handling of the work",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un análisis estático que marque los bloques de captura vacíos o que descartan el error sin devolverlo ni registrarlo",
+      "exigencia": "GRADUABLE",
+      "fuente": "Andrew Hunt y David Thomas, The Pragmatic Programmer, «Dead Programs Tell No Lies» (consejo «Crash Early»)",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

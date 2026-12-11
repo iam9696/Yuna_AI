@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "data/dbt",
+  "contratos": [
+    {
+      "id": "dbt-referencia-modelo",
+      "regla": "Resolve dbt model relations with ref() instead of hard-coded physical relation names.",
+      "dato": "references to dbt model relations",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.getdbt.com/reference/dbt-jinja-functions/ref",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "dbt-referencia-fuente",
+      "regla": "Resolve declared dbt source relations with source() instead of hard-coded physical relation names.",
+      "dato": "references to declared dbt sources",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.getdbt.com/reference/dbt-jinja-functions/source",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "dbt-prueba-filas-fallidas",
+      "regla": "Write singular dbt data tests as SQL queries returning the records that violate the assertion.",
+      "dato": "SQL bodies of singular dbt data tests",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.getdbt.com/docs/build/data-tests, Singular data tests",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "dbt-ramas-incrementales",
+      "regla": "Keep an incremental model's SQL valid both when is_incremental() is true and when it is false.",
+      "dato": "SQL rendered by incremental model branches",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Renderizar y ejecutar el modelo en una primera construcción y en una ejecución incremental con tablas de prueba.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.getdbt.com/docs/build/incremental-models, Understand the is_incremental macro",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

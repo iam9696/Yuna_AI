@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "operations/cost_optimization",
+  "contratos": [
+    {
+      "id": "presupuesto-con-aviso",
+      "regla": "Spending has a declared budget with an alert that fires before the budget is exceeded.",
+      "dato": "the budget declared for the spending and its alert threshold",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que existe un presupuesto declarado con un umbral de alerta por debajo del total",
+      "exigencia": "GRADUABLE",
+      "fuente": "AWS Well-Architected Framework, Cost Optimization Pillar: Practice Cloud Financial Management (presupuestos y previsiones); FinOps Foundation, FinOps Framework (finops.org/framework): presupuestos y previsión",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ciclo-de-vida-del-dato",
+      "regla": "Stored data moves to cheaper storage tiers or is deleted according to a declared lifecycle.",
+      "dato": "each store of data and the lifecycle declared for it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la configuración de cada almacén y exigir una regla de ciclo de vida que mueva o borre los datos por antigüedad",
+      "exigencia": "GRADUABLE",
+      "fuente": "AWS Well-Architected Framework, Cost Optimization Pillar: Cost-effective resources (gestión del ciclo de vida de los datos y niveles de almacenamiento)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-recursos-ociosos",
+      "regla": "A resource nothing uses is removed, and a resource needed only part of the time runs only while it is needed.",
+      "dato": "each provisioned resource and its usage over time",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar el inventario de recursos con sus métricas de uso y listar los que no registran uso en el periodo medido",
+      "exigencia": "GRADUABLE",
+      "fuente": "AWS Well-Architected Framework, Cost Optimization Pillar: Expenditure and usage awareness (retirada de recursos) y Manage demand and supply resources",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "coste-atribuido",
+      "regla": "Every resource carries the tags that attribute its cost to an owner and a purpose.",
+      "dato": "the tags of each resource",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las definiciones de recursos y exigir en cada una las etiquetas de propietario y de propósito",
+      "exigencia": "GRADUABLE",
+      "fuente": "AWS Well-Architected Framework, Cost Optimization Pillar: Expenditure and usage awareness (etiquetas de asignación de costes); FinOps Foundation, FinOps Framework: capacidad Allocation",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tamano-medido",
+      "regla": "Capacity is sized from measured utilization, never from the largest size that feels safe or from estimates nobody measured.",
+      "dato": "the capacity assigned to each resource and the utilization measured for it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la capacidad asignada con la utilización medida en un periodo representativo y listar la que queda muy por encima",
+      "exigencia": "GRADUABLE",
+      "fuente": "AWS Well-Architected Framework, Cost Optimization Pillar: Cost-effective resources (dimensionar según datos de uso)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ahorro-que-no-rompe",
+      "regla": "A saving that breaks a declared reliability, performance or security requirement is not a saving.",
+      "dato": "each cost reduction and the declared requirements it touches",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "AWS Well-Architected Framework: los compromisos entre pilares (cost optimization frente a reliability, performance efficiency y security)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

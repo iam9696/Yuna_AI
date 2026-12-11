@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "engineering/database_administrator",
+  "contratos": [
+    {
+      "id": "copia-probada-restaurando",
+      "regla": "A backup counts only once a restore from it has been tested; the recovery time and the data loss the owner accepts are declared.",
+      "dato": "the backups of the store, their restore tests and the declared recovery targets",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una restauración periódica y automática en una instancia desechable que compruebe que la copia carga y responde a consultas de control",
+      "exigencia": "GRADUABLE",
+      "fuente": "Betsy Beyer y otros, Site Reliability Engineering (O'Reilly), «Data Integrity: What You Read Is What You Wrote»: lo que se quiere son restauraciones, no copias; Laine Campbell y Charity Majors, Database Reliability Engineering (O'Reilly)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "esquema-en-pasos-compatibles",
+      "regla": "Every schema change is a versioned migration that applies to live data without breaking current readers and writers, in expand-then-contract steps.",
+      "dato": "each schema change and its migration",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Scott W. Ambler y Pramod J. Sadalage, Refactoring Databases (Addison-Wesley); Martin Fowler, bliki «ParallelChange» (expandir, migrar, contraer)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "integridad-en-el-almacen",
+      "regla": "The integrity the data needs — keys, uniqueness, references and required values — is declared in the store itself, not left to the code that writes.",
+      "dato": "the constraints declared in the schema",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del catálogo del esquema que marque las tablas sin clave primaria y las columnas de referencia sin restricción declarada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Bill Karwin, SQL Antipatterns (Pragmatic Bookshelf), antipatrón «Keyless Entry»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "acceso-minimo-a-los-datos",
+      "regla": "Each application and person gets only the access to data it needs; no application connects as the administrator.",
+      "dato": "the accounts that connect to the store and the privileges granted to each",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una consulta de los permisos concedidos que marque las cuentas de aplicación con privilegios de administración",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jerome Saltzer y Michael Schroeder, «The Protection of Information in Computer Systems»: mínimo privilegio; OWASP, Database Security Cheat Sheet",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "indice-con-medida",
+      "regla": "An index or a tuning change is justified by a measured query plan under the real workload, and its cost to writes is counted.",
+      "dato": "each index or tuning change and the measurement behind it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Markus Winand, SQL Performance Explained (use-the-index-luke.com)",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

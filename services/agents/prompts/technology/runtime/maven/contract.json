@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "runtime/maven",
+  "contratos": [
+    {
+      "id": "wrapper-versionado",
+      "regla": "The build runs through the committed Maven Wrapper (mvnw, mvnw.cmd and .mvn/wrapper/), never through a Maven installed on the machine.",
+      "dato": "the committed wrapper files and the maven commands of scripts and CI",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre mvnw, mvnw.cmd y .mvn/wrapper/maven-wrapper.properties, y una lectura de las órdenes que invocan mvn en lugar de mvnw",
+      "exigencia": "GRADUABLE",
+      "fuente": "maven.apache.org/wrapper/: el Wrapper fija la versión de Maven del proyecto y la descarga si falta",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "version-de-cada-plugin",
+      "regla": "Every plugin in the POM declares its version.",
+      "dato": "the plugins of build.plugins and build.pluginManagement",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Maven avisa con «'build.plugins.plugin.version' for … is missing»; la regla requirePluginVersions del Enforcer lo convierte en fallo",
+      "exigencia": "GRADUABLE",
+      "fuente": "maven.apache.org/enforcer/enforcer-rules/requirePluginVersions.html; Maven 3 avisa de cada plugin sin versión",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ambitos-de-dependencia",
+      "regla": "Dependencies used only by tests have scope test, and those the runtime environment supplies have scope provided.",
+      "dato": "the scope of each dependency against where it is used",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#dependency-scope",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "release-del-compilador",
+      "regla": "The Java version is set with the release option of maven-compiler-plugin (maven.compiler.release), not with source and target.",
+      "dato": "the compiler configuration and properties of the POM",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el POM en busca de maven.compiler.release o de la opción release del plugin, y de source/target sin release",
+      "exigencia": "GRADUABLE",
+      "fuente": "maven.apache.org/plugins/maven-compiler-plugin/examples/set-compiler-release.html: release equivale a javac --release",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "versiones-fijas",
+      "regla": "Dependencies use fixed release versions: no SNAPSHOT and no version range.",
+      "dato": "the version of every declared dependency",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el POM en busca de -SNAPSHOT y de rangos entre corchetes o paréntesis; la regla requireReleaseDeps del Enforcer falla ante un SNAPSHOT",
+      "exigencia": "GRADUABLE",
+      "fuente": "maven.apache.org/enforcer/enforcer-rules/requireReleaseDeps.html; maven.apache.org/pom.html (especificación de requisitos de versión: rangos)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

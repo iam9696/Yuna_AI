@@ -1,0 +1,48 @@
+{
+  "eje": "domain",
+  "pieza": "sector/transport_storage/moving_services",
+  "contratos": [
+    {
+      "id": "mudanza-con-fecha-sin-desistimiento",
+      "regla": "A removal that a consumer books at a distance or off premises for a specific date or period carries no right of withdrawal, and the consumer is told so before the booking is confirmed.",
+      "dato": "the withdrawal information the artifact gives before a consumer books a removal for a date",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del paso previo a la confirmación de la reserva que busque la indicación de que no hay derecho de desistimiento y falle si ofrece el plazo de catorce días",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, sobre los derechos de los consumidores, art. 16, letra l) (excepción del derecho de desistimiento para el transporte de bienes con fecha o periodo de ejecución específicos); Real Decreto Legislativo 1/2007 (TRLGDCU), excepciones al derecho de desistimiento e información de su inexistencia antes de contratar",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "franquicia-de-bienes-personales",
+      "regla": "An international removal into the EU from a third country is presented as free of import duties for household goods only as the input declares that the person moving meets the conditions of the customs relief for personal property on transfer of normal residence, and the goods are listed as the input gives them.",
+      "dato": "what the artifact says about import duties and customs for household goods moved into the EU from a third country",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 1186/2009, relativo al establecimiento de un régimen comunitario de franquicias aduaneras (bienes personales pertenecientes a personas físicas que trasladan su residencia normal desde un tercer país a la Comunidad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online quotes, video surveys, packing services, furniture assembly, storage between homes, furniture lifts, insurance and international removals exist only as the input declares them; moving households or offices adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

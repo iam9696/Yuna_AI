@@ -1,0 +1,90 @@
+{
+  "eje": "technology",
+  "pieza": "language/sql",
+  "contratos": [
+    {
+      "id": "null-con-is",
+      "regla": "A test for a missing value uses IS NULL or IS NOT NULL; = NULL, != NULL and <> NULL are not written.",
+      "dato": "every comparison with NULL in the queries",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las sentencias escritas en busca de = NULL, != NULL y <> NULL",
+      "exigencia": "GRADUABLE",
+      "fuente": "postgresql.org/docs/current/functions-comparison.html: expression = NULL no da verdadero nunca, NULL no es igual a NULL",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "not-exists-frente-a-not-in",
+      "regla": "Exclusion against a subquery whose column can be NULL is written with NOT EXISTS, not NOT IN.",
+      "dato": "every NOT IN over a subquery",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "postgresql.org/docs/current/functions-subquery.html, NOT IN: si la subconsulta devuelve un NULL, el resultado de NOT IN es NULL y no se devuelve ninguna fila",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "columnas-nombradas",
+      "regla": "Queries in application code list the columns they read and the columns they insert; SELECT * and INSERT without a column list are not used.",
+      "dato": "the select lists and insert statements of the queries",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las sentencias escritas en busca de SELECT * y de INSERT INTO sin lista de columnas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Bill Karwin, SQL Antipatterns, capítulo Implicit Columns",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "orden-explicito",
+      "regla": "A query whose row order matters, and every query with LIMIT or OFFSET, has an ORDER BY that fixes a single order.",
+      "dato": "the queries whose result order is used and those with LIMIT or OFFSET",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las sentencias escritas con LIMIT u OFFSET y sin ORDER BY; que el orden sea único, por lectura",
+      "exigencia": "GRADUABLE",
+      "fuente": "postgresql.org/docs/current/queries-order.html (sin ORDER BY las filas vuelven en un orden no especificado) y queries-limit.html (LIMIT sin ORDER BY da un subconjunto impredecible)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "group-by-completo",
+      "regla": "With GROUP BY, every column the select list, HAVING or ORDER BY reads outside an aggregate is in the GROUP BY or functionally depends on its key.",
+      "dato": "every grouped query",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "postgresql.org/docs/current/sql-select.html, GROUP BY Clause: las columnas no agrupadas solo se leen dentro de un agregado o si dependen funcionalmente de las agrupadas",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "comillas-simples-para-texto",
+      "regla": "String literals are enclosed in single quotes; double quotes never delimit a string value.",
+      "dato": "every string literal in the statements",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear las sentencias escritas y localizar valores entre comillas dobles; PostgreSQL los toma por identificadores y la consulta cae",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "postgresql.org/docs/current/sql-syntax-lexical.html: las constantes de cadena van entre comillas simples y las comillas dobles delimitan identificadores, como en el estándar SQL",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

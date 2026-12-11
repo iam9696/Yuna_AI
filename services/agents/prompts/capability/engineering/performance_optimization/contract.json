@@ -1,0 +1,76 @@
+{
+  "eje": "capability",
+  "pieza": "engineering/performance_optimization",
+  "contratos": [
+    {
+      "id": "medir-antes",
+      "regla": "A change for speed targets a hot spot that a measurement of the declared workload identified; nothing is optimized on suspicion.",
+      "dato": "the code each optimization changes and the measurement that pointed to it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Donald E. Knuth, Structured Programming with go to Statements (ACM Computing Surveys, 1974): la optimización prematura y la medida antes de optimizar; Brendan Gregg, Systems Performance: Enterprise and the Cloud (2.ª ed.), metodologías",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "llamadas-repetidas-agrupadas",
+      "regla": "Repeated per-item calls to a store or a service inside a loop are batched into one call or served from one read.",
+      "dato": "the calls to stores and services made inside loops",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "contar las consultas o llamadas que emite una petición en una prueba y fallar cuando crecen con el número de elementos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, Patterns of Enterprise Application Architecture, Lazy Load (ripple loading)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "antes-y-despues",
+      "regla": "Each optimization reports the same measurement before and after it, on the same workload and environment.",
+      "dato": "the measurements that accompany each optimization",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "exigir dos medidas con la misma carga y el mismo entorno, antes y después, y comparar sus cifras",
+      "exigencia": "GRADUABLE",
+      "fuente": "Brendan Gregg, Systems Performance: Enterprise and the Cloud (2.ª ed.), capítulo Benchmarking",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "conducta-intacta",
+      "regla": "An optimization does not change observable behavior; the existing tests pass after it.",
+      "dato": "the observable behavior of the optimized code, as the existing tests exercise it",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, Refactoring (2.ª ed.), cap. 2 Principles in Refactoring, Refactoring and Performance",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cache-con-frescura",
+      "regla": "Every cache declares what invalidates its entries or how long they stay fresh.",
+      "dato": "each cache the optimization introduces",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 9111 (HTTP Caching), §4.2 Freshness: vida útil de frescura de cada entrada",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

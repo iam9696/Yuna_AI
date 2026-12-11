@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "operations/incident_response",
+  "contratos": [
+    {
+      "id": "severidad-por-criterio",
+      "regla": "Each incident gets a severity from declared criteria of user impact.",
+      "dato": "the severity assigned to each incident and the criteria it comes from",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada incidente registrado lleva una severidad de la lista declarada y que la lista define cada nivel por su impacto en los usuarios",
+      "exigencia": "GRADUABLE",
+      "fuente": "PagerDuty Incident Response Documentation (response.pagerduty.com): Severity Levels; Betsy Beyer et al. (eds.), Site Reliability Engineering (O'Reilly), capítulo Managing Incidents",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "papeles-nombrados",
+      "regla": "One incident commander coordinates, and the roles of commander, operations and communication are named and held by different people.",
+      "dato": "the people and roles of each incident",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Beyer et al. (eds.), Site Reliability Engineering, capítulo Managing Incidents: incident commander, operations lead y communications lead; PagerDuty Incident Response Documentation: roles",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "comunicacion-con-cadencia",
+      "regla": "Affected users receive status updates at a declared cadence until the incident is resolved.",
+      "dato": "the status updates published during each incident",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las horas de las actualizaciones publicadas con la cadencia declarada, desde la apertura hasta la resolución",
+      "exigencia": "GRADUABLE",
+      "fuente": "PagerDuty Incident Response Documentation: comunicación externa y actualizaciones de estado; Atlassian, Incident Management Handbook: comunicación del incidente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cronologia-con-hora",
+      "regla": "A timeline of actions and observations, each with its time, is kept while the incident is open.",
+      "dato": "the record kept during each incident",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el registro del incidente tiene entradas con hora entre la apertura y el cierre",
+      "exigencia": "GRADUABLE",
+      "fuente": "Beyer et al. (eds.), Site Reliability Engineering, capítulo Managing Incidents: documento vivo del estado del incidente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "postmortem-sin-culpa",
+      "regla": "After the incident, a blameless postmortem records impact, timeline, root cause and action items, each action with an owner.",
+      "dato": "the postmortem of each incident",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el postmortem tiene impacto, cronología, causa raíz y acciones, y que cada acción tiene responsable",
+      "exigencia": "GRADUABLE",
+      "fuente": "Beyer et al. (eds.), Site Reliability Engineering, capítulo Postmortem Culture: Learning from Failure",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mitigar-primero",
+      "regla": "Restoring service comes before finding the root cause.",
+      "dato": "the order of the actions taken during each incident",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Beyer et al. (eds.), Site Reliability Engineering, capítulo Effective Troubleshooting, Triage: hacer que el sistema funcione lo mejor posible antes de buscar la causa",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

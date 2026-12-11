@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "analytics/matomo",
+  "contratos": [
+    {
+      "id": "cola-paq",
+      "regla": "Tracker calls are queued with _paq.push([...]) on the array set by var _paq = window._paq = window._paq || []; no method of the tracker object is called before matomo.js has loaded.",
+      "dato": "every call the code makes to the Matomo tracker",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el JS: la inicialización de _paq precede al primer push y no hay llamadas a Matomo.getTracker ni a métodos del rastreador fuera de una función encolada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.matomo.org/guides/tracking-javascript-guide: el código de seguimiento usa la cola _paq, que se procesa al cargar matomo.js",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "rastreador-configurado",
+      "regla": "setTrackerUrl and setSiteId are pushed before the tracker script is loaded, with the tracker URL and site ID the work receives; neither is invented.",
+      "dato": "the configuration pushes of the tracking code and the values they carry",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del fragmento de seguimiento: setTrackerUrl y setSiteId encolados antes de insertar matomo.js, con valores que figuran en la entrada del trabajo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.matomo.org/guides/tracking-javascript-guide: el fragmento estándar encola setTrackerUrl y setSiteId antes de cargar el script",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "consentimiento-requerido",
+      "regla": "requireConsent, or requireCookieConsent when only cookies wait for consent, is pushed before trackPageView, and setConsentGiven or rememberConsentGiven is pushed only when the visitor accepts.",
+      "dato": "the consent calls of the tracking code and their order against the first tracking call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un navegador sin interfaz, cargar la página sin aceptar y comprobar que no sale ninguna petición a matomo.php ni se escribe ninguna cookie _pk_",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.matomo.org/guides/tracking-consent: requireConsent, requireCookieConsent, setConsentGiven y rememberConsentGiven",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "spa-por-ruta",
+      "regla": "On each client-side route change, setCustomUrl and setDocumentTitle are pushed before trackPageView.",
+      "dato": "the tracking calls made on a client-side route change",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.matomo.org/guides/spa-tracking: en cada cambio de ruta, setCustomUrl, setDocumentTitle y trackPageView",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "eventos-con-categoria-y-accion",
+      "regla": "trackEvent receives a non-empty category and a non-empty action; the name is optional and the value, when given, is a number.",
+      "dato": "the arguments of every trackEvent call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas trackEvent encoladas y exigir dos cadenas no vacías y, si hay cuarto argumento, un número",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.matomo.org/guides/tracking-javascript-guide: trackEvent(category, action, [name], [value])",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

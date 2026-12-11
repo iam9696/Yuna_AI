@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "code/type_definitions",
+  "contratos": [
+    {
+      "id": "sin-errores-de-tipos",
+      "regla": "The type definitions pass the type checker with no error.",
+      "dato": "the type diagnostics of the project after the type definitions are written",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "typescriptlang.org/docs/handbook/declaration-files/introduction.html: los ficheros de declaración describen la forma de una librería para el comprobador de tipos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-tipo-sin-comprobacion",
+      "regla": "No exported declaration uses the unchecked type that accepts any value and turns checking off; a value of unknown shape gets a type that must be narrowed before use.",
+      "dato": "the types used in the exported declarations",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las declaraciones exportadas en busca del tipo sin comprobación (any en TypeScript), o la regla no-explicit-any del linter sobre esos ficheros",
+      "exigencia": "GRADUABLE",
+      "fuente": "typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html, apartado any: no usar any salvo al migrar; para lo que no se conoce, unknown",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ausencia-en-el-tipo",
+      "regla": "A parameter, property or result that may be absent or null says so in its type.",
+      "dato": "the optional and nullable parts of the declared types, against the implementation",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "typescriptlang.org/tsconfig#strictNullChecks: con la comprobación estricta, null y undefined son tipos propios que la declaración ha de nombrar",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cambio-de-tipo-en-mayor",
+      "regla": "A change to a published declaration that breaks code written against it is an incompatible change and ships only in a major release.",
+      "dato": "the differences between the published declarations and the new ones",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar los tipos de un conjunto de usos escritos contra las declaraciones publicadas con las declaraciones nuevas, y cruzar los errores con la versión declarada",
+      "exigencia": "GRADUABLE",
+      "fuente": "semver.org, Semantic Versioning 2.0.0, punto 8: un cambio incompatible de la API pública sube la versión mayor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "fieles-a-la-implementacion",
+      "regla": "Every name the implementation exports has a declared type, and no declaration describes a name the implementation does not export.",
+      "dato": "the exported names of the implementation, against the names the declarations describe",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la lista de nombres que exporta la implementación con la de nombres declarados en las definiciones de tipos",
+      "exigencia": "GRADUABLE",
+      "fuente": "semver.org, Semantic Versioning 2.0.0, punto 1: la API pública declarada ha de ser precisa y completa",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

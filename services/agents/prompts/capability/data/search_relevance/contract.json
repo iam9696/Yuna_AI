@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "data/search_relevance",
+  "contratos": [
+    {
+      "id": "mismo-analisis",
+      "regla": "Documents and queries go through the same text analysis: tokenization, case folding, accent folding and stemming.",
+      "dato": "the text analysis applied to each searchable field at indexing and at query time",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar, campo por campo, la cadena de análisis declarada para indexar y la declarada para consultar",
+      "exigencia": "GRADUABLE",
+      "fuente": "Christopher D. Manning, Prabhakar Raghavan y Hinrich Schütze, Introduction to Information Retrieval (Cambridge University Press, 2008), cap. 2: normalización de términos aplicada igual a documentos y consultas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "precision-y-exhaustividad",
+      "regla": "Precision and recall are both reported, and a change that raises one at the cost of the other states the cost.",
+      "dato": "the measures reported for each relevance change",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Manning, Raghavan y Schütze, Introduction to Information Retrieval (2008), cap. 8 Evaluation in information retrieval: precisión y exhaustividad",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "conjunto-juzgado",
+      "regla": "Relevance is measured on a fixed set of real queries, taken from what users search, with a judgment for each result.",
+      "dato": "the queries and judgments a relevance measurement uses",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Manning, Raghavan y Schütze, Introduction to Information Retrieval (2008), cap. 8: colecciones de prueba con necesidades de información y juicios de relevancia; Doug Turnbull y John Berryman, Relevant Search (Manning Publications, 2016)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "metrica-por-posicion",
+      "regla": "Ranking quality is measured with position-aware metrics, such as NDCG or precision at the depth the user sees.",
+      "dato": "the metrics computed over each ranked result list",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "calcular NDCG@k o precisión@k a partir de los juicios y del orden devuelto, con k igual a los resultados que se muestran",
+      "exigencia": "GRADUABLE",
+      "fuente": "Kalervo Järvelin y Jaana Kekäläinen, Cumulated Gain-Based Evaluation of IR Techniques (ACM Transactions on Information Systems, 2002)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "perdidas-por-consulta",
+      "regla": "A change is compared before and after on the same judged queries, and the queries that lose are reported, not only the average.",
+      "dato": "the per-query results of a relevance change before and after it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "calcular la métrica por consulta en las dos versiones y listar las consultas que bajan",
+      "exigencia": "GRADUABLE",
+      "fuente": "Manning, Raghavan y Schütze, Introduction to Information Retrieval (2008), cap. 8: la variación del rendimiento entre consultas es mayor que entre sistemas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "acuerdo-entre-jueces",
+      "regla": "Relevance judgments record the agreement between judges, measured with the kappa statistic.",
+      "dato": "the relevance judgments and the judges who made them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "calcular el estadístico kappa sobre los resultados juzgados por más de un juez",
+      "exigencia": "GRADUABLE",
+      "fuente": "Manning, Raghavan y Schütze, Introduction to Information Retrieval (2008), cap. 8: acuerdo entre jueces y estadístico kappa",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

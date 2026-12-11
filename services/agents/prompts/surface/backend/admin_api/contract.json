@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "backend/admin_api",
+  "contratos": [
+    {
+      "id": "segundo-factor",
+      "regla": "Admin operations accept only sessions authenticated with multiple factors.",
+      "dato": "the authentication each admin operation accepts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "llamar a cada operación de administración con una sesión de un solo factor y comprobar que se rechaza",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP REST Security Cheat Sheet, Management Endpoints: autenticación fuerte, p. ej. multifactor; OWASP Multifactor Authentication Cheat Sheet (cheatsheetseries.owasp.org)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "permiso-por-operacion",
+      "regla": "Each admin operation checks on the server, on every request, that the caller holds the specific administrative permission it needs.",
+      "dato": "the authorization check of each admin operation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "llamar a cada operación de administración con una identidad que no tiene su permiso y comprobar que se rechaza sin efecto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP API Security Top 10 (2023), API5:2023 Broken Function Level Authorization",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "accion-registrada",
+      "regla": "Each admin operation that changes state or reads another account's data records the acting admin, the operation, its target, the time and the outcome.",
+      "dato": "the record each admin operation leaves",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar cada operación de administración y comprobar que deja una entrada con actor, operación, objetivo, hora y resultado",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Logging Cheat Sheet: eventos a registrar (uso de funciones de alto riesgo, administración de usuarios y privilegios) y atributos del evento (cuándo, dónde, quién, qué)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-secretos-en-respuesta",
+      "regla": "Admin responses never include password hashes, tokens, keys or other secrets of the accounts they show.",
+      "dato": "the fields of each admin response",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las respuestas de las operaciones de administración en busca de campos de credenciales (hash de contraseña, token, clave, secreto)",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP API Security Top 10 (2023), API3:2023 Broken Object Property Level Authorization (exposición excesiva de propiedades)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fuera-de-lo-publico",
+      "regla": "Admin operations live on an entry point of their own, apart from the public API, and no public route reaches them.",
+      "dato": "the entry point and the routes through which admin operations are reachable",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "listar las rutas del punto de entrada público y comprobar que ninguna operación de administración aparece entre ellas",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP REST Security Cheat Sheet, Management Endpoints: no exponerlos a Internet; servirlos en otro puerto o host y restringir su acceso",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

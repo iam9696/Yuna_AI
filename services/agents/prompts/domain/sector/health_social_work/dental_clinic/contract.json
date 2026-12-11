@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/health_social_work/dental_clinic",
+  "contratos": [
+    {
+      "id": "protesis-por-el-protesico",
+      "regla": "A dental prosthesis is made by a dental technician on the prescription of the dentist; the dental technician is not presented as examining, treating or fitting anything in the patient's mouth.",
+      "dato": "who the artifact presents as prescribing, making and fitting each dental prosthesis",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 10/1986, sobre odontólogos y otros profesionales relacionados con la salud dental (el protésico dental elabora las prótesis a partir de las prescripciones del odontólogo o estomatólogo, sin actuar en la boca del paciente); Real Decreto 1594/1994 (desarrollo de la Ley 10/1986)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "declaracion-de-producto-a-medida",
+      "regla": "Each custom-made dental device fitted to a patient, such as a prosthesis, crown or splint, is documented with its manufacturer's statement for custom-made devices, and the patient receives it as the input declares.",
+      "dato": "each custom-made dental device the artifact records as fitted, and the statement it attaches and delivers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada producto a medida registrado como colocado lleva enlazada la declaración del fabricante y su entrega al paciente",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2017/745, sobre los productos sanitarios, anexo XIII (procedimiento y declaración para los productos a medida); Real Decreto 192/2023, por el que se regulan los productos sanitarios",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-especialidad-dental-oficial",
+      "regla": "No dentist is presented as an official specialist in orthodontics, periodontics, implantology, endodontics or another dental field; these are named as areas of practice or of further training.",
+      "dato": "every title or specialty the artifact attributes to a dentist",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los perfiles profesionales que señale «especialista en» junto a un campo odontológico",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 183/2008, por el que se determinan y clasifican las especialidades en Ciencias de la Salud (no incluye especialidades oficiales de odontología); Ley 44/2003, de ordenación de las profesiones sanitarias (títulos oficiales de especialista)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online booking, free first visits, financing plans, before-and-after galleries, smile simulators, implant price lists and emergency dental care appear only as the input declares them; being a dental clinic adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "eje": "capability",
+  "pieza": "research/codebase_forensics",
+  "contratos": [
+    {
+      "id": "comportamiento-tal-cual",
+      "regla": "What the code does is recorded as found, including behavior that looks wrong; a suspected defect is reported apart and never restated as the intended behavior.",
+      "dato": "each statement about what the existing code does",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael Feathers, Working Effectively with Legacy Code: los tests de caracterización fijan el comportamiento real del código, no el que debería tener",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "punto-caliente",
+      "regla": "A hotspot is code that is both complex and frequently changed; complexity alone or change frequency alone does not make one.",
+      "dato": "each part of the codebase named as a hotspot or as a risk to change",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "frecuencia de cambio por fichero sacada de `git log --numstat`, cruzada con una medida de complejidad del fichero actual (líneas o profundidad de sangría)",
+      "exigencia": "GRADUABLE",
+      "fuente": "Adam Tornhill, Your Code as a Crime Scene: análisis de hotspots como cruce de frecuencia de cambio y complejidad",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "acoplamiento-por-cambio",
+      "regla": "Files that change together in the history are coupled even when no import links them.",
+      "dato": "the coupling stated between parts of the codebase and the evidence behind it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "contar en el historial los commits que tocan a la vez cada par de ficheros y compararlo con los commits de cada uno",
+      "exigencia": "GRADUABLE",
+      "fuente": "Adam Tornhill, Your Code as a Crime Scene: acoplamiento temporal; Harald Gall, Karin Hajek y Mehdi Jazayeri, Detection of Logical Coupling Based on Product Release History (ICSM)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "existe-si-se-leyo",
+      "regla": "A file, path or symbol is stated to exist only when it was read in the codebase; a declared layer or a conventional location does not make it exist.",
+      "dato": "each file, path or symbol the work states to exist",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "la capa declarada no la hace existir",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-uso-tras-buscar",
+      "regla": "Code is declared unused only after a search of the whole codebase finds no reference to it; absence from the files read is not absence.",
+      "dato": "each part of the codebase stated to be unused or dead",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una búsqueda de referencias, o un grafo de módulos, sobre todo el árbol del proyecto para cada símbolo declarado sin uso",
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, Refactoring (2.ª ed.), Remove Dead Code: buscar a quien llama antes de quitar código que puede referenciarse desde fuera",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

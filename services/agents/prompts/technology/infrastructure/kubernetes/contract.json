@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/kubernetes",
+  "contratos": [
+    {
+      "id": "api-vigente",
+      "regla": "Every manifest uses an apiVersion the target cluster still serves, such as apps/v1 for Deployments and networking.k8s.io/v1 for Ingress; no API version removed by Kubernetes is used.",
+      "dato": "the apiVersion and kind of every manifest",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar los manifiestos con kubeconform contra el esquema de la versión de Kubernetes objetivo, o con kubectl apply --dry-run=server",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "kubernetes.io/docs/reference/using-api/deprecation-guide: versiones de API retiradas (extensions/v1beta1 para Deployment en 1.16, networking.k8s.io/v1beta1 para Ingress en 1.22)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "selector-coincide",
+      "regla": "The spec.selector of a Deployment, StatefulSet or DaemonSet matches the labels of its pod template, and is not changed once the object exists.",
+      "dato": "the selector and the pod template labels of every workload",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar spec.selector.matchLabels con spec.template.metadata.labels en cada carga de trabajo; la API rechaza el objeto si no coinciden",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "kubernetes.io/docs/concepts/workloads/controllers/deployment: .spec.selector debe coincidir con .spec.template.metadata.labels; en apps/v1 el selector es inmutable",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "recursos-declarados",
+      "regla": "Every container declares CPU and memory requests, and a memory limit.",
+      "dato": "the resources of every container in the pod templates",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear los manifiestos y exigir resources.requests.cpu, resources.requests.memory y resources.limits.memory en cada contenedor",
+      "exigencia": "GRADUABLE",
+      "fuente": "kubernetes.io/docs/concepts/configuration/manage-resources-containers",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "imagen-sin-latest",
+      "regla": "Container images are referenced by a fixed version tag or by digest; no image uses latest or omits its tag.",
+      "dato": "the image of every container in the manifests",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear los manifiestos y rechazar las imágenes sin etiqueta o con la etiqueta latest",
+      "exigencia": "GRADUABLE",
+      "fuente": "kubernetes.io/docs/concepts/containers/images: evitar la etiqueta latest en producción; kubernetes.io/docs/concepts/configuration/overview",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "secretos-en-secret",
+      "regla": "Confidential values reach pods from Secret objects, through secretKeyRef, envFrom with secretRef or a secret volume; they are never placed in a ConfigMap or in a literal env value.",
+      "dato": "the env entries, ConfigMaps and Secrets the manifests declare",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escáner de secretos sobre los ConfigMap y los valores env literales de los manifiestos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "kubernetes.io/docs/concepts/configuration/configmap: un ConfigMap no da secreto ni cifrado, para datos confidenciales se usa un Secret; kubernetes.io/docs/concepts/configuration/secret",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "privilegios-restringidos",
+      "regla": "Every container sets allowPrivilegeEscalation: false, drops ALL capabilities, and runs with no privileged: true and no host namespaces.",
+      "dato": "the securityContext of every container and the host settings of every pod",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "aplicar el perfil restricted de Pod Security Admission al espacio de nombres, o comprobar los campos securityContext, hostNetwork, hostPID y hostIPC en los manifiestos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "kubernetes.io/docs/concepts/security/pod-security-standards: perfil Restricted (escalada de privilegios, capacidades, contenedores privilegiados y espacios de nombres del host)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

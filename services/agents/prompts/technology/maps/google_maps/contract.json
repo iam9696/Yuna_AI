@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "maps/google_maps",
+  "contratos": [
+    {
+      "id": "carga-con-import-library",
+      "regla": "The Maps JavaScript API is loaded asynchronously, through the dynamic library import bootstrap or @googlemaps/js-api-loader, and each library is obtained with await google.maps.importLibrary().",
+      "dato": "the loading of the Maps JavaScript API and of its libraries",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear la carga del script de maps.googleapis.com/maps/api/js sin loading=async ni importLibrary",
+      "exigencia": "GRADUABLE",
+      "fuente": "developers.google.com/maps/documentation/javascript/load-maps-js-api: dynamic library import y loading=async",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "marcador-avanzado-con-map-id",
+      "regla": "Markers are AdvancedMarkerElement instances from the marker library, on a map created with a mapId; google.maps.Marker is deprecated.",
+      "dato": "every marker the code places and the map it goes on",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de new google.maps.Marker( y de mapas con marcadores avanzados creados sin mapId",
+      "exigencia": "GRADUABLE",
+      "fuente": "developers.google.com/maps/documentation/javascript/advanced-markers/migration: google.maps.Marker obsoleto desde el 21 de febrero de 2024; los marcadores avanzados requieren mapId",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-del-navegador-restringida",
+      "regla": "The key used in the browser is restricted by HTTP referrer to the site's own origins and by API to the APIs the page calls.",
+      "dato": "the restrictions of the key the page loads the Maps JavaScript API with",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "consultar la clave con la API Keys de Google Cloud y fallar si no tiene restricciones de aplicación y de API",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developers.google.com/maps/api-security-best-practices: restricciones de aplicación (referentes HTTP) y de API",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "servicios-web-desde-el-servidor",
+      "regla": "Web service APIs such as Geocoding, Places and Routes are called from server code with a separate key restricted by IP address and by API, never with the browser key.",
+      "dato": "every call to a Google Maps Platform web service and the key it uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código servido al navegador en busca de llamadas a los endpoints de servicios web de maps.googleapis.com o places.googleapis.com",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developers.google.com/maps/api-security-best-practices: claves separadas por plataforma y restricción por IP para servicios web",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cache-segun-los-terminos",
+      "regla": "Only place IDs are stored without limit; other content returned by the APIs is not stored beyond the temporary caching the Service Specific Terms allow.",
+      "dato": "every Google Maps Platform content the work stores",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Maps Platform Service Specific Terms (cloud.google.com/maps-platform/terms/maps-service-terms): el place ID queda exento de las restricciones de caché",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contenedor-con-altura",
+      "regla": "The element a map is created in has an explicit height.",
+      "dato": "the styles of every map container element",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM renderizado que falle con un contenedor de mapa de altura 0",
+      "exigencia": "GRADUABLE",
+      "fuente": "developers.google.com/maps/documentation/javascript/adding-a-google-map: el elemento del mapa necesita una altura fijada",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

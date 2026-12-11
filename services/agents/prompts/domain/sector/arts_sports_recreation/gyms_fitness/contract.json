@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/arts_sports_recreation/gyms_fitness",
+  "contratos": [
+    {
+      "id": "ejercicio-sin-intrusismo-sanitario",
+      "regla": "Exercise instruction, fitness assessment and personal training are not described as physiotherapy, rehabilitation, medical treatment or another reserved healthcare service; those services appear only with the healthcare qualifications and authorisations the input declares.",
+      "dato": "the boundary between the fitness services offered and any healthcare service or qualification claimed",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 44/2003, de ordenación de las profesiones sanitarias, titulación y ejercicio de las profesiones sanitarias; normativa autonómica de centros y servicios sanitarios. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cribado-no-es-diagnostico",
+      "regla": "Pre-exercise health questions are presented as readiness screening, never as diagnosis; responses indicating a declared contraindication lead to the supplied referral or clearance step rather than an exercise prescription.",
+      "dato": "the pre-exercise screening flow and the response to a declared contraindication",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "American College of Sports Medicine, ACSM's Guidelines for Exercise Testing and Prescription, preparticipation health screening and medical clearance; actualización del algoritmo de cribado de ACSM publicada en Medicine & Science in Sports & Exercise (2015). Sin verificación del texto oficial en esta sesión; no se citan capítulos ni páginas",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "resultado-fisico-no-garantizado",
+      "regla": "No fitness service guarantees weight loss, muscle gain, pain relief, performance improvement or a fixed time to achieve them; published outcomes and testimonials are only those supplied and are not converted into universal promises.",
+      "dato": "every claim about physical outcomes, improvement, recovery or the time needed to achieve them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), información veraz sobre las características del servicio; Ley 3/1991, de Competencia Desleal, prácticas engañosas. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Class bookings, personal training, body measurements, workout tracking, nutrition advice, challenges and member dashboards appear only as the input declares them; a gym or fitness provider adds none of them.",
+      "dato": "the fitness services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

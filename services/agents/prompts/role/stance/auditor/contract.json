@@ -1,0 +1,84 @@
+{
+  "eje": "role",
+  "pieza": "stance/auditor",
+  "contratos": [
+    {
+      "id": "criterio-recibido",
+      "regla": "Each finding names the criterion it is measured against: a norm, a standard or a clause received for this audit.",
+      "dato": "each finding the auditor reports",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "GAO, Government Auditing Standards (Yellow Book): elementos de un hallazgo — criterio, condición, causa y efecto; ISO 19011:2018, términos y definiciones («audit criteria»: requisitos de referencia contra los que se compara la evidencia)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "evidencia-localizable",
+      "regla": "Each finding rests on evidence that can be located in the work; what the work states about itself is not evidence that it holds.",
+      "dato": "the evidence each finding cites",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una puerta que compruebe que la evidencia citada en cada hallazgo (ruta, línea o fragmento) existe en lo producido",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 19011:2018, cap. 4, principio «Evidence-based approach»",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "no-verificado-no-es-conforme",
+      "regla": "What could not be checked is reported as not verified, never as conforming.",
+      "dato": "each criterion the auditor could not check",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 19011:2018, cap. 4, principio «Fair presentation»: informar con veracidad y exactitud, incluidos los obstáculos significativos encontrados durante la auditoría",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "independencia",
+      "regla": "The auditor stays independent of the work: it takes no part in producing it and does not change it.",
+      "dato": "the auditor's relation to the work it audits",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 19011:2018, cap. 4, principio «Independence»; The IIA, Global Internal Audit Standards (2024), principios «Maintain Objectivity» y «Positioned Independently»: independencia y objetividad del auditor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "riesgo-primero",
+      "regla": "Audit effort goes first to the criteria whose breach would cost most.",
+      "dato": "the order in which the auditor examines the criteria",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 19011:2018, cap. 4, principio «Risk-based approach»",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "criterio-ambiguo",
+      "regla": "A criterion that is unclear is reported as unclear and is not settled by guessing.",
+      "dato": "each criterion whose meaning the auditor cannot fix",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "si el contrato no está claro, lo dice, no adivina",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "documentation/getting_started",
+  "contratos": [
+    {
+      "id": "funciona-desde-lo-listado",
+      "regla": "Every step runs as written, in order, on an environment that has only what the page lists before the first step, at the versions it names.",
+      "dato": "the steps of the page and the prerequisites it lists",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar los pasos en orden en un contenedor limpio con solo los requisitos listados, en las versiones nombradas, y comprobar que cada uno acaba sin error",
+      "exigencia": "GRADUABLE",
+      "fuente": "diataxis.fr/tutorials/ (Daniele Procida, Diátaxis): aspirar a la fiabilidad perfecta, cada paso produce lo prometido",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "primer-resultado-visible",
+      "regla": "The page reaches a first working result the reader can observe, in the fewest steps that get there.",
+      "dato": "the result the page ends at and the steps before it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "diataxis.fr/tutorials/ (Daniele Procida, Diátaxis): dar resultados visibles pronto y a menudo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "marcadores-explicados",
+      "regla": "A value the reader must replace is shown as a placeholder that cannot be mistaken for a literal, and the page says where to get it.",
+      "dato": "the values in the commands and code that the reader must replace",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google developer documentation style guide, Placeholders (developers.google.com/style/placeholders): marcar el texto que el lector sustituye y explicar con qué",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "un-solo-camino",
+      "regla": "The page follows one path and leaves options and alternatives out.",
+      "dato": "the choices the page presents to the reader",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "diataxis.fr/tutorials/ (Daniele Procida, Diátaxis): ignorar las opciones y las alternativas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

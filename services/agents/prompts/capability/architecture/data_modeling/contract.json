@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "architecture/data_modeling",
+  "contratos": [
+    {
+      "id": "identificador-sin-significado",
+      "regla": "Records are identified by a key with no meaning to people; a value people can change, such as a name, an email or a code, is never the primary key.",
+      "dato": "the primary key of each entity of the model",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications, cap. 2: un identificador sin significado para las personas nunca necesita cambiar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "dinero-exacto",
+      "regla": "Amounts of money are stored as exact decimals or as integers of the smallest unit, never as binary floating point.",
+      "dato": "the type of every field that holds an amount of money",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los tipos de columna y de campo de los importes y listar los de coma flotante binaria",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "David Goldberg, What Every Computer Scientist Should Know About Floating-Point Arithmetic (ACM Computing Surveys, 1991): la coma flotante binaria no representa exactamente fracciones decimales como 0,1",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "instante-con-desfase",
+      "regla": "A point in time is stored as an instant in UTC or with its UTC offset, never as a local time without zone.",
+      "dato": "every field that records a point in time",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los tipos de columna y de campo de fecha y hora y listar los que no llevan zona ni desfase",
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 3339 (Date and Time on the Internet: Timestamps), §4.2 Local Offsets y §4.4 Unqualified Local Time",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "un-hecho-un-sitio",
+      "regla": "Each fact is stored in one place; a copy kept elsewhere exists only for an access pattern the input declares, and is declared with what keeps it in step.",
+      "dato": "every fact the model stores and every copy of it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "E. F. Codd, Further Normalization of the Data Base Relational Model (1971), tercera forma normal; Martin Kleppmann, Designing Data-Intensive Applications, cap. 2 (normalización frente a duplicación)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "integridad-en-el-esquema",
+      "regla": "Keys, uniqueness, required values and references are declared as constraints of the schema; validation in application code alone is not a guarantee of integrity.",
+      "dato": "the integrity constraints of the schema",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el esquema y listar las entidades sin clave primaria y las referencias sin clave foránea",
+      "exigencia": "GRADUABLE",
+      "fuente": "C. J. Date, An Introduction to Database Systems, restricciones de integridad: claves candidatas y claves foráneas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "evolucion-compatible",
+      "regla": "A schema change keeps the code already deployed working: the new shape is added first, the data is migrated, and the old shape is removed last.",
+      "dato": "each change to an existing schema",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Danilo Sato, ParallelChange (martinfowler.com/bliki/ParallelChange.html): expand, migrate, contract; Martin Kleppmann, Designing Data-Intensive Applications, cap. 4 (compatibilidad hacia atrás y hacia delante)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "repository/contributing_guide",
+  "contratos": [
+    {
+      "id": "ordenes-del-repositorio",
+      "regla": "The guide gives the commands to set up the environment, run the tests and run the checks, and they are the ones the repository declares.",
+      "dato": "the commands the guide gives, against the commands the repository declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "extraer las órdenes de los bloques de código de la guía y compararlas con los scripts que declara el manifiesto del repositorio",
+      "exigencia": "GRADUABLE",
+      "fuente": "opensource.guide, «Starting an Open Source Project», «Writing your contributing guidelines»: cómo preparar el entorno y ejecutar los tests; GitHub Docs, «Setting guidelines for repository contributors»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "como-reportar-y-proponer",
+      "regla": "The guide says how to report a bug and how to propose a change.",
+      "dato": "the sections of the guide",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "opensource.guide, «Starting an Open Source Project», «Writing your contributing guidelines»: cómo informar de un fallo y cómo proponer una función",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "requisitos-de-aceptacion",
+      "regla": "The guide states what a change needs to be accepted: the tests and checks it passes, the review it goes through and, where the repository fixes one, the format of its commits.",
+      "dato": "what the guide asks of a change before it is accepted",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "GitHub Docs, «Setting guidelines for repository contributors»: las pautas dicen cómo enviar una contribución que se pueda aceptar; opensource.guide, «Writing your contributing guidelines»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "vulnerabilidades-en-privado",
+      "regla": "Security vulnerabilities are reported through a private channel the guide names, never through a public issue.",
+      "dato": "the channel the guide gives for security reports",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "GitHub Docs, «Adding a security policy to your repository»: la política dice cómo informar de una vulnerabilidad; OpenSSF Scorecard, comprobación «Security-Policy»; ISO/IEC 29147 (divulgación de vulnerabilidades)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

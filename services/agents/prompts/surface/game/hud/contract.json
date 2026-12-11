@@ -1,0 +1,90 @@
+{
+  "eje": "surface",
+  "pieza": "game/hud",
+  "contratos": [
+    {
+      "id": "no-solo-color",
+      "regla": "No information on the HUD is conveyed by colour alone.",
+      "dato": "each indicator of the HUD and how it encodes its information",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines (gameaccessibilityguidelines.com), Ensure no essential information is conveyed by a fixed colour alone; WCAG 2.2, criterio 1.4.1 (Use of Color)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "no-solo-sonido",
+      "regla": "A sound cue that carries information has a visual equivalent on the HUD.",
+      "dato": "the sound cues that carry information, against the HUD indicators",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines, Ensure no essential information is conveyed by sounds alone; Xbox Accessibility Guidelines, Additional channels for visual and audio cues",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tamano-legible-y-ajustable",
+      "regla": "HUD text is readable at the default size, and the scale of the HUD can be adjusted.",
+      "dato": "the size of HUD text by default and the settings that scale it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines, Use an easily readable default font size y Allow the font size to be adjusted; Xbox Accessibility Guidelines, Text display",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "contraste-sobre-la-escena",
+      "regla": "HUD text and icons keep legible contrast over any scene behind them.",
+      "dato": "the contrast of HUD text and icons against the scene behind",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "medir en capturas de varias escenas el contraste del texto y de los iconos del HUD con lo que tienen detrás",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 1.4.3 (Contrast (Minimum)) y 1.4.11 (Non-text Contrast); Xbox Accessibility Guidelines, Contrast",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "dentro-del-area-segura",
+      "regla": "Every HUD element stays inside the display's safe area at each aspect ratio the game supports.",
+      "dato": "the position of each HUD element at each supported aspect ratio",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "renderizar el HUD a cada relación de aspecto soportada y comprobar que ningún elemento sale del área segura",
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Layout: márgenes y áreas seguras",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "muestra-no-decide",
+      "regla": "The HUD displays the state the game's rules produce; it computes no outcome itself.",
+      "dato": "the values the HUD shows and where they are computed",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

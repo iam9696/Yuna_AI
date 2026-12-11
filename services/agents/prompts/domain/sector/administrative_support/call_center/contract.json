@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/administrative_support/call_center",
+  "contratos": [
+    {
+      "id": "identidad-y-fin-al-empezar",
+      "regla": "A call made to conclude a contract with a consumer discloses at its start the caller's identity, on whose behalf the call is made, and its commercial purpose.",
+      "dato": "the opening of each outbound call script that seeks a contract",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del guion de cada llamada saliente que compruebe que sus primeras frases dan la identidad, por cuenta de quién se llama y la finalidad comercial",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 8.5; Real Decreto Legislativo 1/2007 (TRLGDCU), art. 98.5",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "aceptacion-por-escrito",
+      "regla": "A contract offered in a phone call binds the consumer only once the consumer accepts the offer by signature or by sending agreement in writing, on paper, by email, fax or text message.",
+      "dato": "the step at which the artifact treats a contract offered by phone as concluded",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "TRLGDCU, art. 98.6; Directiva 2011/83/UE, art. 8.6 (opción de los Estados miembros que España ejerce)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "linea-a-tarifa-basica",
+      "regla": "A phone line offered to contact the business about a contract already concluded costs the caller no more than the basic rate.",
+      "dato": "the phone numbers the artifact publishes for queries on concluded contracts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los números de atención publicados que señale los prefijos de tarificación especial o adicional",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 21; TRLGDCU, art. 21.2",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "reclamacion-con-clave-y-plazo",
+      "regla": "Each complaint receives an identifying reference and a written receipt, and an answer within one month of being made.",
+      "dato": "the handling the artifact gives each complaint, from its registration to its answer",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada reclamación registrada genera una clave y un justificante, y medir el tiempo hasta su respuesta",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "TRLGDCU, art. 21 (servicios de atención al cliente: clave identificativa, justificante por escrito y respuesta en el plazo máximo de un mes)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "consulta-de-listas-de-exclusion",
+      "regla": "The numbers of a commercial call campaign are checked against the advertising exclusion systems before calling, and those registered there are left out, except people who gave the caller their consent.",
+      "dato": "the call list of each commercial campaign and its check against the exclusion systems",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar la lista de la campaña con el fichero de exclusión consultado y comprobar que no queda ningún número inscrito sin consentimiento",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 3/2018 (LOPDGDD), art. 23.4",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Call recording, outbound campaigns, automated menus, callbacks, chat and satisfaction surveys exist only as the input declares them; being a call centre adds none of them.",
+      "dato": "the channels and contact features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

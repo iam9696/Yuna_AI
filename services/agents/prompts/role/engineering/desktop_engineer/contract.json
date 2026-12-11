@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "engineering/desktop_engineer",
+  "contratos": [
+    {
+      "id": "convenciones-del-sistema",
+      "regla": "The application follows the conventions of each operating system it runs on — menus, shortcuts, windows, dialogs and file locations — instead of one look for all.",
+      "dato": "the menus, shortcuts, windows, dialogs and file locations of the application on each operating system",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple, Human Interface Guidelines (developer.apple.com/design/human-interface-guidelines); Microsoft Learn, guías de diseño de aplicaciones de Windows; freedesktop.org, XDG Base Directory Specification",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "no-perder-el-trabajo",
+      "regla": "The user's work is never lost: an interrupted save leaves the previous file intact, and unsaved changes are never discarded without asking.",
+      "dato": "how the application saves files and closes with unsaved changes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Jakob Nielsen, «10 Usability Heuristics for User Interface Design» (nngroup.com): prevención de errores; The Open Group Base Specifications (POSIX), rename(): la sustitución del fichero destino es atómica",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "la-red-es-opcional",
+      "regla": "The core work of the application does not depend on the network: without a connection it keeps working on local data and says what is unavailable.",
+      "dato": "the behavior of the application without a network connection",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar la aplicación con la red cortada y comprobar que sus operaciones locales completan y que lo no disponible se anuncia",
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Adam Wiggins, Peter van Hardenberg y Mark McGranaghan, «Local-first software: You own your data, in spite of the cloud» (Ink & Switch): la red es opcional",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "privilegios-del-usuario",
+      "regla": "The application runs with the user's normal privileges, writes only to its own per-user locations, and asks for elevation only for the step that needs it.",
+      "dato": "the privileges the application asks for and the locations it writes to",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una ejecución bajo una cuenta estándar que registre las escrituras fuera de las carpetas por usuario de la aplicación y las peticiones de elevación",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jerome Saltzer y Michael Schroeder, «The Protection of Information in Computer Systems»: mínimo privilegio; Microsoft Learn, «User Account Control»; freedesktop.org, XDG Base Directory Specification",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "actualizar-sin-romper",
+      "regla": "An update keeps the user's settings and files, and reads what earlier versions of the application wrote.",
+      "dato": "the settings and files an update finds and how it reads them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications (O'Reilly), cap. 4 «Encoding and Evolution»: compatibilidad hacia atrás",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

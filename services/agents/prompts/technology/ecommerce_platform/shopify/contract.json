@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "ecommerce_platform/shopify",
+  "contratos": [
+    {
+      "id": "admin-por-graphql",
+      "regla": "Admin operations go through the GraphQL Admin API; the REST Admin API is legacy and is not used for new work.",
+      "dato": "every call the code makes to the Admin API",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a rutas /admin/api/<versión>/<recurso>.json distintas de graphql.json",
+      "exigencia": "GRADUABLE",
+      "fuente": "shopify.dev/docs/api/admin-rest: la REST Admin API es legada desde el 1 de octubre de 2024; las apps públicas nuevas usan solo GraphQL desde el 1 de abril de 2025",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "version-yyyy-mm-en-la-url",
+      "regla": "Every Admin and Storefront API request names a supported stable version in YYYY-MM form, in its URL or in the apiVersion of the Shopify library that builds it.",
+      "dato": "the API version of every request",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las URL de la API y la configuración de la librería y fallar sin versión o con unstable",
+      "exigencia": "GRADUABLE",
+      "fuente": "shopify.dev/docs/api/usage/versioning: versiones trimestrales YYYY-MM con soporte de al menos 12 meses",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "firma-x-shopify-hmac-sha256",
+      "regla": "A webhook request is processed only after the base64 HMAC-SHA256 of its raw body, keyed with the app's client secret, equals its X-Shopify-Hmac-Sha256 header under a timing-safe comparison.",
+      "dato": "the handler that receives Shopify webhooks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que envíe al manejador un cuerpo con firma inválida y espere el rechazo sin efecto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "shopify.dev/docs/apps/build/webhooks/subscribe/https, Verify the webhook: HMAC-SHA256 en base64 con el secreto de cliente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "webhooks-de-cumplimiento",
+      "regla": "A public app subscribes to the customers/data_request, customers/redact and shop/redact compliance webhooks and fulfils each request it receives.",
+      "dato": "the webhook subscriptions of a public app and their handlers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la configuración de la app y fallar si falta alguno de los tres temas de cumplimiento",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "shopify.dev/docs/apps/build/privacy-law-compliance: webhooks de cumplimiento obligatorios para las apps de la App Store",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "coste-de-consulta-respetado",
+      "regla": "GraphQL Admin calls read the cost in extensions.cost and wait for the bucket to refill after a THROTTLED error before retrying.",
+      "dato": "the handling of query cost and throttling in every GraphQL Admin call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba contra un doble que responda THROTTLED con throttleStatus y compruebe la espera antes del reintento",
+      "exigencia": "GRADUABLE",
+      "fuente": "shopify.dev/docs/api/usage/rate-limits: límite por coste calculado con cubo que se rellena; extensions.cost.throttleStatus",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "token-de-storefront-en-el-navegador",
+      "regla": "Browser code uses only a public Storefront API access token; an Admin API access token is used only from server code.",
+      "dato": "the token each consumer of a Shopify API holds and where that code runs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código servido al navegador en busca de tokens de la Admin API (prefijo shpat_) o de llamadas a /admin/api/",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "shopify.dev/docs/api/storefront, Authentication: tokens públicos y privados de Storefront; shopify.dev/docs/api/admin-graphql, Authentication",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

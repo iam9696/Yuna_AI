@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "regulation/accessibility_eaa",
+  "contratos": [
+    {
+      "id": "cuatro-principios",
+      "regla": "The website and the mobile application of the service are perceivable, operable, understandable and robust.",
+      "dato": "every page and screen through which the service is offered",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo automático del DOM con las reglas de WCAG 2.1 nivel AA que recoge la norma EN 301 549 detecta parte de los fallos; el resto exige lectura",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2019/882 (Acta Europea de Accesibilidad), anexo I, sección III, letra c) (sitios web y servicios basados en dispositivos móviles perceptibles, manejables, comprensibles y sólidos); Ley 11/2023, de 8 de mayo, que la transpone; aplicable desde el 28 de junio de 2025 (art. 2.2)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "identificacion-y-pago-accesibles",
+      "regla": "The identification, security and payment functions of the service, and the identification, signature and payment methods it offers, are perceivable, operable, understandable and robust.",
+      "dato": "the sign-in, security and payment steps of the service",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "el mismo escaneo automático aplicado a los pasos de acceso, verificación y pago; el resto exige lectura",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2019/882, anexo I, sección IV, letra g), guiones ii) y iii) (servicios de comercio electrónico: función de identificación, seguridad y pago, y métodos de identificación, firmas electrónicas y servicios de pago, perceptibles, funcionales, comprensibles y resistentes)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "informacion-de-accesibilidad-del-producto",
+      "regla": "A service that sells products shows the accessibility information of each product that the responsible economic operator provides.",
+      "dato": "the accessibility information on each product the service sells, against what the input declares from the economic operator",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la información de accesibilidad que muestra cada ficha con la que declara la entrada para ese producto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2019/882, anexo I, sección IV, letra g), guion i) (servicios de comercio electrónico: información relativa a la accesibilidad de los productos en venta cuando el agente económico responsable la proporcione)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "informacion-sobre-el-servicio",
+      "regla": "The service publishes, in its general terms or an equivalent document, how it meets the accessibility requirements, in a form accessible to persons with disabilities.",
+      "dato": "the accessibility information the service publishes about itself",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2019/882, art. 13.2 y anexo V, punto 1 (información sobre el modo en que el servicio cumple los requisitos, en las condiciones generales o un documento equivalente, en formato accesible)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "The service is subject to these requirements as the input declares it, a microenterprise providing services is exempt, and no conformity claim is made that the input does not support.",
+      "dato": "the coverage the artifact assumes and every accessibility claim it makes, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2019/882, art. 2.2 (ámbito: los servicios de la lista prestados a consumidores con posterioridad al 28 de junio de 2025), art. 3, punto 23, y art. 4.5 (exención de las microempresas que prestan servicios)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

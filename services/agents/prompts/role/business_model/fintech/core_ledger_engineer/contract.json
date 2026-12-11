@@ -1,0 +1,46 @@
+{
+  "eje": "role",
+  "pieza": "business_model/fintech/core_ledger_engineer",
+  "contratos": [
+    {
+      "id": "saldo-reconstruible",
+      "regla": "A balance is trusted only when it can be rebuilt from the entries behind it; when a stored balance and its entries disagree, the stored balance is the one in doubt.",
+      "dato": "each balance the ledger keeps and the entries it can be rebuilt from",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recálculo de cada saldo guardado como suma de sus asientos que falle ante la cuenta cuyo saldo no coincida",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Martin Fowler, Analysis Patterns: Reusable Object Models (Addison-Wesley, 1996), patrones de contabilidad: la cuenta y sus asientos, el saldo como resultado de los asientos; Pat Helland, «Immutability Changes Everything» (CIDR 2015)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "ningun-importe-sin-origen",
+      "regla": "No amount appears or disappears in the ledger: every unit of money, rounding remainders included, comes from one movement and goes to another.",
+      "dato": "the amounts the ledger splits, rounds or converts, and where every remainder goes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que reparta y redondee importes y compruebe que la suma de las partes es igual al importe original en la unidad menor",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Martin Fowler, Patterns of Enterprise Application Architecture (Addison-Wesley, 2002), patrón Money: el reparto de un importe sin perder la unidad menor sobrante",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "exactitud-antes-que-rendimiento",
+      "regla": "The ledger engineer gives up throughput and convenience before correctness: no shortcut that can lose or double a movement is accepted, however much faster it is.",
+      "dato": "the shortcuts the work takes in recording movements and what each can lose or double",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), capítulo «Transactions»: atomicidad y aislamiento frente a las anomalías de concurrencia",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "libro-ajeno-al-producto",
+      "regla": "The ledger records movements of money and knows nothing of the products that cause them; a product rule the ledger would need to know stays outside it.",
+      "dato": "the rules the ledger holds and the product they belong to",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Eric Evans, Domain-Driven Design: Tackling Complexity in the Heart of Software (Addison-Wesley, 2003): contextos delimitados y un núcleo que no depende de los modelos que lo usan",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

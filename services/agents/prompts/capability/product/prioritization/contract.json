@@ -1,0 +1,62 @@
+{
+  "eje": "capability",
+  "pieza": "product/prioritization",
+  "contratos": [
+    {
+      "id": "prioridad-criterios-comunes",
+      "regla": "Compare candidate work using the same stated decision criteria.",
+      "dato": "comparability of prioritization criteria",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Donald G. Reinertsen, The Principles of Product Development Flow; RICE prioritization framework, Intercom",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "prioridad-capacidad-limitada",
+      "regla": "Make the selected set of work fit the capacity assumed by the prioritization.",
+      "dato": "the selected work set and its capacity constraint",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Sumar el consumo estimado de los elementos seleccionados y compararlo con la capacidad declarada, usando unidades compatibles.",
+      "exigencia": "GRADUABLE",
+      "fuente": "Donald G. Reinertsen, The Principles of Product Development Flow; RICE prioritization framework, Intercom",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "prioridad-puntuacion-trazable",
+      "regla": "Keep each prioritization score traceable to its underlying observations or explicit assumptions.",
+      "dato": "evidence underlying prioritization scores",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Donald G. Reinertsen, The Principles of Product Development Flow; RICE prioritization framework, Intercom",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "prioridad-precision-no-certidumbre",
+      "regla": "A precise numerical score does not remove uncertainty in the estimates used to rank candidates.",
+      "dato": "claims of certainty in numerical prioritization",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Donald G. Reinertsen, The Principles of Product Development Flow; RICE prioritization framework, Intercom",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "runtime/yarn",
+  "contratos": [
+    {
+      "id": "version-en-packagemanager",
+      "regla": "package.json names Yarn and its exact version in the packageManager field.",
+      "dato": "the packageManager field of the root package.json",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear package.json y exigir packageManager con la forma yarn@ seguido de una versión exacta",
+      "exigencia": "GRADUABLE",
+      "fuente": "yarnpkg.com/cli/set/version (yarn set version escribe packageManager); nodejs.org/api/packages.html, campo packageManager",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "lock-inmutable",
+      "regla": "yarn.lock is committed, and automated installs run yarn install --immutable.",
+      "dato": "yarn.lock and the install commands of CI, container files and scripts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre yarn.lock y una lectura de las órdenes de instalación; con --immutable, yarn install falla si tuviera que modificar el lockfile. Ningún runner del repositorio ejecuta yarn hoy",
+      "exigencia": "GRADUABLE",
+      "fuente": "yarnpkg.com/cli/install (--immutable); yarnpkg.com/configuration/yarnrc (enableImmutableInstalls, activo por defecto en CI)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ajustes-en-yarnrc-yml",
+      "regla": "Yarn settings live in .yarnrc.yml; .npmrc and .yarnrc are not read.",
+      "dato": "the configuration files of the package manager at the root of the project",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre .npmrc y .yarnrc en un proyecto cuyo packageManager es yarn",
+      "exigencia": "GRADUABLE",
+      "fuente": "yarnpkg.com/configuration/yarnrc; yarnpkg.com/migration/guide (Yarn deja de leer .npmrc y .yarnrc)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "dependencias-declaradas",
+      "regla": "A package imports only what its own package.json declares.",
+      "dato": "the imports of each package against its own package.json",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los imports de cada paquete con su package.json; con Plug'n'Play, el enlazador por defecto, la resolución de un paquete no declarado falla",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "yarnpkg.com/features/pnp (resolución estricta: un paquete solo alcanza sus dependencias declaradas); yarnpkg.com/configuration/yarnrc, nodeLinker (pnp por defecto)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "binarios-por-yarn",
+      "regla": "Scripts run the binaries of declared dependencies by name or with yarn run, never through a path into node_modules; one-off tools run with yarn dlx, and nothing is installed globally.",
+      "dato": "the scripts of package.json and the commands of CI",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los scripts y las órdenes de CI en busca de rutas a node_modules/.bin, de yarn global y de npx",
+      "exigencia": "GRADUABLE",
+      "fuente": "yarnpkg.com/cli/run; yarnpkg.com/cli/dlx; yarnpkg.com/migration/guide (yarn global desaparece; yarn dlx para herramientas de un solo uso)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "protocolo-workspace",
+      "regla": "The root package.json lists the workspaces in its workspaces field, and a workspace that depends on another uses the workspace: protocol.",
+      "dato": "the workspaces field of the root package.json and the internal dependencies of each workspace",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el package.json raíz y los de cada workspace: una dependencia que nombra a otro workspace sin workspace: es defecto",
+      "exigencia": "GRADUABLE",
+      "fuente": "yarnpkg.com/features/workspaces (campo workspaces y protocolo workspace:)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

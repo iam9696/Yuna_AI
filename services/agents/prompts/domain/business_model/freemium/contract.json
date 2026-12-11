@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "business_model/freemium",
+  "contratos": [
+    {
+      "id": "gratis-es-sin-coste",
+      "regla": "What is called free costs the user nothing beyond the unavoidable cost of accessing it.",
+      "dato": "every plan, feature or offer the artifact calls free",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2005/29/CE, anexo I, punto 20 (describir un producto como gratuito cuando el consumidor tiene que pagar)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "limites-declarados",
+      "regla": "The free plan's limits and what each paid plan adds are stated before sign-up.",
+      "dato": "the description of the free plan and the paid plans, and the moment the artifact shows it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la página previa al alta que busque los límites del plan gratuito y lo que añade cada plan de pago",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2005/29/CE, art. 7 (omisiones engañosas); Ley 3/1991, de Competencia Desleal, art. 7; Directiva 2011/83/UE, art. 6.1, letra a)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "paso-a-pago-expreso",
+      "regla": "Moving to a paid plan happens only through an express act on a control that states the obligation to pay; no paid option is pre-selected.",
+      "dato": "the upgrade control and the options around it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del paso de mejora que lea el texto del control y compruebe que ninguna opción de pago está marcada de inicio",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), art. 98.2 y art. 60 bis; Directiva 2011/83/UE, art. 8.2 y art. 22",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "prueba-que-se-convierte",
+      "regla": "A trial that turns into a paid plan states, before it starts, the date it converts, the price per billing period and how to cancel before conversion.",
+      "dato": "the information shown when a trial that converts to a paid plan starts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del alta de la prueba que busque fecha de conversión, precio por período y forma de cancelar",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 6.1, letras e) y o); Directiva 2005/29/CE, art. 7",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "consentimiento-no-es-condicion",
+      "regla": "Access to the free plan does not depend on consent to processing personal data the service does not need.",
+      "dato": "the consents the free sign-up asks for and whether access depends on them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2016/679 (RGPD), art. 7.4 y considerando 43",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Plans, limits, trials, upgrade prompts and usage counters exist only as the input declares them; being freemium adds none of them.",
+      "dato": "the plans and upgrade features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

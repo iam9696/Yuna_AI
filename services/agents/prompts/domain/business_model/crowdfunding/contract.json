@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "business_model/crowdfunding",
+  "contratos": [
+    {
+      "id": "ficha-de-datos-fundamentales",
+      "regla": "Each crowdfunding offer comes with its key investment information sheet, available to prospective investors before they invest.",
+      "dato": "each offer the artifact shows and the information sheet attached to it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada oferta que compruebe que enlaza su ficha de datos fundamentales antes del paso de inversión",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2020/1503, relativo a los proveedores europeos de servicios de financiación participativa para empresas, art. 23 (ficha de datos fundamentales de la inversión)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "descargo-y-riesgo-en-la-ficha",
+      "regla": "The information sheet states that the offer has been neither verified nor approved by the competent authorities or ESMA, and that the investment can lose part or all of the money and is not covered by deposit guarantee or investor compensation schemes.",
+      "dato": "the text of each key investment information sheet",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del texto de cada ficha que busque el descargo de verificación y la advertencia de pérdida y de falta de cobertura",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2020/1503, art. 23 (descargo y advertencia de riesgo de la ficha de datos fundamentales)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "prueba-de-conocimientos",
+      "regla": "A non-sophisticated investor passes through the entry knowledge test and the simulation of the ability to bear loss before investing.",
+      "dato": "the steps a non-sophisticated investor goes through before the first investment",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer el flujo de alta de un inversor no experimentado y comprobar que la prueba y la simulación van antes del primer paso de inversión",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2020/1503, art. 21 (evaluación de la conveniencia: prueba de conocimientos de acceso y simulación de la capacidad de soportar pérdidas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "aviso-por-importe",
+      "regla": "A non-sophisticated investor who commits more than 1,000 euros or 5% of net worth, whichever is higher, receives a risk warning, gives explicit consent and confirms understanding of the investment and its risks.",
+      "dato": "the investment step when the amount exceeds that threshold",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer el paso de inversión con un importe sobre el umbral y comprobar el aviso, el consentimiento expreso y la confirmación",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2020/1503, art. 21.7",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "periodo-de-reflexion",
+      "regla": "A non-sophisticated investor can revoke an investment offer or expression of interest within four calendar days, without giving a reason and without penalty.",
+      "dato": "the revocation option the artifact offers after an investment and its time limit",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la confirmación de inversión que busque el control de revocación y el plazo de cuatro días naturales",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2020/1503, art. 22 (período de reflexión precontractual)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Offers, projected returns, default rates and a secondary market appear only as the input declares them; investor status is the one the input declares; being a crowdfunding platform adds none of them.",
+      "dato": "the offers, figures and features the artifact shows, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

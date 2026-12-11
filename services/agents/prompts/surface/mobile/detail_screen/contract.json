@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "mobile/detail_screen",
+  "contratos": [
+    {
+      "id": "alternativa-de-texto",
+      "regla": "Every image that carries information has a text alternative the screen reader announces; decorative images are hidden from it.",
+      "dato": "the images of the screen and their accessible labels",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad de la pantalla: cada imagen informativa con etiqueta accesible y cada imagen decorativa fuera del árbol",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.1.1 (Non-text Content); W3C WAI, «Mobile Accessibility: How WCAG 2.0 and Other W3C/WAI Guidelines Apply to Mobile» (Working Group Note)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "texto-escalable",
+      "regla": "Text follows the system text-size setting at every size it offers, with no text cut off or overlapping.",
+      "dato": "the text of the screen at each system text size",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "capturas de la pantalla en un emulador con el tamaño de texto del sistema al máximo y detección de texto truncado o solapado",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.4.4 (Resize Text); Apple Human Interface Guidelines, Typography (Dynamic Type); Android Developers, unidades sp para el tamaño del texto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "destructiva-confirmada",
+      "regla": "A destructive action on the item, such as deleting or cancelling it, asks for confirmation or can be undone.",
+      "dato": "each destructive action the screen offers on the item",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, «10 Usability Heuristics for User Interface Design» (Nielsen Norman Group), heurísticas 3 (User control and freedom) y 5 (Error prevention); Apple Human Interface Guidelines, Alerts y Action sheets (acciones destructivas)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "carga-por-identificador",
+      "regla": "The screen receives the item's identifier, not the item, and loads the item itself; it opens the same from a list, a link or a restored session.",
+      "dato": "what the screen receives when it opens and where the item's data comes from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Android Developers, «Pass data between destinations» (Navigation): pasar la mínima cantidad de datos, una clave para recuperar el objeto y no el objeto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "build/turborepo",
+  "contratos": [
+    {
+      "id": "clave-tasks",
+      "regla": "Tasks are declared under tasks in turbo.json; the pipeline key is not used (Turborepo 2).",
+      "dato": "the top-level keys of turbo.json",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear turbo.json; turbo 2 rechaza la clave pipeline al cargar la configuración",
+      "exigencia": "GRADUABLE",
+      "fuente": "turborepo.com/docs/reference/configuration#tasks; notas de Turborepo 2.0: pipeline pasa a llamarse tasks",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "dependencias-de-tarea",
+      "regla": "A task that needs its internal dependencies built first declares dependsOn with the ^ prefix (^build).",
+      "dato": "the dependsOn of each task in turbo.json",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "turborepo.com/docs/reference/configuration#dependson",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "salidas-declaradas",
+      "regla": "A task that writes files lists them in outputs; files outside outputs are not restored on a cache hit.",
+      "dato": "the outputs of each task against the files its script writes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "turborepo.com/docs/reference/configuration#outputs",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "variables-de-entorno-declaradas",
+      "regla": "Every environment variable a task reads is listed in its env or in globalEnv; under strict mode, the default in Turborepo 2, an undeclared variable does not reach the task.",
+      "dato": "the environment variables the code of each package reads, against env and globalEnv",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "la regla turbo/no-undeclared-env-vars de eslint-plugin-turbo marca cada variable leída que turbo.json no declara",
+      "exigencia": "GRADUABLE",
+      "fuente": "turborepo.com/docs/crafting-your-repository/using-environment-variables (env, globalEnv, modo estricto)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "script-por-tarea",
+      "regla": "Each task names a script that the packages define in their package.json; turbo runs that script in each package.",
+      "dato": "the task names of turbo.json against the scripts of each package.json",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las claves de tasks con los scripts de cada package.json del espacio de trabajo",
+      "exigencia": "GRADUABLE",
+      "fuente": "turborepo.com/docs/crafting-your-repository/configuring-tasks",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

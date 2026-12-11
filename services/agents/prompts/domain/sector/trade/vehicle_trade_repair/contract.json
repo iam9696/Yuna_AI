@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/trade/vehicle_trade_repair",
+  "contratos": [
+    {
+      "id": "presupuesto-escrito-del-taller",
+      "regla": "A repair is carried out only after the customer accepts a written estimate of the work, the parts and the labour with their prices, unless the customer waives the estimate in writing.",
+      "dato": "the estimate, its acceptance or its written waiver that the artifact records before each repair",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada orden de reparación registrada tiene un presupuesto aceptado o una renuncia escrita del cliente con fecha anterior al inicio del trabajo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1457/1986, por el que se regulan la actividad industrial y la prestación de servicios en los talleres de reparación de vehículos automóviles, de sus equipos y componentes (derecho del usuario a presupuesto escrito y renuncia expresa por escrito)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "garantia-de-la-reparacion",
+      "regla": "Every repair of a motor car is guaranteed for at least three months or 2,000 km, whichever comes first, and no shorter repair guarantee is offered.",
+      "dato": "the guarantee the artifact states for each repair",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el plazo y el kilometraje de garantía que muestra cada reparación o factura con el mínimo de tres meses o 2.000 km",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1457/1986, por el que se regulan la actividad industrial y la prestación de servicios en los talleres de reparación de vehículos automóviles, de sus equipos y componentes (garantía mínima de las reparaciones de tres meses o 2.000 kilómetros)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "consumo-y-co2-en-la-promocion",
+      "regla": "Promotional material for a new passenger car shows its official fuel or energy consumption and its official CO2 emissions, measured under the WLTP procedure, as the input gives them.",
+      "dato": "the consumption and CO2 figures each promotion of a new passenger car the artifact makes shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada pieza promocional de un turismo nuevo que busque el consumo oficial y las emisiones de CO2 y los compare con los valores WLTP que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 1999/94/CE, relativa a la información sobre el consumo de combustible y sobre las emisiones de CO2 facilitada al consumidor al comercializar turismos nuevos; Real Decreto 837/2002, que la incorpora (etiqueta en el punto de venta y material de promoción); Reglamento (UE) 2017/1151 (procedimiento de ensayo WLTP)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "distintivo-ambiental-declarado",
+      "regla": "A vehicle is shown with an environmental badge of the traffic authority (0, ECO, C, B) only as the input gives it for that vehicle; no badge is derived from the fuel type alone.",
+      "dato": "the environmental badge the artifact attributes to each vehicle for sale",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el distintivo que muestra cada ficha de vehículo con el que da la entrada y fallar ante el que falte en la entrada o difiera",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento General de Vehículos (Real Decreto 2822/1998) y clasificación de los vehículos en función de su potencial contaminante de la Dirección General de Tráfico; Directiva 2005/29/CE, art. 6.1, letra b) (características principales del producto)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online service booking, vehicle configurators, financing calculators, trade-in valuations, test drive booking, courtesy cars, pick-up and delivery and maintenance plans exist only as the input declares them; selling or repairing vehicles adds none of them.",
+      "dato": "the vehicles, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

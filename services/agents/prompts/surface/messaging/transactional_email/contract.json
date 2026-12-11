@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "messaging/transactional_email",
+  "contratos": [
+    {
+      "id": "un-hecho-sin-promocion",
+      "regla": "Each message answers one event of the recipient's own action or account and carries no promotional content.",
+      "dato": "the event that triggers each message and the content of the message",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "FTC, «CAN-SPAM Act: A Compliance Guide for Business» (ftc.gov): el propósito principal del mensaje decide si es transaccional o comercial; 15 U.S.C. § 7702, definición de «transactional or relationship message»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "alternativa-en-texto",
+      "regla": "Every HTML message carries a plain-text alternative with the same content.",
+      "dato": "the parts of each composed message",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el mensaje compuesto, o el par de plantillas, y exigir una parte text/plain junto a cada text/html dentro de multipart/alternative",
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 2046, §5.1.4 (multipart/alternative: la misma información en formatos distintos)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "legible-sin-imagenes",
+      "regla": "Every image carries a text alternative, and no information or action exists only inside an image.",
+      "dato": "the images of each message and what they carry",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del HTML de cada plantilla que liste las imágenes sin atributo alt; que nada viva solo dentro de una imagen lo decide el juez",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.1.1 (Non-text Content)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "enlace-de-un-solo-uso",
+      "regla": "A link that performs an account action (verify an address, reset a password, sign in) works once and expires.",
+      "dato": "each account-action link the messages carry and the token behind it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que use el enlace dos veces y otra vez pasada su caducidad, y espere el rechazo en las dos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Forgot Password Cheat Sheet (cheatsheetseries.owasp.org): el token del enlace es aleatorio, de un solo uso y caduca",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-credenciales-en-el-cuerpo",
+      "regla": "The body never carries a password or another credential in clear; an account action goes through its single-use link.",
+      "dato": "the variables each template writes into the body",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las plantillas en busca de variables de contraseña o de credencial interpoladas en el cuerpo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "MITRE CWE-319, Cleartext Transmission of Sensitive Information; OWASP Forgot Password Cheat Sheet: la recuperación va por un enlace con token, no por la contraseña",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

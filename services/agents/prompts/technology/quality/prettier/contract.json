@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "quality/prettier",
+  "contratos": [
+    {
+      "id": "formato-comprobado",
+      "regla": "Every file Prettier covers is written as prettier --write leaves it, so prettier --check passes on it.",
+      "dato": "the formatting of every file Prettier covers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar prettier --check sobre los ficheros escritos y leer su código de salida; ningún runner del repositorio lo ejecuta hoy",
+      "exigencia": "GRADUABLE",
+      "fuente": "prettier.io/docs/cli (--check): sale con código distinto de cero si algún fichero no está formateado",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "opciones-en-el-fichero",
+      "regla": "Formatting options live in one Prettier configuration file; scripts and commands pass no formatting option on the command line.",
+      "dato": "the Prettier configuration files and the prettier commands in scripts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre los ficheros de configuración de Prettier y una lectura de los scripts en busca de opciones de formato en las órdenes prettier",
+      "exigencia": "GRADUABLE",
+      "fuente": "prettier.io/docs/configuration: .prettierrc, prettier.config.* o la clave prettier del package.json; prettier.io/docs/cli (--config-precedence): por defecto la opción de línea de órdenes pisa la del fichero",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ignorados-declarados",
+      "regla": "Generated and vendored files are kept out through .prettierignore, and a single node through a prettier-ignore comment.",
+      "dato": "the files and nodes left unformatted and where that is declared",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "prettier.io/docs/ignore: .prettierignore con sintaxis de .gitignore y el comentario prettier-ignore para el nodo siguiente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "plugins-declarados",
+      "regla": "Prettier 3 loads only the plugins listed in the plugins option of its configuration.",
+      "dato": "the plugins option of the Prettier configuration",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar la opción plugins con los ficheros que necesitan un plugin para formatearse",
+      "exigencia": "GRADUABLE",
+      "fuente": "prettier.io/docs/plugins: los plugins se cargan con la opción plugins; changelog de Prettier 3.0.0: se retira la búsqueda automática de plugins",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-competir-con-el-linter",
+      "regla": "Prettier alone decides formatting: no lint rule that also formats stays enabled, and Prettier is not run as a lint rule.",
+      "dato": "the lint rules that touch formatting and how Prettier is run",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "prettier.io/docs/integrating-with-linters: apagar las reglas del linter que chocan con Prettier; ejecutar Prettier como regla del linter no se recomienda en general",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

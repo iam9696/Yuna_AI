@@ -1,0 +1,76 @@
+{
+  "eje": "capability",
+  "pieza": "security/secure_coding",
+  "contratos": [
+    {
+      "id": "consultas-con-parametros",
+      "regla": "Queries and commands are built with parameters; input is never concatenated into a query, a shell command or a file path.",
+      "dato": "each query, command and file path the code builds from input",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un análisis estático que marque la entrada concatenada en llamadas de consulta, de ejecución de órdenes y de acceso a ficheros",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP SQL Injection Prevention Cheat Sheet; OWASP OS Command Injection Defense Cheat Sheet; CWE-89, CWE-78 y CWE-22",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "salida-codificada",
+      "regla": "Untrusted data is encoded for the context it is written into: HTML body, attribute, URL or script.",
+      "dato": "each place where the code writes untrusted data into a page or a response",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un análisis estático que marque la inserción de datos no confiables como HTML sin codificar o dentro de un script",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Cross Site Scripting Prevention Cheat Sheet: codificación por contexto de salida; CWE-79",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-codigo-dinamico",
+      "regla": "Untrusted data never reaches eval, dynamic code construction or the deserialization of arbitrary types.",
+      "dato": "each call that evaluates code or deserializes data",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del código en busca de evaluación dinámica, constructores de funciones y deserializadores genéricos alcanzados por la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "CWE-95, Eval Injection; CWE-502, Deserialization of Untrusted Data; OWASP Deserialization Cheat Sheet",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "destinos-permitidos",
+      "regla": "A server-side request to a URL that comes from input goes only to an allow-list of destinations.",
+      "dato": "each request the server makes to a URL taken from input",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que pasen como entrada una dirección interna o de bucle local y esperen el rechazo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Server-Side Request Forgery Prevention Cheat Sheet; OWASP Top 10:2021, A10 Server-Side Request Forgery",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "validar-en-servidor",
+      "regla": "Input is validated on the server against an allow-list of type, length and format before it is used; validation in the client alone is not evidence.",
+      "dato": "each input the server accepts and the validation applied to it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Input Validation Cheat Sheet: validación por lista de permitidos en el servidor; CWE-20, Improper Input Validation",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "dependencias-sin-vulnerabilidades",
+      "regla": "Dependencies carry no known vulnerability at the versions in use.",
+      "dato": "the dependencies installed and their versions",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar el auditor del gestor de paquetes en formato JSON sobre el árbol instalado y fallar con vulnerabilidades conocidas; ningún runner del repositorio lo ejecuta hoy",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Top 10:2021, A06 Vulnerable and Outdated Components",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "errores-sin-detalle-interno",
+      "regla": "An error shown to the user carries no stack trace, query or internal detail.",
+      "dato": "the error responses and messages the user receives",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que provoquen errores y busquen trazas de pila, consultas o rutas internas en la respuesta",
+      "exigencia": "GRADUABLE",
+      "fuente": "OWASP Error Handling Cheat Sheet; CWE-209, Generation of Error Message Containing Sensitive Information",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

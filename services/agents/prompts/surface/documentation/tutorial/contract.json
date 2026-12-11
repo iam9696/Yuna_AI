@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "documentation/tutorial",
+  "contratos": [
+    {
+      "id": "destino-anunciado",
+      "regla": "The tutorial says at the start what the reader will have built by the end.",
+      "dato": "the opening of the tutorial and the result it ends at",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "diataxis.fr/tutorials/ (Daniele Procida, Diátaxis): mostrar al que aprende adónde va",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "lo-esperado-tras-cada-paso",
+      "regla": "After each step the tutorial says what the reader should now observe.",
+      "dato": "the text that follows each step of the tutorial",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "diataxis.fr/tutorials/ (Daniele Procida, Diátaxis): mantener una narración de lo esperado y señalar lo que el que aprende debe notar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "funciona-siempre",
+      "regla": "Every command and block of code produces, on the versions the tutorial names, the result the tutorial shows.",
+      "dato": "the commands and code of the tutorial and the results it shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar el tutorial de principio a fin en un entorno limpio con las versiones nombradas y comparar cada resultado con el mostrado",
+      "exigencia": "GRADUABLE",
+      "fuente": "diataxis.fr/tutorials/ (Daniele Procida, Diátaxis): aspirar a la fiabilidad perfecta",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "explicacion-minima",
+      "regla": "Explanation is limited to what the step needs; deeper explanation is linked, not written in.",
+      "dato": "the explanatory text inside the tutorial",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "diataxis.fr/tutorials/ (Daniele Procida, Diátaxis): reducir la explicación sin contemplaciones",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "decide-por-el-lector",
+      "regla": "The tutorial makes the choices for the reader and presents no options or alternatives.",
+      "dato": "the choices the tutorial presents",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "diataxis.fr/tutorials/ (Daniele Procida, Diátaxis): ignorar las opciones y las alternativas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

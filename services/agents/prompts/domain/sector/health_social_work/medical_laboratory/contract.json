@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/health_social_work/medical_laboratory",
+  "contratos": [
+    {
+      "id": "resultado-con-unidad-e-intervalo",
+      "regla": "Each quantitative result reported gives its value, its unit and the reference interval the laboratory uses for it, as the input gives them.",
+      "dato": "each quantitative result in the reports the artifact produces or shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de cada informe que compruebe que todo resultado numérico lleva unidad e intervalo de referencia y que coinciden con los que da la entrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 15189:2022, Medical laboratories — Requirements for quality and competence (contenido del informe de resultados: unidades e intervalos de referencia)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "identificacion-inequivoca-de-la-muestra",
+      "regla": "Each sample and each result is linked to one patient and one request by at least two patient identifiers, neither of which is a room or bed number.",
+      "dato": "the identifiers the artifact uses to link samples and results to patients and requests",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar en el modelo de datos que cada muestra y cada resultado guardan al menos dos identificadores del paciente distintos de la habitación o la cama y la petición a la que pertenecen",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ISO 15189:2022 (procesos preanalíticos: identificación inequívoca de la muestra con el paciente y la petición); Organización Mundial de la Salud, Patient Safety Solutions (2007), identificación de pacientes con al menos dos identificadores, ninguno de ellos la habitación o la cama",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "analisis-genetico-con-consentimiento-y-consejo",
+      "regla": "A genetic test for health purposes is offered only with the person's specific written consent and with the genetic counselling the input declares.",
+      "dato": "each genetic test the artifact offers or records, and the consent and counselling attached to it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada petición de análisis genético lleva enlazado un consentimiento escrito específico y el consejo genético que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 14/2007, de Investigación biomédica (análisis genéticos con fines sanitarios: consentimiento expreso y específico por escrito; consejo genético)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "acreditacion-con-su-alcance",
+      "regla": "The laboratory is presented as accredited only as the input declares its accreditation by ENAC, and only for the tests inside the scope the input gives.",
+      "dato": "every claim of accreditation the artifact makes and the tests it attaches it to",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las pruebas que el artefacto presenta como acreditadas con el alcance de acreditación que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 765/2008 (acreditación por el organismo nacional de acreditación); Real Decreto 1715/2010 (designación de ENAC como organismo nacional de acreditación); ISO 15189:2022",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online results, home sample collection, test catalogues with prices, analysis packages, direct-to-consumer tests and collection-point maps appear only as the input declares them; being a clinical laboratory adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

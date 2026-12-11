@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/professional_scientific_technical/photography_studio",
+  "contratos": [
+    {
+      "id": "imagen-con-consentimiento-expreso",
+      "regla": "No photograph or video in which a person can be identified is shown in the artifact, the studio's portfolio and advertising included, without that person's express consent as the input declares it.",
+      "dato": "each photograph and video the artifact shows and the people identifiable in it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 1/1982, de protección civil del derecho al honor, a la intimidad personal y familiar y a la propia imagen (consentimiento expreso del titular; la utilización de la imagen de una persona con fines publicitarios, comerciales o análogos es intromisión ilegítima)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "consentimiento-del-menor",
+      "regla": "The image of a minor is shown only with the consent the input declares, given by the minor where their maturity allows it and otherwise in writing by their legal representative.",
+      "dato": "each photograph and video of a minor the artifact shows and the consent behind it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 1/1982 (consentimiento de los menores: lo prestan ellos mismos si su madurez lo permite; en los demás casos, su representante legal por escrito); Ley Orgánica 1/1996, de Protección Jurídica del Menor (derecho del menor a la propia imagen)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "consentimiento-revocable",
+      "regla": "Consent to the use of a person's image is revocable at any time; no release, form or term in the artifact makes it irrevocable.",
+      "dato": "the image releases, forms and terms the artifact shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del texto de las autorizaciones de uso de imagen y de las condiciones que señale «irrevocable» o cualquier renuncia a revocar",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 1/1982 (el consentimiento es revocable en cualquier momento, con indemnización de los daños y perjuicios causados)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Portfolios, session packages, prices, online booking, private client galleries, print and album sales and image downloads appear only as the input declares them; being a photography studio adds none of them.",
+      "dato": "the images, services and features the artifact shows, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

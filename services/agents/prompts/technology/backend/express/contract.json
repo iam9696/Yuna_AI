@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "backend/express",
+  "contratos": [
+    {
+      "id": "rutas-con-sintaxis-de-express-5",
+      "regla": "Route paths use the Express 5 syntax: wildcards are named (/*splat), optional parts go in braces ({/:param}), and the characters ?, +, ( and ) are not used as path operators.",
+      "dato": "every route path the app declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "arrancar la aplicación con express 5 instalado: path-to-regexp 8 lanza al registrar una ruta con un comodín sin nombre o con un operador retirado",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "expressjs.com/en/guide/migrating-5.html (Path route matching syntax): path-to-regexp 8, comodines con nombre, opcionales entre llaves",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-api-retirada-en-express-5",
+      "regla": "No API removed in Express 5 is called: app.del, req.param(name), res.sendfile, res.json(obj, status), res.send(status) with a number as body.",
+      "dato": "the Express calls in the code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a app.del, req.param, res.sendfile y las firmas de res.json y res.send con un número como estado",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "expressjs.com/en/guide/migrating-5.html (Removed methods and properties; Changed)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cuerpo-con-parser",
+      "regla": "Routes that read req.body sit behind the body parser for their content type, express.json() or express.urlencoded().",
+      "dato": "the routes that read req.body and the parsers mounted before them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "enviar un cuerpo JSON a cada ruta que lee req.body y comprobar que llega; en Express 5 req.body es undefined sin parser",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "expressjs.com/en/5x/api.html (req.body: undefined por defecto hasta que un middleware de cuerpo lo rellena; express.json, express.urlencoded)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "async-sin-envoltorio",
+      "regla": "Async handlers and middleware let their rejected promise reach the error handler; no wrapper or try/catch exists only to call next(err).",
+      "dato": "the async handlers and middleware",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "expressjs.com/en/guide/migrating-5.html (Rejected promises handled from middleware and handlers): Express 5 pasa la promesa rechazada a next(err)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "manejador-de-errores",
+      "regla": "The error handler is a middleware with four parameters (err, req, res, next), mounted after every route.",
+      "dato": "the error-handling middleware and its position",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "contar los parámetros del middleware de errores y comprobar que su app.use va tras las rutas; provocar un error y comprobar que lo atiende",
+      "exigencia": "GRADUABLE",
+      "fuente": "expressjs.com/en/guide/error-handling.html: el middleware de errores lleva cuatro argumentos y se define al final",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

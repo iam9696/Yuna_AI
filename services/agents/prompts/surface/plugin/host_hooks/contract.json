@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "plugin/host_hooks",
+  "contratos": [
+    {
+      "id": "contrato-del-gancho",
+      "regla": "Each hook is documented with when it fires, the arguments it passes and what a handler may return or change.",
+      "dato": "the hooks the host fires and their documentation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "listar los ganchos que el código del anfitrión dispara y comprobar que cada uno figura en la documentación con su momento, sus argumentos y su retorno",
+      "exigencia": "GRADUABLE",
+      "fuente": "semver.org, Semantic Versioning 2.0.0, punto 1: la API pública se declara de forma precisa y completa; WordPress Plugin Handbook, Hooks (developer.wordpress.org/plugins/hooks/)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "filtro-y-aviso",
+      "regla": "A hook that lets handlers change a value passes it through the handlers in order, each one receiving what the previous one returned and returning a value of the same shape; a hook that only notifies ignores what handlers return.",
+      "dato": "the value each hook passes to its handlers and what it does with their results",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "registrar dos manejadores de prueba en cada gancho que transforma y comprobar que el segundo recibe lo que devolvió el primero y que el anfitrión usa el último resultado",
+      "exigencia": "GRADUABLE",
+      "fuente": "WordPress Plugin Handbook, Hooks: los filtros reciben un dato y lo devuelven, las acciones no devuelven nada (developer.wordpress.org/plugins/hooks/)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "orden-determinista",
+      "regla": "Handlers run in a defined order: by declared priority, then by the order in which they were registered.",
+      "dato": "the order in which the handlers of one hook run",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "registrar manejadores con prioridades iguales y distintas y comprobar el orden en que se ejecutan",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.wordpress.org/reference/functions/add_action/: la prioridad decide el orden y, a igual prioridad, el orden de registro",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "baja-del-manejador",
+      "regla": "Every registration gives the extension a way to remove its handler.",
+      "dato": "the registration interface of each hook",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "registrar un manejador, darlo de baja por la vía que devuelve el registro, disparar el gancho y comprobar que no se ejecuta",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.wordpress.org/reference/functions/remove_action/ y remove_filter; code.visualstudio.com/api/references/vscode-api, Event: suscribirse devuelve un Disposable que da de baja la escucha",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fallo-aislado",
+      "regla": "A handler that fails does not stop the host or the other handlers, and the failure is reported with the extension it came from.",
+      "dato": "what the host does when a handler fails",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "registrar un manejador que lanza un error junto a otros y comprobar que los demás se ejecutan y que el aviso nombra la extensión",
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael T. Nygard, Release It!, patrón de estabilidad Bulkheads",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

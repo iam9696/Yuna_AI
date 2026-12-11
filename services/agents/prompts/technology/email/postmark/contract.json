@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "email/postmark",
+  "contratos": [
+    {
+      "id": "token-de-servidor",
+      "regla": "Sending authenticates with a Server API token in the X-Postmark-Server-Token header, or the client built from it; the Account API token is not used to send.",
+      "dato": "the token that the sending client or request carries",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de la cabecera X-Postmark-Account-Token o de un cliente de cuenta en las llamadas de envío",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "postmarkapp.com/developer/api/overview, Authentication: los endpoints de envío usan X-Postmark-Server-Token; el token de cuenta sirve para administrar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "flujo-de-mensajes",
+      "regla": "Broadcast messages are sent with the MessageStream of a broadcast stream; the default outbound stream carries only transactional messages.",
+      "dato": "the MessageStream of every send and the kind of message it carries",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "postmarkapp.com/developer/api/email-api, campo MessageStream (por defecto outbound); documentación de Postmark sobre Message Streams: los mensajes de difusión van por un flujo de difusión, separado del transaccional",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "plantilla-con-modelo",
+      "regla": "A message built from a stored template is sent with the template endpoint, naming TemplateAlias or TemplateId and filling TemplateModel; the template is not rendered again in code.",
+      "dato": "every send that uses a stored template",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "postmarkapp.com/developer/api/templates-api, Send email with template (TemplateId o TemplateAlias, TemplateModel)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "lote-con-error-por-mensaje",
+      "regla": "A batch call carries at most 500 messages, and the code reads the ErrorCode of each entry of the response; a successful HTTP status does not mean every message was accepted.",
+      "dato": "every batch send and the handling of its response",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba con una respuesta de lote simulada en la que una entrada lleva ErrorCode distinto de 0 y espera que se trate",
+      "exigencia": "GRADUABLE",
+      "fuente": "postmarkapp.com/developer/api/email-api, Send batch emails: hasta 500 mensajes por llamada y una respuesta por mensaje con su ErrorCode",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "destinatario-inactivo",
+      "regla": "A send rejected because the recipient is inactive (ErrorCode 406) is recorded and not retried to that address.",
+      "dato": "the handling of rejected sends",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "postmarkapp.com/developer/api/overview, API error codes: 406, Inactive recipient (el destinatario rebotó o marcó spam)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

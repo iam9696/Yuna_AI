@@ -1,0 +1,104 @@
+{
+  "eje": "domain",
+  "pieza": "sector/finance_insurance/wealth_investment",
+  "contratos": [
+    {
+      "id": "evaluacion-de-idoneidad",
+      "regla": "Before investment advice or portfolio management, the firm obtains the client's knowledge and experience in the relevant field, financial situation including the ability to bear losses, and investment objectives including risk tolerance, and recommends or decides only what suits them.",
+      "dato": "the questions the artifact asks before advising or managing a portfolio and the match between the answers and what it recommends",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2014/65/UE (MiFID II), art. 25.2 (evaluación de la idoneidad); Ley 6/2023, de los Mercados de Valores y de los Servicios de Inversión (evaluación de la idoneidad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "evaluacion-de-conveniencia",
+      "regla": "When the client acquires a complex product without advice, the firm first assesses the client's knowledge and experience with that product and warns the client when it is not appropriate, or when the client gives too little information to assess it.",
+      "dato": "the knowledge and experience check the artifact performs before a non-advised purchase of a complex product and the warning it shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer la compra sin asesoramiento de un producto que la entrada marca como complejo y comprobar que la evaluación y, cuando corresponde, la advertencia aparecen antes del paso que la ejecuta",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2014/65/UE (MiFID II), art. 25.3 (evaluación de la conveniencia y advertencia al cliente); Ley 6/2023, de los Mercados de Valores y de los Servicios de Inversión",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "asesoramiento-independiente-acotado",
+      "regla": "Advice is described as independent only when it assesses a sufficiently diverse range of instruments, not limited to those of the firm or of entities close to it, and the firm does not accept and keep fees, commissions or benefits from third parties for it.",
+      "dato": "the description of the advice the artifact offers, the range of instruments it covers and the third-party payments the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2014/65/UE (MiFID II), art. 24.7 (asesoramiento independiente: gama suficientemente diversificada de instrumentos y prohibición de aceptar y retener incentivos de terceros); Ley 6/2023, de los Mercados de Valores y de los Servicios de Inversión",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "costes-y-gastos-agregados",
+      "regla": "Before the service, the client receives all the costs and charges of the service and of the instruments, aggregated, with their cumulative effect on the return, and an itemised breakdown when the client asks for it.",
+      "dato": "the cost information the artifact gives before an investment service is provided",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer la contratación de cada servicio de inversión y comprobar que antes del paso que la concluye aparecen los costes y gastos agregados con su efecto acumulado sobre la rentabilidad",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2014/65/UE (MiFID II), art. 24.4 (información sobre todos los costes y gastos, agregada, con su efecto acumulativo sobre la rentabilidad y desglose a petición del cliente); Ley 6/2023, de los Mercados de Valores y de los Servicios de Inversión",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "rentabilidad-pasada-con-advertencia",
+      "regla": "Past performance is never the most prominent feature of a communication, covers the preceding five years or the whole period since the product exists when it is shorter, and carries a prominent warning that the figures refer to the past and are not a reliable indicator of future results.",
+      "dato": "each figure of past performance the artifact shows and the warning next to it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada bloque con rentabilidades pasadas que falle si falta la advertencia de que no son un indicador fiable de resultados futuros, o si cubre menos de cinco años cuando el producto existe desde antes",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento Delegado (UE) 2017/565, que completa la Directiva 2014/65/UE, art. 44 (información imparcial, clara y no engañosa: condiciones para mostrar rentabilidades pasadas); Circular 2/2020 de la CNMV, sobre publicidad de los productos y servicios de inversión",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "documento-de-datos-fundamentales",
+      "regla": "Before a retail investor acquires a packaged retail investment product, such as units of an investment fund or a structured product, the investor receives its key information document.",
+      "dato": "the moment the artifact gives the key information document of each packaged retail investment product",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer la suscripción de cada producto que la entrada marca como empaquetado y comprobar que el documento de datos fundamentales se entrega antes del paso que la concluye",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1286/2014, sobre los documentos de datos fundamentales relativos a los productos de inversión minorista vinculados y los productos de inversión basados en seguros (PRIIPs)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Robo-advice, model portfolios, market data, client dashboards, research reports and trading platforms exist only as the input declares them; being an investment firm adds none of them.",
+      "dato": "the services, products and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "eje": "capability",
+  "pieza": "security/authentication_authorization",
+  "contratos": [
+    {
+      "id": "denegar-por-defecto",
+      "regla": "Access is denied unless a rule grants it.",
+      "dato": "each operation and route the system exposes and the authorization rule that covers it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "enumerar las rutas y operaciones expuestas y listar las que no tienen una regla de autorización declarada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Authorization Cheat Sheet (cheatsheetseries.owasp.org): Deny by Default; OWASP Top 10:2021, A01 Broken Access Control",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sesion-renovada-y-protegida",
+      "regla": "A session identifier is regenerated at login, invalidated at logout and expires, and the cookie that carries it is HttpOnly, Secure and SameSite.",
+      "dato": "the session identifier and the cookie that carries it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "inspeccionar las cabeceras Set-Cookie de las respuestas de login y logout y comparar el identificador antes y después del login",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Session Management Cheat Sheet (cheatsheetseries.owasp.org): renovación del identificador, expiración y atributos de la cookie",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "contrasena-con-hash-lento",
+      "regla": "Passwords are stored only as salted hashes from an algorithm built for passwords: Argon2id, scrypt, bcrypt or PBKDF2.",
+      "dato": "how each password is stored",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código de alta y de cambio de contraseña y exigir una de esas funciones de derivación antes de guardar",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Password Storage Cheat Sheet (cheatsheetseries.owasp.org)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "fallo-uniforme-y-frenado",
+      "regla": "A failed login gives the same answer whether or not the account exists, and repeated attempts are throttled.",
+      "dato": "the responses of the login and the handling of repeated attempts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que comparen la respuesta con un usuario inexistente y con una contraseña errónea y que repitan intentos hasta comprobar el freno",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Authentication Cheat Sheet (cheatsheetseries.owasp.org): mensajes de error de autenticación y protección contra ataques automatizados; NIST SP 800-63B: limitación de intentos (rate limiting)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "autorizar-en-servidor",
+      "regla": "Every request is authorized on the server for the resource it touches; a control hidden in the interface is not authorization.",
+      "dato": "each request to a protected operation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que llamen a cada operación protegida sin sesión y con una sesión sin permiso y esperen el rechazo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Top 10:2021, A01 Broken Access Control; OWASP Authorization Cheat Sheet: validar los permisos en cada petición",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "identidad-de-la-sesion",
+      "regla": "The identity and role of a request come from the server-side session or a verified token, never from a value the client sends.",
+      "dato": "where each request's identity and role are read from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Top 10:2021, A01 Broken Access Control: manipulación de metadatos (tokens, cookies o campos ocultos) para elevar privilegios",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "autorizar-por-objeto",
+      "regla": "A request that reaches an object by its identifier is checked against that object's owner or permissions, not only against the operation.",
+      "dato": "each operation that receives the identifier of an object",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP API Security Top 10 2023, API1:2023 Broken Object Level Authorization",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "design/sound_designer",
+  "contratos": [
+    {
+      "id": "un-sonido-un-significado",
+      "regla": "Each sound stands for one kind of event, and the same sound never signals two different events.",
+      "dato": "each sound of the work and the events it signals",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un inventario de los sonidos de lo producido con los eventos que dispara cada uno que detecte un mismo sonido asociado a eventos distintos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Meera M. Blattner, Denise A. Sumikawa y Robert M. Greenberg, «Earcons and Icons: Their Structure and Common Design Principles», Human-Computer Interaction; Jakob Nielsen, «10 Usability Heuristics», heurística 4 (coherencia y estándares)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "nunca-solo-por-sonido",
+      "regla": "No information, state or instruction is conveyed by sound alone; each one also has a visual or text form.",
+      "dato": "the information each sound conveys and its visual or text counterpart",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 1.3.3 (Características sensoriales) y 1.2.1 (Solo audio y solo vídeo, grabado)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "sonido-automatico-con-control",
+      "regla": "Sound that starts on its own and lasts more than three seconds can be paused, stopped or turned down independently of the system volume.",
+      "dato": "each sound that starts without a user action",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una detección en el DOM renderizado de los medios con audio de reproducción automática de más de tres segundos sin control propio de pausa, parada o volumen",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.4.2 (Control del audio)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "una-sonoridad-comun",
+      "regla": "All sounds of the work are leveled to one loudness target measured as integrated loudness, not by peak level.",
+      "dato": "the measured loudness of each sound file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una medida de la sonoridad integrada de cada fichero de audio con un medidor conforme a ITU-R BS.1770 (por ejemplo, el filtro ebur128 de FFmpeg) comparada con el objetivo declarado",
+      "exigencia": "GRADUABLE",
+      "fuente": "EBU R 128 (normalización de la sonoridad); Recomendación ITU-R BS.1770 (algoritmos de medida de la sonoridad)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "cada-sonido-con-derechos",
+      "regla": "Each sound used has a recorded origin and a license that covers this use.",
+      "dato": "each sound file and its origin and license",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un cruce de cada fichero de audio de lo producido con un registro de licencias que exija origen y licencia por fichero",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/1996 (TRLPI), art. 17 (derechos exclusivos de explotación); Directiva 2001/29/CE, arts. 2 (reproducción) y 3 (comunicación al público)",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

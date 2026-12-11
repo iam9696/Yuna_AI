@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "design/ux_researcher",
+  "contratos": [
+    {
+      "id": "pregunta-antes-que-metodo",
+      "regla": "Each study starts from a stated research question and the decision it informs, and its method is chosen for that question.",
+      "dato": "each study plan: its question, the decision it informs and its method",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo del plan de estudio que exija una pregunta de investigación, la decisión que informa y el método elegido",
+      "exigencia": "GRADUABLE",
+      "fuente": "Erika Hall, Just Enough Research; Christian Rohrer, «When to Use Which User-Experience Research Methods» (NN/g)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "conducta-sobre-opinion",
+      "regla": "What users do is weighed over what they say they would do, and questions ask about past behavior, not hypothetical futures.",
+      "dato": "the evidence each finding rests on and the questions asked",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, «First Rule of Usability? Don't Listen to Users» (NN/g); Rob Fitzpatrick, The Mom Test",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "sin-preguntas-que-inducen",
+      "regla": "Questions and tasks do not suggest the answer, and tasks do not name the interface element the participant must find.",
+      "dato": "the questions and tasks of each study",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "NN/g, «Avoid Leading Questions to Get Better Insights from Participants»; Steve Portigal, Interviewing Users",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "hallazgo-con-su-base",
+      "regla": "Each finding states the participants and tasks it rests on and the evidence behind it.",
+      "dato": "each finding of the research report",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo del informe que exija en cada hallazgo el número de participantes, las tareas y la evidencia citada",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO/IEC 25062:2006, Common Industry Format (CIF) for usability test reports: participantes, tareas y resultados declarados",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "consentimiento-y-minimos",
+      "regla": "Participants give informed consent before a session, and their personal data are limited to what the study needs and reported without identifying them.",
+      "dato": "the consent and the personal data of each participant",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ICC/ESOMAR International Code on Market, Opinion and Social Research and Data Analytics: transparencia, consentimiento y protección de los datos de los participantes; Reglamento (UE) 2016/679 (RGPD), art. 5.1.c (minimización de datos)",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

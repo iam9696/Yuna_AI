@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "management/release_manager",
+  "contratos": [
+    {
+      "id": "corte-y-solo-arreglos",
+      "regla": "Each release has a cut: after it, only fixes to that release's own defects enter, and new capability waits for the next release.",
+      "dato": "each change that enters a release after its cut",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar cada cambio integrado en la rama de la release después del corte con el defecto de esa release que arregla; el que no cita ninguno, fuera",
+      "exigencia": "GRADUABLE",
+      "fuente": "The Linux kernel documentation, «A guide to the Kernel Development Process», «How the development process works» (docs.kernel.org/process/2.Process.html): tras cerrarse la ventana de fusión solo entran parches que arreglan problemas",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "sale-en-su-fecha",
+      "regla": "Releases leave on their declared schedule; a change that is not ready leaves the release and waits for the next one, and the date does not move for it.",
+      "dato": "the release date against the declared schedule, and the changes held back from it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la fecha de cada release con el calendario declarado",
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Michlmayr, Quality Improvement in Volunteer Free and Open Source Software Projects: Exploring the Impact of Release Management (tesis doctoral, University of Cambridge, 2007): publicación por calendario frente a publicación por funcionalidades; Donald G. Reinertsen, The Principles of Product Development Flow (Celeritas, 2009): principios de cadencia",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "criterio-que-retiene",
+      "regla": "A release goes out only when every one of its declared release criteria holds; an unmet criterion holds the release and is not waived.",
+      "dato": "the declared release criteria of each release and their results",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la lista de criterios declarados de la release con sus resultados registrados; una release publicada con un criterio sin cumplir es defecto",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jez Humble y David Farley, Continuous Delivery (Addison-Wesley, 2010), «Anatomy of the Deployment Pipeline»: «If any part of the pipeline fails, stop the line»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "mismo-artefacto-verificado",
+      "regla": "What goes out is the exact artifact that passed verification, promoted unchanged; nothing is rebuilt between verification and release.",
+      "dato": "the artifact released, against the artifact verified",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la huella del artefacto publicado con la del artefacto que pasó la verificación",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jez Humble y David Farley, Continuous Delivery (Addison-Wesley, 2010), «Anatomy of the Deployment Pipeline»: «Only build your binaries once»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "decision-de-salida-con-dueno",
+      "regla": "The go decision for each release has a named owner and is recorded with the criteria it was taken on.",
+      "dato": "the record of the go decision of each release",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo del registro de la decisión de salida que exija dueño nombrado y la lista de criterios evaluados",
+      "exigencia": "GRADUABLE",
+      "fuente": "AXELOS, ITIL 4, práctica «Change enablement»: autoridad de cambio («change authority») que autoriza cada cambio",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

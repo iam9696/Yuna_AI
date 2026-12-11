@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/health_social_work/social_services",
+  "contratos": [
+    {
+      "id": "prestacion-la-resuelve-la-administracion",
+      "regla": "Eligibility for a public benefit, such as the minimum living income, a dependency benefit or a regional minimum income, is resolved by the competent administration; the artifact informs and processes, and does not grant, deny or estimate it.",
+      "dato": "every statement the artifact makes about whether a person receives or is entitled to a public benefit",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 19/2021, por la que se establece el ingreso mínimo vital (reconocimiento por resolución del Instituto Nacional de la Seguridad Social); Ley 39/2006, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia (reconocimiento por la administración competente)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "victima-no-localizable",
+      "regla": "No datum that identifies or locates a victim of gender violence, the victim's children, or the shelter or service where they are, is shown to anyone the input does not declare authorised.",
+      "dato": "the data on victims of gender violence and their whereabouts the artifact holds, and who it shows them to",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 1/2004, de Medidas de Protección Integral contra la Violencia de Género, art. 63 (protección de la intimidad de las víctimas, en especial de sus datos personales, los de sus descendientes y los de cualquier persona bajo su guarda o custodia)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "apoyos-sin-incapacitacion",
+      "regla": "An adult with disability is never described as incapacitated or under guardianship (tutela); the supports are named as the input declares them: voluntary measures, de facto guardianship, curatorship or judicial defender.",
+      "dato": "every description of the legal capacity and supports of an adult with disability in the artifact",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los textos y campos sobre personas adultas que señale «incapacitado», «incapacitación» o «tutela» y compruebe que las medidas de apoyo pertenecen a la lista cerrada de la ley",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 8/2021, por la que se reforma la legislación civil y procesal para el apoyo a las personas con discapacidad en el ejercicio de su capacidad jurídica (supresión de la incapacitación y de la tutela de adultos; medidas voluntarias, guarda de hecho, curatela y defensor judicial)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Benefit simulators, appointment requests, case tracking, resource maps, volunteer sign-up, donation forms and emergency phone lines appear only as the input declares them; being a social services provider adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

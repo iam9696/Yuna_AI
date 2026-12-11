@@ -1,0 +1,56 @@
+{
+  "eje": "capability",
+  "pieza": "design/economy_balancing",
+  "contratos": [
+    {
+      "id": "fuentes-y-sumideros",
+      "regla": "Every resource has declared sources that create it and sinks that remove it, each with its expected rate.",
+      "dato": "each resource of the economy, its sources, its sinks and their rates",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la tabla de recursos de la economía y comprobar que cada recurso tiene al menos una fuente y un sumidero, cada uno con su tasa",
+      "exigencia": "GRADUABLE",
+      "fuente": "Ernest Adams y Joris Dormans, Game Mechanics: Advanced Game Design: la economía interna con fuentes (sources) y sumideros (drains)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "bucle-positivo-acotado",
+      "regla": "Every positive feedback loop — where having more yields more — has a declared cap or a negative loop that counters it.",
+      "dato": "each feedback loop of the economy",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ernest Adams y Joris Dormans, Game Mechanics: Advanced Game Design: retroalimentación positiva y negativa en la economía interna; Marc LeBlanc, «Feedback Systems and the Dramatic Structure of Competition» (GDC, 1999)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "coste-y-beneficio-en-una-unidad",
+      "regla": "The costs and benefits of comparable options are expressed in one common unit before they are compared.",
+      "dato": "the costs and benefits of each option a player can choose between",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ian Schreiber, Game Balance Concepts (gamebalanceconcepts.wordpress.com): curvas de coste y un valor común para comparar costes y beneficios",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "flujo-simulado",
+      "regla": "A balance claim is backed by a simulation of the resource flows over time, not by inspecting single values.",
+      "dato": "the evidence behind each claim that the economy is balanced",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "simular los flujos declarados durante un número fijo de sesiones con semilla fija y comparar las existencias de cada recurso con los objetivos declarados",
+      "exigencia": "GRADUABLE",
+      "fuente": "Ernest Adams y Joris Dormans, Game Mechanics: Advanced Game Design: los diagramas Machinations para simular la economía interna",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "precio-frente-a-lo-acumulado",
+      "regla": "Prices and rewards are set against the currency a player has accumulated at that stage of play, not against the amount at the start.",
+      "dato": "each price and reward of the economy and the stage of play where it appears",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "con la misma simulación de flujos, comparar en cada etapa el precio de cada objeto y cada recompensa con las existencias medias de moneda",
+      "exigencia": "GRADUABLE",
+      "fuente": "Ian Schreiber y Brenda Romero, Game Balance (CRC Press): las economías del juego y la inflación de la moneda",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

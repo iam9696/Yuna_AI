@@ -1,0 +1,71 @@
+{
+  "eje": "state",
+  "pieza": "verdict/REJECTED",
+  "contratos": [
+    {
+      "id": "corregido-en-la-obra",
+      "regla": "A defect the producer accepts is corrected in the work itself; an explanation next to unchanged work is not a correction.",
+      "dato": "the change in the work for each defect the rejection alleges",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "task/1_CORE_LOOP_GOVERNANCE.md, Rejection Basis Principle: WORK_DEFECT es algo que la entrega hace mal o debe y no entrega; Verdict Continuity Principle: una objeción previa queda RESOLVED solo con la evidencia de la entrega actual que la resuelve",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "respuesta-completa",
+      "regla": "The new answer is complete in itself; the rejected answer does not advance and nothing in the new one relies on it.",
+      "dato": "the new answer, against the full contract of its phase",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": ".claude/rules/state-governance.md: un REJECTED va a rechazados y no entra en el conjunto admitido ni llega a Layer 3",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "dentro-de-tu-parte",
+      "regla": "The rejection is about this same part of the producer's work; the fix stays inside that part.",
+      "dato": "the parts of the work the fix touches, against the part the rejection is about",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las rutas que toca la corrección con la huella de la parte rechazada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "pieza-debida-no-se-quita",
+      "regla": "A defect in a piece the work owes is fixed in that piece, never by removing the piece.",
+      "dato": "the pieces the work owes, in the rejected answer and in the new one",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los entregables declarados en los dos intentos: un entregable debido que desaparece se detecta sin modelo",
+      "exigencia": "GRADUABLE",
+      "fuente": "task/1_CORE_LOOP_GOVERNANCE.md, Chapter Audit Mode Principle: un entregable declarado que falta es motivo válido de rechazo, y un entregable que pide el manuscrito y no aparece en ninguna declaración es un hueco real",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "madurez-no-es-defecto",
+      "regla": "Grounds about the work's maturity, such as not yet reused or not yet promoted, are not defects of the work, and the work is not changed to answer them.",
+      "dato": "the grounds of the rejection that concern maturity rather than the work",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "task/1_CORE_LOOP_GOVERNANCE.md, Rejection Basis Principle: MATURITY_ONLY no alega defecto del trabajo (no se promueve, no se destruye el conocimiento) y MIXED separa las dos clases de motivo",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

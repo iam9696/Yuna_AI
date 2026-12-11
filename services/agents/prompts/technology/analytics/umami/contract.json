@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "analytics/umami",
+  "contratos": [
+    {
+      "id": "script-con-id-de-sitio",
+      "regla": "The tracker loads from a script tag with defer and data-website-id set to the website ID the work receives; no ID is invented.",
+      "dato": "the Umami script tag and its attributes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del HTML servido: la etiqueta script del rastreador con defer y data-website-id, y su valor presente en la entrada del trabajo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "umami.is/docs (instalación del código de seguimiento: script con defer y data-website-id)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "eventos-por-atributo-o-track",
+      "regla": "Events are sent either with a data-umami-event attribute on the element, its data in data-umami-event-* attributes, or with umami.track(name, data) from code.",
+      "dato": "how every event the pages record is sent",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "umami.is/docs/track-events: atributos data-umami-event y data-umami-event-*, y la función umami.track",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nombre-de-evento-corto",
+      "regla": "Event names are at most 50 characters long.",
+      "dato": "the name of every event the pages send",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "extraer los valores de data-umami-event y el primer argumento de umami.track y comprobar que ninguno pasa de 50 caracteres",
+      "exigencia": "GRADUABLE",
+      "fuente": "umami.is/docs/track-events: los nombres de evento tienen un máximo de 50 caracteres",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "una-vista-por-ruta",
+      "regla": "With automatic tracking on, the code sends no manual page view; manual page views through umami.track() go only with data-auto-track=\"false\" on the script.",
+      "dato": "the page views the pages send and the data-auto-track attribute of the script",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "umami.is/docs/tracker-configuration: data-auto-track; umami.is/docs/tracker-functions: vistas de página manuales con umami.track",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "dominios-acotados",
+      "regla": "The script tag carries data-domains listing the domains the work receives; pages served from any other host send nothing.",
+      "dato": "the data-domains attribute of the Umami script tag",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del HTML servido: la etiqueta script del rastreador lleva data-domains con los dominios de la entrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "umami.is/docs/tracker-configuration: data-domains limita el seguimiento a los dominios indicados",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "mobile/home_widget",
+  "contratos": [
+    {
+      "id": "toque-al-contenido",
+      "regla": "A tap on the widget opens the app on the screen of the content the widget shows, not on the app's start screen.",
+      "dato": "the screen each tap on the widget opens",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Widgets: al tocarlo, la app se abre en el contenido relacionado; Android Developers, «Create an app widget with Glance» (el toque del widget abre la actividad de la app: onClick con actionStartActivity)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "refresco-del-sistema",
+      "regla": "The widget's content is prepared for the moments the system lets it refresh; it never depends on refreshing continuously.",
+      "dato": "how and when the widget's content is updated",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Developer Documentation, WidgetKit, «Keeping a widget up to date» (el sistema reparte un presupuesto de recargas); Android Developers, referencia de AppWidgetProviderInfo, updatePeriodMillis (las actualizaciones no se entregan más de una vez cada 30 minutos)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "provisional-sin-datos",
+      "regla": "Until its data is available, or while the user is signed out, the widget shows a placeholder or a message; it never shows sample data as real, nor an empty frame.",
+      "dato": "the widget before its data loads and while the user is signed out",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Developer Documentation, WidgetKit, TimelineProvider, placeholder(in:) (una vista provisional sin datos del usuario); Apple Human Interface Guidelines, Widgets",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "bloqueo-oculta-lo-sensible",
+      "regla": "Personal or sensitive content on a widget visible while the device is locked stays hidden until the device is unlocked.",
+      "dato": "the content of the widget shown on a locked device",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Apple Developer Documentation, WidgetKit, «Creating a widget extension» (marcar con privacySensitive el contenido sensible para que no se muestre en un dispositivo bloqueado); OWASP MASVS, control MASVS-STORAGE-2 (The app prevents leakage of sensitive data)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "vistazo-no-copia",
+      "regla": "The widget shows a small set of current information to read at a glance; it is not a miniature copy of the app.",
+      "dato": "the content and controls the widget holds",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Widgets (información relevante de un vistazo; un widget no es una mini-app); Android Developers, guía de diseño de widgets (developer.android.com/design/ui/mobile/guides/widgets): contenido para un vistazo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

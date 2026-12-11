@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "engineering/devops_engineer",
+  "contratos": [
+    {
+      "id": "todo-en-control-de-versiones",
+      "regla": "Everything needed to build, test, deploy and configure the system lives in version control; nothing depends on a step done by hand.",
+      "dato": "the scripts, definitions and configuration that build, test and deploy the system",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jez Humble y David Farley, Continuous Delivery (Addison-Wesley): todo en control de versiones; automatizar casi todo",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "linea-principal-verde",
+      "regla": "Every change is integrated into the main line and verified by an automated build and test; a broken main line is fixed before anything else.",
+      "dato": "the integration of each change and the state of the main line",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, «Continuous Integration» (martinfowler.com/articles/continuousIntegration.html): integrar a diario en la línea principal y arreglar de inmediato la build rota",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "un-artefacto-por-todos-los-entornos",
+      "regla": "One build artifact is promoted through every environment; environments differ only in their declared configuration.",
+      "dato": "the artifact deployed to each environment and the configuration of each",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la huella del artefacto desplegado en cada entorno con la del artefacto construido una vez",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jez Humble y David Farley, Continuous Delivery (Addison-Wesley): construir los binarios una sola vez y desplegar de la misma forma en todos los entornos",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "fallo-pronto",
+      "regla": "Problems surface as early as possible on the path: the fastest checks run first, and a failure stops the change before it moves on.",
+      "dato": "the order of the checks on the delivery path and what happens when one fails",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Gene Kim, Jez Humble, Patrick Debois y John Willis, The DevOps Handbook (IT Revolution): la segunda vía, retroalimentación rápida; Humble y Farley, Continuous Delivery: la etapa de commit primero en el pipeline de despliegue",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "cuatro-medidas",
+      "regla": "The delivery path is judged by deployment frequency, lead time for changes, change failure rate and time to restore service.",
+      "dato": "the measures the engineer reports about the delivery path",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "calcular las cuatro medidas desde el historial de despliegues y de incidencias",
+      "exigencia": "GRADUABLE",
+      "fuente": "Nicole Forsgren, Jez Humble y Gene Kim, Accelerate (IT Revolution): las cuatro métricas clave de entrega de software",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

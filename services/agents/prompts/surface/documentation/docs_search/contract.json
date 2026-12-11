@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "documentation/docs_search",
+  "contratos": [
+    {
+      "id": "region-de-busqueda",
+      "regla": "The search form sits in a region exposed as search, and its field has an accessible name.",
+      "dato": "the region that holds the documentation search and the name of its field",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad: una región de búsqueda que contiene el campo y un nombre accesible no vacío en el campo",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA 1.2, rol search; HTML Living Standard (html.spec.whatwg.org), elemento search; WCAG 2.2, criterio 4.1.2 (Name, Role, Value)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "resultados-por-teclado",
+      "regla": "Every result can be reached and opened with the keyboard alone.",
+      "dato": "the list of results and how each one is reached and opened",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un navegador sin interfaz, buscar un término, recorrer los resultados solo con el teclado y abrir uno con Intro",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.1.1 (Keyboard)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "numero-anunciado",
+      "regla": "The number of results, including none, is announced as a status message without moving focus.",
+      "dato": "what the search announces when results change",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "buscar un término con resultados y otro sin ellos y leer la región de estado y el elemento activo tras cada búsqueda",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 4.1.3 (Status Messages)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "dialogo-de-busqueda",
+      "regla": "A search that opens in a dialog moves focus into it, keeps focus inside until it closes, closes with Escape and returns focus to the control that opened it.",
+      "dato": "the focus while the search dialog opens, stays open and closes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "abrir el diálogo, recorrerlo con Tab, cerrarlo con Escape y leer el elemento activo en cada paso",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA Authoring Practices Guide, Dialog (Modal) Pattern (w3.org/WAI/ARIA/apg/patterns/dialog-modal/)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "atajo-de-un-caracter",
+      "regla": "A single-character shortcut that opens the search can be turned off, or remapped to include a modifier key, or acts only while the search control has focus.",
+      "dato": "the keyboard shortcut that opens the search",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pulsar la tecla del atajo con el foco fuera del control de búsqueda y comprobar si abre la búsqueda sin que exista forma de desactivarlo o reasignarlo",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.1.4 (Character Key Shortcuts)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

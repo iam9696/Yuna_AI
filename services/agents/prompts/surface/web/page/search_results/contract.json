@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/search_results",
+  "contratos": [
+    {
+      "id": "consulta-visible",
+      "regla": "The page shows the query that produced it, inside an editable search field.",
+      "dato": "the search field of the results page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "buscar en un navegador sin interfaz y leer el valor del campo de búsqueda de la página de resultados: coincide con la consulta y es editable",
+      "exigencia": "GRADUABLE",
+      "fuente": "Marti A. Hearst, «Search User Interfaces» (Cambridge University Press): conservar la consulta a la vista en la página de resultados para reformularla",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "numero-anunciado",
+      "regla": "The number of results is stated, and when results change without a full page load, it is announced as a status message.",
+      "dato": "the result count and the status message after each search",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "buscar y filtrar en un navegador sin interfaz y leer el recuento mostrado y el contenido de la región de estado",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 4.1.3 (Status Messages); su documento Understanding pone el ejemplo del mensaje con el número de resultados de una búsqueda",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lista-de-resultados",
+      "regla": "The results form a list, and each result's title is a link that names the item it leads to.",
+      "dato": "the structure of the results and the link of each result",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: los resultados son elementos de una lista y cada uno tiene un enlace con texto no vacío hacia su elemento",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 1.3.1 (Info and Relationships) y 2.4.4 (Link Purpose (In Context))",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "consulta-en-la-direccion",
+      "regla": "The query, its filters, its sort order and the page of results are carried in the address.",
+      "dato": "the address of the results page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "abrir directamente la dirección de una búsqueda filtrada, ordenada y paginada y comprobar que muestra los mismos resultados",
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C TAG, Architecture of the World Wide Web, Volume One (w3.org/TR/webarch/), §2 Identification; RFC 9110 (HTTP Semantics), §9.2.1 Safe Methods",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "solo-lo-encontrado",
+      "regla": "Only the entries the search returned appear as results; none is added, promoted or invented.",
+      "dato": "the entries shown as results, against what the search returned",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las entradas renderizadas con la respuesta de la búsqueda para la misma consulta",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

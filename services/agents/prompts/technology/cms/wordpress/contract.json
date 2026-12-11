@@ -1,0 +1,76 @@
+{
+  "eje": "technology",
+  "pieza": "cms/wordpress",
+  "contratos": [
+    {
+      "id": "salida-escapada-con-esc",
+      "regla": "Every dynamic value is escaped at the point of output with the function for its context: esc_html, esc_attr, esc_url, esc_js, or wp_kses_post for permitted HTML.",
+      "dato": "every echo or print of a dynamic value in themes, plugins and blocks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "WordPress Coding Standards para PHP_CodeSniffer, regla WordPress.Security.EscapeOutput; ningún runner del repositorio la ejecuta hoy",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.wordpress.org/apis/security/escaping/",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "entrada-saneada",
+      "regla": "Every value read from $_GET, $_POST, $_REQUEST or $_COOKIE is passed through wp_unslash and a sanitizing function such as sanitize_text_field, sanitize_email or absint before use.",
+      "dato": "every read of request input",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "WordPress Coding Standards, reglas WordPress.Security.ValidatedSanitizedInput; ningún runner del repositorio la ejecuta hoy",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.wordpress.org/apis/security/sanitizing/",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nonce-en-cada-cambio",
+      "regla": "Every request that changes state carries a nonce created with wp_nonce_field or wp_create_nonce, checked with check_admin_referer, check_ajax_referer or wp_verify_nonce before acting.",
+      "dato": "every form handler, admin action and AJAX handler that changes state",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "WordPress Coding Standards, regla WordPress.Security.NonceVerification; ningún runner del repositorio la ejecuta hoy",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.wordpress.org/apis/security/nonces/",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "capacidad-con-current-user-can",
+      "regla": "Every privileged action checks the user's capability with current_user_can before acting; a nonce does not authorize.",
+      "dato": "every handler that performs a privileged action",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.wordpress.org/apis/security/user-roles-and-capabilities/ y apis/security/nonces/: los nonces no protegen frente a usuarios sin permiso",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "wpdb-prepare",
+      "regla": "A $wpdb query with variable values is built with $wpdb->prepare and its placeholders %s, %d, %f and %i.",
+      "dato": "every $wpdb query that includes a variable",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "WordPress Coding Standards, regla WordPress.DB.PreparedSQL; ningún runner del repositorio la ejecuta hoy",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.wordpress.org/reference/classes/wpdb/prepare/ (%i para identificadores desde WordPress 6.2)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "rest-con-permission-callback",
+      "regla": "Every route registered with register_rest_route declares a permission_callback; a public route declares __return_true.",
+      "dato": "every REST route the code registers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a register_rest_route sin permission_callback; WordPress registra un aviso _doing_it_wrong desde la 5.5",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.wordpress.org/rest-api/extending-the-rest-api/adding-custom-endpoints/, Permissions Callback",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "recursos-encolados",
+      "regla": "Scripts and styles are loaded with wp_enqueue_script and wp_enqueue_style from the wp_enqueue_scripts or admin_enqueue_scripts hook, never printed as tags.",
+      "dato": "every script and stylesheet a theme or plugin loads",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "WordPress Coding Standards, regla WordPress.WP.EnqueuedResources; ningún runner del repositorio la ejecuta hoy",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.wordpress.org/themes/basics/including-css-javascript/ y reference/functions/wp_enqueue_script/",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

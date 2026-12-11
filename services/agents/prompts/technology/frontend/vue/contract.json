@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "frontend/vue",
+  "contratos": [
+    {
+      "id": "script-setup",
+      "regla": "Single-file components use <script setup> with the Composition API.",
+      "dato": "the script block of each .vue file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los .vue escritos en busca de bloques <script> sin setup y de export default con data, methods o computed",
+      "exigencia": "GRADUABLE",
+      "fuente": "vuejs.org/api/sfc-script-setup: <script setup> es la sintaxis recomendada para usar la Composition API en SFC",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ref-con-value",
+      "regla": "A ref is read and written through .value in script code; only the template unwraps it.",
+      "dato": "the reads and writes of each ref in script code",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "vuejs.org/guide/essentials/reactivity-fundamentals, ref(): en JavaScript el valor se lee y se escribe con .value; en la plantilla se desenvuelve solo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reactive-sin-desestructurar",
+      "regla": "An object made with reactive() is neither destructured nor replaced as a whole; toRefs exposes its properties.",
+      "dato": "the uses of each reactive object",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código escrito en busca de desestructuraciones y reasignaciones de variables inicializadas con reactive()",
+      "exigencia": "GRADUABLE",
+      "fuente": "vuejs.org/guide/essentials/reactivity-fundamentals, Limitations of reactive(): desestructurarlo o reemplazarlo pierde la conexión reactiva",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "props-de-solo-lectura",
+      "regla": "A component never assigns to its props; it emits an event declared with defineEmits, or binds the value with defineModel.",
+      "dato": "the writes each component makes to the values it receives as props",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los componentes escritos en busca de asignaciones a props.<nombre> o a propiedades de las props desestructuradas",
+      "exigencia": "GRADUABLE",
+      "fuente": "vuejs.org/guide/components/props, One-Way Data Flow: las props son de solo lectura; vuejs.org/guide/components/v-model: defineModel",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "v-for-con-key",
+      "regla": "Each v-for binds :key to a stable value unique to its item.",
+      "dato": "the :key of each v-for",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las plantillas escritas en busca de v-for sin :key o con el índice como clave",
+      "exigencia": "GRADUABLE",
+      "fuente": "vuejs.org/guide/essentials/list, Maintaining State with key; vuejs.org/style-guide/rules-essential: v-for siempre con key",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "v-if-fuera-de-v-for",
+      "regla": "v-if and v-for never sit on the same element.",
+      "dato": "the elements that carry v-for",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las plantillas escritas en busca de elementos con v-if y v-for a la vez",
+      "exigencia": "GRADUABLE",
+      "fuente": "vuejs.org/guide/essentials/list, v-for with v-if: en Vue 3 v-if tiene prioridad y no ve la variable del bucle; vuejs.org/style-guide/rules-essential",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

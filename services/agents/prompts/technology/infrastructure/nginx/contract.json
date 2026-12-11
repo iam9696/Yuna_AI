@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/nginx",
+  "contratos": [
+    {
+      "id": "configuracion-valida",
+      "regla": "The configuration passes nginx -t.",
+      "dato": "the nginx configuration files as nginx loads them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar nginx -t contra la configuración escrita y exigir código de salida 0",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "nginx.org/en/docs/switches.html: -t comprueba la sintaxis de la configuración y abre los ficheros que cita",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "uri-de-proxy-pass",
+      "regla": "A proxy_pass with a URI part, even a single slash, replaces the part of the request URI that the location matched; a proxy_pass without one passes the request URI unchanged; each proxy_pass is written for the path the upstream expects.",
+      "dato": "every proxy_pass and the location that holds it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "por cada location con proxy_pass, calcular la URI que llega al upstream para una petición de ejemplo y compararla con la ruta que el upstream sirve",
+      "exigencia": "GRADUABLE",
+      "fuente": "nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass: con URI, la parte de la URI normalizada que coincide con la location se sustituye; sin URI, se pasa la URI de la petición tal cual",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cabeceras-al-upstream",
+      "regla": "A proxied location passes the original host, the client address and the scheme with proxy_set_header Host $host, X-Forwarded-For $proxy_add_x_forwarded_for and X-Forwarded-Proto $scheme.",
+      "dato": "the proxy_set_header directives that apply to each proxied location",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de la configuración: cada location con proxy_pass recibe, en su nivel o heredadas, las tres cabeceras",
+      "exigencia": "GRADUABLE",
+      "fuente": "nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_set_header: por defecto Host vale $proxy_host; variable $proxy_add_x_forwarded_for",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "herencia-de-cabeceras",
+      "regla": "add_header and proxy_set_header are inherited from the outer level only when the current level declares none of the same directive; a block that declares one repeats every outer one it must keep.",
+      "dato": "the add_header and proxy_set_header directives of each http, server and location block",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer los bloques anidados y, en cada uno que declara add_header o proxy_set_header, listar las cabeceras del nivel exterior que deja de heredar",
+      "exigencia": "GRADUABLE",
+      "fuente": "nginx.org/en/docs/http/ngx_http_headers_module.html#add_header y nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_set_header: se heredan del nivel anterior si y solo si el nivel actual no declara ninguna",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cabeceras-en-errores",
+      "regla": "A header that must reach error responses too is added with add_header … always.",
+      "dato": "the add_header directives and the response codes they must cover",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir una ruta inexistente y otra que falle y comprobar que la respuesta lleva las cabeceras declaradas con always",
+      "exigencia": "GRADUABLE",
+      "fuente": "nginx.org/en/docs/http/ngx_http_headers_module.html#add_header: sin always, la cabecera solo se añade con 200, 201, 204, 206, 301, 302, 303, 304, 307 y 308",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "websocket-con-upgrade",
+      "regla": "A location that proxies WebSocket sets proxy_http_version 1.1 and passes the Upgrade and Connection headers with proxy_set_header.",
+      "dato": "the locations that proxy WebSocket connections",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "abrir una conexión WebSocket a través del proxy y exigir la respuesta 101 Switching Protocols",
+      "exigencia": "GRADUABLE",
+      "fuente": "nginx.org/en/docs/http/websocket.html: proxy_http_version 1.1 y proxy_set_header Upgrade $http_upgrade y Connection \"upgrade\"",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

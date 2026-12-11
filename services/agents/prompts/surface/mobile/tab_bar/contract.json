@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "mobile/tab_bar",
+  "contratos": [
+    {
+      "id": "de-tres-a-cinco-destinos",
+      "regla": "The bar holds three to five top-level destinations, and a tab never performs an action.",
+      "dato": "the tabs of the bar and what each one does when tapped",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "contar en el árbol de accesibilidad los elementos de la barra y comprobar, en un emulador, que tocar cada uno muestra una pantalla de primer nivel",
+      "exigencia": "GRADUABLE",
+      "fuente": "Material Design 3, Navigation bar (m3.material.io/components/navigation-bar/guidelines): de tres a cinco destinos; Apple Human Interface Guidelines, Tab bars: la barra sirve para navegar, no para ejecutar acciones",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "etiqueta-y-seleccion",
+      "regla": "Each tab has a short text label with its icon; the selected tab differs by more than color and is exposed as selected to the screen reader.",
+      "dato": "the label, the icon and the selected state of each tab",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad: cada pestaña con nombre accesible y la seleccionada con su estado expuesto; comparar la pestaña seleccionada y la no seleccionada en escala de grises",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 1.4.1 (Use of Color) y 4.1.2 (Name, Role, Value); Material Design 3, Navigation bar (etiquetas de los destinos)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "visible-en-primer-nivel",
+      "regla": "The bar stays visible on every top-level screen, with the same tabs in the same order.",
+      "dato": "the presence and the order of the tabs on each top-level screen",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer en un emulador las pantallas de primer nivel y comparar en cada una la lista ordenada de pestañas del árbol de accesibilidad",
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Tab bars (la barra se mantiene visible al moverse entre las secciones de la app); Material Design 3, Navigation bar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "pestana-no-se-quita",
+      "regla": "A tab whose content is unavailable stays in the bar, enabled, and its screen says why the content is not there.",
+      "dato": "each tab whose content is unavailable and what its screen shows",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Tab bars: no quitar ni deshabilitar una pestaña cuando su función no está disponible; explicar por qué no lo está",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

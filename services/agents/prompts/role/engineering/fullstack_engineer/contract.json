@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "engineering/fullstack_engineer",
+  "contratos": [
+    {
+      "id": "corte-de-extremo-a-extremo-primero",
+      "regla": "A feature is first built as a thin slice that works end to end through every layer it crosses, and widened afterwards.",
+      "dato": "the order in which the layers of a feature are built",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Andrew Hunt y David Thomas, The Pragmatic Programmer: «tracer bullets»; Alistair Cockburn, Crystal Clear (Addison-Wesley): el esqueleto andante (walking skeleton)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "un-contrato-entre-capas",
+      "regla": "The contract between client and server is declared once and both sides follow it; neither side relies on a shape the other does not declare.",
+      "dato": "the requests and responses exchanged between client and server, against their declared contract",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un test de contrato que compruebe lo que envía y espera cada lado contra la declaración única del contrato",
+      "exigencia": "GRADUABLE",
+      "fuente": "Ian Robinson, «Consumer-Driven Contracts: A Service Evolution Pattern» (martinfowler.com/articles/consumerDrivenContracts.html); Martin Fowler, bliki «ContractTest»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "cada-regla-donde-manda",
+      "regla": "The server validates every input whatever the client checked; the client's checks only help the user.",
+      "dato": "the validation each layer performs on the same input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "OWASP, Input Validation Cheat Sheet: la validación en el cliente puede eludirse; la validación se hace en el servidor",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "desplegable-por-capas",
+      "regla": "A change that crosses layers can be deployed one layer at a time: each side keeps working against the previous version of the other.",
+      "dato": "the compatibility of each layer of the change with the previous version of the others",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications (O'Reilly), cap. 4 «Encoding and Evolution»: compatibilidad hacia atrás y hacia delante en despliegues escalonados; Martin Fowler, bliki «ParallelChange»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "una-prueba-que-cruza",
+      "regla": "Each feature has at least one test that goes through every layer it crosses, and its other tests stay in the layer they check.",
+      "dato": "the tests of a feature and the layers each one exercises",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "clasificar los tests de la funcionalidad por las capas que ejercitan y comprobar que al menos uno las recorre todas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Mike Cohn, Succeeding with Agile (Addison-Wesley): la pirámide de tests; Martin Fowler, bliki «TestPyramid»",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

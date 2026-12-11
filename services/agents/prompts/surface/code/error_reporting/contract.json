@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "code/error_reporting",
+  "contratos": [
+    {
+      "id": "error-distinguible",
+      "regla": "Each kind of failure a caller may handle differently carries a stable code or type that changes only in a major release; telling kinds apart never requires reading the message text.",
+      "dato": "the errors the code reports to its callers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "provocar cada fallo documentado y comprobar que el error lleva un código o tipo de la lista documentada, distinto para cada clase de fallo",
+      "exigencia": "GRADUABLE",
+      "fuente": "nodejs.org/api/errors.html, error.code: la etiqueta estable para identificar la clase de error, que solo cambia entre versiones mayores, mientras el texto del mensaje puede cambiar en cualquier versión",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mensaje-que-guia",
+      "regla": "The message says what failed, on which input, and what the caller can do next.",
+      "dato": "the text of every error message",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "clig.dev (Command Line Interface Guidelines), Errors: «Catch errors and rewrite them for humans», decir qué pasó y qué puede hacer quien lo lee",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "valores-sin-secretos",
+      "regla": "The error carries the values that caused the failure, except credentials and personal data.",
+      "dato": "the values included in each error and its message",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Joshua Bloch, Effective Java (3.ª ed.), «Include failure-capture information in detail messages»; MITRE CWE-209, Generation of Error Message Containing Sensitive Information",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "error-de-la-abstraccion",
+      "regla": "A failure from an internal dependency is reported in the terms of this code's own interface, with the original error kept attached as its cause.",
+      "dato": "the errors that come from the code's dependencies and how they are passed on",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Joshua Bloch, Effective Java (3.ª ed.), «Throw exceptions appropriate to the abstraction»; PEP 3134, Exception Chaining and Embedded Tracebacks; TC39, ECMAScript 2022, propiedad cause de Error",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "devolver-no-terminar",
+      "regla": "A failure the caller can recover from is returned or raised to the caller; the code never ends the process for it.",
+      "dato": "the places where the code reacts to a recoverable failure",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del código de la librería en busca de llamadas que terminan el proceso fuera del punto de entrada del programa",
+      "exigencia": "GRADUABLE",
+      "fuente": "The Rust Programming Language (doc.rust-lang.org/book), cap. 9.3 «To panic! or Not to panic!»: ante un fallo esperable se devuelve el error a quien llama en vez de abortar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

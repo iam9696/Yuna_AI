@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "business_model/cooperative",
+  "contratos": [
+    {
+      "id": "identificacion-registral",
+      "regla": "The cooperative is identified by its full name, registered address, tax identification number and the cooperative registry where it is entered.",
+      "dato": "the identification data of the cooperative that the artifact shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del aviso legal que busque nombre, domicilio, NIF y registro, y los compare con los que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 34/2002 (LSSI-CE), art. 10.1, letras a), b) y e)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "un-socio-un-voto",
+      "regla": "Governance information gives each member one vote in the general assembly; a weighted vote appears only where the input declares it.",
+      "dato": "the description of members' voting rights in the artifact",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 27/1999, de Cooperativas, art. 26 (derecho de voto); Alianza Cooperativa Internacional, Declaración sobre la Identidad Cooperativa (1995), segundo principio (control democrático por los socios)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "adhesion-abierta",
+      "regla": "Membership is presented as voluntary and open to whoever meets the requirements the input declares; no admission condition is invented.",
+      "dato": "the conditions for becoming a member that the artifact states",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Alianza Cooperativa Internacional, Declaración sobre la Identidad Cooperativa (1995), primer principio (adhesión voluntaria y abierta); Ley 27/1999, art. 1.1 (remite a los principios de la Alianza Cooperativa Internacional)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ley-aplicable-declarada",
+      "regla": "The cooperative law named is the one the input declares; the state law is not applied by default, and it covers only cooperatives without a main activity in one autonomous community and those in Ceuta and Melilla.",
+      "dato": "the cooperative law the artifact names",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ley 27/1999, de Cooperativas, art. 2 (ámbito de aplicación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Member areas, voting tools, online capital contributions and returns calculators exist only as the input declares them; being a cooperative adds none of them.",
+      "dato": "the member features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/booking",
+  "contratos": [
+    {
+      "id": "solo-huecos-libres",
+      "regla": "Only slots the availability data marks as free can be chosen; taken and past slots are not selectable.",
+      "dato": "the slots offered for choice, against the availability data",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "renderizar con unos datos de disponibilidad conocidos y comprobar en el DOM que solo los huecos libres y futuros son seleccionables",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, 10 Usability Heuristics for User Interface Design, heurística 5 (Error prevention)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Offer for choice only the slots the availability data marks as free; taken and past slots are not selectable.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "booking"
+      }
+    },
+    {
+      "id": "controles-por-teclado",
+      "regla": "The date and slot controls work by keyboard, and each slot's accessible name gives its date and time.",
+      "dato": "the date picker and the slot controls",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "elegir fecha y hueco solo con teclado en un navegador sin interfaz y leer del árbol de accesibilidad el nombre de cada hueco",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 2.1.1 (Keyboard) y 4.1.2 (Name, Role, Value); WAI-ARIA Authoring Practices Guide, Date Picker Dialog Example",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Make the date and slot controls work by keyboard, and give each slot's accessible name its date and time.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "booking"
+      }
+    },
+    {
+      "id": "revisar-antes-de-reservar",
+      "regla": "Before the booking is confirmed, a summary shows the service, date, time, place and any cost, and each can be changed.",
+      "dato": "the summary step before the booking is confirmed",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.3.4 (Error Prevention (Legal, Financial, Data)): los datos se revisan y corrigen antes de finalizar; GOV.UK Design System, patrón Check answers",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Show a summary of the service, date, time, place and any cost before the booking is confirmed, with each one changeable.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "booking"
+      }
+    },
+    {
+      "id": "confirmacion-con-detalle",
+      "regla": "After booking, a confirmation states what was booked, when and where, with the booking reference when there is one.",
+      "dato": "the confirmation shown after the booking",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "GOV.UK Design System, patrón Confirmation pages: confirmar lo hecho y dar el número de referencia",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "State in the confirmation what was booked, when and where, with the booking reference when there is one.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "booking"
+      }
+    },
+    {
+      "id": "reserva-lo-declarado",
+      "regla": "The page books what the availability data allows; payment, account creation and reminders appear only when the input declares them.",
+      "dato": "the steps and options of the booking flow, against the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Book only what the availability data allows; payment, account creation and reminders appear only when the input declares them.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "booking"
+      }
+    }
+  ]
+}

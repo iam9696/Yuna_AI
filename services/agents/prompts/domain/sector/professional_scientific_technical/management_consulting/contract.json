@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/professional_scientific_technical/management_consulting",
+  "contratos": [
+    {
+      "id": "consultoria-no-certifica",
+      "regla": "The consultancy does not present itself as certifying a management system it helps a client implement; certification is issued by a certification body, accredited as the input declares.",
+      "dato": "how the artifact describes the consultancy's role in the certification of a management system",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ISO/IEC 17021-1 (organismos que realizan la auditoría y la certificación de sistemas de gestión), apartado 5.2 (imparcialidad: el organismo de certificación no ofrece consultoría de sistemas de gestión); Reglamento (CE) 765/2008 (acreditación); Real Decreto 1715/2010 (ENAC como organismo nacional de acreditación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "subvencion-sin-garantia",
+      "regla": "A grant, subsidy or other public aid is never promised or presented as assured; the granting body decides it under its call.",
+      "dato": "what the artifact says about the grants and public aid it helps clients apply for",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 38/2003, General de Subvenciones, art. 22.1 (concesión ordinaria en régimen de concurrencia competitiva); Ley 3/1991, de Competencia Desleal, art. 5 (actos de engaño)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "asesoramiento-en-instrumentos-reservado",
+      "regla": "Personal recommendations on specific financial instruments are investment advice, reserved to an authorised investment firm, and are not offered unless the input declares that authorisation; advice on capital structure, industrial strategy or mergers is not investment advice.",
+      "dato": "the financial advice the artifact offers and how it classifies it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2014/65/UE (MiFID II), art. 4.1, punto 4 (asesoramiento en materia de inversión), anexo I, sección A, punto 5, y sección B, punto 3; Ley 6/2023, de los Mercados de Valores y de los Servicios de Inversión (reserva de actividad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Methodologies, case studies with figures, client logos, diagnostic tools, grant search and subsidy management appear only as the input declares them; being a consultancy adds none of them.",
+      "dato": "the services, cases and tools the artifact shows, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

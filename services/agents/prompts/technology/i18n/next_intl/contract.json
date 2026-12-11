@@ -1,0 +1,90 @@
+{
+  "eje": "technology",
+  "pieza": "i18n/next_intl",
+  "contratos": [
+    {
+      "id": "api-segun-componente",
+      "regla": "An async Server Component reads messages with await getTranslations(); a Client Component reads them with useTranslations under a NextIntlClientProvider.",
+      "dato": "the next-intl call each component uses and the kind of component it is",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "next-intl.dev/docs/environments/server-client-components: getTranslations en componentes de servidor asíncronos, useTranslations en los síncronos y en los de cliente bajo NextIntlClientProvider",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "navegacion-localizada",
+      "regla": "With next-intl 4, internal links, redirects and route reads use Link, redirect, usePathname and useRouter from createNavigation(routing), not those of next/link and next/navigation.",
+      "dato": "the imports of the navigation APIs in the localized routes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los ficheros escritos bajo el segmento de locale en busca de imports de next/link y de redirect, usePathname o useRouter de next/navigation",
+      "exigencia": "GRADUABLE",
+      "fuente": "next-intl.dev/docs/routing/navigation: createNavigation(routing) da las versiones de Link, redirect, usePathname y useRouter que conocen el locale",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "locale-validado",
+      "regla": "The [locale] segment is checked against routing.locales, and an unknown value ends in notFound().",
+      "dato": "the handling of the locale segment in the root layout",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir una ruta con un locale que routing.locales no declara y comprobar una respuesta 404",
+      "exigencia": "GRADUABLE",
+      "fuente": "next-intl.dev/docs/getting-started/app-router, With i18n routing: el layout comprueba el locale contra routing.locales y llama a notFound() si no está",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "renderizado-estatico",
+      "regla": "A page or layout under [locale] that renders statically calls setRequestLocale(locale) before any next-intl call, and the layout returns every locale from generateStaticParams.",
+      "dato": "the pages and layouts under the locale segment that render statically",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "next-intl.dev/docs/getting-started/app-router, With i18n routing, Static rendering: setRequestLocale en cada página y layout y generateStaticParams con los locales",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sintaxis-icu",
+      "regla": "Messages use ICU MessageFormat: {name} for an argument, {count, plural, …} and {value, select, …} with # for the number inside a plural, and every plural and select carries an other branch.",
+      "dato": "the text of each message",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pasar los mensajes por el analizador de ICU MessageFormat y fallar ante un error de sintaxis o un plural o select sin other; ningún runner del repositorio lo ejecuta hoy",
+      "exigencia": "GRADUABLE",
+      "fuente": "next-intl.dev/docs/usage/messages: sintaxis ICU para argumentos, plural y select; formatjs.github.io/docs/core-concepts/icu-syntax: other es obligatorio",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "marcado-con-rich",
+      "regla": "Markup inside a message is rendered with t.rich and a function per tag, never with dangerouslySetInnerHTML.",
+      "dato": "the messages that contain markup and how each is rendered",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código escrito en busca de dangerouslySetInnerHTML cuyo valor sale de una llamada a t",
+      "exigencia": "GRADUABLE",
+      "fuente": "next-intl.dev/docs/usage/messages, Rich text: t.rich con una función por etiqueta",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "eje": "engagement",
+  "pieza": "evolve/LOCALIZATION",
+  "contratos": [
+    {
+      "id": "funcion-intacta",
+      "regla": "Localization changes language and locale conventions, not function; the product behaves the same in every locale.",
+      "dato": "the behavior of the product in each locale",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C Internationalization, «Localization vs. Internationalization» (w3.org/International/questions/qa-i18n): la localización adapta un producto a la lengua, la cultura y otros requisitos de un mercado",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "texto-fuera-del-codigo",
+      "regla": "User-visible text lives in per-locale resources with the same keys in every locale; the source locale keeps its exact text.",
+      "dato": "the user-visible text of the product and the per-locale resources",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el conjunto de claves de los recursos de cada locale y escanear literales visibles que sigan en el código",
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C Internationalization, «Localization vs. Internationalization» (w3.org/International/questions/qa-i18n): separar del código los elementos localizables para cargar sus alternativas según la preferencia del usuario",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "formatos-por-locale",
+      "regla": "Dates, numbers, currencies and plural forms follow each locale's rules, never a hand-written format.",
+      "dato": "every date, number, currency and plural form the product shows",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C Internationalization, «Localization vs. Internationalization» (formatos de fecha, hora y número por locale); Unicode CLDR y Unicode Technical Standard #35 (LDML), reglas de plural por lengua",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "etiqueta-bcp47",
+      "regla": "Each locale is identified by a BCP 47 language tag.",
+      "dato": "the identifier of each locale",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar cada identificador de locale contra la sintaxis de RFC 5646 y el registro de subetiquetas de IANA",
+      "exigencia": "GRADUABLE",
+      "fuente": "BCP 47 (RFC 5646, Tags for Identifying Languages)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-funcion-nueva",
+      "regla": "No new feature or design change arrives together with the translation.",
+      "dato": "the changes the work makes beyond language and locale conventions",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "la refactorización oportunista queda fuera de alcance)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

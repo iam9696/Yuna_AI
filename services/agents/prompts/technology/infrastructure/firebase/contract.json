@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/firebase",
+  "contratos": [
+    {
+      "id": "sdk-modular",
+      "regla": "Web code imports functions from the modular entry points (firebase/app, firebase/firestore, firebase/auth and the rest) and calls them with the instance; the namespaced firebase.* API and the compat packages are not used.",
+      "dato": "the Firebase imports and calls of the web code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports en busca de rutas firebase/compat/* y de llamadas firebase.firestore(), firebase.auth() y similares",
+      "exigencia": "GRADUABLE",
+      "fuente": "firebase.google.com/docs/web/modular-upgrade: la API modular sustituye a la de espacio de nombres, que queda en las bibliotecas compat",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reglas-que-restringen",
+      "regla": "Firestore and Cloud Storage Security Rules allow each read and write only under a condition on request.auth or on the data; no rule allows access with if true or with a time limit as its only condition.",
+      "dato": "every allow statement of the Firestore and Cloud Storage rules files",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear firestore.rules y storage.rules en busca de allow … if true y de condiciones que solo comparan request.time; probarlas con el emulador y @firebase/rules-unit-testing",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "firebase.google.com/docs/firestore/security/insecure-rules: reglas abiertas y reglas del modo de prueba; firebase.google.com/docs/rules/basics",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "admin-solo-en-servidor",
+      "regla": "The Admin SDK and service account credentials are used only in server code; the Admin SDK bypasses Security Rules and never reaches a browser or an app.",
+      "dato": "the code that imports firebase-admin and where it runs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código servido al navegador o distribuido en la app en busca de imports de firebase-admin o de claves de cuenta de servicio (private_key)",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "firebase.google.com/docs/admin/setup: el Admin SDK se ejecuta en entornos de confianza con privilegios de administrador; firebase.google.com/docs/firestore/security/get-started: las bibliotecas de servidor omiten las reglas de seguridad",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "indices-compuestos",
+      "regla": "A Firestore query that combines filters or orderings needing a composite index has that index declared in firestore.indexes.json.",
+      "dato": "the Firestore queries of the code and the indexes the project declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar las consultas contra el emulador o el proyecto: una consulta sin índice compuesto falla con FAILED_PRECONDITION y el enlace para crearlo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "firebase.google.com/docs/firestore/query-data/indexing: índices compuestos y su declaración en firestore.indexes.json",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "escucha-retirada",
+      "regla": "The unsubscribe function returned by onSnapshot or onAuthStateChanged is called when the component or task that added the listener ends.",
+      "dato": "every realtime listener and the end of its owner",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "firebase.google.com/docs/firestore/query-data/listen: desvincular un listener llamando a la función que devuelve onSnapshot",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

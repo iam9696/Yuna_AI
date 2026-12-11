@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "mobile/capacitor",
+  "contratos": [
+    {
+      "id": "sincronizar-tras-cambios",
+      "regla": "After a new web build or a change of plugins, npx cap sync copies the web assets and the plugins into the native projects.",
+      "dato": "the build steps between the web build and the native builds",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los scripts de build y comprobar que cap sync (o cap copy y cap update) va después de la build web y antes de la build nativa",
+      "exigencia": "GRADUABLE",
+      "fuente": "capacitorjs.com/docs/cli/commands/sync: sync copia la build web y actualiza los plugins nativos en los proyectos Android e iOS",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "permisos-nativos-declarados",
+      "regla": "Each plugin that needs a permission has it declared in the native projects: the usage description keys in Info.plist and the permissions in AndroidManifest.xml.",
+      "dato": "the plugins that need permissions against the native permission declarations",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los plugins importados con las claves de Info.plist y los uses-permission de AndroidManifest.xml que pide su documentación",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "capacitorjs.com/docs/apis/camera y las demás páginas de plugins oficiales, secciones iOS y Android: las claves de uso de Info.plist y los permisos del manifiesto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "comprobar-plataforma",
+      "regla": "Code that calls a native-only plugin first checks Capacitor.isPluginAvailable() or Capacitor.isNativePlatform().",
+      "dato": "the calls to plugins that have no web implementation",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "capacitorjs.com/docs/core-apis/web: Capacitor.isNativePlatform() y Capacitor.isPluginAvailable() dicen si la llamada nativa existe en la plataforma actual",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "listeners-retirados",
+      "regla": "Each listener added with addListener is removed through the handle it returns when it is no longer needed.",
+      "dato": "each plugin addListener call and the removal of its handle",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "capacitorjs.com/docs/apis/app, addListener: devuelve un PluginListenerHandle cuyo remove() retira el listener",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "persistir-con-preferences",
+      "regla": "Small data that must persist is stored with @capacitor/preferences, not in localStorage, which the operating system can clear.",
+      "dato": "the data the app keeps between launches and where it is stored",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código escrito en busca de localStorage usado para datos que la app vuelve a leer al arrancar",
+      "exigencia": "GRADUABLE",
+      "fuente": "capacitorjs.com/docs/guides/storage: el sistema operativo puede borrar localStorage; Preferences guarda pares clave-valor pequeños de forma persistente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

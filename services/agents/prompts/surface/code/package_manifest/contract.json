@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "code/package_manifest",
+  "contratos": [
+    {
+      "id": "version-semantica",
+      "regla": "The version has the form MAJOR.MINOR.PATCH: an incompatible change to the public interface raises MAJOR, a compatible addition raises MINOR, a compatible fix raises PATCH.",
+      "dato": "the version the manifest declares, against the changes since the previous release",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "semver.org, Semantic Versioning 2.0.0, puntos 2, 6, 7 y 8",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "version-publicada-inmutable",
+      "regla": "A published version is never changed; any change to what the package ships goes out under a new version.",
+      "dato": "the version in the manifest, against the versions already published",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la versión del manifiesto con la última publicada y, si coinciden, comparar el contenido empaquetado con el publicado",
+      "exigencia": "GRADUABLE",
+      "fuente": "semver.org, Semantic Versioning 2.0.0, punto 3: el contenido de una versión publicada no se modifica; todo cambio sale como versión nueva",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "entradas-que-existen",
+      "regla": "Every entry point the manifest declares, whether the main module, an executable or an exported subpath, resolves to a file the package ships.",
+      "dato": "the entry points declared in the manifest, against the files in the package",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "empaquetar en seco, listar los ficheros del paquete y resolver contra esa lista cada entrada declarada en el manifiesto",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.npmjs.com/cli/configuring-npm/package-json, campos main y bin; nodejs.org/api/packages.html, campo exports",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "licencia-spdx",
+      "regla": "The license is declared with an SPDX identifier or expression, and it matches the license file the package ships.",
+      "dato": "the license field of the manifest and the license file of the package",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar el identificador contra la lista de licencias SPDX y compararlo con el texto del fichero de licencia empaquetado",
+      "exigencia": "GRADUABLE",
+      "fuente": "spdx.org/licenses (SPDX License List) y especificación SPDX, expresiones de licencia; docs.npmjs.com/cli/configuring-npm/package-json, campo license",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ficheros-declarados",
+      "regla": "The files the package ships are listed explicitly, and none of them is a credential, a local configuration or a test fixture.",
+      "dato": "the list of files the package ships",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "empaquetar en seco, comparar la lista de ficheros con la declarada y pasar un escáner de secretos sobre ellos",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.npmjs.com/cli/configuring-npm/package-json, campo files (lista de inclusión); MITRE CWE-538, Insertion of Sensitive Information into Externally-Accessible File or Directory",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

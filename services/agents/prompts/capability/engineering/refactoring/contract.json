@@ -1,0 +1,62 @@
+{
+  "eje": "capability",
+  "pieza": "engineering/refactoring",
+  "contratos": [
+    {
+      "id": "refactor-conducta-observable",
+      "regla": "Keep the observable behavior of the affected code unchanged throughout a refactoring.",
+      "dato": "observable behavior of code being refactored",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, Refactoring: Improving the Design of Existing Code",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "refactor-pasos-pequenos",
+      "regla": "Break a refactoring into small behavior-preserving transformations rather than one indivisible rewrite.",
+      "dato": "granularity of refactoring transformations",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, Refactoring: Improving the Design of Existing Code",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "refactor-comprobacion-por-paso",
+      "regla": "Check affected behavior after each refactoring transformation before starting the next transformation.",
+      "dato": "checks between refactoring transformations",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, Refactoring: Improving the Design of Existing Code",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "refactor-compila-no-equivalencia",
+      "regla": "Compilation success alone does not establish behavioral equivalence after refactoring.",
+      "dato": "claims of equivalence after refactoring",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, Refactoring: Improving the Design of Existing Code",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

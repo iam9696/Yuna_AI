@@ -1,0 +1,76 @@
+{
+  "eje": "capability",
+  "pieza": "security/privacy_by_design",
+  "contratos": [
+    {
+      "id": "acceso-por-finalidad",
+      "regla": "Each component reads only the personal data fields its declared purpose needs.",
+      "dato": "the personal data fields each component reads, against its declared purpose",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los campos personales que lee cada componente con los que el inventario asigna a su finalidad y listar los que sobran",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2016/679 (RGPD), art. 5.1, letra b) (limitación de la finalidad) y art. 25.2 (por defecto, solo los datos necesarios para cada fin, también en extensión del tratamiento y accesibilidad)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "retencion-ejecutada",
+      "regla": "Each personal data field has a declared retention period, and a scheduled process deletes or anonymizes it when the period ends.",
+      "dato": "the retention of each personal data field and the process that enforces it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada campo del inventario declara una retención y que existe un proceso programado que borra o anonimiza los registros vencidos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RGPD, art. 5.1, letra e) (limitación del plazo de conservación) y art. 25.1",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "seudonimizar",
+      "regla": "Identifying data is stored apart from the rest and replaced by a pseudonymous key wherever the purpose does not need the identity.",
+      "dato": "where identifying data is stored and which components receive it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "RGPD, art. 4.5 (definición de seudonimización), art. 25.1 y art. 32.1, letra a)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "datos-de-una-persona",
+      "regla": "All personal data of one person can be located, exported in a machine-readable format and erased across every store that holds it.",
+      "dato": "the stores holding personal data and the operations that locate, export and erase one person's data",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que cree los datos de una persona, ejecute la exportación y el borrado y compruebe que ningún almacén del inventario la conserva",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RGPD, art. 15 (acceso), art. 17 (supresión) y art. 20 (portabilidad en formato estructurado y de lectura mecánica)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "inventario-con-finalidad",
+      "regla": "Every personal data field the system holds is listed with its purpose and the stores that hold it.",
+      "dato": "the inventory of personal data against the data schemas of the system",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los campos de los esquemas de datos con el inventario declarado y listar los campos personales que no figuran en él",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RGPD, art. 30 (registro de las actividades de tratamiento: fines y categorías de datos); Ann Cavoukian, Privacy by Design: The 7 Foundational Principles",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-datos-reales-fuera-de-produccion",
+      "regla": "Development and test environments use synthetic or anonymized data, never a copy of real personal data.",
+      "dato": "the data loaded into development and test environments",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los datos de prueba y las semillas de los entornos de desarrollo en busca de identificadores personales reales",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ISO/IEC 27002:2022, control 8.33 Test information; RGPD, art. 25.1",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "las-copias-cuentan",
+      "regla": "Personal data copied into logs, analytics events, caches or exports counts as held data and follows the same rules of purpose and retention.",
+      "dato": "every place outside the main stores where personal data is written",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RGPD, art. 4.2: tratamiento es cualquier operación sobre datos personales, incluidos el registro, la conservación y la comunicación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

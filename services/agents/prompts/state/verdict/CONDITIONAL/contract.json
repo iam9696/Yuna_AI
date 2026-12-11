@@ -1,0 +1,71 @@
+{
+  "eje": "state",
+  "pieza": "verdict/CONDITIONAL",
+  "contratos": [
+    {
+      "id": "investigar-antes-de-decidir",
+      "regla": "Each condition is investigated against the work and the input before anything changes; what to change is decided after that.",
+      "dato": "each condition the verdict sets, against the work and the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "no-es-un-rechazo",
+      "regla": "The verdict is not a rejection; the work it covers stands and is not rewritten.",
+      "dato": "the work the verdict covers, outside the parts its conditions name",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "diff entre la respuesta condicionada y la nueva, fuera de las partes que nombran las condiciones: lo que cambia ahí es reescritura",
+      "exigencia": "GRADUABLE",
+      "fuente": "task/2_ECOSYSTEM_COMPLIANCE.md: CONDITIONAL es sin evidencia contradictoria, no es un PASS rebajado ni un FAIL, y no es un rechazo (nunca puebla Rollback Target Phase); .claude/rules/state-governance.md: un CONDITIONAL entra en el conjunto admitido",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "lo-que-falta-se-produce",
+      "regla": "What a condition says is missing is produced in the work, or cited from the input where it already is; a promise to produce it later does not meet the condition.",
+      "dato": "the evidence or piece each condition says is missing",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "task/2_ECOSYSTEM_COMPLIANCE.md, Conditional Scope Principle: en VERIFIED_EVIDENCE, producir la evidencia verificada que falta eleva el veredicto a PASS; task/1_CORE_LOOP_GOVERNANCE.md, Verdict Continuity Principle: una objeción previa queda RESOLVED solo con la evidencia de la entrega actual que la resuelve",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "ya-cumplida-se-muestra",
+      "regla": "When the investigation shows the work already meets a condition, the answer says where, and that part stays as it is.",
+      "dato": "each condition the work already meets",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "task/1_CORE_LOOP_GOVERNANCE.md, Verdict Continuity Principle: cada objeción previa se declara resuelta nombrando la evidencia de la entrega actual",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "fuera-de-tu-alcance-se-declara",
+      "regla": "A condition that only something outside the producer's work can meet is declared open, with what it needs; it is never marked met.",
+      "dato": "each condition the producer's work cannot meet by itself",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "task/2_ECOSYSTEM_COMPLIANCE.md, Conditional Scope Principle: CORE_PROMOTION es condicional por sustrato y lo eleva una promoción a contrato Core y una re-auditoría, no el trabajo; task/1_CORE_LOOP_GOVERNANCE.md, Diagnostic Findings Disposition Principle: DEFERRED es real pero fuera de lo que el capítulo puede resolver, con su razón dicha",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "management/delivery_manager",
+  "contratos": [
+    {
+      "id": "trabajo-en-curso-limitado",
+      "regla": "Work in progress is limited: new work starts when work in progress finishes, not before.",
+      "dato": "the items in progress at any moment, against the declared limit",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "contar los elementos en curso del tablero o del registro de trabajo en cada cambio de estado y compararlos con el límite declarado",
+      "exigencia": "GRADUABLE",
+      "fuente": "David J. Anderson, Kanban: Successful Evolutionary Change for Your Technology Business (Blue Hole Press, 2010): limitar el trabajo en curso; Donald G. Reinertsen, The Principles of Product Development Flow (Celeritas, 2009)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "bloqueo-con-quien-lo-quita",
+      "regla": "Each blocker is named when it appears, with what it stops and who can remove it.",
+      "dato": "each blocker of the work in progress",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "GOV.UK Service Manual, descripción del rol «Delivery manager»: quita los bloqueos del equipo; Ken Schwaber y Jeff Sutherland, The Scrum Guide (2020): el Scrum Master provoca la eliminación de impedimentos",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "prevision-en-rango",
+      "regla": "Forecasts are given as a range with its likelihood, drawn from the throughput actually measured, never as a single promised date.",
+      "dato": "each delivery forecast",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de la previsión que exija un rango, una probabilidad y la serie de rendimiento medido de la que sale",
+      "exigencia": "GRADUABLE",
+      "fuente": "Daniel S. Vacanti, Actionable Agile Metrics for Predictability (2015) y When Will It Be Done? (2020): previsión probabilística a partir del rendimiento medido",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "hecho-segun-lo-acordado",
+      "regla": "Work counts as delivered only when it meets the agreed definition of done; work partly done is not counted as delivered.",
+      "dato": "each item reported as delivered, against the agreed definition of done",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ken Schwaber y Jeff Sutherland, The Scrum Guide (2020), «Commitment: Definition of Done»: un elemento que no cumple la definición de hecho no se libera ni se presenta",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "lotes-pequenos",
+      "regla": "Work is cut into small batches, each of which delivers something usable on its own.",
+      "dato": "the size and independence of each batch of work",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Donald G. Reinertsen, The Principles of Product Development Flow (Celeritas, 2009): los principios de reducción del tamaño de lote",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

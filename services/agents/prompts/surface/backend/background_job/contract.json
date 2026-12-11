@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "backend/background_job",
+  "contratos": [
+    {
+      "id": "respuesta-sin-esperar",
+      "regla": "The request that starts a job returns as soon as the job is recorded, with an identifier through which the job's state can be queried.",
+      "dato": "the response of the request that starts a job",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "lanzar un trabajo lento y comprobar que la petición responde antes de que termine, con un identificador cuyo estado se puede consultar",
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft Azure Architecture Center, Asynchronous Request-Reply pattern (learn.microsoft.com/azure/architecture/patterns/async-request-reply)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "idempotente",
+      "regla": "Running the same job twice leaves the same result as running it once.",
+      "dato": "the effects of each job",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar el mismo trabajo dos veces sobre el mismo estado y comparar el resultado con el de una sola ejecución",
+      "exigencia": "GRADUABLE",
+      "fuente": "Sidekiq wiki, Best Practices: Make your job idempotent and transactional (github.com/sidekiq/sidekiq/wiki/Best-Practices); Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Idempotent Receiver",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reintentos-acotados",
+      "regla": "A failed job is retried a bounded number of times with a growing delay between attempts, and after the last one it is set apart as failed, with its error, where the operator sees it.",
+      "dato": "the retries and the final state of a failing job",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "forzar un fallo permanente y comprobar el número de intentos, los intervalos crecientes y el estado final de fallido con su error",
+      "exigencia": "GRADUABLE",
+      "fuente": "Marc Brooker, Exponential Backoff And Jitter (AWS Architecture Blog); Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Dead Letter Channel",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tiempo-maximo",
+      "regla": "Each job has a maximum running time, and a job that exceeds it is stopped and counts as failed.",
+      "dato": "the running time of each job",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "forzar un trabajo que no termina y comprobar que se detiene al llegar a su tiempo máximo y queda como fallido",
+      "exigencia": "GRADUABLE",
+      "fuente": "Marc Brooker, Timeouts, retries, and backoff with jitter (Amazon Builders' Library)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "argumentos-minimos",
+      "regla": "A job receives identifiers and small values, never the request's session or a copy of a record, and reads the current record when it runs.",
+      "dato": "the arguments each job is enqueued with",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "inspeccionar los argumentos encolados de cada trabajo: solo identificadores y valores escalares, sin objetos de sesión ni registros serializados",
+      "exigencia": "GRADUABLE",
+      "fuente": "Sidekiq wiki, Best Practices: Make your job parameters small and simple",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

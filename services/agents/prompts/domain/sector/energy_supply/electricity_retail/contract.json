@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/energy_supply/electricity_retail",
+  "contratos": [
+    {
+      "id": "factura-con-su-desglose",
+      "regla": "Each electricity bill shows the billing period, the contracted power and the energy consumed with the price of each, the access tolls and charges, the taxes and the total amount, as the input gives them.",
+      "dato": "the content of each electricity bill the artifact produces or shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada factura que busque el periodo, la potencia y la energía con su precio, los peajes y cargos, los impuestos y el total, y compruebe que la suma de los conceptos da el total",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2019/944, sobre normas comunes para el mercado interior de la electricidad, art. 18 y anexo I (requisitos mínimos de la facturación y de la información sobre la facturación); normativa española de contenido mínimo de la factura de electricidad de la Dirección General de Política Energética y Minas",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "pvpc-solo-de-referencia",
+      "regla": "The regulated price for small consumers (PVPC) is offered only by a reference retailer (comercializadora de referencia), and only to supply points with contracted power up to 10 kW; any other offer is a free-market price and is named as such.",
+      "dato": "each price offer the artifact presents, the retailer that makes it and the contracted power it applies to",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las ofertas que localice PVPC o precio regulado y falle si la entrada no declara comercializadora de referencia o si la potencia contratada supera 10 kW",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 24/2013, del Sector Eléctrico (precios voluntarios para el pequeño consumidor y comercializadores de referencia); Real Decreto 216/2014, por el que se establece la metodología de cálculo de los precios voluntarios para el pequeño consumidor de energía eléctrica",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "bono-social-solo-de-referencia",
+      "regla": "The social bonus (bono social) is offered only by a reference retailer, applied on the PVPC, to a consumer the input declares vulnerable under its conditions; no free-market offer is presented as carrying it.",
+      "dato": "each mention or application of the social bonus the artifact makes and the offer it goes with",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 24/2013, del Sector Eléctrico (consumidores vulnerables y bono social); Real Decreto 897/2017, por el que se regula la figura del consumidor vulnerable, el bono social y otras medidas de protección para los consumidores domésticos de energía eléctrica",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "aviso-previo-de-cambio-de-condiciones",
+      "regla": "A change of price or of contract conditions is notified to the customer directly before it takes effect, no later than one normal billing period before, together with the customer's right to end the contract without penalty on not accepting it.",
+      "dato": "each notice of a change of price or conditions the artifact sends or shows, its date and the date the change takes effect",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la fecha de cada aviso con la fecha de efecto del cambio y con el periodo de facturación, y comprobar que el aviso menciona el derecho a resolver el contrato",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2019/944, art. 10 (derechos contractuales básicos: aviso de la modificación de las condiciones y derecho a resolver el contrato); Ley 24/2013, del Sector Eléctrico (derechos de los consumidores)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cambio-de-comercializadora-sin-coste",
+      "regla": "Switching to another retailer carries no switching fee for household customers and small businesses; the only termination fee stated is the one the input declares for a fixed-term, fixed-price contract.",
+      "dato": "the costs and conditions the artifact states for switching retailer or ending the contract",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2019/944, art. 12 (derecho a cambiar de suministrador y normas sobre los cargos relacionados con el cambio)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online contracting, tariff simulators, customer areas, virtual batteries, bundled services, referral discounts and electric-vehicle tariffs exist only as the input declares them; retailing electricity adds none of them.",
+      "dato": "the offers, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

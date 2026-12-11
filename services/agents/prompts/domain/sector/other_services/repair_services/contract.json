@@ -1,0 +1,104 @@
+{
+  "eje": "domain",
+  "pieza": "sector/other_services/repair_services",
+  "contratos": [
+    {
+      "id": "presupuesto-previo-de-la-reparacion",
+      "regla": "A repair of a household appliance or device starts only after the customer accepts a written estimate, unless the customer waives the estimate expressly.",
+      "dato": "the estimate, its acceptance or the customer's express waiver that the artifact records before each repair starts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada orden de reparación registrada tiene un presupuesto aceptado o una renuncia expresa del cliente con fecha anterior al inicio del trabajo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 58/1988, sobre protección de los derechos del consumidor en el servicio de reparación de aparatos de uso doméstico (derecho a presupuesto previo por escrito y renuncia del usuario)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "resguardo-de-deposito",
+      "regla": "When the customer leaves an appliance or device for repair, the customer receives a deposit receipt that identifies the item and the date it was left.",
+      "dato": "the receipt the artifact issues for each item left for repair",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada entrada de aparato registrada genera un resguardo con la identificación del aparato y la fecha de depósito",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 58/1988, sobre protección de los derechos del consumidor en el servicio de reparación de aparatos de uso doméstico (resguardo de depósito)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tarifas-a-la-vista",
+      "regla": "The labour rates and the travel or home-visit charge are shown to the customer before the service is requested, as the input gives them.",
+      "dato": "the labour rates and travel or visit charges the artifact shows and the moment it shows them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del paso previo a solicitar la reparación o la visita que busque las tarifas de mano de obra y de desplazamiento y las compare con las que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 58/1988, sobre protección de los derechos del consumidor en el servicio de reparación de aparatos de uso doméstico (información al usuario sobre las tarifas de precios)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "factura-con-conceptos-separados",
+      "regla": "The repair invoice shows spare parts, labour and travel or visit as separate items, each with its price.",
+      "dato": "the items and prices of each repair invoice the artifact issues",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de cada factura de reparación que compruebe que repuestos, mano de obra y desplazamiento figuran como líneas separadas con su importe",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), art. 127 (diferenciación en la factura de los distintos conceptos); Real Decreto 58/1988 (factura de la reparación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "repuestos-sin-recargo",
+      "regla": "A spare part is charged in a repair at no more than its listed price, and the price list of spare parts is available to the public.",
+      "dato": "the price charged for each spare part in a repair and the spare parts price list the artifact makes available",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar el precio de cada repuesto facturado con su precio en la lista publicada y comprobar que la lista es accesible sin iniciar una reparación",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), art. 127 (prohibición de incrementar el precio de los repuestos al aplicarlos en las reparaciones; lista de precios de los repuestos a disposición del público)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "garantia-tres-meses-de-la-reparacion",
+      "regla": "Every repair of a household appliance or device is guaranteed for at least three months from its delivery, and no shorter repair guarantee is offered.",
+      "dato": "the guarantee the artifact states for each repair",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el plazo de garantía que muestra cada reparación, resguardo o factura con el mínimo de tres meses",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 58/1988, sobre protección de los derechos del consumidor en el servicio de reparación de aparatos de uso doméstico (garantía mínima de tres meses de la reparación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online repair booking, home pick-up, repair tracking, loan devices, express repair, extended warranties, maintenance contracts and sales of refurbished devices exist only as the input declares them; repairing goods adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

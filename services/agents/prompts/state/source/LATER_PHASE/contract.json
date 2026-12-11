@@ -1,0 +1,58 @@
+{
+  "eje": "state",
+  "pieza": "source/LATER_PHASE",
+  "contratos": [
+    {
+      "id": "medido-por-el-uso",
+      "regla": "The rejection says what the consuming work could not use; the fix is measured by whether it now can, in the terms the rejection names.",
+      "dato": "the part of the work the later rejection names",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "volver a pasar la corrección por la misma comprobación de la fase posterior que la rechazó",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "tu-contrato-manda",
+      "regla": "The producer's own contract still governs the answer; a demand that contract does not make is stated as a conflict, not absorbed.",
+      "dato": "each demand of the later rejection, against the producer's contract",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "regla 3: ningún fragmento inventa campos",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "hecho-no-recibido",
+      "regla": "When the rejection rests on a fact the producer did not receive, the fix keeps to what it did receive and names the missing fact; that fact is not guessed.",
+      "dato": "each fact the later rejection relies on, against the input the producer received",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los hechos que cita el rechazo con los bloques de entrada que recibió la fase productora",
+      "exigencia": "GRADUABLE",
+      "fuente": "condenar por hechos que la etapa nunca recibió deja al modelo sin poder corregir lo que no ve",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "otros-consumidores",
+      "regla": "The fix keeps what other consumers of the work already rely on.",
+      "dato": "the parts of the work that other consumers already use",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "extender en vez de reescribir el cableado que otro puede estar consumiendo",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

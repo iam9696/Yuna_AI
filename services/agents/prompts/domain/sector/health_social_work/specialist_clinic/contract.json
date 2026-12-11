@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/health_social_work/specialist_clinic",
+  "contratos": [
+    {
+      "id": "especialista-con-titulo-oficial",
+      "regla": "A physician is called a specialist in a field only with the official specialist title in that specialty the input declares; an area of interest, an expert course, a private master's degree or aesthetic medicine is not a specialist title.",
+      "dato": "every specialty the artifact attributes to a physician",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 44/2003, de ordenación de las profesiones sanitarias (título oficial de especialista en Ciencias de la Salud); Real Decreto 183/2008, por el que se determinan y clasifican las especialidades en Ciencias de la Salud",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cobertura-de-la-aseguradora-declarada",
+      "regla": "A consultation, test or procedure is presented as covered by a health insurer only as the input declares the clinic and that service are in that insurer's network.",
+      "dato": "each insurer the artifact names and the services it presents as covered by it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los pares aseguradora y servicio que el artefacto presenta como cubiertos con los que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 50/1980, de Contrato de Seguro (seguro de asistencia sanitaria); Ley 3/1991, de Competencia Desleal, art. 5 (actos de engaño)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "radiacion-con-prescripcion",
+      "regla": "An imaging test with ionising radiation, such as an X-ray, a CT scan or a mammogram, is offered only on the prescription of a physician or another professional entitled to request it, never on the person's own request.",
+      "dato": "each imaging test with ionising radiation the artifact offers or books, and the prescription it requires",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el flujo de reserva de cada prueba con radiación ionizante exige una prescripción y no admite la petición del propio paciente sin ella",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 601/2019, sobre justificación y optimización del uso de las radiaciones ionizantes para la protección radiológica de las personas con ocasión de exposiciones médicas; Directiva 2013/59/Euratom (justificación de las exposiciones médicas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Specialist directories, online booking, second opinions, check-up packages, aesthetic treatments, price lists and video consultations appear only as the input declares them; being a specialist clinic adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

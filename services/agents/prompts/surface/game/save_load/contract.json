@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "game/save_load",
+  "contratos": [
+    {
+      "id": "escritura-atomica",
+      "regla": "A save replaces the previous one only once it is completely written; an interrupted save leaves the previous save loadable.",
+      "dato": "the writing of each save",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "matar el proceso a mitad de un guardado en un banco de pruebas y cargar la partida anterior",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "The Open Group Base Specifications (POSIX), rename(): la sustitución del destino es atómica; SQLite, Atomic Commit In SQLite (sqlite.org/atomiccommit.html)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ranura-identificable",
+      "regla": "Each save slot shows when it was saved and enough about its progress, such as place and play time, to tell it apart from the others.",
+      "dato": "the information each save slot shows",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Play Games Services, Saved Games: metadatos de cada partida guardada (descripción, tiempo jugado, fecha de modificación e imagen de portada)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sobrescribir-confirma",
+      "regla": "Overwriting or deleting a save asks for confirmation first.",
+      "dato": "the actions that overwrite or delete a save",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.3.4 (Error Prevention (Legal, Financial, Data)): modificar o borrar datos del usuario es reversible, se comprueba o se confirma",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "conflicto-elige-el-jugador",
+      "regla": "When two copies of the same save differ, neither is discarded until the player chooses, with both described.",
+      "dato": "two diverging copies of one save",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Google Play Games Services, Saved Games: resolución de conflictos entre partidas guardadas; normalmente, el usuario decide cómo resolverlos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sitio-por-usuario",
+      "regla": "Saves are stored in the platform's per-user data location, never next to the installed game.",
+      "dato": "the location where saves are written",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "registrar las escrituras de un guardado y comprobar que caen en la ubicación de datos por usuario de la plataforma y no en la carpeta de instalación",
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft Learn, KNOWNFOLDERID: FOLDERID_SavedGames; freedesktop.org, XDG Base Directory Specification ($XDG_DATA_HOME)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "email/resend",
+  "contratos": [
+    {
+      "id": "resultado-con-error",
+      "regla": "Every SDK call reads the { data, error } object it returns and handles error; an API failure arrives there, not as a thrown exception.",
+      "dato": "the result of every Resend SDK call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas al SDK cuyo resultado no se desestructura en error o no se comprueba",
+      "exigencia": "GRADUABLE",
+      "fuente": "resend.com/docs/send-with-nodejs: const { data, error } = await resend.emails.send(...)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "remitente-en-dominio-verificado",
+      "regla": "The from address belongs to a domain verified in Resend; the onboarding@resend.dev testing address is not used to send to real recipients.",
+      "dato": "the from address of every send",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de resend.dev como dominio del remitente fuera de las pruebas",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "resend.com/docs/dashboard/domains/introduction: para enviar a otros destinatarios hay que verificar un dominio; la dirección de resend.dev es solo para probar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "lote-de-hasta-100",
+      "regla": "Messages sent together go through resend.batch.send, with at most 100 messages per call.",
+      "dato": "every send of several messages at once",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que trocee una lista de más de 100 mensajes y compruebe que ninguna llamada pasa de 100",
+      "exigencia": "GRADUABLE",
+      "fuente": "resend.com/docs/api-reference/emails/send-batch-emails: hasta 100 correos por llamada",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "webhook-verificado-con-svix",
+      "regla": "A webhook request is verified with the endpoint's signing secret over its raw body and its svix-id, svix-timestamp and svix-signature headers before its event is processed.",
+      "dato": "the handler that receives Resend webhooks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que envíe al manejador un cuerpo con firma inválida y espere el rechazo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "resend.com/docs/dashboard/webhooks/verify-webhooks-requests: los webhooks se firman con Svix y se verifican con las cabeceras svix-id, svix-timestamp y svix-signature",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

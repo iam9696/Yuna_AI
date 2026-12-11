@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "language/go",
+  "contratos": [
+    {
+      "id": "errores-atendidos",
+      "regla": "Every error a call returns is handled or returned; none is discarded with _ or left unchecked.",
+      "dato": "the error results of every call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar errcheck, o el analizador equivalente de staticcheck, sobre el módulo",
+      "exigencia": "GRADUABLE",
+      "fuente": "go.dev/wiki/CodeReviewComments, Handle Errors: no descartar errores con _",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "errores-envueltos",
+      "regla": "An error passed up with added context is wrapped with fmt.Errorf and %w, and errors are compared with errors.Is and errors.As, never with == or a type assertion on a wrapped error.",
+      "dato": "the creation, wrapping and comparison of errors",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "el linter errorlint sobre el módulo: comparaciones con == y aserciones de tipo sobre errores, y fmt.Errorf con %v sobre un error",
+      "exigencia": "GRADUABLE",
+      "fuente": "go.dev/blog/go1.13-errors (Working with Errors in Go 1.13); pkg.go.dev/errors (Is, As)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "formato-gofmt",
+      "regla": "Every file is formatted as gofmt leaves it.",
+      "dato": "the formatting of the written Go files",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "gofmt -l sobre los ficheros escritos no lista ninguno",
+      "exigencia": "GRADUABLE",
+      "fuente": "go.dev/doc/effective_go, Formatting; pkg.go.dev/cmd/gofmt",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "go-vet-limpio",
+      "regla": "go vet reports nothing on the module.",
+      "dato": "the go vet diagnostics of the module",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar go vet ./... y exigir salida vacía con código cero",
+      "exigencia": "GRADUABLE",
+      "fuente": "pkg.go.dev/cmd/vet",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contexto-primer-parametro",
+      "regla": "A function that takes a context.Context takes it as its first parameter, named ctx; no struct stores a Context.",
+      "dato": "the signatures that take a context and the fields of structs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido del AST con go/ast: parámetros context.Context que no van primero y campos de struct de ese tipo; la regla context-as-argument de revive cubre la posición",
+      "exigencia": "GRADUABLE",
+      "fuente": "pkg.go.dev/context: no guardar Contexts en un struct; pasarlo como primer parámetro, normalmente llamado ctx",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "goroutines-con-final",
+      "regla": "Every goroutine the code starts has a defined way to end, a cancelled context, a closed channel or a finished task, and the code that starts it can wait for it.",
+      "dato": "every go statement and the lifetime of the goroutine it starts",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "go.dev/wiki/CodeReviewComments, Goroutine Lifetimes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

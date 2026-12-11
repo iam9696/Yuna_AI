@@ -1,0 +1,76 @@
+{
+  "eje": "capability",
+  "pieza": "architecture/integration_architecture",
+  "contratos": [
+    {
+      "id": "tiempo-maximo",
+      "regla": "Every call to an external system has a timeout.",
+      "dato": "each call the work makes to an external system",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las llamadas salientes del código que liste las que no fijan tiempo máximo",
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael T. Nygard, Release It! (2.ª ed.), patrón de estabilidad Timeouts",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reintento-acotado",
+      "regla": "A failed call is retried only when its operation is idempotent, a bounded number of times, with exponential backoff and jitter.",
+      "dato": "the retry policy of each call to an external system",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Marc Brooker, Timeouts, retries, and backoff with jitter (Amazon Builders' Library, aws.amazon.com/builders-library)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "degradacion-declarada",
+      "regla": "When a dependency keeps failing, a circuit breaker stops calling it and the work answers with a declared degraded behavior.",
+      "dato": "the behavior of the work while an external dependency is failing",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael T. Nygard, Release It! (2.ª ed.), patrón de estabilidad Circuit Breaker",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "traduccion-en-la-frontera",
+      "regla": "The data model of an external system is translated at the boundary; its types and names do not spread into the work's own model.",
+      "dato": "where the types and names of each external system are used in the work",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un grafo de imports que liste los módulos fuera de la frontera que importan tipos del cliente externo",
+      "exigencia": "GRADUABLE",
+      "fuente": "Eric Evans, Domain-Driven Design, Anticorruption Layer; Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Message Translator",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contrato-verificado",
+      "regla": "The published contract of each external system is the evidence of its behavior, and tests check the calls the work makes against it.",
+      "dato": "the contract of each external system and the tests that check the calls against it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, ContractTest (martinfowler.com/bliki/ContractTest.html); Ian Robinson, Consumer-Driven Contracts (martinfowler.com/articles/consumerDrivenContracts.html)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "respuestas-de-fallo",
+      "regla": "The work handles every error, empty and slow answer the external contract declares, not only the successful one; a call that worked once is no proof of the integration.",
+      "dato": "the handling of each answer an external call can return",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael T. Nygard, Release It! (2.ª ed.), antipatrones de estabilidad Integration Points y Slow Responses",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "correlacion-propagada",
+      "regla": "Each call carries a correlation identifier that is propagated to every system the call reaches.",
+      "dato": "the identifiers each outgoing and incoming call carries",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "inspeccionar las peticiones salientes de una prueba de integración y comprobar que llevan la cabecera de correlación recibida",
+      "exigencia": "GRADUABLE",
+      "fuente": "Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Correlation Identifier; W3C Trace Context (w3.org/TR/trace-context), cabecera traceparent",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

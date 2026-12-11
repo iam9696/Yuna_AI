@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/railway",
+  "contratos": [
+    {
+      "id": "escucha-en-port",
+      "regla": "A service that takes public traffic listens on 0.0.0.0 at the port the PORT variable gives, never on a fixed port or only on localhost.",
+      "dato": "the address and port the server of each service binds",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "arrancar el servicio con un PORT cualquiera y comprobar que responde en ese puerto en 0.0.0.0",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.railway.com/guides/public-networking: Railway inyecta la variable PORT y el servicio debe escuchar en ella en 0.0.0.0",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "configuracion-en-codigo",
+      "regla": "Build and deploy settings are declared in railway.json or railway.toml, under build and deploy.",
+      "dato": "the railway.json or railway.toml file of each service",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el fichero contra el esquema publicado por Railway y exigir las secciones build y deploy con las claves que el servicio usa",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.railway.com/reference/config-as-code: railway.json y railway.toml, secciones build y deploy",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "chequeo-de-salud",
+      "regla": "A service that takes traffic declares deploy.healthcheckPath pointing at a route that answers 200 only when the service is ready.",
+      "dato": "the healthcheck path of each service and the route behind it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer deploy.healthcheckPath y pedir esa ruta al servicio arrancado: debe responder 200",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.railway.com (Healthchecks): el despliegue nuevo no recibe tráfico hasta que la ruta de healthcheck responde 200",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "variables-de-referencia",
+      "regla": "A value another service owns, such as a database URL, is taken with a reference variable of the form ${{Service.VARIABLE}}, never copied by value.",
+      "dato": "the variables of each service that hold values of another service",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los valores de las variables de cada servicio con los de los demás servicios y señalar las copias literales",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.railway.com/guides/variables (Reference variables): sintaxis ${{Servicio.VARIABLE}} y ${{shared.VARIABLE}}",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "red-privada",
+      "regla": "One service calls another over the private network, at its railway.internal domain or RAILWAY_PRIVATE_DOMAIN, not over its public domain.",
+      "dato": "the addresses services use to call each other",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las variables y la configuración en busca de dominios públicos (*.up.railway.app) usados entre servicios del mismo proyecto",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.railway.com/guides/private-networking: dominios <servicio>.railway.internal y la variable RAILWAY_PRIVATE_DOMAIN",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "volumen-persistente",
+      "regla": "Data that must survive a redeploy is written under the mount path of a volume attached to the service; the rest of the file system is ephemeral.",
+      "dato": "the paths where each service writes files it reads back later",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar las rutas de escritura del servicio con RAILWAY_VOLUME_MOUNT_PATH o la ruta de montaje declarada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.railway.com/reference/volumes: los volúmenes persisten entre despliegues; variable RAILWAY_VOLUME_MOUNT_PATH",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

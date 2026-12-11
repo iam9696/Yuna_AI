@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "analytics/posthog",
+  "contratos": [
+    {
+      "id": "clave-de-proyecto-en-cliente",
+      "regla": "Browser and app code initializes PostHog with the project API key only; a personal API key is used only on the server.",
+      "dato": "the keys every PostHog client the code builds receives",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código que se sirve al navegador o se distribuye en la app en busca de claves con prefijo phx_ o de la variable que guarda la clave personal",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "posthog.com/docs/api: la clave de proyecto es pública y solo sirve para enviar datos; la clave personal da acceso a la API privada y no se expone",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "captura-tras-aceptar",
+      "regla": "posthog.init sets opt_out_capturing_by_default: true, and posthog.opt_in_capturing() runs only when the visitor accepts.",
+      "dato": "the options of posthog.init and the moment capturing is turned on",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un navegador sin interfaz, cargar la página sin aceptar y comprobar que no sale ninguna petición de captura a PostHog ni se escribe su cookie o su almacenamiento local",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "posthog.com/docs/libraries/js (opciones de configuración: opt_out_capturing_by_default; métodos opt_in_capturing y opt_out_capturing)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "identificar-con-id-estable",
+      "regla": "posthog.identify is called after sign-in with the stable identifier the backend assigns to the user.",
+      "dato": "every posthog.identify call and the identifier it passes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "posthog.com/docs/product-analytics/identify: identificar al usuario al iniciar sesión con un identificador único y estable",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reiniciar-al-salir",
+      "regla": "posthog.reset() runs when the user signs out.",
+      "dato": "the sign-out path of the code",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "posthog.com/docs/product-analytics/identify: llamar a reset al cerrar sesión desvincula los eventos siguientes del usuario anterior",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "flags-cargadas",
+      "regla": "Code that branches on a feature flag reads it after the flags have loaded, through posthog.onFeatureFlags or the React hooks, and handles the undefined value of a flag not yet loaded.",
+      "dato": "every read of a feature flag and the branch it drives",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "posthog.com/docs/feature-flags/adding-feature-flag-code: onFeatureFlags y los hooks de React; el valor es undefined hasta que las flags cargan",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "envio-antes-de-salir",
+      "regla": "posthog-node in a short-lived process awaits posthog.shutdown() before the process or the function invocation ends.",
+      "dato": "the server-side PostHog client and the end of the process that uses it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "posthog.com/docs/libraries/node: en entornos serverless o procesos cortos, esperar a shutdown para vaciar la cola de eventos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

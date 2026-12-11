@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/account",
+  "contratos": [
+    {
+      "id": "solo-el-usuario-de-la-sesion",
+      "regla": "The page shows and changes only the data of the signed-in user; the user is never taken from the address or from a form field.",
+      "dato": "the user whose data the account page reads and changes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir la página o enviar un cambio con el identificador de otro usuario en la dirección o en el cuerpo y comprobar que se rechaza o se ignora",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Top 10:2021, A01 Broken Access Control; OWASP Authorization Cheat Sheet (referencias directas inseguras a objetos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "reautenticar-lo-sensible",
+      "regla": "Changing the email, the password or another sign-in factor asks for the current password first.",
+      "dato": "the flow that changes the sign-in data of the user",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Authentication Cheat Sheet, Require Re-authentication for Sensitive Features",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cerrar-sesion-visible",
+      "regla": "A visible sign-out control is reachable from the account page.",
+      "dato": "the sign-out control of the account page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: un control visible de cierre de sesión en la página o en su cabecera",
+      "exigencia": "GRADUABLE",
+      "fuente": "OWASP Session Management Cheat Sheet: un botón de cierre de sesión visible y accesible desde todas las páginas",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "irreversible-confirmado",
+      "regla": "Deleting the account, or any other change that cannot be reversed, asks for confirmation first.",
+      "dato": "the irreversible actions of the account page",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.3.4 (Error Prevention (Legal, Financial, Data))",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "secciones-declaradas",
+      "regla": "Orders, bookings, subscriptions, saved addresses and payment methods appear only when the input declares them.",
+      "dato": "the sections of the account page, against the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

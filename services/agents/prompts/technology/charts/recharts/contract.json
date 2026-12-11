@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "charts/recharts",
+  "contratos": [
+    {
+      "id": "tamano-del-grafico",
+      "regla": "Each chart gets width and height, or sits inside a ResponsiveContainer whose parent has a defined height.",
+      "dato": "the size props of each chart and the container around it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer en el DOM el tamaño del svg de cada gráfico; con un padre sin altura, ResponsiveContainer da 0 y avisa en consola",
+      "exigencia": "GRADUABLE",
+      "fuente": "recharts.org/en-US/api/ResponsiveContainer: ajusta el gráfico al tamaño del padre, que debe tenerlo definido",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "datakey-del-dato",
+      "regla": "Each series and axis reads its values through dataKey, the name of a field of each item in data or a function of the item.",
+      "dato": "the dataKey of each series and axis against the fields of the data array",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar cada dataKey de texto con las claves de los objetos del array data que recibe el gráfico",
+      "exigencia": "GRADUABLE",
+      "fuente": "recharts.org/en-US/api/Line, dataKey: la clave o la función con que se leen los valores de cada elemento de data",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "eje-x-numerico",
+      "regla": "XAxis is a category axis by default; an X axis over numeric or time values declares type=\"number\".",
+      "dato": "the type of each XAxis against the values its dataKey reads",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar el tipo de los valores que lee el dataKey de cada XAxis con su prop type",
+      "exigencia": "GRADUABLE",
+      "fuente": "recharts.org/en-US/api/XAxis, type: 'number' | 'category', por defecto 'category'",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tooltip-con-content",
+      "regla": "A custom tooltip is passed to Tooltip through content and renders from the active, payload and label it receives.",
+      "dato": "each customised tooltip",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "recharts.org/en-US/api/Tooltip, content: el elemento o la función recibe active, payload y label",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

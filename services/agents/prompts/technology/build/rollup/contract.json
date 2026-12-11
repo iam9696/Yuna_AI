@@ -1,0 +1,47 @@
+{
+  "eje": "technology",
+  "pieza": "build/rollup",
+  "contratos": [
+    {
+      "id": "configuracion-como-modulo-es",
+      "regla": "A config file written with import and export is an ES module: rollup.config.mjs, or rollup.config.js under \"type\": \"module\"; a TypeScript config file loads with --configPlugin (Rollup 3 and later).",
+      "dato": "the Rollup config file, its extension and the type field of the nearest package.json",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar rollup -c: un .js con sintaxis ESM sin \"type\": \"module\" cae al cargar la configuración",
+      "exigencia": "GRADUABLE",
+      "fuente": "rollupjs.org/command-line-interface/#configuration-files",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "resolucion-de-paquetes",
+      "regla": "Bare imports to bundle resolve through the node-resolve plugin, and CommonJS packages through the commonjs plugin, both among the dependencies the DATOS DE LA CORRIDA block declares; without them Rollup leaves the import external.",
+      "dato": "the plugins of the Rollup config and the bare imports of the bundled sources",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "la salida de rollup avisa de cada import no resuelto que trata como dependencia externa",
+      "exigencia": "GRADUABLE",
+      "exigencia": "GRADUABLE",
+      "fuente": "rollupjs.org/tools/#with-npm-packages; rollupjs.org/troubleshooting/#warning-treating-module-as-external-dependency",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "externas-declaradas",
+      "regla": "The packages the consumer provides (peerDependencies) are listed in external and stay out of the bundle.",
+      "dato": "the external option against the peerDependencies of package.json",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar external con las peerDependencies del package.json y buscar sus módulos dentro del bundle",
+      "exigencia": "GRADUABLE",
+      "fuente": "rollupjs.org/configuration-options/#external; rollupjs.org/tools/#peer-dependencies",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "formato-de-salida",
+      "regla": "Every output declares format; an iife or umd output with exports also declares name.",
+      "dato": "each entry of output in the Rollup config",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar rollup -c: una salida iife o umd con exports y sin output.name cae con error",
+      "exigencia": "GRADUABLE",
+      "fuente": "rollupjs.org/configuration-options/#output-format; rollupjs.org/configuration-options/#output-name",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

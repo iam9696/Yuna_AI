@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/education/language_academy",
+  "contratos": [
+    {
+      "id": "nivel-mcer-y-descriptores",
+      "regla": "CEFR levels and descriptors are attributed only as the supplied placement or assessment supports; course completion alone does not prove attainment of a CEFR level.",
+      "dato": "each CEFR level, descriptor and placement or assessment claim",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Consejo de Europa, Common European Framework of Reference for Languages: Learning, teaching, assessment (CEFR), escalas y descriptores; CEFR Companion Volume. Sin verificación del texto oficial en esta sesión; no se citan apartados",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "preparacion-no-es-certificacion",
+      "regla": "An exam-preparation course, mock examination or internal result is not an official language certificate or a guaranteed pass; an official result is attributed only to the examining body and examination the input declares.",
+      "dato": "the distinction among preparation, internal assessment, official examination, certification and results",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Cambridge English, exámenes y resultados oficiales; Instituto Cervantes, diplomas DELE; Goethe-Institut, exámenes oficiales; ETS, TOEFL iBT, políticas de puntuación. Sin verificación del texto oficial en esta sesión; no se citan apartados ni equivalencias",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "equivalencia-de-certificados-no-inventada",
+      "regla": "Scores and certificates from different language examinations are not converted into one another or into a CEFR level unless the supplied examining-body table establishes that comparison.",
+      "dato": "every comparison among examination scores, certificates and CEFR levels",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Consejo de Europa, CEFR y relación entre exámenes y niveles de referencia; Cambridge English, IELTS, ETS TOEFL y demás organismos examinadores identificados por la entrada, tablas oficiales propias de correspondencia. Sin verificación del texto oficial en esta sesión; no se citan puntuaciones ni equivalencias",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Placement tests, group classes, conversation clubs, exam preparation, immersion stays and online tutoring appear only as the input declares them; a language academy adds none of them.",
+      "dato": "the language-school services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

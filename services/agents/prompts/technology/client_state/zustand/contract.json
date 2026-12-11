@@ -1,0 +1,76 @@
+{
+  "eje": "technology",
+  "pieza": "client_state/zustand",
+  "contratos": [
+    {
+      "id": "create-con-nombre",
+      "regla": "Stores are created with the named export create; with TypeScript, in the curried form create<State>()(…).",
+      "dato": "the import and the call that create each store",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "zustand.docs.pmnd.rs/learn/guides/advanced-typescript: create<T>()(…) en TypeScript; github.com/pmndrs/zustand, docs/migrations/migrating-to-v5.md (etiqueta v5.0.3): se retiran los exports por defecto",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "selector-por-porcion",
+      "regla": "A component reads the store through a selector that returns only what it uses (useStore((s) => s.count)), never the whole store.",
+      "dato": "each call to a store hook inside a component",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los componentes escritos en busca de llamadas al hook del store sin selector",
+      "exigencia": "GRADUABLE",
+      "fuente": "zustand.docs.pmnd.rs (README y guía de selectores): leer el store entero hace que el componente se renderice con cada cambio de estado",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "seleccion-con-useshallow",
+      "regla": "With Zustand 5, a selector that returns a new object or array is wrapped in useShallow.",
+      "dato": "the selectors that build an object or an array",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "renderizar el componente en una prueba: sin useShallow, React corta con el error de profundidad máxima de actualización",
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/pmndrs/zustand, docs/migrations/migrating-to-v5.md (etiqueta v5.0.3): un selector que devuelve una referencia nueva provoca un bucle infinito; zustand.docs.pmnd.rs/learn/guides/prevent-rerenders-with-use-shallow",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "set-fusiona-solo-arriba",
+      "regla": "set merges only the top level of the state; a nested object is replaced by a spread copy of it.",
+      "dato": "every set call that changes a nested object",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "zustand.docs.pmnd.rs/learn/guides/immutable-state-and-merging: set fusiona un solo nivel y los objetos anidados se copian a mano",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "almacen-por-peticion",
+      "regla": "In a server-rendered app the store is created per request with createStore and provided through React context; no module-level store holds request data.",
+      "dato": "where the stores of a server-rendered app are created and how components reach them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "zustand.docs.pmnd.rs/learn/guides/nextjs: un store por petición, sin stores globales en el servidor, provisto con contexto",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

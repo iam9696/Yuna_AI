@@ -1,0 +1,71 @@
+{
+  "eje": "engagement",
+  "pieza": "repair/RESCUE_TAKEOVER",
+  "contratos": [
+    {
+      "id": "el-codigo-es-la-evidencia",
+      "regla": "What exists is what the code and the repository show; documentation, plans and reported status are claims until the code confirms them.",
+      "dato": "each statement the work makes about what the project contains",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 19011:2018, cláusula 4 (principio del enfoque basado en la evidencia: la evidencia ha de ser verificable); Michael Feathers, Working Effectively with Legacy Code (2004), cap. 13 (el comportamiento real del código, no el que debería tener)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "fijar-antes-de-cambiar",
+      "regla": "Current behavior is pinned with tests before it is changed, including behavior that looks wrong.",
+      "dato": "the tests that exist for each piece of code before the work changes it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada fichero modificado tiene una prueba que pasaba sobre el código anterior al cambio",
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael Feathers, Working Effectively with Legacy Code (2004), cap. 13 (pruebas de caracterización: fijar lo que el código hace antes de cambiarlo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "inventario-de-lo-inacabado",
+      "regla": "Unfinished or broken work found is reported as inventory and completed only where the input asks.",
+      "dato": "the unfinished or broken work the takeover finds",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "decisiones-previas",
+      "regla": "A decision the earlier work committed to is kept unless the code shows it broken or the input revokes it.",
+      "dato": "each decision of the earlier work that the takeover changes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-reescritura",
+      "regla": "Working parts are not rewritten for being unfamiliar or written in another style.",
+      "dato": "the parts the work rewrites and the reason the input gives for each",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Joel Spolsky, «Things You Should Never Do, Part I» (joelonsoftware.com, 2000): reescribir código que funciona pierde el conocimiento acumulado en él",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "function/inventory",
+  "contratos": [
+    {
+      "id": "valoracion-fifo-o-precio-medio",
+      "regla": "Stock is valued at its acquisition or production cost, and the cost of interchangeable goods is assigned by weighted average price or by first-in, first-out; last-in, first-out is not used.",
+      "dato": "the valuation method the artifact applies to each stock item",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1514/2007 (Plan General de Contabilidad), segunda parte, norma de registro y valoración 10.ª, Existencias (coste de adquisición o de producción; precio medio ponderado o FIFO para los bienes intercambiables; no se acepta el LIFO)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "movimiento-por-cada-cambio",
+      "regla": "Every change to a stock quantity is a recorded movement with its quantity, reason, location and time; a difference found in a count is posted as an adjustment movement, never by overwriting the quantity.",
+      "dato": "the movements behind each stock quantity the artifact holds",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recalcular cada existencia como suma de sus movimientos y fallar ante la que difiere, o ante una operación que cambie la cantidad sin crear movimiento",
+      "exigencia": "GRADUABLE",
+      "fuente": "J. R. Tony Arnold, Stephen N. Chapman y Lloyd M. Clive, Introduction to Materials Management (exactitud de los registros de inventario y recuento cíclico)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "disponible-aparte-de-reservado",
+      "regla": "Quantity on hand, quantity reserved for orders and quantity available are kept apart, and a new order is promised only the available quantity.",
+      "dato": "the on-hand, reserved and available quantities of each item and the quantity promised to each new order",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que lo disponible es lo físico menos lo reservado y que ningún pedido nuevo compromete más que lo disponible",
+      "exigencia": "GRADUABLE",
+      "fuente": "ASCM (antes APICS), APICS Dictionary, entradas «available-to-promise» y «allocated material»",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Barcode scanning, several warehouses, lot or serial tracking, reorder alerts, supplier ordering and stock forecasts exist only as the input declares them; keeping inventory adds none of them.",
+      "dato": "the inventory features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "database/dynamodb",
+  "contratos": [
+    {
+      "id": "query-por-clave",
+      "regla": "Items are read by key with GetItem or Query, against the table or an index whose key matches the access; Scan is not used on a request path.",
+      "dato": "every read the code makes and the key it uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de operaciones Scan alcanzables desde un manejador de petición",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-query-scan.html: Scan lee la tabla entera y consume capacidad en proporción",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "paginacion-por-lastevaluatedkey",
+      "regla": "A Query or Scan result that carries LastEvaluatedKey is incomplete; the next call passes it as ExclusiveStartKey until no LastEvaluatedKey comes back.",
+      "dato": "every Query and Scan whose full result the code needs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba contra una tabla local con más de 1 MB de elementos que compare el número leído con el escrito",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html: cada llamada devuelve como mucho 1 MB y LastEvaluatedKey marca que quedan resultados",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nombres-y-valores-de-expresion",
+      "regla": "Expressions name attributes through ExpressionAttributeNames placeholders (#name) and values through ExpressionAttributeValues placeholders (:value); no value is written into the expression text.",
+      "dato": "every KeyConditionExpression, FilterExpression, UpdateExpression, ConditionExpression and ProjectionExpression",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear las expresiones escritas y listar los literales y los nombres de atributo sin marcador; DynamoDB rechaza con ValidationException una palabra reservada sin #",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ExpressionAttributeNames.html; Expressions.ExpressionAttributeValues.html; ReservedWords.html",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "escritura-condicional",
+      "regla": "A write that must not overwrite an existing item, or must apply only to the version read, carries a ConditionExpression (attribute_not_exists on the key, or a comparison on a version attribute).",
+      "dato": "every PutItem, UpdateItem and DeleteItem that creates an item or changes one read before",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html (escrituras condicionales y bloqueo optimista con atributo de versión)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reintento-de-no-procesados",
+      "regla": "After BatchWriteItem or BatchGetItem, the UnprocessedItems or UnprocessedKeys of the response are sent again with exponential backoff until none remain.",
+      "dato": "every batch call and the handling of its response",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html y API_BatchGetItem.html: los elementos no procesados se devuelven y se reintentan con espera exponencial",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "gsi-eventual",
+      "regla": "A read that must see the latest write goes to the table or a local secondary index with ConsistentRead: true; a global secondary index is read as eventually consistent.",
+      "dato": "every read whose result must reflect a write just made",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html: los índices secundarios globales solo admiten lecturas eventualmente consistentes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

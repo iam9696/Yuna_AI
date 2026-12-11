@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "diagnosis/performance_profiling",
+  "contratos": [
+    {
+      "id": "carga-y-compilacion-reales",
+      "regla": "Profiling runs the declared workload on a build configured as it runs in production, with optimizations on and development tooling off.",
+      "dato": "the workload and the build each profile is taken on",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Brendan Gregg, Systems Performance: Enterprise and the Cloud (2.ª ed., 2020), metodología de caracterización de la carga",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cpu-y-espera",
+      "regla": "Time on the CPU is told apart from time spent waiting on input and output, locks or the network.",
+      "dato": "the time each profiled path spends running and waiting",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Brendan Gregg, Off-CPU Analysis (brendangregg.com/offcpuanalysis.html)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "uso-saturacion-errores",
+      "regla": "Each resource on the path is checked for utilization, saturation and errors before one of them is named the bottleneck.",
+      "dato": "the resources examined before a bottleneck is named",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Brendan Gregg, The USE Method (brendangregg.com/usemethod.html)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "repeticiones-y-varianza",
+      "regla": "Each measurement is repeated, discards the warm-up runs and reports its variance.",
+      "dato": "the runs behind each reported measurement",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "exigir varias ejecuciones tras descartar el calentamiento y calcular su desviación o su intervalo de confianza",
+      "exigencia": "GRADUABLE",
+      "fuente": "Andy Georges, Dries Buytaert y Lieven Eeckhout, Statistically Rigorous Java Performance Evaluation (OOPSLA 2007)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "latencia-como-distribucion",
+      "regla": "Latency is reported as a distribution, with percentiles such as the median, the 99th and the maximum, never as an average alone.",
+      "dato": "each latency figure the profile reports",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el informe de latencia incluye percentiles calculados sobre las muestras crudas y no solo la media",
+      "exigencia": "GRADUABLE",
+      "fuente": "Gil Tene, How NOT to Measure Latency (charla); Brendan Gregg, Systems Performance (2.ª ed., 2020), latencia y distribuciones",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "coste-del-perfilador",
+      "regla": "The overhead and distortion of the profiler are accounted for, and a hot spot is confirmed with a second profiler or a direct measurement.",
+      "dato": "each hot spot the profile names and how it was confirmed",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Todd Mytkowicz, Amer Diwan, Matthias Hauswirth y Peter F. Sweeney, Evaluating the Accuracy of Java Profilers (PLDI 2010)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

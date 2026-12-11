@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "forms_validation/yup",
+  "contratos": [
+    {
+      "id": "validate-es-asincrono",
+      "regla": "validate returns a promise and is awaited; validateSync is used only on schemas without async tests.",
+      "dato": "the validate and validateSync calls and the tests of the schemas they run",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que pase el esquema por la llamada escrita: validateSync lanza un error cuando alguna prueba del esquema es asíncrona",
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/jquense/yup (README), schema.validate y schema.validateSync: validate devuelve una promesa y validateSync lanza si hay pruebas asíncronas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "todos-los-errores",
+      "regla": "Validation of a form or a payload passes { abortEarly: false } and reads every failure from ValidationError.inner; the default abortEarly: true stops at the first one.",
+      "dato": "the options of each validate call and the code that reads its errors",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/jquense/yup (README), opciones de validate: abortEarly es true por defecto; ValidationError.inner lleva cada error cuando abortEarly es false",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "usar-lo-casteado",
+      "regla": "The code goes on with the value validate resolves to, cast by the schema, never with the original input.",
+      "dato": "the value used after each validation",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/jquense/yup (README), schema.validate y schema.cast: validate resuelve al valor casteado y transformado salvo con strict: true",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "obligatorio-y-nulo-explicitos",
+      "regla": "In Yup 1 a field that must be present is marked .required() and a field that admits null is marked .nullable(); without them the schema accepts undefined and rejects null.",
+      "dato": "the presence and nullability of each field of each schema",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/jquense/yup (README), schema.required, schema.optional y schema.nullable: en la versión 1 opcional y anulable son conceptos separados",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tipo-por-infertype",
+      "regla": "The type of validated data comes from its schema with InferType<typeof schema>; no hand-written type duplicates a schema.",
+      "dato": "the TypeScript types of the data each schema validates",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/jquense/yup (README), TypeScript integration: InferType",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "claves-desconocidas",
+      "regla": "An object that rejects keys it does not declare uses .noUnknown(), and stripUnknown: true removes them; by default unknown keys pass through.",
+      "dato": "the object schemas and how each treats keys it does not declare",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/jquense/yup (README), object.noUnknown y la opción stripUnknown",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

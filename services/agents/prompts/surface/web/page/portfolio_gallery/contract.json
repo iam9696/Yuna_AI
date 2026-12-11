@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/portfolio_gallery",
+  "contratos": [
+    {
+      "id": "alternativa-de-cada-obra",
+      "regla": "Each image of a work has a text alternative that says what it shows.",
+      "dato": "the text alternative of every image of a work",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: toda imagen de obra con alternativa de texto no vacía y distinta del nombre del fichero",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.1.1 (Non-text Content); W3C WAI Images Tutorial, Informative Images (w3.org/WAI/tutorials/images/informative/)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "abre-por-teclado",
+      "regla": "Each work in the gallery is a link or a button operable by keyboard, with an accessible name that names the work.",
+      "dato": "the control of each work in the gallery",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer la galería con el tabulador en un navegador sin interfaz y leer el nombre accesible de cada elemento enfocado",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 2.1.1 (Keyboard) y 4.1.2 (Name, Role, Value)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "vista-ampliada",
+      "regla": "An enlarged view opened from the gallery keeps focus inside it, closes with Escape, and returns focus to the work that opened it.",
+      "dato": "the enlarged view of a work and the focus around it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un navegador sin interfaz, abrir la vista ampliada por teclado, tabular hasta el final, pulsar Escape y leer el elemento activo",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA Authoring Practices Guide, Dialog (Modal) Pattern (w3.org/WAI/ARIA/apg/patterns/dialog-modal/)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "filtro-anunciado",
+      "regla": "A filter applied to the gallery exposes which filter is active, and the number of works it leaves is announced as a status message.",
+      "dato": "the filter controls of the gallery and the message after filtering",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "activar un filtro en un navegador sin interfaz y leer el estado del control y el contenido de la región de estado",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 4.1.2 (Name, Role, Value) y 4.1.3 (Status Messages)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "obras-de-la-entrada",
+      "regla": "Only the works the input supplies appear, with the titles, credits and descriptions it gives; no placeholder or stock image stands in for a work.",
+      "dato": "the works, their images and their texts, against the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

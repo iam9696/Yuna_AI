@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "function/hr_payroll",
+  "contratos": [
+    {
+      "id": "recibo-de-salarios-oficial",
+      "regla": "Each salary payment is documented with an individual payslip in the official model, showing the employer, the worker, the period, each pay item, the contribution bases, and each deduction, the worker's Social Security contributions and the income-tax withholding, apart.",
+      "dato": "the payslip the artifact produces for each salary payment",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de cada nómina generada que compruebe los apartados del modelo oficial: datos de empresa y trabajador, periodo, devengos, bases de cotización y deducciones por separado",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 2/2015 (Estatuto de los Trabajadores), art. 29.1 (recibo individual y justificativo del pago del salario, ajustado al modelo que apruebe el ministerio); Orden de 27 de diciembre de 1994, por la que se aprueba el modelo de recibo individual de salarios, en la redacción de la Orden ESS/2098/2014",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "registro-de-jornada",
+      "regla": "Working time is recorded every day for each worker with the specific start and end time of the working day, and the records are kept for four years at the disposal of the workers, their representatives and the Labour and Social Security Inspectorate.",
+      "dato": "the daily working-time record the artifact keeps for each worker, its retention and who can consult it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer los registros de jornada y fallar ante el día trabajado sin hora de inicio y de fin, o ante una purga que borre registros de menos de cuatro años",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 2/2015 (Estatuto de los Trabajadores), art. 34.9 (registro diario de jornada con el horario concreto de inicio y finalización, conservación durante cuatro años y disponibilidad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "registro-retributivo",
+      "regla": "The pay register gives the average values of salaries, salary supplements and non-salary payments of the workforce, broken down by sex and by professional group, category, job or job of equal value.",
+      "dato": "the pay register the artifact produces",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el registro retributivo generado da valores medios de salario, complementos y percepciones extrasalariales, separados por sexo y por grupo, categoría o puesto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 2/2015 (Estatuto de los Trabajadores), art. 28.2 (registro con los valores medios de los salarios, los complementos salariales y las percepciones extrasalariales, desagregados por sexo); Real Decreto 902/2020, de igualdad retributiva entre mujeres y hombres (contenido del registro retributivo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "retencion-por-procedimiento",
+      "regla": "The income-tax withholding on wages is calculated with the general procedure of the income-tax regulation, from the personal and family situation the worker communicates, never at a flat rate the artifact chooses.",
+      "dato": "the income-tax withholding the artifact applies to each payslip and how it obtains it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 439/2007, por el que se aprueba el Reglamento del Impuesto sobre la Renta de las Personas Físicas (procedimiento general para determinar el importe de la retención sobre rendimientos del trabajo; comunicación de la situación personal y familiar del perceptor al pagador, modelo 145)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Employee self-service portals, leave requests, performance reviews, recruitment, organisation charts, expense claims and benefits catalogues exist only as the input declares them; managing staff and payroll adds none of them.",
+      "dato": "the staff and payroll features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

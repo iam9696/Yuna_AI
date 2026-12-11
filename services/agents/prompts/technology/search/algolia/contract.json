@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "search/algolia",
+  "contratos": [
+    {
+      "id": "clave-de-solo-busqueda",
+      "regla": "The Admin API key and every key with write or settings permissions stay on the server; frontend code uses a search-only API key or a secured API key.",
+      "dato": "the Algolia keys the frontend and backend code initialize their clients with",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el paquete servido al navegador o distribuido en la app en busca de claves de Algolia y consultar sus ACL con la API de claves: solo search",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "algolia.com/doc/guides/security/api-keys: la Admin API key no se expone; el frontend usa la Search-only API key o claves con ACL search",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-segura-por-usuario",
+      "regla": "Results restricted per user are enforced with a secured API key generated on the server with the restricting filters embedded; a filter the frontend sends restricts nothing.",
+      "dato": "the way per-user visibility of records is enforced",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "buscar desde el cliente con una clave de un usuario y con filtros manipulados y comprobar que no aparecen registros ajenos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "algolia.com/doc/guides/security/api-keys (Secured API keys): generateSecuredApiKey con filters incrustados, que el cliente no puede quitar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cliente-v5",
+      "regla": "With algoliasearch v5, each call names its index in its parameters, as in searchSingleIndex({ indexName, searchParams }) or saveObjects({ indexName, objects }); initIndex, removed in v5, is not used.",
+      "dato": "the Algolia client calls of the code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar contra los tipos de algoliasearch v5 y escanear en busca de initIndex",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "algolia.com/doc/libraries/javascript/v5/upgrade: la v5 retira initIndex y los métodos reciben indexName",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "atributos-buscables",
+      "regla": "searchableAttributes is set explicitly, listing only the attributes users search, in order of importance.",
+      "dato": "the searchableAttributes setting of every index",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la configuración de cada índice (getSettings o el fichero de ajustes) y exigir searchableAttributes no vacío",
+      "exigencia": "GRADUABLE",
+      "fuente": "algolia.com/doc/api-reference/api-parameters/searchableAttributes: sin él se busca en todos los atributos; el orden fija la importancia",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "atributos-de-faceta",
+      "regla": "Every attribute used in filters or facets is declared in attributesForFaceting, with filterOnly() when it is never shown as a facet.",
+      "dato": "the attributes the queries filter or facet on, against attributesForFaceting",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los atributos que aparecen en filters, facetFilters y facets de las consultas con attributesForFaceting del índice",
+      "exigencia": "GRADUABLE",
+      "fuente": "algolia.com/doc/api-reference/api-parameters/attributesForFaceting: los atributos de filtro y faceta se declaran; filterOnly()",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ordenacion-por-replica",
+      "regla": "Each sort order by an attribute is served by a replica index that ranks by that attribute; the primary index is not re-sorted per query.",
+      "dato": "the sort orders the interface offers and the indices that serve them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer replicas del índice principal y la configuración de ranking de cada réplica y exigir una por cada orden ofrecido",
+      "exigencia": "GRADUABLE",
+      "fuente": "algolia.com/doc/guides/managing-results/refine-results/sorting: un orden por atributo se sirve con una réplica (estándar o virtual)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

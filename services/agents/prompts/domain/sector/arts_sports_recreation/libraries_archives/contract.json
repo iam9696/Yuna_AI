@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/arts_sports_recreation/libraries_archives",
+  "contratos": [
+    {
+      "id": "registro-bibliografico-fiel",
+      "regla": "Bibliographic descriptions preserve the supplied title, statement of responsibility, edition, publication, identifier and holding information; missing elements are not reconstructed from similar works.",
+      "dato": "each bibliographic record and holding description",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los campos bibliográficos publicados con los datos aportados y señalar diferencias o valores nuevos; los identificadores con dígito de control se validan además con su algoritmo",
+      "exigencia": "GRADUABLE",
+      "fuente": "IFLA, International Standard Bibliographic Description (ISBD), áreas de descripción bibliográfica; IFLA, Library Reference Model, entidades y atributos de la descripción bibliográfica. Sin verificación del texto oficial en esta sesión; no se citan apartados",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "archivo-con-procedencia-y-jerarquia",
+      "regla": "Archival description preserves provenance, original order and the hierarchy among item, file, series and fonds; an archive is not reorganised or flattened into independent library items.",
+      "dato": "the provenance, arrangement and level of every archival description",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Consejo Internacional de Archivos, ISAD(G): General International Standard Archival Description, segunda edición, descripción multinivel y principios de procedencia y orden original. Sin verificación del texto oficial en esta sesión; no se citan apartados",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "existencia-no-es-disponibilidad",
+      "regla": "A catalogue or finding-aid entry does not by itself mean that material is available for loan, reading-room consultation or online access; availability and access conditions reproduce only the supplied status for that holding.",
+      "dato": "the loan, consultation and online-access statements attached to each holding or archival unit",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar cada afirmación de disponibilidad con el estado de ejemplar, consulta y acceso aportado por la entrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Consejo Internacional de Archivos, ISAD(G), condiciones de acceso y reproducción; IFLA-UNESCO, Manifiesto sobre la biblioteca pública, acceso a las colecciones y servicios. Sin verificación del texto oficial en esta sesión; no se citan apartados",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Catalogue search, reader accounts, reservations, renewals, digitised collections, research guides and archival finding aids appear only as the input declares them; a library or archive adds none of them.",
+      "dato": "the library or archival functions the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

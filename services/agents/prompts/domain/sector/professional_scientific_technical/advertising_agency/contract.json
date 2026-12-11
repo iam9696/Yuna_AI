@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/professional_scientific_technical/advertising_agency",
+  "contratos": [
+    {
+      "id": "sin-presentar-a-la-mujer-como-objeto",
+      "regla": "No ad presents women in a degrading or discriminatory way, either by using their body or parts of it as a mere object unrelated to the product, or by associating their image with stereotyped behaviour that contributes to gender violence.",
+      "dato": "the images, copy and situations of each ad the artifact creates or shows",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 34/1988, General de Publicidad, art. 3, letra a)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-exhortar-a-menores",
+      "regla": "No ad directly exhorts children to buy the product, or to persuade their parents or other adults to buy it for them.",
+      "dato": "the copy and calls to action of each ad that children may see",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2005/29/CE (prácticas comerciales desleales), anexo I, punto 28; Ley 3/1991, de Competencia Desleal, art. 30 (prácticas agresivas en relación con los menores)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "comparativa-objetiva",
+      "regla": "A comparative ad compares goods or services that meet the same needs or purpose, objectively, on material, relevant, verifiable and representative features, and does not discredit or denigrate the competitor.",
+      "dato": "each comparison with a competitor or its products that an ad makes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2006/114/CE (publicidad engañosa y publicidad comparativa), art. 4; Ley 3/1991, de Competencia Desleal, art. 10 (actos de comparación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "declaraciones-de-salud-autorizadas",
+      "regla": "A nutrition or health claim about a food appears only if it is authorised for that food and meets the conditions of use of its authorisation.",
+      "dato": "each nutrition or health claim an ad makes about a food",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar cada declaración nutricional o de salud del anuncio con el registro de la Unión de declaraciones autorizadas y sus condiciones de uso",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) 1924/2006 (declaraciones nutricionales y de propiedades saludables en los alimentos), art. 8.1 y art. 10.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-medicamentos-con-receta",
+      "regla": "No ad addressed to the public promotes a prescription-only medicine.",
+      "dato": "each ad addressed to the public that mentions a medicine",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2001/83/CE (código comunitario sobre medicamentos para uso humano), art. 88.1, letra a); Real Decreto Legislativo 1/2015 (Ley de garantías y uso racional de los medicamentos), art. 80 (publicidad destinada al público)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Campaigns, client logos, awards, media plans, campaign results and creative showcases appear only as the input declares them; being an advertising agency adds none of them.",
+      "dato": "the campaigns, clients and results the artifact shows, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

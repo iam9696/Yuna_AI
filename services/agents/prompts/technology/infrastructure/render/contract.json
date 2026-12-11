@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/render",
+  "contratos": [
+    {
+      "id": "enlace-al-puerto",
+      "regla": "A web service listens on 0.0.0.0 at the port the PORT variable gives, never only on localhost.",
+      "dato": "the address and port the server of each web service binds",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "arrancar el servicio con un PORT cualquiera y comprobar que responde en ese puerto en 0.0.0.0; Render da el despliegue por fallido si no detecta un puerto abierto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "render.com/docs/web-services (Port binding): el servicio web escucha en 0.0.0.0 en el puerto de la variable PORT",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "blueprint",
+      "regla": "Services, databases and their settings are declared in a render.yaml Blueprint at the root of the repository.",
+      "dato": "the render.yaml file and the services it declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear render.yaml contra el esquema publicado de Blueprint y exigir una entrada por cada servicio que el trabajo despliega",
+      "exigencia": "GRADUABLE",
+      "fuente": "render.com/docs/infrastructure-as-code y render.com/docs/blueprint-spec: render.yaml en la raíz del repositorio",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "secretos-sin-valor",
+      "regla": "A secret in render.yaml is declared with sync: false, or with generateValue: true, and never with a value.",
+      "dato": "the envVars entries of render.yaml that hold secrets",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escáner de secretos sobre los value de envVars en render.yaml",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "render.com/docs/blueprint-spec (Environment variables): sync: false pide el valor en el panel al crear el Blueprint; generateValue genera un valor aleatorio",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "referencias-entre-servicios",
+      "regla": "A value that comes from another service or database of the Blueprint is taken with fromService or fromDatabase, never copied.",
+      "dato": "the envVars entries that hold addresses or connection strings of other services",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear render.yaml y señalar los value que contienen direcciones o cadenas de conexión de otros servicios del Blueprint",
+      "exigencia": "GRADUABLE",
+      "fuente": "render.com/docs/blueprint-spec: fromService (host, hostport, envVarKey) y fromDatabase (connectionString)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "disco-persistente",
+      "regla": "Data that must survive a deploy or a restart is written under the mountPath of a persistent disk; the rest of the service's file system is ephemeral.",
+      "dato": "the paths where each service writes files it reads back later",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar las rutas de escritura del servicio con el mountPath de su disco en render.yaml",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "render.com/docs/disks: el sistema de ficheros del servicio es efímero; solo lo escrito bajo el mountPath del disco persiste",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ruta-de-salud",
+      "regla": "A web service declares healthCheckPath pointing at a route that answers a 2xx or 3xx only when the service is ready.",
+      "dato": "the healthCheckPath of each web service and the route behind it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer healthCheckPath en render.yaml y pedir esa ruta al servicio arrancado",
+      "exigencia": "GRADUABLE",
+      "fuente": "render.com/docs/deploys (Health checks y zero-downtime deploys): la instancia nueva recibe tráfico cuando su ruta de salud responde",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/construction/installations",
+  "contratos": [
+    {
+      "id": "empresa-instaladora-habilitada",
+      "regla": "An installation (low-voltage electrical, thermal, gas or fire protection) is offered only in the specialities and categories the input declares the company qualified for as installer company, after its responsible declaration to the regional authority; no qualification the input does not declare is claimed.",
+      "dato": "the kinds of installation the artifact offers and the installer qualifications it attributes to the company",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los servicios ofrecidos que extraiga cada tipo de instalación y lo compare con las habilitaciones de empresa instaladora que declara la entrada, y falle ante un tipo o una categoría no declarados",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 21/1992, de Industria (empresas instaladoras; declaración responsable ante el órgano competente de la comunidad autónoma); Real Decreto 842/2002, Reglamento electrotécnico para baja tensión, ITC-BT-03 (empresas instaladoras en baja tensión, categorías básica y especialista); Real Decreto 1027/2007, Reglamento de instalaciones térmicas en los edificios (empresas instaladoras y mantenedoras); Real Decreto 919/2006, Reglamento técnico de distribución y utilización de combustibles gaseosos (empresas instaladoras de gas); Real Decreto 513/2017, Reglamento de instalaciones de protección contra incendios (empresas instaladoras y mantenedoras)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "proyecto-o-memoria-segun-reglamento",
+      "regla": "Whether an installation needs a project signed by a competent technician or only a technical design report follows the regulation for its type and power, as the input declares it; no installation is offered for execution without the project the input declares required.",
+      "dato": "the design documents the artifact says each installation needs before it is executed",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 842/2002 (REBT), ITC-BT-04 (documentación de las instalaciones: proyecto o memoria técnica de diseño según el tipo y la potencia); Real Decreto 1027/2007 (RITE) (proyecto o memoria técnica según la potencia térmica de la instalación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "certificado-antes-del-servicio",
+      "regla": "An installation is put into service only after the installer company issues its installation certificate and, where the regulation requires it, the installation is registered with the regional industry authority; no installation is presented as ready for supply or use before that.",
+      "dato": "the status the artifact gives each finished installation and the certificate and registration it records for it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 842/2002 (REBT), ITC-BT-04 (certificado de instalación y puesta en servicio); Real Decreto 1027/2007 (RITE) (certificado de la instalación y su registro ante el órgano competente de la comunidad autónoma); Real Decreto 919/2006 (certificado de la instalación receptora de gas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "inspeccion-por-quien-designa-el-reglamento",
+      "regla": "A periodic maintenance, check or inspection a regulation imposes is presented with the periodicity and the body (installer, maintainer or authorised control body) the input declares; the installer's own check is never presented as the inspection of an authorised control body.",
+      "dato": "the maintenance, checks and inspections the artifact offers or records, and who it says performs them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 842/2002 (REBT), ITC-BT-05 (verificaciones e inspecciones; inspecciones periódicas por organismo de control); Real Decreto 919/2006 (revisión e inspección periódica de las instalaciones receptoras de gas); Real Decreto 1027/2007 (RITE) (mantenimiento por empresa mantenedora e inspección periódica); Ley 21/1992, de Industria (organismos de control)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "gases-fluorados-por-personal-certificado",
+      "regla": "Installing, maintaining, repairing or dismantling equipment that contains fluorinated refrigerant gases (air conditioning, heat pumps, refrigeration) is offered only as the input declares the company and its staff certified for handling them.",
+      "dato": "the services on equipment with fluorinated gases the artifact offers and the certifications it attributes to the company and its staff",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los servicios ofrecidos que localice los de climatización, bomba de calor o refrigeración y falle si la entrada no declara la certificación de la empresa y de su personal para manipular gases fluorados",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2024/573, sobre los gases fluorados de efecto invernadero (certificación de las personas físicas y de las empresas que instalan, mantienen, reparan o desmontan equipos que los contienen); Real Decreto 115/2017 (comercialización y manipulación de gases fluorados y certificación de los profesionales que los utilizan)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "A 24-hour emergency service, free quotes, solar panels and self-consumption, subsidies, financing, maintenance contracts and home automation appear only as the input declares them; being an installer adds none of them.",
+      "dato": "the services, claims and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

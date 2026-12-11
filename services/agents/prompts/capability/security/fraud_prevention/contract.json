@@ -1,0 +1,56 @@
+{
+  "eje": "capability",
+  "pieza": "security/fraud_prevention",
+  "contratos": [
+    {
+      "id": "valores-de-negocio-validos",
+      "regla": "Negative quantities, zero or negative amounts and refunds larger than the original charge are refused.",
+      "dato": "the quantities and amounts each operation accepts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que envíen una cantidad negativa, un importe cero y un reembolso mayor que el cargo y esperen el rechazo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Web Security Testing Guide, Business Logic Testing: Test Business Logic Data Validation",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "limite-en-flujos-sensibles",
+      "regla": "Sign-up, login, payment, redemption and other sensitive flows limit how often one actor can repeat them.",
+      "dato": "each sensitive flow and the limit on its repetition",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que repitan el flujo desde el mismo actor y comprueben que se rechaza al pasar el límite",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP API Security Top 10 2023, API6:2023 Unrestricted Access to Sensitive Business Flows; OWASP Automated Threats to Web Applications (catálogo OAT)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "orden-de-pasos-en-servidor",
+      "regla": "Each step of a multi-step flow is accepted only after the server has recorded that the previous step completed.",
+      "dato": "the steps of each multi-step flow and the state the server keeps of them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que llamen directamente a un paso posterior de un flujo sin haber completado los anteriores y esperen el rechazo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Web Security Testing Guide, Business Logic Testing: Testing for the Circumvention of Work Flows",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "importes-del-servidor",
+      "regla": "Prices, totals, discounts and quantities are computed or checked on the server, and a value the client sends is never trusted.",
+      "dato": "the prices, totals and discounts each operation uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que envíen un precio, un total o un descuento alterados y comprueben que el servidor aplica los suyos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Web Security Testing Guide, Business Logic Testing: Test Ability to Forge Requests y Test Integrity Checks",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "uso-unico-atomico",
+      "regla": "A coupon, gift card, credit or one-time token is consumed in one atomic operation, and two concurrent requests never both redeem it.",
+      "dato": "each single-use or limited-use item and the operation that consumes it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que lance en paralelo varias peticiones de canje del mismo código y cuente los canjes aceptados",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "PortSwigger Web Security Academy, Race conditions: limit overrun; CWE-362, Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition')",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "backend/rails",
+  "contratos": [
+    {
+      "id": "parametros-permitidos",
+      "regla": "Controller input reaches a model only through strong parameters, params.expect or params.require(...).permit(...), listing the permitted attributes.",
+      "dato": "the parameters each controller action passes to a model",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas de controlador que envíen los parámetros de cada acción; pasar params sin permitir a new, create o update lanza ActiveModel::ForbiddenAttributesError",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "guides.rubyonrails.org/action_controller_overview.html (Strong Parameters; params.expect desde Rails 8.0)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "migraciones-y-schema",
+      "regla": "Schema changes are Active Record migrations, and the db/schema.rb or db/structure.sql that running them produces is committed with them.",
+      "dato": "the migrations and the schema file the work writes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar bin/rails db:migrate sobre una base limpia y comparar el db/schema.rb resultante con el escrito",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "guides.rubyonrails.org/active_record_migrations.html (Schema Dumping and You: el fichero de esquema se versiona)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "proteccion-csrf",
+      "regla": "Forgery protection stays on for controllers that use the session cookie: forms are built with form_with or button_to, the layout includes csrf_meta_tags, and skip_forgery_protection is not used on them.",
+      "dato": "the forgery protection of the controllers, the forms and the layout",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los controladores en busca de skip_forgery_protection o protect_from_forgery with: :null_session, y el layout en busca de csrf_meta_tags; enviar un formulario sin token y esperar el rechazo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "guides.rubyonrails.org/security.html (Cross-Site Request Forgery: CSRF Countermeasures)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "credenciales-de-rails",
+      "regla": "Application secrets are read from Rails.application.credentials, whose values live in the encrypted credentials file edited with bin/rails credentials:edit.",
+      "dato": "where the code reads its secrets",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "guides.rubyonrails.org/security.html (Custom Credentials): credentials.yml.enc cifrado, editado con bin/rails credentials:edit y leído con Rails.application.credentials",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "trabajo-en-active-job",
+      "regla": "Work deferred from a request is an Active Job class enqueued with perform_later.",
+      "dato": "the work the code runs outside the request",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "guides.rubyonrails.org/active_job_basics.html (perform_later; Solid Queue como backend por defecto en Rails 8)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

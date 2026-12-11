@@ -1,0 +1,56 @@
+{
+  "eje": "capability",
+  "pieza": "diagnosis/log_analysis",
+  "contratos": [
+    {
+      "id": "orden-con-zona-y-reloj",
+      "regla": "Events from several sources are ordered by timestamps that carry their time zone or offset, and the clock difference between hosts is accounted for before order is read as sequence.",
+      "dato": "the timestamps of the log lines from each source and the order read from them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 3339 (Date and Time on the Internet: Timestamps), desfase horario explícito; Leslie Lamport, Time, Clocks, and the Ordering of Events in a Distributed System (Communications of the ACM, 1978)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "enlace-por-identificador",
+      "regla": "Lines are linked to the request or operation they belong to through its correlation or trace identifier, not by proximity in the file.",
+      "dato": "the lines each conclusion links to one request or operation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "agrupar las líneas por su identificador de traza o de correlación y comprobar que cada conclusión cita líneas de un mismo grupo",
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C Trace Context (w3.org/TR/trace-context), trace-id; Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Correlation Identifier",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "frente-a-lo-normal",
+      "regla": "An error pattern counts as an anomaly only after its frequency is compared with a period of normal operation.",
+      "dato": "each error pattern presented as an anomaly",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "contar las apariciones del patrón en la ventana del incidente y en una ventana de funcionamiento normal de igual duración",
+      "exigencia": "GRADUABLE",
+      "fuente": "Betsy Beyer, Chris Jones, Jennifer Petoff y Niall Richard Murphy (eds.), Site Reliability Engineering (O'Reilly, 2016), cap. 12 Effective Troubleshooting, trampas comunes: síntomas que no son relevantes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "coincidencia-no-es-causa",
+      "regla": "Two events that appear together in the logs are not cause and effect until a mechanism links them.",
+      "dato": "each causal link the analysis draws between logged events",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Beyer et al. (eds.), Site Reliability Engineering (O'Reilly, 2016), cap. 12 Effective Troubleshooting, trampas comunes: correlaciones espurias",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ausencia-segun-nivel",
+      "regla": "A missing line is evidence only when the path is known to log at the active level and the logs of that interval were neither sampled nor dropped.",
+      "dato": "each conclusion drawn from a line that is absent",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "OpenTelemetry, Logs Data Model (opentelemetry.io/docs/specs/otel/logs/data-model), severidad de cada registro; OpenTelemetry, Sampling (opentelemetry.io/docs/concepts/sampling)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

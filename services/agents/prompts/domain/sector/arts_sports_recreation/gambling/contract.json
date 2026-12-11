@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/arts_sports_recreation/gambling",
+  "contratos": [
+    {
+      "id": "operador-y-juego-autorizados",
+      "regla": "Only an operator and gambling activities covered by the licences and territorial authorisations the input declares are offered; a licence for one operator, game or territory is not extended to another.",
+      "dato": "the operator, each gambling activity and territory, against the licences and authorisations the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 13/2011, de regulación del juego, títulos habilitantes y autorizaciones; Real Decreto 1614/2011, desarrollo reglamentario de licencias, autorizaciones y registros. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "menores-excluidos-del-juego",
+      "regla": "Participation in gambling, opening a gambling account and access to gambling premises are prohibited to persons under 18, with no parental consent exception.",
+      "dato": "every gambling registration, participation action and statement about access by minors",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar en el flujo de alta y participación la barrera de mayoría de edad y escanear el texto para detectar excepciones o invitaciones dirigidas a menores",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 13/2011, de regulación del juego, prohibiciones de participación de menores de edad; Real Decreto 958/2020, de comunicaciones comerciales de las actividades de juego, protección de menores. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "autoexclusion-e-inscripcion-respetadas",
+      "regla": "A person registered in the applicable self-exclusion register cannot open or use a gambling account or receive targeted gambling promotion, and no work presents a self-exclusion period as revocable at will.",
+      "dato": "the account and promotional treatment of self-excluded persons and the description of self-exclusion",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 13/2011, de regulación del juego, régimen de prohibidos de participar y Registro General de Interdicciones de Acceso al Juego; Real Decreto 1614/2011, registros de prohibidos. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "juego-responsable-visible",
+      "regla": "Gambling information and commercial messages carry the safer-gambling and responsible-play notices required for their channel and never present gambling as a source of income, financial solution or guarantee of winnings.",
+      "dato": "each gambling promotion, responsible-play notice and statement about income or winnings",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 13/2011, de regulación del juego, juego seguro y responsable; Real Decreto 958/2020, de comunicaciones comerciales de las actividades de juego; Orden PCI/1090/2020, por la que se desarrolla el Real Decreto 958/2020. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Accounts, wallets, bonuses, odds, betting slips, live results, lotteries and loyalty programmes appear only as the input declares them; being a gambling operator adds none of them.",
+      "dato": "the gambling products and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

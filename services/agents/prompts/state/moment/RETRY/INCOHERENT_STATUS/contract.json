@@ -1,0 +1,58 @@
+{
+  "eje": "state",
+  "pieza": "moment/RETRY/INCOHERENT_STATUS",
+  "contratos": [
+    {
+      "id": "estado-y-bloqueos-concuerdan",
+      "regla": "The declared readiness and the listed blockers agree: ready means no blocker stands, blocked means at least one does.",
+      "dato": "the declared readiness against the declared blockers",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "una-salida-por-bloqueo",
+      "regla": "Each listed blocker takes one way out: answered from the input and removed, kept with the work declared blocked, or declared again with the class that makes it non-blocking.",
+      "dato": "each blocker listed in the rejected attempt, in the new one",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los bloqueantes de los dos intentos: el que desaparece lleva su ancla citada, el que se queda va con el estado bloqueado y el que cambia de clase lleva su clase",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-clase-bloquea",
+      "regla": "An item without its class is never assumed to be non-blocking.",
+      "dato": "each declared blocker that carries no class",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "no-se-pasa-adelante",
+      "regla": "No blocker is passed on to whoever works next; it is settled or declared in this answer.",
+      "dato": "the blockers the answer leaves for later work",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

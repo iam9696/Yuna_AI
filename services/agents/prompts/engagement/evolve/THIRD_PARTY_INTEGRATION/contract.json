@@ -1,0 +1,71 @@
+{
+  "eje": "engagement",
+  "pieza": "evolve/THIRD_PARTY_INTEGRATION",
+  "contratos": [
+    {
+      "id": "servicio-tal-como-se-documenta",
+      "regla": "The external service is used as its documentation and the input describe it; nothing neither shows is assumed.",
+      "dato": "every endpoint, field and limit of the external service the work uses",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "frontera-de-traduccion",
+      "regla": "The external service's model is translated at one boundary; its names and shapes do not spread into the existing code.",
+      "dato": "where the external service's names and data shapes appear in the code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los imports del cliente del servicio externo: solo los ficheros de la frontera lo importan",
+      "exigencia": "GRADUABLE",
+      "fuente": "Eric Evans, Domain-Driven Design (2003), patrón Anticorruption Layer",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "fallo-del-servicio",
+      "regla": "Every call to the service has a timeout and a declared behavior for when the service fails or does not answer.",
+      "dato": "each call the work makes to the external service",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael T. Nygard, Release It! (2.ª ed., 2018), antipatrón «Integration Points» y patrón «Timeouts»",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "credenciales-en-configuracion",
+      "regla": "Credentials for the service come from configuration, never from the code.",
+      "dato": "the credentials the integration uses and where they are read from",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de secretos sobre los ficheros escritos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "The Twelve-Factor App, 12factor.net/config (separación estricta entre configuración y código; las credenciales de servicios externos son configuración)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "resto-intacto",
+      "regla": "Existing behavior is not changed beyond the point where the integration connects.",
+      "dato": "the changes the work makes outside the integration point",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "la retirada o sustitución silenciosa de comportamiento queda fuera de alcance)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

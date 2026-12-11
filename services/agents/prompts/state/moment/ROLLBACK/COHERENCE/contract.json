@@ -1,0 +1,58 @@
+{
+  "eje": "state",
+  "pieza": "moment/ROLLBACK/COHERENCE",
+  "contratos": [
+    {
+      "id": "mismo-valor-en-ambos",
+      "regla": "A thing named both in the work and in other settled work carries the same value in both: name, path, identifier and number.",
+      "dato": "the values the work shares with other settled work",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "extraer los valores de las mismas etiquetas, rutas e identificadores en los artefactos de las fases y compararlos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "lo-asentado-manda",
+      "regla": "Where the work's value contradicts settled work, it moves to agree with it; where it cannot, the conflict is stated.",
+      "dato": "each value of the work that the coherence finding names",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "solo-tu-lado",
+      "regla": "Only the work's own side of the contradiction changes; the other work is not rewritten.",
+      "dato": "the artifacts the correction changes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las rutas y artefactos que toca la corrección con los que pertenecen a la fase que la emite",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-contradiccion-nueva",
+      "regla": "The correction opens no new contradiction with any other settled work.",
+      "dato": "the corrected work, against all other settled work",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "repetir sobre la corrección la misma comparación de valores compartidos contra todo el trabajo asentado",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

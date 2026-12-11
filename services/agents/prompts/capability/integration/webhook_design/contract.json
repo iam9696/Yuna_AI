@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "integration/webhook_design",
+  "contratos": [
+    {
+      "id": "entrega-firmada",
+      "regla": "Each delivery is signed with a secret per endpoint, over its event identifier, its timestamp and its raw body.",
+      "dato": "the signature each webhook delivery carries",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recalcular el HMAC de una entrega registrada con el secreto del endpoint y compararlo con la firma enviada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Standard Webhooks Specification (standardwebhooks.com): cabeceras webhook-id, webhook-timestamp y webhook-signature; RFC 2104 (HMAC: Keyed-Hashing for Message Authentication)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reintentos-del-emisor",
+      "regla": "The sender retries a delivery that fails or times out, with exponential backoff over a bounded period, and then marks it failed where the receiver's owner can find it.",
+      "dato": "the sender's handling of each delivery that is not acknowledged",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Standard Webhooks Specification (standardwebhooks.com): reintentos con espera exponencial; Stripe Docs, Webhooks (docs.stripe.com/webhooks): reintentos automáticos durante un periodo acotado",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "responder-rapido",
+      "regla": "The receiver answers with a 2xx status as soon as the delivery is verified and recorded, and does the heavy processing afterwards from a queue.",
+      "dato": "the work the receiver does before it answers a delivery",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "medir el tiempo de respuesta del receptor ante una entrega válida y comprobar que no crece con el trabajo que la entrega dispara",
+      "exigencia": "GRADUABLE",
+      "fuente": "Stripe Docs, Webhooks (docs.stripe.com/webhooks): devolver un 2xx rápido antes de la lógica compleja; GitHub Docs, Best practices for using webhooks (docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "verificar-antes-de-procesar",
+      "regla": "The receiver verifies the signature over the raw body with a constant-time comparison, and rejects a timestamp outside its tolerance window, before it parses or acts on the payload.",
+      "dato": "the checks the receiver runs on each delivery before using its payload",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "enviar al receptor entregas con la firma alterada y con una marca de tiempo vieja y comprobar que se rechazan sin efecto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Stripe Docs, Webhooks (docs.stripe.com/webhooks): verificación de firma sobre el cuerpo crudo y tolerancia de la marca de tiempo contra la repetición; Standard Webhooks Specification (standardwebhooks.com)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "duplicados-por-identificador",
+      "regla": "Delivery is at least once: the receiver records each event identifier it has processed, and a repeated delivery has no second effect.",
+      "dato": "the receiver's handling of a delivery it has already processed",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "entregar dos veces el mismo evento y comprobar que el efecto ocurre una sola vez",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Stripe Docs, Webhooks (docs.stripe.com/webhooks): gestión de eventos duplicados; Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Idempotent Receiver",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-orden-garantizado",
+      "regla": "The receiver does not rely on delivery order; each event carries its time, and where order matters the receiver reads the current state from the sender.",
+      "dato": "the ordering assumptions of the receiver",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Stripe Docs, Webhooks (docs.stripe.com/webhooks): no se garantiza que los eventos se entreguen en el orden en que se generan",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

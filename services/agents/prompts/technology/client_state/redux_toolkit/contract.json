@@ -1,0 +1,90 @@
+{
+  "eje": "technology",
+  "pieza": "client_state/redux_toolkit",
+  "contratos": [
+    {
+      "id": "configure-store",
+      "regla": "The store is created with configureStore; the legacy createStore of the redux core is not used.",
+      "dato": "the call that creates the store",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports escritos en busca de createStore o legacy_createStore del núcleo de redux; createStore está marcado obsoleto pero compila, así que la puerta de tipos no lo rechaza",
+      "exigencia": "GRADUABLE",
+      "fuente": "redux.js.org/introduction/why-rtk-is-redux-today: createStore queda obsoleto y configureStore es la forma recomendada; redux-toolkit.js.org/api/configureStore",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "mutar-o-devolver",
+      "regla": "A case reducer either mutates the draft state or returns a new state value, never both.",
+      "dato": "the body of each case reducer of createSlice and createReducer",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que despache cada acción: Immer lanza un error cuando el reductor muta el borrador y además devuelve un valor",
+      "exigencia": "GRADUABLE",
+      "fuente": "redux-toolkit.js.org/usage/immer-reducers: un reductor muta el estado existente o construye y devuelve uno nuevo, no las dos cosas en la misma función",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "extra-reducers-con-builder",
+      "regla": "With Redux Toolkit 2, extraReducers and createReducer take the builder callback (builder.addCase(…)); the object notation is not used.",
+      "dato": "the extraReducers of each slice and each createReducer call",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "redux-toolkit.js.org/usage/migrating-rtk-2: se retira la sintaxis de objeto de createSlice.extraReducers y de createReducer",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "middleware-por-callback",
+      "regla": "With Redux Toolkit 2, extra middleware is added through middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(…); no array replaces the default middleware.",
+      "dato": "the middleware option of configureStore",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "redux-toolkit.js.org/usage/migrating-rtk-2: configureStore.middleware tiene que ser una función; redux-toolkit.js.org/api/getDefaultMiddleware",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "hooks-tipados",
+      "regla": "Components use typed hooks built once with useDispatch.withTypes<AppDispatch>() and useSelector.withTypes<RootState>(), where RootState is ReturnType<typeof store.getState> and AppDispatch is typeof store.dispatch.",
+      "dato": "the dispatch and selector hooks the components call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los componentes escritos en busca de useDispatch y useSelector importados directamente de react-redux",
+      "exigencia": "GRADUABLE",
+      "fuente": "redux.js.org/usage/usage-with-typescript, Define Typed Hooks: RootState y AppDispatch inferidos del store y hooks creados con withTypes",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "rtk-query-en-el-store",
+      "regla": "An api created with createApi has its reducer mounted under its reducerPath and its middleware added to the store.",
+      "dato": "the store configuration of each RTK Query api",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que monte el store y ejecute un endpoint: sin el middleware de la api, RTK Query avisa en consola de que no está añadido",
+      "exigencia": "GRADUABLE",
+      "fuente": "redux-toolkit.js.org/rtk-query/overview, Configure the store: api.reducer bajo api.reducerPath y api.middleware añadido con getDefaultMiddleware().concat",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

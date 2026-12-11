@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "game/phaser",
+  "contratos": [
+    {
+      "id": "recursos-phaser-cargados",
+      "regla": "In Phaser 3, create objects that use queued scene assets after the Loader has completed those assets, normally in create after preload.",
+      "dato": "queued assets consumed by Phaser 3 scene objects",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.phaser.io, Phaser 3 concepts: scenes and loader",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "delta-phaser-en-segundos",
+      "regla": "Convert Phaser 3 Scene.update delta from milliseconds to seconds when multiplying a rate expressed per second.",
+      "dato": "time-based calculations in Phaser 3 Scene.update",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.phaser.io, Phaser.Scene.update API",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "eventos-phaser-desuscritos",
+      "regla": "Remove Phaser 3 scene-owned listeners on external emitters when the scene shuts down.",
+      "dato": "external event subscriptions owned by Phaser 3 scenes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.phaser.io, Phaser 3 concepts: scenes; Phaser.Scenes.Events.SHUTDOWN",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cuerpo-phaser-habilitado",
+      "regla": "Enable a Phaser 3 Arcade Physics body on each object before using Arcade body operations on it.",
+      "dato": "Phaser 3 objects passed to Arcade body operations",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.phaser.io, Phaser 3 concepts: arcade physics",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "eje": "capability",
+  "pieza": "planning/estimation",
+  "contratos": [
+    {
+      "id": "estimacion-rango-incertidumbre",
+      "regla": "Express an uncertain effort estimate as a range tied to the assumptions that bound it.",
+      "dato": "uncertainty in effort estimates",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Steve McConnell, Software Estimation: Demystifying the Black Art",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "estimacion-esfuerzo-no-calendario",
+      "regla": "Distinguish effort from elapsed duration using the stated availability of the people doing the work.",
+      "dato": "conversion between estimated effort and elapsed duration",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Steve McConnell, Software Estimation: Demystifying the Black Art",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "estimacion-comparables-ajustados",
+      "regla": "Anchor an estimate in completed comparable work and state the differences used to adjust it.",
+      "dato": "reference work supporting an estimate",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Steve McConnell, Software Estimation: Demystifying the Black Art",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "estimacion-fecha-no-evidencia",
+      "regla": "A requested completion date is a target, not evidence of how much work the task contains.",
+      "dato": "the relationship between targets and estimates",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Steve McConnell, Software Estimation: Demystifying the Black Art",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "quality/biome",
+  "contratos": [
+    {
+      "id": "configuracion-en-biome-json",
+      "regla": "Biome is configured in a single biome.json or biome.jsonc at the project root.",
+      "dato": "the Biome configuration files the work writes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre biome.json y biome.jsonc en la raíz y en las carpetas del proyecto",
+      "exigencia": "GRADUABLE",
+      "fuente": "biomejs.dev/reference/configuration; biomejs.dev/guides/configure-biome: Biome busca biome.json o biome.jsonc",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "check-sin-errores",
+      "regla": "The code passes biome check with no errors; CI runs biome ci, which reports and writes nothing.",
+      "dato": "the sources Biome covers and the check command of CI",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar biome ci y leer su código de salida; ningún runner del repositorio lo ejecuta hoy",
+      "exigencia": "GRADUABLE",
+      "fuente": "biomejs.dev/reference/cli: biome check aplica formateador, linter y orden de imports; biome ci hace lo mismo sin escribir y sale con error ante cualquier diagnóstico de error",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "includes-de-biome-2",
+      "regla": "Files are selected with files.includes, excluding with patterns that start with !; the Biome 1 keys include and ignore are not used.",
+      "dato": "the file selection keys of the Biome configuration",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear biome.json en busca de include o ignore; Biome 2 no acepta esas claves y falla al leer la configuración",
+      "exigencia": "GRADUABLE",
+      "fuente": "biomejs.dev/guides/upgrade-to-biome-v2: include e ignore se sustituyen por includes con patrones de negación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "supresion-con-motivo",
+      "regla": "A suppression comment names the rule it silences, biome-ignore lint/<group>/<rule>, and gives its reason after the colon.",
+      "dato": "every biome-ignore comment in the sources",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los comentarios biome-ignore en busca de los que no nombran regla o no llevan texto tras los dos puntos",
+      "exigencia": "GRADUABLE",
+      "fuente": "biomejs.dev/analyzer/suppressions: la forma es // biome-ignore lint/<grupo>/<regla>: <explicación>",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "una-sola-herramienta",
+      "regla": "Biome alone formats and lints the files it covers; Prettier and ESLint do not run on those files.",
+      "dato": "the format and lint commands and the files each one covers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "biomejs.dev/guides/migrate-eslint-prettier: Biome sustituye a ESLint y Prettier (biome migrate eslint, biome migrate prettier)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

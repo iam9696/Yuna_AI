@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "email/sendgrid",
+  "contratos": [
+    {
+      "id": "plantilla-dinamica",
+      "regla": "A message built from a stored dynamic template is sent with its templateId and its values in dynamicTemplateData; subject and body are not also set in code.",
+      "dato": "every send that uses a stored template",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Twilio SendGrid, How to Send an Email with Dynamic Templates (templateId que empieza por d- y dynamicTemplateData)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "destinatarios-separados",
+      "regla": "A message to several independent recipients is sent with sendMultiple or with one personalization per recipient; they are never listed together in to.",
+      "dato": "every send addressed to more than one recipient",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a send cuyo to es una lista de varias direcciones",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/sendgrid/sendgrid-nodejs, packages/mail/USE_CASES.md: sendMultiple envía a cada destinatario sin que vea a los demás; Twilio SendGrid, Personalizations",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "hasta-1000-destinatarios",
+      "regla": "One request carries at most 1,000 recipients across its personalizations; a longer list is split into several requests.",
+      "dato": "the number of recipients of each request",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que envíe una lista de más de 1000 destinatarios y compruebe que ninguna petición pasa de 1000",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Twilio SendGrid, Mail Send API v3, límites: como mucho 1000 destinatarios por petición",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "error-del-envio",
+      "regla": "Every send is awaited and its rejection handled, reading the reason from error.response.body.",
+      "dato": "every call to send or sendMultiple",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a send y sendMultiple que no se esperan ni manejan el rechazo",
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/sendgrid/sendgrid-nodejs, packages/mail/README.md: send devuelve una promesa y el detalle del error está en error.response.body",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "firma-del-webhook-de-eventos",
+      "regla": "An Event Webhook request is verified with the account's verification key over its raw body and the X-Twilio-Email-Event-Webhook-Timestamp header, against the X-Twilio-Email-Event-Webhook-Signature header, before its events are processed.",
+      "dato": "the handler that receives Event Webhook requests",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que envíe al manejador un cuerpo con firma inválida y espere el rechazo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Twilio SendGrid, Event Webhook Security Features (Signed Event Webhook: firma ECDSA con clave pública de verificación)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

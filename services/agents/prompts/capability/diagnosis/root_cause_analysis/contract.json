@@ -1,0 +1,56 @@
+{
+  "eje": "capability",
+  "pieza": "diagnosis/root_cause_analysis",
+  "contratos": [
+    {
+      "id": "cadena-con-evidencia",
+      "regla": "The analysis states the causal chain from the symptom to the cause, and each link carries the evidence that supports it.",
+      "dato": "the causal chain the analysis states and the evidence of each link",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Andreas Zeller, Why Programs Fail (2.ª ed., 2009), cadenas causa-efecto; Betsy Beyer et al. (eds.), Site Reliability Engineering (O'Reilly, 2016), cap. 15 Postmortem Culture: Learning from Failure",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "desencadenante-y-factores",
+      "regla": "The trigger, the root causes and the contributing factors are told apart, and the analysis does not stop at the first cause that fits.",
+      "dato": "the causes the analysis names and the role given to each",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Beyer et al. (eds.), Site Reliability Engineering (O'Reilly, 2016), apéndice Example Postmortem, apartados Root Causes y Trigger; Richard I. Cook, How Complex Systems Fail (1998)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "prueba-contrafactica",
+      "regla": "The cause named passes a counterfactual test: removing it in a reproduction makes the failure disappear.",
+      "dato": "the reproduction with and without the named cause",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "reproducir el fallo con y sin la causa nombrada y comprobar que solo falla con ella",
+      "exigencia": "GRADUABLE",
+      "fuente": "Andreas Zeller, Why Programs Fail (2.ª ed., 2009): una causa es la diferencia sin la cual el efecto no se habría producido",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "condiciones-no-personas",
+      "regla": "Causes are stated as conditions of the system and the process, not as a person's mistake.",
+      "dato": "the wording of each cause the analysis names",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Beyer et al. (eds.), Site Reliability Engineering (O'Reilly, 2016), cap. 15: postmortems sin culpa; Sidney Dekker, The Field Guide to Understanding 'Human Error'",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "accion-sobre-la-causa",
+      "regla": "Each corrective action targets a named cause, not only the symptom, and comes with a check that would catch the failure if it returned.",
+      "dato": "each corrective action and the check that comes with it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Beyer et al. (eds.), Site Reliability Engineering (O'Reilly, 2016), cap. 15: acciones de seguimiento del postmortem; David J. Agans, Debugging: The 9 Indispensable Rules (2002), regla If You Didn't Fix It, It Ain't Fixed",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

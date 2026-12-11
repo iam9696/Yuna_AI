@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/pocketbase",
+  "contratos": [
+    {
+      "id": "reglas-de-api",
+      "regla": "Each collection API rule is set on purpose: null keeps the action to superusers, an empty string opens it to anyone, and a filter such as @request.auth.id != \"\" grants it only to the requests it matches; no rule is left as an empty string for an action that is not public.",
+      "dato": "the list, view, create, update and delete rules of every collection",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el esquema de colecciones (migraciones o exportación) y listar las reglas con cadena vacía; probar cada acción sin autenticar y con otro usuario",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "pocketbase.io/docs/api-rules-and-filters: regla null (bloqueada, solo superusuarios), cadena vacía (cualquiera) y regla con filtro",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "superusuario-fuera-del-cliente",
+      "regla": "Superuser credentials and superuser tokens are used only in server code; client code signs in as a record of an auth collection.",
+      "dato": "the authentication calls of the code served to a browser or shipped in an app",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código servido al navegador o distribuido en la app en busca de autenticación contra _superusers o de credenciales de superusuario",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "pocketbase.io/docs/authentication: superusuarios y colecciones de tipo auth; los superusuarios omiten las reglas de API",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "filtro-con-parametros",
+      "regla": "A filter that carries user input is built with pb.filter() and {:name} placeholders, never by concatenating the input into the filter string.",
+      "dato": "every filter string the code sends with a list or a subscription",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas con filter: en busca de cadenas compuestas por concatenación o plantilla con valores de entrada fuera de pb.filter()",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/pocketbase/js-sdk (README, Binding filter parameters): pb.filter con marcadores {:nombre} escapa los valores",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "suscripcion-realtime-cerrada",
+      "regla": "Every realtime subscribe is undone, through the function it resolves to or through unsubscribe, when the component or task that subscribed ends.",
+      "dato": "every realtime subscription and the end of its owner",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "pocketbase.io/docs/api-realtime y github.com/pocketbase/js-sdk (README, Realtime): subscribe devuelve la función que cancela la suscripción; unsubscribe",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cadena-de-hooks",
+      "regla": "Every event hook handler calls e.next() to let the operation continue, as hooks work since PocketBase 0.23.",
+      "dato": "every event hook handler of the server extensions",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear cada manejador registrado con on…() en las extensiones JavaScript o Go y exigir una llamada a e.next() o e.Next() en cada camino que no devuelve error",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "pocketbase.io/docs/js-event-hooks y pocketbase.io/docs/go-event-hooks: el manejador llama a e.next() para continuar la cadena (modelo de hooks de la 0.23)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cancelacion-automatica",
+      "regla": "Identical requests that must all complete, such as the same list loaded twice at once, set requestKey: null or their own requestKey; the SDK cancels a pending duplicate otherwise.",
+      "dato": "the SDK calls that can run concurrently with an identical call",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/pocketbase/js-sdk (README, Auto cancellation): las peticiones duplicadas pendientes se cancelan; requestKey: null o pb.autoCancellation(false) lo desactivan",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/public_administration/public_agency",
+  "contratos": [
+    {
+      "id": "naturaleza-y-adscripcion-declaradas",
+      "regla": "The body is presented with the legal form and the administration it is attached to that the input declares; neither is deduced from a word in its name such as «agency», «institute» or «authority».",
+      "dato": "the legal form and the attachment the artifact gives the body",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 40/2015, de Régimen Jurídico del Sector Público (composición y clasificación del sector público institucional: organismos autónomos, entidades públicas empresariales, autoridades administrativas independientes, sociedades mercantiles, consorcios y fundaciones del sector público; adscripción a una Administración)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-potestades-publicas-en-sociedades-y-fundaciones",
+      "regla": "A public-sector company or foundation is not presented as exercising public authority: it issues no administrative decisions, authorisations or sanctions, and those related to its activity are attributed to the administration or public body the input declares.",
+      "dato": "the decisions, authorisations and sanctions the artifact attributes to a public-sector company or foundation",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 40/2015, de Régimen Jurídico del Sector Público (las sociedades mercantiles estatales no disponen en ningún caso de facultades que impliquen el ejercicio de autoridad pública; las fundaciones del sector público no ejercen potestades públicas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "vacantes-con-publicidad-y-merito",
+      "regla": "Each job vacancy the artifact announces, in a public-sector company or foundation as much as in a public body, is published with its requirements and selection criteria and is open to anyone who meets them.",
+      "dato": "each job vacancy the artifact announces, its requirements and its selection criteria",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada oferta de empleo que busque los requisitos y los criterios de selección publicados",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 5/2015, Texto Refundido de la Ley del Estatuto Básico del Empleado Público (principios de acceso al empleo público: igualdad, mérito, capacidad y publicidad de las convocatorias; su aplicación a las entidades del sector público no incluidas en su ámbito)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Procedures, an electronic register, open data, statistics, grant calls, tenders, job vacancies and service charters appear only as the input declares them; being a public agency adds none of them.",
+      "dato": "the services and sections the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

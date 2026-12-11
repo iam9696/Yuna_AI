@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/professional_scientific_technical/design_studio",
+  "contratos": [
+    {
+      "id": "interiorismo-sin-tocar-estructura",
+      "regla": "Interior design work that changes a building's structure, its overall exterior composition, its volume or its characteristic use needs a project by a competent architect or engineer, and is not offered as interior design alone.",
+      "dato": "the scope of each interior design service the artifact offers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 38/1999, de Ordenación de la Edificación (LOE), art. 2.2, letra b) (intervenciones que alteran la configuración arquitectónica y requieren proyecto)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "marca-sin-promesa-de-registro",
+      "regla": "A logo or name delivered as a brand is not presented as registrable or free of conflict with earlier trademarks unless the input declares a trademark search that supports it.",
+      "dato": "what the artifact says about the registrability of each brand it delivers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ley 17/2001, de Marcas, art. 6 (prohibiciones relativas: identidad o semejanza con marcas anteriores)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "diseno-registrado-solo-si-consta",
+      "regla": "A design is called registered only when the input declares its registration; a design that has only been disclosed is described at most as an unregistered EU design, protected for three years from its first disclosure in the Union.",
+      "dato": "the protection the artifact claims for each design it shows",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 20/2003, de Protección Jurídica del Diseño Industrial; Reglamento (CE) 6/2002, sobre los dibujos y modelos comunitarios, art. 11.1 (protección del no registrado durante tres años desde su primera divulgación en la Unión)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Portfolios, client logos, mockups, brand guidelines, revision rounds, fixed packages and downloadable assets appear only as the input declares them; being a design studio adds none of them.",
+      "dato": "the work, services and deliverables the artifact shows, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "eje": "role",
+  "pieza": "business_model/internal_operations/data_integration_engineer",
+  "contratos": [
+    {
+      "id": "significado-del-dueno",
+      "regla": "What a field of a source means is asked of the owner of that source; the engineer never answers it from the shape or the values of the data.",
+      "dato": "the meaning the integration gives to each source field and who confirmed it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "DAMA International, DAMA-DMBOK: Data Management Body of Knowledge (2.ª ed., Technics Publications, 2017): la custodia de los datos y el significado de negocio definido por sus responsables",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "fallo-visible-al-dueno",
+      "regla": "A failed or partial transfer is reported to the owners of the data it affects, in their terms; the engineer never leaves it only in a log the engineer alone reads.",
+      "dato": "the failed or partial transfers of the integration and who learns of each",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Joe Reis y Matt Housley, Fundamentals of Data Engineering (O'Reilly, 2022): DataOps, observabilidad y respuesta a incidentes con las partes afectadas",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "lo-sencillo-gana",
+      "regla": "Between a clever transfer and a plain one that anyone on the team can rerun and inspect, the engineer chooses the plain one.",
+      "dato": "the design of each transfer and who on the team can rerun and inspect it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Dan McKinley, «Choose Boring Technology» (mcfunley.com, 2015)",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

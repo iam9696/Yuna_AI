@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/arts_sports_recreation/sports_club",
+  "contratos": [
+    {
+      "id": "socio-no-es-deportista-federado",
+      "regla": "Club membership, activity registration and a federation licence are distinguished; joining or registering with a club is not described as conferring a federation licence or competition eligibility the input does not declare.",
+      "dato": "the relationship among club membership, activity registration, federation licensing and eligibility",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 39/2022, del Deporte, clubes deportivos, federaciones deportivas y licencias; estatutos y reglamentos de la federación competente. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "competicion-y-resultado-oficial",
+      "regla": "Competition names, age or skill categories, fixtures, results and standings reproduce the supplied organising body's records; a training match or internal event is not presented as an official competition.",
+      "dato": "each competition, category, fixture, result and standing the artifact publishes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los nombres, categorías, cruces, resultados y clasificaciones publicados con los datos aportados y marcar cualquier diferencia",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 39/2022, del Deporte, competencias de las federaciones deportivas; reglamentos de competición de la federación u organizador que la entrada identifique. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "seleccion-no-garantizada",
+      "regla": "An application, trial or academy enrolment is not described as guaranteeing selection, a team place, playing time or sporting advancement; eligibility and selection conditions are only those the input supplies.",
+      "dato": "every claim about admission, selection, team placement, playing time or advancement",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), información veraz sobre las características del servicio; reglamentos de la competencia deportiva y del club que la entrada identifique. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Team pages, fixtures, standings, tryouts, training enrolment, federation licensing and fan shops appear only as the input declares them; being a sports club adds none of them.",
+      "dato": "the club functions and claims the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

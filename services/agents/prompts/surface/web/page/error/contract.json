@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/error",
+  "contratos": [
+    {
+      "id": "estado-del-fallo",
+      "regla": "The response carries the status of the failure: not found for an address that does not exist, server error for a failure to serve it, never a success status.",
+      "dato": "the HTTP status of every response that serves the error page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir una dirección inexistente y provocar un fallo del servidor en un entorno de prueba, y leer el estado de cada respuesta: 404 en la primera, 5xx en la segunda, nunca 2xx",
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 9110 (HTTP Semantics), §15.5.5 404 Not Found y §15.6.1 500 Internal Server Error; Google Search Central, documentación de los errores soft 404 (una página de error servida con estado de éxito)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Carry the status of the failure in the response: not found for an address that does not exist, server error for a failure to serve it, never a success status.",
+      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "landing" }
+    },
+    {
+      "id": "distingue-las-causas",
+      "regla": "The page tells a missing address apart from a failure of the service: the first says the address does not exist, the second says the service failed and the address is right.",
+      "dato": "the message of the not-found page and of the service-failure page",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "GOV.UK Design System, patrones «Page not found pages» y «There is a problem with the service pages» (design-system.service.gov.uk/patterns/): páginas y mensajes distintos para cada causa, en lenguaje llano",
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Tell a missing address apart from a failure of the service: the first says the address does not exist, the second says the service failed and the address is right.",
+      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "landing" }
+    },
+    {
+      "id": "camino-de-salida",
+      "regla": "The page offers a way onward, at least a link to the home page.",
+      "dato": "the links of the error page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la página de error: al menos un enlace cuyo destino es la página de inicio",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, solución de problemas de errores de rastreo (support.google.com/webmasters/answer/93641): añadir a la página 404 personalizada enlaces a las páginas más populares y un enlace a la página de inicio del sitio; Jakob Nielsen, «Improving the Dreaded 404 Error Message» (nngroup.com): un campo de búsqueda enlazado al buscador del sitio como salida constructiva",
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Offer a way onward from the error page, at least a link to the home page.",
+      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "landing" }
+    },
+    {
+      "id": "titulo-del-fallo",
+      "regla": "The document title of the error page names the failure.",
+      "dato": "the document title of the error page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el título del documento de la respuesta de error y comprobar que no está vacío ni repite el de la página de inicio",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.4.2 (Page Titled)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Name the failure in the document title of the error page.",
+      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "landing" }
+    },
+    {
+      "id": "en-la-direccion-pedida",
+      "regla": "The error is shown at the requested address; the page never redirects to, or stands in for, the home page or another page.",
+      "dato": "the response to an address that does not exist",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir una dirección inexistente sin seguir redirecciones y comprobar que no hay estado 3xx ni contenido de otra página servido en su lugar",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, solución de problemas de errores de rastreo (support.google.com/webmasters/answer/93641): el 301 se reserva para páginas que se han mudado o tienen un reemplazo claro, y la página 404 personalizada se sirve con estado 404 en la dirección pedida",
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Show the error at the requested address; never redirect to, or stand in for, the home page or another page.",
+      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "landing" }
+    }
+  ]
+}

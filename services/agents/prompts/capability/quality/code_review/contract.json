@@ -1,0 +1,76 @@
+{
+  "eje": "capability",
+  "pieza": "quality/code_review",
+  "contratos": [
+    {
+      "id": "revision-contexto-fuera-del-diff",
+      "regla": "Inspect the surrounding code and affected callers needed to understand a change, not just the changed lines.",
+      "dato": "the context examined during code review",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Engineering Practices, What to look for in a code review; Google Engineering Practices, How to review code",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "revision-tests-del-cambio",
+      "regla": "Check whether the changed behavior is exercised by the tests offered with the change.",
+      "dato": "the relationship between changed behavior and review evidence",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Engineering Practices, What to look for in a code review; Google Engineering Practices, How to review code",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "revision-version-identificada",
+      "regla": "Tie a review conclusion to the actual code revision examined.",
+      "dato": "the code revision supported by review evidence",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Engineering Practices, What to look for in a code review; Google Engineering Practices, How to review code",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "revision-cambios-posteriores",
+      "regla": "Inspect subsequent relevant code changes before extending a prior review conclusion to them.",
+      "dato": "review evidence for edits after the examined revision",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Engineering Practices, What to look for in a code review; Google Engineering Practices, How to review code",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "revision-chequeos-no-diseno",
+      "regla": "Passing mechanical checks alone does not establish that a change's design is appropriate.",
+      "dato": "claims about design quality based on mechanical checks",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Engineering Practices, What to look for in a code review; Google Engineering Practices, How to review code",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

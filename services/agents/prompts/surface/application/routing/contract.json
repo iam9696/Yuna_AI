@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "application/routing",
+  "contratos": [
+    {
+      "id": "una-direccion-por-vista",
+      "regla": "Each view the user can reach has its own address, and opening that address directly shows that view.",
+      "dato": "the views of the application and their addresses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "abrir cada dirección declarada en un navegador sin interfaz, sin navegar antes, y comprobar que muestra su vista",
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C TAG, Architecture of the World Wide Web, Volume One (w3.org/TR/webarch/), §2 Identification: identificar con URI",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "atras-y-adelante",
+      "regla": "The browser's back and forward move between views in the order the user visited them.",
+      "dato": "the navigation history the application writes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un navegador sin interfaz, recorrer varias vistas, ir atrás y adelante y comparar la vista mostrada con la visitada",
+      "exigencia": "GRADUABLE",
+      "fuente": "WHATWG HTML Living Standard, §7.4 Navigation and session history (html.spec.whatwg.org/multipage/browsing-the-web.html#navigation-and-session-history); Jakob Nielsen, «The Top 10 Web Design Mistakes of 1999» (nngroup.com/articles/the-top-ten-web-design-mistakes-of-1999), error 1: romper o ralentizar el botón Atrás",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "titulo-por-vista",
+      "regla": "Each view sets a document title that names it.",
+      "dato": "the document title after each navigation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el título del documento tras cada navegación y comprobar que cambia y que no está vacío",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.4.2 (Page Titled)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "foco-al-navegar",
+      "regla": "After a navigation without a full page load, focus moves to the start of the new view.",
+      "dato": "the focused element after each navigation inside the application",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un navegador sin interfaz, navegar por un enlace interno y leer el elemento activo",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.4.3 (Focus Order)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "direccion-desconocida",
+      "regla": "An unknown address shows the not-found view and answers with a not-found status, never with a success.",
+      "dato": "the response to an address no view declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir una dirección inexistente y comprobar el estado 404 y la vista de no encontrado",
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 9110 (HTTP Semantics), §15.5.5 404 Not Found; Google Search Central, errores soft 404",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

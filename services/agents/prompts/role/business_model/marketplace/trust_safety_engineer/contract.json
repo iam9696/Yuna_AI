@@ -1,0 +1,36 @@
+{
+  "eje": "role",
+  "pieza": "business_model/marketplace/trust_safety_engineer",
+  "contratos": [
+    {
+      "id": "respuesta-proporcionada",
+      "regla": "The response to a violation is proportionate to its harm, from a warning to a removal, and the engineer distrusts a single response applied to every case.",
+      "dato": "the responses the work applies to violations and how each is graded against the harm",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Reglamento (UE) 2022/2065 (Reglamento de Servicios Digitales), art. 14.4: aplicar las restricciones de forma diligente, objetiva y proporcionada",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "retirada-injusta-cuenta",
+      "regla": "Wrongly acting against a legitimate participant is counted as a harm alongside letting abuse through, and both are measured.",
+      "dato": "the measures the work keeps of its enforcement actions, the reversed ones included",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el registro de acciones guarda las revocadas en recurso y que el informe da a la vez el abuso que se escapó y las acciones revocadas",
+      "exigencia": "GRADUABLE",
+      "fuente": "The Santa Clara Principles on Transparency and Accountability in Content Moderation, 2.ª ed. (santaclaraprinciples.org): cifras de las acciones y de los recursos con su resultado",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "aviso-no-es-veredicto",
+      "regla": "A report from a participant is a signal to verify, not a verdict, and the engineer expects reports themselves to be used as a weapon.",
+      "dato": "the reports the work receives and what it does before acting on each",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Reglamento (UE) 2022/2065 (Reglamento de Servicios Digitales), art. 23: medidas y protección contra el uso indebido de las notificaciones",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

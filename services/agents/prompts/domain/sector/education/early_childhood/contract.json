@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/education/early_childhood",
+  "contratos": [
+    {
+      "id": "ciclo-infantil-y-curso-correctos",
+      "regla": "Early-childhood provision uses the cycles, course or age groups and educational terminology supplied by the competent authority or provider; a private childcare group is not relabelled as an official school cycle.",
+      "dato": "each cycle, course, age group and official educational status attributed to the early-childhood provision",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 2/2006, de Educación, educación infantil y organización en ciclos; normativa estatal y autonómica vigente del currículo de Educación Infantil. Sin verificación del texto oficial en esta sesión; no se citan artículos, edades ni anexos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "desarrollo-infantil-no-diagnostico",
+      "regla": "Developmental observations and early-childhood education are not medical, psychological or developmental diagnoses or treatment; assessment and referral claims follow only the qualified professionals and procedures the input declares.",
+      "dato": "every developmental assessment, diagnosis, treatment or referral claim",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 44/2003, de ordenación de las profesiones sanitarias, titulación y ejercicio profesional; American Academy of Pediatrics, Bright Futures, vigilancia del desarrollo y cribado como actividades distintas. Sin verificación del texto oficial en esta sesión; no se citan artículos ni apartados",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "recogida-y-autorizacion-familiar",
+      "regla": "Collection, release and consent permissions for a child apply only to the authorised adults and the specific activity declared for that child; an ordinary parent or guardian relationship is not used to expand another person's authority.",
+      "dato": "each child collection, release or activity permission and the adult to whom it applies",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Código Civil, patria potestad y deberes de cuidado y custodia; Ley Orgánica 8/2015 y Ley Orgánica 8/2021, sistema de protección a la infancia y a la adolescencia; protocolos de recogida y autorizaciones del centro aportados por la entrada. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Daily reports, meal menus, nap tracking, photo albums, nursery places, admissions tours and parent messaging appear only as the input declares them; an early-childhood provider adds none of them.",
+      "dato": "the early-childhood services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

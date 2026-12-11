@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "ai/openai_api",
+  "contratos": [
+    {
+      "id": "cliente-del-sdk-vigente",
+      "regla": "Requests go through an OpenAI client instance (client.chat.completions.create, client.responses.create); the module-level calls of openai-python before 1.0 and the Configuration and OpenAIApi classes of openai-node before 4 are not used.",
+      "dato": "every call the code makes to the OpenAI SDK",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de openai.ChatCompletion, openai.Completion, Configuration u OpenAIApi; con el SDK vigente esas llamadas fallan al ejecutarse",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/openai/openai-python, v1.0.0 Migration Guide; github.com/openai/openai-node, v4 Migration Guide",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-openai-en-servidor",
+      "regla": "The SDK client is created in server code with the key the SDK reads from OPENAI_API_KEY, never with dangerouslyAllowBrowser set to true.",
+      "dato": "where the SDK client is created and how it receives the key",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código servido al navegador en busca de dangerouslyAllowBrowser: true o de la construcción del cliente",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/openai/openai-node, README: el cliente lee OPENAI_API_KEY por defecto y en el navegador exige dangerouslyAllowBrowser, que expone la clave",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "llamada-a-herramienta-respondida",
+      "regla": "Each tool call of a response is answered before the next request: in Chat Completions by a message with role tool and its tool_call_id, in the Responses API by a function_call_output item with its call_id.",
+      "dato": "the input of the request that follows every response containing tool calls",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba con una respuesta simulada con llamadas a herramienta que compruebe una respuesta por id en la petición siguiente; la API responde 400 a una llamada sin respuesta",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "platform.openai.com/docs/guides/function-calling: el resultado de cada llamada vuelve con tool_call_id (Chat Completions) o como function_call_output con call_id (Responses)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "salida-con-esquema-estricto",
+      "regla": "JSON the code parses is requested with a JSON schema in strict mode, through response_format of type json_schema in Chat Completions or text.format in the Responses API.",
+      "dato": "every request whose output the code parses as JSON",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "platform.openai.com/docs/guides/structured-outputs: json_schema con strict: true; JSON mode no garantiza el esquema",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "corte-por-limite-leido",
+      "regla": "A response cut by the output limit is detected, by finish_reason equal to length in Chat Completions or by status incomplete in the Responses API, and is not used as complete.",
+      "dato": "the handling of the end state of each response",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "platform.openai.com/docs/api-reference: finish_reason 'length' en Chat Completions; status 'incomplete' con incomplete_details en Responses",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

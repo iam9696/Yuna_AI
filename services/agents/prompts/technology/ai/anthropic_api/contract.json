@@ -1,0 +1,76 @@
+{
+  "eje": "technology",
+  "pieza": "ai/anthropic_api",
+  "contratos": [
+    {
+      "id": "max-tokens-en-cada-peticion",
+      "regla": "Every Messages API request sets max_tokens.",
+      "dato": "every call to messages.create or messages.stream and every raw request to the Messages endpoint",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a messages.create y messages.stream sin max_tokens; la API responde 400 a la petición sin él",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Anthropic API reference, Messages, Create a Message: max_tokens es un parámetro obligatorio",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "system-de-primer-nivel",
+      "regla": "The system prompt goes in the top-level system parameter; the messages array carries only user and assistant turns.",
+      "dato": "the system prompt and the roles of the messages array of each request",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los arrays de messages en busca de role 'system'; la API no acepta ese rol en messages",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Anthropic API reference, Messages: system es un parámetro de primer nivel y messages admite los roles user y assistant",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cabeceras-de-la-peticion-directa",
+      "regla": "A request made without the SDK sends the key in the x-api-key header and the anthropic-version header.",
+      "dato": "the headers of every HTTP request to the API made without the SDK",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas HTTP a api.anthropic.com que no fijan x-api-key o anthropic-version",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Anthropic API reference, Versions y Getting started: cabeceras x-api-key, anthropic-version y content-type",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tool-result-por-tool-use-id",
+      "regla": "Each tool_use block of a response is answered in the next user message by a tool_result block with the same tool_use_id.",
+      "dato": "the message that follows every assistant turn containing tool_use blocks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba con una respuesta simulada con tool_use que compruebe el tool_result con el mismo id en la petición siguiente; la API responde 400 a un tool_use sin su tool_result",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Anthropic docs, Tool use with Claude, Handling tool use and tool results: tool_result con tool_use_id en el mensaje user siguiente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "bloques-por-tipo",
+      "regla": "The content of a response is read as a list of blocks selected by their type; the first block is not assumed to be text.",
+      "dato": "the code that reads the content of each response",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los accesos a content[0].text sin comprobar el type del bloque",
+      "exigencia": "GRADUABLE",
+      "fuente": "Anthropic API reference, Messages: content es un array de bloques de contenido con type (text, tool_use, thinking y otros)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "stop-reason-leido",
+      "regla": "The stop_reason of each response is read, and a response stopped by max_tokens is treated as truncated, not as complete.",
+      "dato": "the handling of stop_reason in each response",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Anthropic API reference, Messages: stop_reason toma los valores end_turn, max_tokens, stop_sequence y tool_use, entre otros",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-anthropic-en-servidor",
+      "regla": "The SDK client is created in server code with the key the SDK reads from ANTHROPIC_API_KEY, never with dangerouslyAllowBrowser set to true.",
+      "dato": "where the SDK client is created and how it receives the key",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código servido al navegador en busca de dangerouslyAllowBrowser: true o de la construcción del cliente",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/anthropics/anthropic-sdk-typescript, README: el cliente lee ANTHROPIC_API_KEY por defecto y en el navegador exige dangerouslyAllowBrowser, que expone la clave",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

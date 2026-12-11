@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "database/sequelize",
+  "contratos": [
+    {
+      "id": "consulta-cruda-con-reemplazos",
+      "regla": "sequelize.query receives its values through the replacements or bind options; no value is interpolated into the SQL string.",
+      "dato": "every sequelize.query call and the values it carries",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a sequelize.query cuyo primer argumento es una plantilla con interpolaciones o una concatenación",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "sequelize.org/docs/v6/core-concepts/raw-queries/, Replacements y Bind Parameter",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-sync-destructivo",
+      "regla": "The schema changes through migrations; sync({ force: true }) and sync({ alter: true }) are not run against a database that holds data to keep.",
+      "dato": "every call to sync and the database it runs against",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código de arranque y de despliegue en busca de sync con force o alter",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "sequelize.org/docs/v6/core-concepts/model-basics/, Synchronization in production: force y alter pueden destruir datos y no se recomiendan en producción; en su lugar, migraciones",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "transaccion-en-cada-consulta",
+      "regla": "A managed transaction runs as sequelize.transaction(async (t) => ...), and every query inside it receives { transaction: t }.",
+      "dato": "the queries inside each transaction callback",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "sequelize.org/docs/v6/other-topics/transactions/, Managed transactions: la transacción se pasa a cada consulta, salvo con CLS",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "operadores-op",
+      "regla": "Where conditions use the Op symbols ([Op.gt], [Op.in], [Op.like]); no operatorsAliases are configured.",
+      "dato": "every where condition and the options of the Sequelize instance",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las condiciones where en busca de claves de texto con $ y las opciones del constructor en busca de operatorsAliases",
+      "exigencia": "GRADUABLE",
+      "fuente": "sequelize.org/docs/v6/core-concepts/model-querying-basics/, Operators",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "carga-con-include",
+      "regla": "Associated records the code reads for each item of a result are loaded in the same query with include; no query runs per item.",
+      "dato": "the reads of associated records over a list of results",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "sequelize.org/docs/v6/advanced-association-concepts/eager-loading/",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

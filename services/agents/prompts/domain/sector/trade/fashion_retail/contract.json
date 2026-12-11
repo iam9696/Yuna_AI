@@ -1,0 +1,104 @@
+{
+  "eje": "domain",
+  "pieza": "sector/trade/fashion_retail",
+  "contratos": [
+    {
+      "id": "nombres-de-fibra-de-la-lista",
+      "regla": "Textile fibres are named only with the fibre names of the EU list (cotton, wool, silk, polyester, polyamide, viscose, elastane, among others) as the input gives them; no trade name or invented name takes the place of a listed one.",
+      "dato": "the fibre names each textile product offer uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de la composición de cada producto textil que compruebe cada denominación contra la lista del anexo I del Reglamento (UE) n.º 1007/2011",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1007/2011, relativo a las denominaciones de las fibras textiles y al etiquetado y marcado de la composición en fibras de los productos textiles, anexo I (denominaciones de las fibras textiles)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "composicion-en-porcentajes",
+      "regla": "A product made of two or more fibres states the name and percentage by weight of each fibre, in descending order of weight, as the input gives them.",
+      "dato": "the percentages and their order in the composition of each textile product offer",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de la composición de cada producto textil que compruebe que los porcentajes suman 100 y van en orden decreciente",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1007/2011 (productos textiles multifibras: denominación y porcentaje en peso de cada fibra, en orden decreciente)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "puro-solo-una-fibra",
+      "regla": "«100 %», «pure» or «all» are said of a textile product only as the input declares it made of a single fibre.",
+      "dato": "each use of «100 %», «pure» or «all» in the composition or description of a textile product",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las composiciones y descripciones que falle ante «100 %», «puro» o «todo» en un producto cuya composición tiene más de una fibra",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1007/2011, art. 7 (productos textiles puros)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "composicion-antes-de-la-compra",
+      "regla": "The fibre composition of a textile product is shown to the consumer before the purchase, also in an online sale.",
+      "dato": "the moment the artifact shows the fibre composition of each textile product",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la ficha de cada producto textil que compruebe que la composición aparece antes del paso que concluye la compra",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1007/2011, art. 16 (información visible para el consumidor antes de la compra, también por medios electrónicos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "partes-de-origen-animal",
+      "regla": "A textile product with non-textile parts of animal origin (leather, fur, bone, horn, feathers) states «contains non-textile parts of animal origin» as the input declares them.",
+      "dato": "the composition information of each textile product the input declares with non-textile parts of animal origin",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que la ficha de cada producto que la entrada marca con partes no textiles de origen animal lleva la mención en su composición",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1007/2011, art. 12 (productos textiles que contienen partes no textiles de origen animal)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "materiales-del-calzado",
+      "regla": "Footwear states the material that makes up at least 80 % of its upper, of its lining and sock, and of its outer sole, with the words or pictograms of the footwear labelling rules (leather, coated leather, textile, other materials), as the input gives them.",
+      "dato": "the material information each footwear offer shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la ficha de cada calzado que busque el material de las tres partes con las denominaciones o pictogramas de la norma",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 94/11/CE, relativa al etiquetado de los materiales utilizados en los principales componentes del calzado",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Lookbooks, size guides, size recommenders, virtual try-on, free returns, outlet sections and loyalty programmes exist only as the input declares them; selling fashion adds none of them.",
+      "dato": "the products, collections and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

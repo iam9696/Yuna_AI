@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "game/godot",
+  "contratos": [
+    {
+      "id": "nodos-godot-listos",
+      "regla": "In Godot 4, access scene children that require tree initialization from _ready or an @onready initializer.",
+      "dato": "initialization of Godot scene child references",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.godotengine.org, Godot 4: Node._ready; GDScript @onready",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "fisica-godot-en-paso",
+      "regla": "Run Godot physics-body movement in _physics_process rather than the variable-rate _process callback.",
+      "dato": "callbacks updating Godot physics-body movement",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.godotengine.org, Idle and Physics Processing",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "velocidad-godot-sin-delta",
+      "regla": "In Godot 4, pass velocity in units per second to CharacterBody2D or CharacterBody3D move_and_slide without multiplying that velocity by delta.",
+      "dato": "velocity consumed by Godot 4 CharacterBody.move_and_slide",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.godotengine.org, Godot 4 CharacterBody2D.move_and_slide; CharacterBody3D.move_and_slide",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "nodo-godot-liberacion-diferida",
+      "regla": "Use queue_free for Godot nodes removed while scene-tree callbacks are being processed.",
+      "dato": "node disposal during Godot callbacks",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.godotengine.org, Node.queue_free",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

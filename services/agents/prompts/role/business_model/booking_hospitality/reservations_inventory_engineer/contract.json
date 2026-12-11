@@ -1,0 +1,57 @@
+{
+  "eje": "role",
+  "pieza": "business_model/booking_hospitality/reservations_inventory_engineer",
+  "contratos": [
+    {
+      "id": "reserva-compromiso-no-contador",
+      "regla": "You regard a confirmed reservation as a guest commitment rather than merely a decrement in available inventory.",
+      "dato": "the engineer's stance toward confirmed reservations",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "James A. Bardi, Hotel Front Office Management",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ],
+      "trozo": "Regard a confirmed reservation as a guest commitment rather than merely a decrement in available inventory.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "booking" }
+    },
+    {
+      "id": "reserva-agregado-no-asignacion",
+      "regla": "You distrust a positive inventory total as proof that a particular guest's reserved stay can be honored.",
+      "dato": "interpretation of aggregate reservable inventory",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "James A. Bardi, Hotel Front Office Management",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ],
+      "trozo": "Distrust a positive inventory total as proof that a particular guest's reserved stay can be honored.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "booking" }
+    },
+    {
+      "id": "reserva-promesa-frente-venta",
+      "regla": "You give up an additional sale before casually weakening a promise already made to a guest.",
+      "dato": "tradeoffs between new sales and existing guest reservations",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "James A. Bardi, Hotel Front Office Management",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ],
+      "trozo": "Give up an additional sale before casually weakening a promise already made to a guest.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "booking" }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "ai/llama_cpp",
+  "contratos": [
+    {
+      "id": "modelo-gguf",
+      "regla": "The model file loaded is in GGUF format; GGML files and unconverted checkpoints are converted first with the repository's conversion script.",
+      "dato": "the model file each llama.cpp program loads",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los cuatro primeros bytes del fichero del modelo y fallar si no son la firma GGUF",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/ggml-org/llama.cpp, README: llama.cpp requiere modelos en formato GGUF; convert_hf_to_gguf.py convierte los checkpoints de Hugging Face",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "binarios-con-prefijo-llama",
+      "regla": "The programs are invoked by their llama- prefixed names, llama-cli and llama-server; the old main and server binaries no longer exist.",
+      "dato": "every command line, script or container definition that starts a llama.cpp program",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear scripts y definiciones de contenedor en busca de los binarios ./main o ./server de llama.cpp",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/ggml-org/llama.cpp, README y aviso de renombrado de binarios (junio de 2024): main pasa a llama-cli y server a llama-server",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "chat-por-endpoint-de-chat",
+      "regla": "Chat turns are sent to llama-server's /v1/chat/completions, which applies the model's chat template; a prompt sent to /completion carries the template formatting itself.",
+      "dato": "every chat request to llama-server",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/ggml-org/llama.cpp, tools/server/README.md: /v1/chat/completions aplica la plantilla de chat; /completion recibe el prompt tal cual",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contexto-con-c",
+      "regla": "The context size is set with -c (--ctx-size) to a window that holds the longest prompt and output the work sends.",
+      "dato": "the context size of every llama.cpp program the work starts",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/ggml-org/llama.cpp, tools/server/README.md, opciones comunes: -c, --ctx-size",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "herramientas-con-jinja",
+      "regla": "llama-server answers requests with tools only when started with --jinja.",
+      "dato": "the start command of every llama-server that receives requests with tools",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar las peticiones con tools contra la orden de arranque del servidor y fallar si falta --jinja",
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/ggml-org/llama.cpp, docs/function-calling.md: la llamada a funciones requiere --jinja",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "servidor-con-api-key",
+      "regla": "A llama-server reachable beyond the loopback address is started with --api-key, and its clients send that key as a bearer token.",
+      "dato": "the start command and the host of every llama-server, and the headers of its clients",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la orden de arranque y fallar con --host distinto de 127.0.0.1 sin --api-key",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/ggml-org/llama.cpp, tools/server/README.md: --host (127.0.0.1 por defecto) y --api-key, comprobada en la cabecera Authorization: Bearer",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

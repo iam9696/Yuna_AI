@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "ux/interaction_design",
+  "contratos": [
+    {
+      "id": "restringir-antes-que-rechazar",
+      "regla": "An input limits what can be entered, through pickers, formats or unavailable options, instead of rejecting a value after it is entered.",
+      "dato": "each input of the interface and how it handles invalid values",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Donald A. Norman, The Design of Everyday Things (Basic Books): restricciones (constraints); Jakob Nielsen, 10 Usability Heuristics for User Interface Design (nngroup.com): Error prevention",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "deshacer-o-confirmar",
+      "regla": "A destructive action can be undone, or asks for an explicit confirmation that names what will be lost.",
+      "dato": "each destructive action of the interface",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, 10 Usability Heuristics for User Interface Design: User control and freedom; Alan Cooper et al., About Face: The Essentials of Interaction Design (Wiley): deshacer",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "objetivos-a-mano",
+      "regla": "Frequent and primary targets are large and close to where the pointer or the thumb already rests.",
+      "dato": "the size and position of frequent and primary targets",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Paul M. Fitts, «The information capacity of the human motor system in controlling the amplitude of movement», Journal of Experimental Psychology (ley de Fitts)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "respuesta-a-tiempo",
+      "regla": "Every action shows visible feedback within 0.1 seconds; a wait longer than 1 second shows progress, and one longer than 10 seconds shows how much remains.",
+      "dato": "the time between each action and its visible feedback",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "medir en un navegador sin interfaz el tiempo entre cada acción y el primer cambio visible, y comprobar el indicador de progreso en las esperas largas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, Response Times: The 3 Important Limits (nngroup.com); Robert B. Miller, «Response time in man-computer conversational transactions», AFIPS Fall Joint Computer Conference",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "parece-lo-que-es",
+      "regla": "Every interactive element looks interactive, and nothing that is not interactive looks interactive.",
+      "dato": "the visual signals of each element of the interface",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Donald A. Norman, The Design of Everyday Things (Basic Books): affordances y signifiers",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "modos-visibles",
+      "regla": "The current mode is always visible, and the same input never does different things in a mode that is not shown.",
+      "dato": "the modes of the interface and how each is shown",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jef Raskin, The Humane Interface (Addison-Wesley): modos y errores de modo; Donald A. Norman, The Design of Everyday Things: errores de modo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

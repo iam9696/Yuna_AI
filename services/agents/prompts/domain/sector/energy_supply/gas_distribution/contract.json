@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/energy_supply/gas_distribution",
+  "contratos": [
+    {
+      "id": "inspeccion-periodica-de-la-distribuidora",
+      "regla": "The periodic inspection of a receiving installation supplied from the distribution network is carried out by the distributor, at the interval the regulation sets, and announced to the customer in advance with its date and the identification of who carries it out; no retailer or other company is presented as carrying out that inspection.",
+      "dato": "each periodic inspection the artifact announces, schedules or records, who it says carries it out and the notice given to the customer",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 919/2006, Reglamento técnico de distribución y utilización de combustibles gaseosos (inspección periódica de las instalaciones receptoras alimentadas desde redes de distribución, a cargo de la empresa distribuidora)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tur-solo-de-ultimo-recurso",
+      "regla": "The last-resort tariff for natural gas (TUR) is offered only by a last-resort retailer (comercializadora de último recurso), to a consumer the input declares eligible for it; any other offer is a free-market price and is named as such.",
+      "dato": "each gas price offer the artifact presents, the company that makes it and the consumer it applies to",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las ofertas que localice TUR o tarifa de último recurso y falle si la entrada no declara a quien la ofrece comercializadora de último recurso",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 34/1998, del sector de hidrocarburos (suministro de último recurso de gas natural); Real Decreto 104/2010, por el que se regula la puesta en marcha del suministro de último recurso en el sector del gas natural",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "peajes-y-acometidas-regulados",
+      "regla": "Access tolls and connection charges (derechos de acometida) are stated as the regulated amounts the input gives; none is presented as a price the distributor sets, negotiates or discounts on its own.",
+      "dato": "each toll or connection charge the artifact states or bills",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "CNMC, Circular 6/2020, por la que se establece la metodología para el cálculo de los peajes de transporte, redes locales y regasificación de gas natural; Real Decreto 1434/2002, por el que se regulan las actividades de transporte, distribución, comercialización, suministro y procedimientos de autorización de instalaciones de gas natural (derechos de acometida)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online contracting, boiler maintenance plans, smart thermostats, consumption charts, bundled electricity and gas, appliance sales and customer areas exist only as the input declares them; distributing gas adds none of them.",
+      "dato": "the offers, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

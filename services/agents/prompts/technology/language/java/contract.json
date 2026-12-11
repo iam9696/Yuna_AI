@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "language/java",
+  "contratos": [
+    {
+      "id": "equals-con-hashcode",
+      "regla": "A class that overrides equals also overrides hashCode, and equal objects return the same hash code.",
+      "dato": "the equals and hashCode methods of each class",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las clases escritas que declaran equals sin hashCode; SpotBugs HE_EQUALS_NO_HASHCODE",
+      "exigencia": "GRADUABLE",
+      "fuente": "Joshua Bloch, Effective Java (3.ª ed.), Item 11 (Always override hashCode when you override equals)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "override-anotado",
+      "regla": "Every method that overrides or implements a supertype method carries @Override.",
+      "dato": "the overriding method declarations",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "la comprobación MissingOverride de Error Prone, o un recorrido del árbol de sintaxis que compare con los supertipos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Joshua Bloch, Effective Java (3.ª ed.), Item 40 (Consistently use the Override annotation)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-tipos-crudos",
+      "regla": "Generic types are used with their type arguments; no raw type such as List or Map appears without them.",
+      "dato": "every use of a generic type",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar con javac -Xlint:rawtypes -Werror",
+      "exigencia": "GRADUABLE",
+      "fuente": "Joshua Bloch, Effective Java (3.ª ed.), Item 26 (Don't use raw types)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cadenas-con-equals",
+      "regla": "Strings and other objects are compared for value with equals or Objects.equals; == compares only primitives, enum constants and deliberate identity.",
+      "dato": "every comparison between object references",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "la comprobación StringEquality de Error Prone, o SpotBugs ES_COMPARING_STRINGS_WITH_EQ",
+      "exigencia": "GRADUABLE",
+      "fuente": "Java Language Specification, §15.21.3 (Reference Equality Operators == and !=): compara referencias, no valores",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "colecciones-vacias",
+      "regla": "A method that returns a collection or an array returns an empty one, never null, when it has nothing to return.",
+      "dato": "the return statements of methods that return collections or arrays",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Joshua Bloch, Effective Java (3.ª ed.), Item 54 (Return empty collections or arrays, not nulls)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "excepciones-atendidas",
+      "regla": "No catch block is empty: a caught exception is handled, rethrown or wrapped, or the block states why ignoring it is safe and names the variable ignored.",
+      "dato": "every catch block",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los bloques catch vacíos; la regla EmptyCatchBlock de Checkstyle o de PMD",
+      "exigencia": "GRADUABLE",
+      "fuente": "Joshua Bloch, Effective Java (3.ª ed.), Item 77 (Don't ignore exceptions)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

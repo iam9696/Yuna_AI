@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "data/transformation",
+  "contratos": [
+    {
+      "id": "funcion-pura",
+      "regla": "The output depends only on the declared inputs and parameters; the current time, random values and external lookups enter only as parameters.",
+      "dato": "what each transformation reads to compute its output",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar la transformación dos veces con las mismas entradas y parámetros, en momentos distintos, y comparar las salidas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Maxime Beauchemin, Functional Data Engineering: a modern paradigm for batch data processing (tareas puras)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "grano-declarado",
+      "regla": "Each output declares its grain, what one row stands for, and no join changes it.",
+      "dato": "the grain of each output and the joins that build it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ralph Kimball y Margy Ross, The Data Warehouse Toolkit: declarar el grano es el segundo paso del diseño dimensional en cuatro pasos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-unica-y-no-nula",
+      "regla": "The key of each output is unique and never null.",
+      "dato": "the key values of each output",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "contar los duplicados y los nulos de la clave en la salida",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "dbt documentation, data tests genéricos unique y not_null (docs.getdbt.com)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "descartes-contados",
+      "regla": "The rows a transformation drops are counted, each with the rule that dropped it.",
+      "dato": "the rows each transformation drops",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las filas de entrada con las de salida más las descartadas registradas, por regla",
+      "exigencia": "GRADUABLE",
+      "fuente": "Ralph Kimball y Joe Caserta, The Data Warehouse ETL Toolkit: pantallas de calidad y registro de eventos de error",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "lee-lo-ingerido",
+      "regla": "A transformation reads ingested data and never reads the source systems directly.",
+      "dato": "the inputs each transformation reads",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Databricks documentation, medallion lakehouse architecture: las capas silver y gold se construyen a partir de la capa bronze, no de los sistemas de origen",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

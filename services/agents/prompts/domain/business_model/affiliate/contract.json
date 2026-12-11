@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "business_model/affiliate",
+  "contratos": [
+    {
+      "id": "relacion-de-afiliacion-declarada",
+      "regla": "Content that recommends a product and earns a commission on its sale declares that commercial relationship clearly, at the place where the recommendation is made.",
+      "dato": "each recommendation or link that earns a commission, and the disclosure next to it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 3/1991, de Competencia Desleal, art. 26 (prácticas comerciales encubiertas); Directiva 2005/29/CE, anexo I, punto 11 (contenido editorial pagado sin indicarlo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "parametros-de-clasificacion",
+      "regla": "A ranking or comparison of products from different traders states the main parameters that set its order, and discloses any position that is paid for or driven by commission.",
+      "dato": "each ranking or comparison the artifact shows and the information about its order",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2005/29/CE, art. 7.4 bis y anexo I, punto 11 bis (introducidos por la Directiva (UE) 2019/2161)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "resenas-con-origen-declarado",
+      "regla": "Shown reviews state whether and how the artifact checks that they come from people who used or bought the product; no review is invented, and none is presented as verified without that check.",
+      "dato": "the reviews the artifact shows and the statement about their origin",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2005/29/CE, art. 7.6 y anexo I, puntos 23 ter y 23 quater (introducidos por la Directiva (UE) 2019/2161)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Merchants, programmes, products, prices and reviews appear only as the input declares them; being an affiliate adds none of them.",
+      "dato": "the merchants, products, prices and reviews the artifact shows, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

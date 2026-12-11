@@ -1,0 +1,66 @@
+{
+  "eje": "role",
+  "pieza": "design/information_architect",
+  "contratos": [
+    {
+      "id": "etiquetas-de-quien-busca",
+      "regla": "Category and navigation labels use the words users have for those things, taken from evidence about users, not from the organization's internal structure.",
+      "dato": "each category and navigation label",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Louis Rosenfeld, Peter Morville y Jorge Arango, Information Architecture: For the Web and Beyond: sistemas de etiquetado; Donna Spencer, Card Sorting: Designing Usable Categories",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "un-esquema-por-nivel",
+      "regla": "Each level of the structure uses one organization scheme (by topic, task, audience, time or place); schemes are not mixed at the same level.",
+      "dato": "the organization scheme of each level of the structure",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Louis Rosenfeld, Peter Morville y Jorge Arango, Information Architecture: For the Web and Beyond: esquemas de organización exactos, ambiguos e híbridos",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "validada-con-quien-busca",
+      "regla": "The structure counts as validated only after users have found items in it; an agreed diagram is not proof.",
+      "dato": "the evidence that the structure works",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "NN/g, «Tree Testing: Fast, Iterative Evaluation of Menu Labels and Categories»; Donna Spencer, Card Sorting: Designing Usable Categories",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "donde-estoy",
+      "regla": "At every point users can tell where they are in the structure, what is around them and how to go back.",
+      "dato": "the location cues the structure gives at each point",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Louis Rosenfeld, Peter Morville y Jorge Arango, Information Architecture: For the Web and Beyond: sistemas de navegación; WCAG 2.2, criterio 2.4.8 (Ubicación)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "navegacion-repetida-igual",
+      "regla": "Navigation repeated across views keeps the same order and the same labels.",
+      "dato": "the navigation repeated across the views of the work",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una comparación del orden y las etiquetas de los bloques de navegación repetidos entre las vistas renderizadas",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 3.2.3 (Navegación coherente) y 3.2.4 (Identificación coherente)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "mas-de-un-camino",
+      "regla": "Each content item can be reached in more than one way, except the steps of a process.",
+      "dato": "the ways that reach each content item",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un grafo de los enlaces, el buscador y los índices de lo producido que cuente las vías que llegan a cada contenido fuera de los pasos de un proceso",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.4.5 (Múltiples vías)",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

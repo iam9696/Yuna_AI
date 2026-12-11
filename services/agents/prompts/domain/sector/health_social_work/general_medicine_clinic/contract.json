@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/health_social_work/general_medicine_clinic",
+  "contratos": [
+    {
+      "id": "consentimiento-escrito-en-lo-invasivo",
+      "regla": "Surgery, invasive diagnostic and therapeutic procedures and procedures with notable foreseeable risk to the patient are recorded with the patient's written consent; other care takes verbal consent.",
+      "dato": "each procedure the artifact records or schedules and the form of consent it records for it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada procedimiento que la entrada clasifica como quirúrgico, invasivo o de riesgo notable lleva enlazado un consentimiento escrito firmado por el paciente",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 41/2002, básica reguladora de la autonomía del paciente, art. 8.2 (consentimiento verbal por regla general; por escrito en la intervención quirúrgica, los procedimientos diagnósticos y terapéuticos invasores y los que suponen riesgos de notoria y previsible repercusión negativa)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "historia-conservada-cinco-anos",
+      "regla": "Each patient's clinical record is kept for at least five years from the discharge of each care process; no deletion of clinical documentation is offered before that period.",
+      "dato": "the retention and deletion the artifact applies to clinical documentation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que ninguna regla de borrado o de purga alcanza documentación clínica con menos de cinco años desde el alta del proceso",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 41/2002, básica reguladora de la autonomía del paciente, art. 17.1 (conservación de la documentación clínica como mínimo cinco años desde la fecha del alta de cada proceso asistencial)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "acceso-a-la-propia-historia",
+      "regla": "The patient can access and obtain a copy of the data in their clinical record, except the professionals' subjective annotations and the confidential data of third parties collected in the patient's interest.",
+      "dato": "the access to the clinical record the artifact offers the patient and what it withholds",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 41/2002, básica reguladora de la autonomía del paciente, art. 18 (derecho de acceso a la historia clínica y a obtener copia; reserva de las anotaciones subjetivas y de los datos de terceros)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online booking, video consultations, prescription renewals, medical check-up packages, symptom checkers, health blogs and insurer lists appear only as the input declares them; being a general medicine clinic adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

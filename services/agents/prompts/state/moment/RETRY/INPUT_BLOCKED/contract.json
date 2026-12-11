@@ -1,0 +1,58 @@
+{
+  "eje": "state",
+  "pieza": "moment/RETRY/INPUT_BLOCKED",
+  "contratos": [
+    {
+      "id": "anclado-o-mantenido",
+      "regla": "Each declared blocker is either answered from cited evidence in the input and dropped, or stays declared; none disappears without one of the two.",
+      "dato": "each blocker declared in the blocked attempt, in the new one",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los bloqueantes de los dos intentos: cada uno desaparecido debe llevar su ancla citada, y la cita debe existir en la entrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-adivinar",
+      "regla": "No blocker is resolved by guessing; what the input does not settle stays declared.",
+      "dato": "each blocker the new attempt drops",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "solo-una-decision-bloquea",
+      "regla": "A blocker stands only on a decision the input does not take; a fact not visible or evidence still to be produced is declared as open work, not as a block.",
+      "dato": "the class of each blocker the new attempt keeps",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "la evidencia por producir y el hecho no visible nunca bloquean y viajan como tarea o riesgo declarado",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "bloqueo-nombrado",
+      "regla": "Each kept blocker names the decision it needs and the part of the work it holds back.",
+      "dato": "the text of each blocker the new attempt keeps",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "eje": "domain",
+  "pieza": "sector/manufacturing/food_production",
+  "contratos": [
+    {
+      "id": "alergenos-destacados-en-ingredientes",
+      "regla": "In the ingredient list of a prepacked food, each substance of the EU list of allergens that it contains, as the input gives them, is set apart from the other ingredients by its type (bold, capitals or another contrast); none the input gives is left out.",
+      "dato": "the ingredient list of each prepacked food the artifact labels or offers and how it marks the allergens",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los ingredientes marcados en la lista con los alérgenos de la lista cerrada de catorce que da la entrada, y comprobar que cada uno lleva un estilo distinto del resto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1169/2011, sobre la información alimentaria facilitada al consumidor, art. 9.1, letra c), art. 21.1 (sustancias o productos que causan alergias o intolerancias, destacados en la lista de ingredientes) y anexo II",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "caducidad-o-consumo-preferente",
+      "regla": "A prepacked food shows a «use by» date (fecha de caducidad) when the input declares it highly perishable from a microbiological point of view, and a «best before» date (consumir preferentemente antes del) otherwise; the two are never swapped.",
+      "dato": "the kind of date each prepacked food the artifact labels shows, against its perishability as the input declares it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar en cada etiqueta que la fórmula de la fecha corresponde a la condición de muy perecedero que declara la entrada para ese alimento",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1169/2011, art. 9.1, letra f), art. 24 (fecha de caducidad) y anexo X (fecha de duración mínima y fecha de caducidad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "declaracion-nutricional",
+      "regla": "A prepacked food shows its nutrition declaration per 100 g or per 100 ml with energy, fat, saturates, carbohydrate, sugars, protein and salt, in that order, as the input gives them.",
+      "dato": "the nutrition declaration each prepacked food the artifact labels or offers shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada declaración que compruebe la base de 100 g o 100 ml, la presencia de los siete elementos, su orden y sus valores frente a los que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1169/2011, art. 9.1, letra l), art. 30.1 (contenido de la declaración nutricional obligatoria), art. 32 (expresión por 100 g o por 100 ml) y art. 34 (presentación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "informacion-antes-de-la-compra-a-distancia",
+      "regla": "A prepacked food sold at a distance shows before the purchase is concluded all its mandatory food information except the durability date, as the input gives it.",
+      "dato": "the food information each distance-selling offer of a prepacked food shows before the purchase",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada oferta y del paso previo al pago que busque la denominación, los ingredientes con los alérgenos, la cantidad neta, la declaración nutricional, el operador y el resto de menciones obligatorias",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1169/2011, art. 14.1 (venta a distancia: información obligatoria disponible antes de que se realice la compra, salvo la fecha de duración mínima o la fecha de caducidad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "operador-responsable",
+      "regla": "The label of a food shows the name or business name and the address of the food business operator under whose name it is marketed, as the input gives them.",
+      "dato": "the operator name and address each food label the artifact produces shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada etiqueta que busque el nombre o la razón social y la dirección del operador y los compare con los que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1169/2011, art. 8.1 (operador responsable de la información) y art. 9.1, letra h)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "marca-de-identificacion-de-origen-animal",
+      "regla": "A food of animal origin handled in an approved establishment carries the identification mark (an oval with the country and the establishment's approval number) as the input gives it; no approval number is invented.",
+      "dato": "the identification mark each food of animal origin the artifact labels shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada etiqueta de producto de origen animal que busque la marca oval y compare el país y el número de autorización con los que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 853/2004, por el que se establecen normas específicas de higiene de los alimentos de origen animal, art. 5 y anexo II, sección I (marcado de identificación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online shops, recipes, factory tours, private-label production, gift boxes, subscription boxes and nutrition calculators exist only as the input declares them; making food adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

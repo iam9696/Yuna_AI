@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "data/data_engineering",
+  "contratos": [
+    {
+      "id": "reejecucion-idempotente",
+      "regla": "Running a pipeline step again for the same input interval produces the same output, by replacing that interval's partition instead of appending to it.",
+      "dato": "the output each pipeline step writes for an input interval",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar el paso dos veces sobre el mismo intervalo y comparar el recuento y el contenido de la salida",
+      "exigencia": "GRADUABLE",
+      "fuente": "Maxime Beauchemin, Functional Data Engineering: a modern paradigm for batch data processing (2018): tareas idempotentes que sobrescriben su partición",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "relleno-por-el-mismo-camino",
+      "regla": "A backfill runs the same transformation as the scheduled run, parameterized by the interval it fills.",
+      "dato": "the code a backfill executes, against the code of the scheduled run",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Maxime Beauchemin, Functional Data Engineering: a modern paradigm for batch data processing (2018): el relleno reejecuta la misma tarea parametrizada por intervalo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "duplicados-por-clave",
+      "regla": "Input delivered at least once is deduplicated by a stable record key before it is counted or aggregated.",
+      "dato": "the records of each input that can arrive more than once",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "contar en la salida las claves de registro repetidas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications, cap. 11: entrega al menos una vez e idempotencia en el procesamiento de flujos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "entrada-cruda-inmutable",
+      "regla": "Raw input is kept unchanged as it arrived, and every derived table can be rebuilt from it.",
+      "dato": "the raw input of the pipeline and the derived tables built from it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications, parte III: sistemas de registro y datos derivados; Maxime Beauchemin, Functional Data Engineering (2018): área de preparación persistente e inmutable",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "esquema-en-la-entrada",
+      "regla": "Records that fail the declared schema at ingestion are set aside with the reason they failed, never coerced into shape or dropped silently.",
+      "dato": "the records of each input that do not match its declared schema",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar cada registro de entrada contra el esquema declarado y contar los apartados con su motivo frente a los recibidos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Invalid Message Channel",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tiempo-del-evento",
+      "regla": "Aggregations over time use the event time each record carries, not the time it was processed, and declare how records that arrive late are handled.",
+      "dato": "the timestamp each time-based aggregation groups by, and the handling of late records",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Tyler Akidau et al., The Dataflow Model (Proceedings of the VLDB Endowment, 2015): tiempo de evento frente a tiempo de proceso y tratamiento de los datos tardíos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

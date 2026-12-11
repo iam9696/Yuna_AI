@@ -1,0 +1,58 @@
+{
+  "eje": "engagement",
+  "pieza": "build/REBUILD_FROM_SCRATCH",
+  "contratos": [
+    {
+      "id": "comportamiento-que-se-conserva",
+      "regla": "The behaviors the input declares to keep are requirements of the new system, checked against what the old system actually does.",
+      "dato": "each behavior the input declares to keep, in the old system and in the new one",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Michael Feathers, Working Effectively with Legacy Code (2004), cap. 13 (las pruebas de caracterización describen el comportamiento real del código, no el que debería tener)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "casos-del-codigo-viejo",
+      "regla": "The old code is read for the cases it already handles before a behavior is declared absent or new.",
+      "dato": "each behavior the work declares absent from the old system or new in the new one",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Joel Spolsky, «Things You Should Never Do, Part I» (joelonsoftware.com, 2000): el código viejo acumula correcciones de casos reales que una reescritura pierde",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "comportamiento-no-mencionado",
+      "regla": "A behavior of the old system that the input neither keeps nor drops is reported, not dropped in silence.",
+      "dato": "the behaviors of the old system the input does not mention",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ley de Hyrum (hyrumslaw.com; Winters, Manshreck y Wright, Software Engineering at Google, 2020, cap. 1): con suficientes usuarios, alguien depende de todo comportamiento observable",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "lo-retirado-no-se-reproduce",
+      "regla": "A behavior or limitation the input retires is not reproduced.",
+      "dato": "the behaviors and limitations the input retires, in the new system",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

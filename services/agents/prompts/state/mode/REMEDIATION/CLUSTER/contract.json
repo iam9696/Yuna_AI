@@ -1,0 +1,58 @@
+{
+  "eje": "state",
+  "pieza": "mode/REMEDIATION/CLUSTER",
+  "contratos": [
+    {
+      "id": "grupo-coherente",
+      "regla": "The reworked part stays consistent with what it hands to and takes from the other pieces of its connected group.",
+      "dato": "the interfaces between the reworked part and the other pieces of its group",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "hermanos-asentados",
+      "regla": "The sibling work already committed, which arrives in its own context block, is settled work to agree with, not material to redo.",
+      "dato": "the committed sibling work served in the context block of the rework",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar lo producido con los ficheros de los hermanos servidos en el bloque: ninguno debe aparecer reescrito",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "causa-en-origen",
+      "regla": "The cause is corrected where it starts within the group; a compensation further along the group is not a correction.",
+      "dato": "the place in the group where the correction is made",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "dependiente-se-adapta",
+      "regla": "A piece reworked as a dependent of something that changed adapts to that change and to nothing else.",
+      "dato": "the changes made to a piece reworked as a dependent",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "diff del dependiente frente a su versión comprometida, limitado a lo que toca la interfaz que cambió en su dependencia",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

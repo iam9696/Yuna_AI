@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "ecommerce_platform/woocommerce",
+  "contratos": [
+    {
+      "id": "objetos-crud",
+      "regla": "Orders and products are read and written through the WooCommerce CRUD objects, wc_get_order, wc_get_orders and wc_get_product with their getters, setters and save(), never through get_post_meta, update_post_meta, WP_Query or direct queries on posts.",
+      "dato": "every read or write of order and product data",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a get_post_meta, update_post_meta y WP_Query sobre los tipos shop_order y product; con HPOS los pedidos no están en las tablas de entradas",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.woocommerce.com, High-Performance Order Storage (HPOS) Upgrade Recipe Book y CRUD objects: HPOS activo por defecto desde WooCommerce 8.2",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "compatibilidad-hpos-declarada",
+      "regla": "An extension declares its compatibility with custom order tables through FeaturesUtil::declare_compatibility('custom_order_tables', __FILE__, true) on the before_woocommerce_init hook.",
+      "dato": "the main file of every WooCommerce extension",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el fichero principal de la extensión en busca de declare_compatibility con custom_order_tables",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.woocommerce.com, HPOS extension recipe book, Declaring extension (in)compatibility",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "firma-x-wc-webhook-signature",
+      "regla": "A webhook request is processed only after the base64 HMAC-SHA256 of its raw body, keyed with the webhook's secret, equals its X-WC-Webhook-Signature header under a timing-safe comparison.",
+      "dato": "the handler that receives WooCommerce webhooks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que envíe al manejador un cuerpo con firma inválida y espere el rechazo sin efecto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "woocommerce.github.io/woocommerce-rest-api-docs, Webhooks: X-WC-Webhook-Signature, hash HMAC-SHA256 en base64 del cuerpo con el secreto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "plantillas-sobrescritas-en-el-tema",
+      "regla": "A WooCommerce template is changed by copying it into the theme's woocommerce folder and editing the copy, keeping its @version header in step with the template it overrides.",
+      "dato": "every changed WooCommerce template",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el @version de cada plantilla sobrescrita con la del plugin instalado, como hace el informe de estado del sistema de WooCommerce",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.woocommerce.com, Template structure & Overriding templates via a theme",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cambios-por-acciones-y-filtros",
+      "regla": "Behaviour is changed through WooCommerce actions and filters from the extension or the theme, never by editing WooCommerce's own files.",
+      "dato": "every change to WooCommerce behaviour",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los ficheros del plugin WooCommerce con su versión publicada",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.woocommerce.com, Hooks: Actions and filters; WordPress Plugin Handbook, Hooks",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "checkout-de-bloques",
+      "regla": "A change to the block-based Cart or Checkout goes through the Store API extension points, the Additional Checkout Fields API or the blocks' slot and fill points; the classic checkout hooks such as woocommerce_checkout_fields do not reach it.",
+      "dato": "every customization of the cart or checkout",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.woocommerce.com, Cart and Checkout Blocks: los bloques son el carrito y el checkout por defecto desde WooCommerce 8.3; Store API y Additional Checkout Fields",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

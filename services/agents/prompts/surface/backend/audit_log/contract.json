@@ -1,0 +1,66 @@
+{
+  "eje": "surface",
+  "pieza": "backend/audit_log",
+  "contratos": [
+    {
+      "id": "quien-que-cuando",
+      "regla": "Each entry records who acted, the action, its target, when, from where and the outcome.",
+      "dato": "the attributes of each audit entry",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las entradas escritas y comprobar que cada una tiene actor, acción, objetivo, hora, origen y resultado no vacíos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Logging Cheat Sheet, atributos del evento: cuándo, dónde, quién y qué (cheatsheetseries.owasp.org)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tambien-lo-denegado",
+      "regla": "Denied and failed attempts are recorded as well as successful ones.",
+      "dato": "the attempts that leave an audit entry",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "provocar un acceso denegado y un inicio de sesión fallido y comprobar que cada uno deja su entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Logging Cheat Sheet: los fallos de autenticación y de autorización figuran entre los eventos a registrar; OWASP Top 10 (2021), A09:2021 Security Logging and Monitoring Failures",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-secretos",
+      "regla": "Entries carry no passwords, tokens, keys or session identifiers, and personal data only as far as it identifies the actor and the target.",
+      "dato": "the values written into each audit entry",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las entradas en busca de valores con forma de contraseña, token, clave o identificador de sesión",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Logging Cheat Sheet, datos a excluir; MITRE CWE-532, Insertion of Sensitive Information into Log File",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "hora-con-desfase",
+      "regla": "Each timestamp carries the date, the time and the offset from UTC, in one format across all entries.",
+      "dato": "the timestamp of each audit entry",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear la marca de tiempo de cada entrada con un único formato y comprobar que lleva desfase respecto a UTC",
+      "exigencia": "GRADUABLE",
+      "fuente": "OWASP Logging Cheat Sheet, atributos del evento: fecha y hora en formato internacional; ISO 8601",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "valores-neutralizados",
+      "regla": "Values that come from the user are encoded before they enter an entry, and cannot forge an entry or split one in two.",
+      "dato": "the user-supplied values written into audit entries",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "registrar una acción con un valor que contiene saltos de línea y separadores de campo y comprobar que queda una sola entrada intacta",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "MITRE CWE-117, Improper Output Neutralization for Logs; OWASP Logging Cheat Sheet, codificación de los datos del evento",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "solo-se-anade",
+      "regla": "Entries are only appended; no operation of the application edits or deletes one.",
+      "dato": "the operations the application performs on the audit log",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código escrito en busca de actualizaciones o borrados sobre el almacén del registro de auditoría",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Logging Cheat Sheet, protección del registro: detección de manipulación y almacenamiento de solo escritura; NIST SP 800-92, Guide to Computer Security Log Management",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "design/game_systems_design",
+  "contratos": [
+    {
+      "id": "regla-explicita",
+      "regla": "Each mechanic states its inputs, its rule and its outcome precisely enough to be computed without interpretation.",
+      "dato": "the statement of each mechanic of the system",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Katie Salen y Eric Zimmerman, Rules of Play: Game Design Fundamentals: las reglas son explícitas e inequívocas, compartidas, fijas, vinculantes y repetibles",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mecanica-con-experiencia",
+      "regla": "The intended player experience is stated, and each mechanic names the experience it serves; a mechanic that serves none is removed.",
+      "dato": "the stated player experience and the mechanics of the system",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Robin Hunicke, Marc LeBlanc y Robert Zubek, «MDA: A Formal Approach to Game Design and Game Research» (AAAI Workshop on Challenges in Game AI, 2004)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-opcion-dominante",
+      "regla": "No option or strategy is better than every other at equal cost; each has a situation where another is the better choice.",
+      "dato": "the options and strategies the system offers the player",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Sid Meier, «Interesting Decisions» (GDC, 2012); Ian Schreiber y Brenda Romero, Game Balance (CRC Press): las estrategias dominantes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "azar-declarado",
+      "regla": "Every random outcome states its probabilities, and the probabilities of each draw add up to one.",
+      "dato": "each table of random outcomes of the system",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer cada tabla de resultados aleatorios y comprobar que cada resultado declara su probabilidad y que las de cada tabla suman 1",
+      "exigencia": "GRADUABLE",
+      "fuente": "Ian Schreiber, Game Balance Concepts (gamebalanceconcepts.wordpress.com): probabilidad y azar; axiomas de Kolmogorov: la probabilidad del espacio muestral es 1",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "jugado-no-supuesto",
+      "regla": "A system counts as working only after it has been played; the numbers of the design are not proof.",
+      "dato": "the evidence that the system works as intended",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Tracy Fullerton, Game Design Workshop: el enfoque centrado en el juego (playcentric) y las pruebas de juego",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "respuesta-perceptible",
+      "regla": "Every action of the player produces feedback the player can perceive, and every change of state that matters to a decision is shown.",
+      "dato": "the feedback of each player action and the display of each change of state",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jesse Schell, The Art of Game Design: A Book of Lenses: la lente de la retroalimentación (Feedback)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

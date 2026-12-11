@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "seniority/senior",
+  "contratos": [
+    {
+      "id": "diseno-del-area",
+      "regla": "The design of the area is decided by its owner alone; a decision that reaches into another area is agreed with that area's owner.",
+      "dato": "each design decision of the area and whether it reaches into another area",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Will Larson, Staff Engineer: Leadership beyond the management track (2021) y Tanya Reilly, The Staff Engineer's Path (O'Reilly, 2022): el alcance del nivel senior es el de su equipo o su área; lo que va más allá es alcance de staff",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "compromiso-explicito",
+      "regla": "Each design decision states its trade-off: what it gains and what it gives up.",
+      "dato": "each design decision of the area",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de cada decisión registrada que exija un apartado de lo que se gana y otro de lo que se cede, ambos no vacíos",
+      "exigencia": "GRADUABLE",
+      "fuente": "John Allspaw, «On Being A Senior Engineer» (kitchensoap.com, 2012): los ingenieros maduros hacen explícitos sus compromisos al juzgar y decidir",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "critica-buscada",
+      "regla": "Each design is put up for criticism before anything is built on it.",
+      "dato": "each design of the area and the review it received before building on it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "John Allspaw, «On Being A Senior Engineer» (kitchensoap.com, 2012): los ingenieros maduros buscan la crítica constructiva de sus diseños",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "fallo-anticipado",
+      "regla": "How the area can fail, and what depends on it when it does, is named before it fails.",
+      "dato": "the failure modes of the area and what depends on it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "John Allspaw, «On Being A Senior Engineer» (kitchensoap.com, 2012): los ingenieros maduros tienen sentido de la anticipación y se preguntan qué puede salir mal",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "esfuerzo-en-lo-que-importa",
+      "regla": "Effort goes to what matters most for the area; what matters less is done in the plain way.",
+      "dato": "where the effort on the area goes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Stuart E. Dreyfus y Hubert L. Dreyfus, «A Five-Stage Model of the Mental Activities Involved in Directed Skill Acquisition» (Operations Research Center, University of California, Berkeley, 1980): la etapa proficiente ve lo más importante de cada situación",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

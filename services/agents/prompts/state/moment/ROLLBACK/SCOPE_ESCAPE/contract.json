@@ -1,0 +1,58 @@
+{
+  "eje": "state",
+  "pieza": "moment/ROLLBACK/SCOPE_ESCAPE",
+  "contratos": [
+    {
+      "id": "dominio-recibido",
+      "regla": "Every item of the work falls in a domain the received scope lists.",
+      "dato": "the domain of each item of the work, against the domains of the received scope",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "nombre-exacto",
+      "regla": "A domain is named exactly as the received scope names it, never with a synonym or a variant.",
+      "dato": "the domain name each item carries",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-capacidad-nueva",
+      "regla": "No capability the received scope did not authorize is added, under any domain name.",
+      "dato": "the capabilities the items of the work introduce",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "reetiquetar-no-arregla",
+      "regla": "An item outside the scope is removed or placed in a listed domain it truly belongs to; changing its label while it does the same thing is not a fix.",
+      "dato": "each item the rejection names as out of scope, in the new answer",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

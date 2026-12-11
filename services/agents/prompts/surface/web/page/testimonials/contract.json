@@ -1,0 +1,131 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/testimonials",
+  "contratos": [
+    {
+      "id": "cita-con-atribucion",
+      "regla": "Each testimonial is a quotation whose attribution sits outside the quoted text and is associated with it.",
+      "dato": "the structure of each testimonial and its attribution",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: cada testimonio es una cita y su atribución queda fuera de ella dentro del mismo grupo",
+      "exigencia": "GRADUABLE",
+      "fuente": "WHATWG HTML Living Standard, el elemento blockquote: la atribución de la cita va fuera del blockquote; WCAG 2.2, criterio 1.3.1 (Info and Relationships)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Set each testimonial as a quotation with its attribution outside the quoted text and associated with it.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "valoracion-en-texto",
+      "regla": "A rating is given in text as its value out of its scale, never by icons alone.",
+      "dato": "every rating shown with a testimonial",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad: cada valoración tiene un texto o nombre accesible con su valor y su escala",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 1.1.1 (Non-text Content) y 1.4.1 (Use of Color)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Give each rating in text as its value out of its scale, never by icons alone.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "rotacion-detenible",
+      "regla": "Testimonials that rotate on their own have a control to pause them, and stop rotating while keyboard focus or the pointer is on them.",
+      "dato": "the automatic rotation of testimonials",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un navegador sin interfaz, detectar la rotación automática, comprobar el control de pausa y que la rotación se detiene al enfocar o al pasar el puntero",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.2.2 (Pause, Stop, Hide); W3C WAI Carousels Tutorial, Animations (w3.org/WAI/tutorials/carousels/animations/)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Give testimonials that rotate on their own a control to pause them, and stop the rotation while keyboard focus or the pointer is on them.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "texto-literal",
+      "regla": "The text of each testimonial is the input's, word for word; none is written, completed or edited.",
+      "dato": "the text of each testimonial, against the input",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar cada texto renderizado con el de la entrada, carácter a carácter",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2019/2161, que añade al anexo I de la Directiva 2005/29/CE la prohibición de reseñas y recomendaciones falsas de consumidores; FTC, 16 CFR Part 255 (Guides Concerning the Use of Endorsements and Testimonials in Advertising)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Keep the text of each testimonial word for word as the input's; write, complete or edit none.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "atribucion-de-la-entrada",
+      "regla": "Each testimonial carries only the attribution the input gives (name, role, image, date); none is invented, and a testimonial without attribution stays without it.",
+      "dato": "the attribution of each testimonial, against the input",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar nombre, cargo, imagen y fecha renderizados de cada testimonio con los de la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2019/2161 (anexo I de la Directiva 2005/29/CE, reseñas y recomendaciones falsas); FTC, 16 CFR Part 255",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Give each testimonial only the attribution the input gives; a testimonial without attribution stays without it.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    }
+  ]
+}

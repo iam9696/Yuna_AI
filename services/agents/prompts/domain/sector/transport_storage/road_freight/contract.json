@@ -1,0 +1,104 @@
+{
+  "eje": "domain",
+  "pieza": "sector/transport_storage/road_freight",
+  "contratos": [
+    {
+      "id": "tiempos-de-conduccion",
+      "regla": "Each driver's planned driving stays within 9 hours a day, extended to 10 hours at most twice a week, 56 hours a week and 90 hours in any two consecutive weeks.",
+      "dato": "the driving time the artifact plans or assigns to each driver per day, per week and per two consecutive weeks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "sumar el tiempo de conducción planificado de cada conductor por día, semana y par de semanas consecutivas y fallar ante el que supere 9 horas diarias (10 más de dos veces por semana), 56 semanales o 90 en dos semanas",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 561/2006, relativo a la armonización de determinadas disposiciones en materia social en el sector de los transportes por carretera, art. 6 (tiempo de conducción diario, semanal y bisemanal)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "pausa-tras-cuatro-horas-y-media",
+      "regla": "After four and a half hours of driving each driver takes a break of at least 45 minutes, or a break of 15 minutes followed by one of 30 minutes within that period, unless a rest period begins.",
+      "dato": "the breaks the artifact plans in each driver's driving schedule",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer el plan de cada conductor y fallar ante un tramo de conducción acumulada de más de cuatro horas y media sin una pausa de 45 minutos o sin la pausa dividida de 15 y 30 minutos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 561/2006, art. 7 (pausa de al menos 45 minutos tras cuatro horas y media de conducción, divisible en 15 y 30 minutos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "descarga-del-tacografo",
+      "regla": "The data of each vehicle's tachograph is downloaded at least every 90 days and the data of each driver card at least every 28 days.",
+      "dato": "the tachograph download dates the artifact records for each vehicle and each driver card",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las fechas de descarga registradas de cada unidad de vehículo y de cada tarjeta de conductor y fallar ante un intervalo de más de 90 o de 28 días",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 165/2014, relativo a los tacógrafos en el transporte por carretera; Reglamento (UE) n.º 581/2010 de la Comisión, relativo a los períodos máximos para la transferencia de datos pertinentes de las unidades instaladas en los vehículos y de las tarjetas de conductor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "documento-de-control",
+      "regla": "Each domestic public road haulage operation carries a control document that names the sender and the carrier, the origin and destination, the nature and weight of the goods and the vehicle, as the input gives them.",
+      "dato": "the control document the artifact issues or records for each domestic public road haulage operation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar que cada documento de control generado lleva cargador, transportista, origen, destino, naturaleza y peso de la mercancía y matrícula del vehículo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Orden FOM/2861/2012, por la que se regula el documento de control administrativo exigible para la realización de transporte público de mercancías por carretera",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "carta-de-porte-cmr",
+      "regla": "Each international road haulage contract is evidenced by a CMR consignment note that states, as the input gives them, the place and date of issue, the sender, the carrier and the consignee, the places and dates of taking over and of delivery, the description, packages and gross weight of the goods, and the statement that the carriage is subject to the CMR Convention.",
+      "dato": "the consignment note the artifact issues or records for each international road haulage operation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar que cada carta de porte internacional generada lleva los datos del art. 6.1 del CMR y la mención de sometimiento al Convenio",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Convenio relativo al contrato de transporte internacional de mercancías por carretera (CMR), Ginebra, 1956, arts. 4 y 6 (carta de porte y su contenido)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "reservas-en-la-entrega",
+      "regla": "The consignee's reservations are recorded at delivery for apparent loss or damage and, for loss or damage that is not apparent, within seven days of delivery, Sundays and public holidays excepted, under the CMR; without them, the goods count as received as described in the consignment note.",
+      "dato": "how and when the artifact lets the consignee record reservations on delivered goods",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Convenio CMR, art. 30 (reservas en la entrega para pérdidas o averías aparentes y en siete días, excluidos domingos y festivos, para las no aparentes); Ley 15/2009, del contrato de transporte terrestre de mercancías (reservas del destinatario en la entrega)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Load boards, freight exchanges, online quotes, route optimisation, live vehicle tracking, electronic proof of delivery and fleet management exist only as the input declares them; hauling goods by road adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

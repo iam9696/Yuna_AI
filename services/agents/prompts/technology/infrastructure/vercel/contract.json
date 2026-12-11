@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/vercel",
+  "contratos": [
+    {
+      "id": "variables-por-entorno",
+      "regla": "Environment variables are set per environment, Production, Preview or Development, in the project settings or with vercel env; no secret value is written in vercel.json or in any committed file.",
+      "dato": "where each environment variable of the project is set, and the committed files",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escáner de secretos sobre vercel.json y los ficheros versionados; vercel env ls lista las variables por entorno",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "vercel.com/docs/environment-variables: variables por entorno (Production, Preview, Development) desde el panel o la CLI",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "manejadores-por-metodo",
+      "regla": "A Vercel Function in the api directory exports one handler per HTTP method, such as GET or POST, that receives a web Request and returns a web Response.",
+      "dato": "the exports of every function file in the api directory",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar las funciones con TypeScript y escanear sus exports en busca de manejadores por método con firma (Request) => Response",
+      "exigencia": "GRADUABLE",
+      "fuente": "vercel.com/docs/functions (Functions API Reference): manejadores exportados por método HTTP con Request y Response estándar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "espera-con-waituntil",
+      "regla": "Work that continues after the response is sent is passed to waitUntil from @vercel/functions.",
+      "dato": "the promises a function leaves running after it returns its response",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "vercel.com/docs/functions/functions-api-reference/vercel-functions-package (waitUntil): prolonga la vida de la función hasta que la promesa termina",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sistema-de-ficheros-efimero",
+      "regla": "A function writes files only under /tmp and reads back nothing it wrote in an earlier invocation; data that must persist goes to a storage service.",
+      "dato": "the file writes of every function and the reads that depend on them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las funciones en busca de escrituras con fs fuera de /tmp; una escritura fuera de /tmp falla en el sistema de ficheros de solo lectura",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "vercel.com/docs/functions/runtimes (File system support): sistema de ficheros de solo lectura con /tmp escribible y no persistente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-routes-heredado",
+      "regla": "vercel.json uses rewrites, redirects and headers; the legacy routes property is not used.",
+      "dato": "the routing properties of vercel.json",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear vercel.json y señalar la propiedad routes; el despliegue falla si routes convive con rewrites, redirects, headers, cleanUrls o trailingSlash",
+      "exigencia": "GRADUABLE",
+      "fuente": "vercel.com/docs/project-configuration (routes, legacy): no se combina con rewrites, redirects, headers, cleanUrls ni trailingSlash",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cron-autenticado",
+      "regla": "The route a cron job calls rejects any request whose Authorization header is not Bearer followed by the value of CRON_SECRET.",
+      "dato": "every route declared under crons in vercel.json",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "llamar a cada ruta de crons sin cabecera y con un token falso y exigir 401",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "vercel.com/docs/cron-jobs/manage-cron-jobs (Securing cron jobs): Vercel envía CRON_SECRET en la cabecera Authorization como Bearer",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

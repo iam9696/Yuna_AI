@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "data/schema",
+  "contratos": [
+    {
+      "id": "clave-primaria",
+      "regla": "Every kind of record has a primary key that identifies each record.",
+      "dato": "the key of each table or collection in the schema",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el esquema y comprobar que cada tabla o colección declara una clave primaria",
+      "exigencia": "GRADUABLE",
+      "fuente": "E. F. Codd, A Relational Model of Data for Large Shared Data Banks (Communications of the ACM, 1970): clave primaria",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "restricciones-en-el-esquema",
+      "regla": "Types, required fields, uniqueness and references between records are declared as constraints in the schema, not only checked in application code.",
+      "dato": "the constraints the schema declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el esquema y comprobar que cada referencia entre registros tiene su clave foránea y cada campo obligatorio su restricción de no nulo",
+      "exigencia": "GRADUABLE",
+      "fuente": "C. J. Date, An Introduction to Database Systems: restricciones de integridad declaradas en la base de datos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "importes-exactos",
+      "regla": "Monetary amounts are stored as exact decimals or as integers of the minor unit, never as binary floating point.",
+      "dato": "the type of each field that holds a monetary amount",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el esquema y comprobar que ningún campo de importe es de coma flotante binaria",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Martin Fowler, Patterns of Enterprise Application Architecture, patrón Money",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "migraciones-en-orden",
+      "regla": "Every change to the schema is a new migration applied in order, and a migration already applied is never edited.",
+      "dato": "the migrations that change the schema",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el contenido de las migraciones ya aplicadas con la suma de control registrada al aplicarlas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Pramod Sadalage y Martin Fowler, Evolutionary Database Design (martinfowler.com/articles/evodb.html)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cambio-compatible",
+      "regla": "A rename or a removal goes through expand and contract: the new form is added, readers and data move to it, and the old form is removed in a later change.",
+      "dato": "each schema change that renames or removes a field or a table",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, Parallel Change (martinfowler.com/bliki/ParallelChange.html); Scott W. Ambler y Pramod J. Sadalage, Refactoring Databases",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

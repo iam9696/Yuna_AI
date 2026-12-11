@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "testing/pytest",
+  "contratos": [
+    {
+      "id": "descubrimiento",
+      "regla": "Test files are named test_*.py or *_test.py, test functions start with test, and test classes start with Test and have no __init__ method.",
+      "dato": "the names of the test files, functions and classes the work writes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre los ficheros de test y un recorrido del AST de sus funciones y clases; pytest no falla por lo que no recoge, lo salta",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.pytest.org/en/stable/explanation/goodpractices.html, Conventions for Python test discovery",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "assert-y-raises",
+      "regla": "Checks are plain assert statements, and an expected exception is checked with pytest.raises used as a context manager.",
+      "dato": "the checks inside each test",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido del AST de los tests en busca de llamadas self.assert* y de bloques try/except que hacen de comprobación de excepción",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.pytest.org/en/stable/how-to/assert.html (reescritura de assert e introspección; pytest.raises como gestor de contexto)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fixtures-con-yield",
+      "regla": "Setup that needs a teardown lives in a fixture that yields its value and runs the teardown after the yield; tests share no mutable state at module level.",
+      "dato": "the fixtures and the module-level state of the test files",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.pytest.org/en/stable/how-to/fixtures.html, Teardown/Cleanup (yield fixtures)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tmp-path-y-monkeypatch",
+      "regla": "Tests write files only under tmp_path and change environment variables and attributes only through monkeypatch.",
+      "dato": "the files the tests write and the environment variables and attributes they change",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.pytest.org/en/stable/how-to/tmp_path.html; docs.pytest.org/en/stable/how-to/monkeypatch.html (los cambios se deshacen al terminar el test o la fixture que los pide)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "conftest-sin-importar",
+      "regla": "Fixtures shared across files live in conftest.py and are requested by parameter name; no test module imports them or imports conftest.py.",
+      "dato": "the location of shared fixtures and the imports of the test modules",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido de los imports de los módulos de test en busca de import conftest y from conftest import",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.pytest.org/en/stable/reference/fixtures.html, conftest.py: sharing fixtures across multiple files (pytest descubre la fixture sin importarla)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "marcas-registradas",
+      "regla": "Every custom mark is registered under markers in the pytest configuration.",
+      "dato": "the custom marks the tests use and the markers setting",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar pytest con --strict-markers: una marca sin registrar es error. Ningún runner del repositorio ejecuta pytest hoy",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.pytest.org/en/stable/how-to/mark.html, Registering marks (--strict-markers)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

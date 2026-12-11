@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "cms/strapi",
+  "contratos": [
+    {
+      "id": "respuesta-plana-de-strapi-5",
+      "regla": "With Strapi 5, a REST response carries the fields of each entry directly inside data, with no attributes wrapper.",
+      "dato": "the code that reads REST responses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los accesos a data.attributes o a .attributes. sobre respuestas de la API REST",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.strapi.io, Strapi 5 breaking changes: el formato de respuesta de la API REST se aplana y desaparece attributes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "document-id-como-identificador",
+      "regla": "With Strapi 5, an entry is addressed by its documentId, a string, in REST paths and in the Document Service API, not by its numeric id.",
+      "dato": "every request or call that addresses a single entry",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las rutas /api/<colección>/<id> y las llamadas findOne, update o delete construidas con el id numérico",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.strapi.io, Strapi 5 breaking changes: documentId sustituye a id como identificador de la API",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "populate-explicito",
+      "regla": "Relations, media, components and dynamic zones the code reads are requested with populate; a REST response leaves them out by default.",
+      "dato": "every REST query whose result the code reads relations or media from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.strapi.io, REST API, Populate and select: las relaciones, medios, componentes y zonas dinámicas no se pueblan por defecto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "filtros-con-operadores-dolar",
+      "regla": "REST filters use the filters parameter with Strapi operators such as $eq, $in or $containsi, and nested queries are built with qs.stringify.",
+      "dato": "every REST query that filters entries",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.strapi.io, REST API, Filters: operadores con $ y construcción de la cadena con qs",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "token-de-escritura-fuera-del-navegador",
+      "regla": "An API token travels as Authorization: Bearer, and a full-access token or a custom one with write permissions is sent only from server code, never from a browser.",
+      "dato": "the API token each consumer sends and where that code runs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código servido al navegador en busca de un token de API de Strapi",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.strapi.io, API tokens: tipos read-only, full access y custom; se envían en la cabecera Authorization como bearer",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "document-service-en-el-servidor",
+      "regla": "Backend customizations read and write content with the Document Service API, strapi.documents('api::name.name'), with Strapi 5, where the Entity Service API is deprecated.",
+      "dato": "every content read or write in controllers, services, lifecycles and middlewares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a strapi.entityService",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.strapi.io, Document Service API y Strapi 5 breaking changes: la Entity Service API queda obsoleta en favor de la Document Service API",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

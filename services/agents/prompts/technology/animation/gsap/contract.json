@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "animation/gsap",
+  "contratos": [
+    {
+      "id": "registrar-plugins",
+      "regla": "Each GSAP plugin is imported from its own gsap module and registered with gsap.registerPlugin before any animation uses it.",
+      "dato": "the plugin imports and the gsap.registerPlugin calls against the plugins the animations use",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los ficheros escritos: cada plugin usado (ScrollTrigger, Flip, SplitText…) tiene su import y aparece en una llamada a gsap.registerPlugin",
+      "exigencia": "GRADUABLE",
+      "fuente": "gsap.com/docs/v3/GSAP/gsap.registerPlugin(): registrar el plugin lo une al núcleo y evita que el empaquetador lo descarte por tree shaking",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "crear-en-contexto",
+      "regla": "Animations and ScrollTriggers a component creates are created inside a gsap.context(), or the useGSAP hook that wraps one, and reverted when that component unmounts.",
+      "dato": "where each tween, timeline and ScrollTrigger is created and how it is reverted",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "gsap.com/docs/v3/GSAP/gsap.context(): context.revert() deshace todas las animaciones y ScrollTriggers creados dentro; gsap.com/resources/React: useGSAP crea un contexto y lo revierte al desmontar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "consultas-con-matchmedia",
+      "regla": "Animations that apply only under a media query are created inside gsap.matchMedia(), which reverts them when the query stops matching.",
+      "dato": "the animations that depend on viewport size or user preference media queries",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código de animación en busca de window.matchMedia o comprobaciones de anchura que creen tweens fuera de gsap.matchMedia()",
+      "exigencia": "GRADUABLE",
+      "fuente": "gsap.com/docs/v3/GSAP/gsap.matchMedia(): las animaciones creadas dentro se revierten solas cuando la consulta deja de cumplirse",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "secuencias-en-timeline",
+      "regla": "Animations that run in sequence are placed on one gsap.timeline() with position parameters, not chained through hand-computed delays.",
+      "dato": "the animations that run one after another and how their start times are set",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "gsap.com/docs/v3/GSAP/Timeline: el timeline secuencia sus hijos y el parámetro de posición fija su inicio, sin encadenar delays",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mover-con-transformaciones",
+      "regla": "Movement and size changes animate GSAP's transform properties (x, y, xPercent, yPercent, scale, rotation) and opacity, not top, left, width or height.",
+      "dato": "the properties each tween animates",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los objetos de vars de gsap.to, gsap.from, gsap.fromTo y de los timelines en busca de top, left, right, bottom, width o height",
+      "exigencia": "GRADUABLE",
+      "fuente": "gsap.com/docs/v3/GSAP/CorePlugins/CSS: los alias de transformación (x, y, scale, rotation…) se animan sin recalcular la maquetación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

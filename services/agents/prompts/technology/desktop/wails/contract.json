@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "desktop/wails",
+  "contratos": [
+    {
+      "id": "wails-metodo-enlazado",
+      "regla": "In Wails 2, expose frontend-callable Go methods as exported methods on struct instances registered in Bind.",
+      "dato": "Go methods exposed to the Wails 2 frontend",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Generar los enlaces Wails y comprobar que cada método invocado aparece entre los exportados.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "wails.io/docs/howdoesitwork, Binding Go methods",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "wails-contexto-runtime",
+      "regla": "In Wails 2, pass the application context supplied to lifecycle callbacks to Go runtime calls rather than an unrelated context.",
+      "dato": "contexts passed to Wails 2 Go runtime functions",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Invocar las funciones de runtime desde el código y verificar el contexto recibido del ciclo de vida.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "wails.io/docs/reference/options, OnStartup",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "wails-enlaces-generados",
+      "regla": "Use Wails 2 generated JavaScript bindings for Go calls instead of editing their generated signatures by hand.",
+      "dato": "generated JavaScript wrappers for Wails 2 Go methods",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "wails.io/docs/howdoesitwork, Generated JavaScript bindings",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "wails-cancelar-suscripcion",
+      "regla": "In Wails 2, call the cancellation function returned by EventsOn when its frontend subscriber is disposed.",
+      "dato": "lifetimes of Wails 2 frontend event listeners",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

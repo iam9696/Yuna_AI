@@ -1,0 +1,62 @@
+{
+  "eje": "capability",
+  "pieza": "engineering/realtime",
+  "contratos": [
+    {
+      "id": "tiempo-real-orden-de-version",
+      "regla": "Apply an incoming state update only when its ordering information makes it newer than the state it would replace.",
+      "dato": "ordering of updates to a live state replica",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tiempo-real-recuperacion-de-huecos",
+      "regla": "Define how a consumer recovers the state changes missed during a disconnection.",
+      "dato": "recovery of state gaps after live-channel disconnection",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tiempo-real-prueba-de-convergencia",
+      "regla": "Evidence of recovery includes a disconnect-and-reconnect exercise that compares the consumer's resulting state with the authoritative state.",
+      "dato": "evidence of live-consumer recovery",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tiempo-real-transporte-no-entrega",
+      "regla": "A transport connection alone is not evidence that the application processed an update.",
+      "dato": "claims about processing live updates",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

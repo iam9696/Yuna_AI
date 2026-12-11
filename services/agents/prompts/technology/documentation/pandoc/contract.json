@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "documentation/pandoc",
+  "contratos": [
+    {
+      "id": "pandoc-lector-explicito",
+      "regla": "Select Pandoc's input reader explicitly when the required Markdown dialect cannot be determined from the input filename.",
+      "dato": "Pandoc reader selection for dialect-specific Markdown input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "pandoc.org/MANUAL.html, Specifying formats; General options, --from",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "pandoc-citas-procesadas",
+      "regla": "Run Pandoc's citeproc processor when citation keys and bibliography data must become formatted citations and references.",
+      "dato": "Pandoc citation processing for bibliography-backed documents",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "pandoc.org/MANUAL.html, Citations; --citeproc",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "pandoc-plantilla-autonomo",
+      "regla": "Use Pandoc standalone output when a custom document template must be applied.",
+      "dato": "Pandoc output mode for custom document templates",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "pandoc.org/MANUAL.html, Templates; --standalone; --template",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "pandoc-recurso-directorio",
+      "regla": "Resolve Pandoc relative resource lookups from its effective resource path rather than assuming they are relative to the input document.",
+      "dato": "relative resources read during Pandoc conversion",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "pandoc.org/MANUAL.html, Options affecting specific writers: --resource-path",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

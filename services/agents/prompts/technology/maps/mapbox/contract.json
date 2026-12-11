@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "maps/mapbox",
+  "contratos": [
+    {
+      "id": "token-publico-en-navegador",
+      "regla": "Browser code uses a public access token (pk.) restricted to the work's URLs; secret tokens (sk.) are used only on the server.",
+      "dato": "every Mapbox token the code reads and the place where it runs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código de cliente y el paquete servido al navegador en busca de cadenas que empiecen por sk.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.mapbox.com/accounts/guides/tokens: los tokens públicos (pk) van en el cliente y admiten restricción por URL; los secretos (sk) no se exponen",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "hoja-de-estilos-de-mapbox",
+      "regla": "mapbox-gl.css of the installed mapbox-gl version is loaded wherever a map is shown.",
+      "dato": "the stylesheets loaded by the code that shows a map",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las importaciones y las etiquetas link en busca de mapbox-gl/dist/mapbox-gl.css, o de la URL de la misma versión, en el código que crea un mapa",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.mapbox.com/mapbox-gl-js/guides/install: se incluye el CSS de Mapbox GL JS de la misma versión que el JavaScript",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contenedor-con-altura",
+      "regla": "The map container has a defined height when the map is created.",
+      "dato": "the element each map is created in",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el DOM renderizado y comprobar que el contenedor del mapa tiene altura mayor que cero al crearse",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.mapbox.com/mapbox-gl-js/api/map (opción container y resize(): el mapa toma las dimensiones de su contenedor)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "capas-tras-cargar-estilo",
+      "regla": "Sources and layers are added once the style has loaded, inside a load or style.load handler; addSource or addLayer before that throws Style is not done loading.",
+      "dato": "every addSource and addLayer call and the moment it runs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba de navegador que cree el mapa y falle si la consola registra Style is not done loading",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.mapbox.com/mapbox-gl-js/api/map (eventos load y style.load; addSource y addLayer exigen el estilo cargado)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "atribucion-de-mapbox",
+      "regla": "The Mapbox wordmark and the attribution control stay visible on the map; neither attributionControl: false nor CSS hides them.",
+      "dato": "the map options and the styles applied to the map's controls",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las opciones de creación del mapa en busca de attributionControl: false y las hojas de estilo en busca de reglas que oculten .mapboxgl-ctrl-logo o .mapboxgl-ctrl-attrib",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.mapbox.com/help/getting-started/attribution: los mapas de Mapbox muestran el logotipo y la atribución de texto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mapa-liberado-al-desmontar",
+      "regla": "map.remove() is called when the map's container leaves the page.",
+      "dato": "the teardown of every map",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.mapbox.com/mapbox-gl-js/api/map (remove(): destruye el mapa y libera sus recursos, el contexto WebGL incluido)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

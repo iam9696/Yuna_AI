@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "monitoring/opentelemetry",
+  "contratos": [
+    {
+      "id": "sdk-antes-de-la-aplicacion",
+      "regla": "The SDK is started in its own file, loaded before the application code with Node's --require or --import; instrumentations patch only modules loaded after it.",
+      "dato": "the file that starts the SDK and the start command of each service",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el comando de arranque y exigir que precargue el fichero que arranca el SDK; comprobar en una petición de prueba que salen spans de las bibliotecas instrumentadas",
+      "exigencia": "GRADUABLE",
+      "fuente": "opentelemetry.io/docs/languages/js/getting-started/nodejs: el fichero de instrumentación se carga con --require o --import antes que la aplicación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nombre-de-servicio",
+      "regla": "Every service sets service.name, through OTEL_SERVICE_NAME or the resource attributes.",
+      "dato": "the resource each service's telemetry carries",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "exportar a un colector de prueba y exigir que ningún recurso lleve service.name con el valor por defecto unknown_service",
+      "exigencia": "GRADUABLE",
+      "fuente": "opentelemetry.io/docs/specs/semconv/resource: service.name es obligatorio y su valor por defecto empieza por unknown_service; opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables: OTEL_SERVICE_NAME",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "span-cerrado",
+      "regla": "Every span started by hand is ended with span.end() on every path, errors included.",
+      "dato": "every startSpan and startActiveSpan call and the paths out of the code it wraps",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear cada startSpan y startActiveSpan y exigir span.end() en un finally o en cada salida, incluidas las de error",
+      "exigencia": "GRADUABLE",
+      "fuente": "opentelemetry.io/docs/languages/js/instrumentation (Create spans): un span se termina con span.end()",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "error-en-el-span",
+      "regla": "A failure inside a span is recorded with span.recordException and marked with span.setStatus({ code: SpanStatusCode.ERROR }).",
+      "dato": "the error paths of the code that runs inside a span",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los catch dentro de spans y exigir recordException y setStatus con SpanStatusCode.ERROR",
+      "exigencia": "GRADUABLE",
+      "fuente": "opentelemetry.io/docs/languages/js/instrumentation (Span status y Recording exceptions)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "convenciones-semanticas",
+      "regla": "Span, metric and resource attributes use the semantic convention name where one exists, such as http.request.method or http.response.status_code; an attribute with no convention carries a namespace of its own.",
+      "dato": "the attribute names the code sets",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los nombres de atributo del código con el registro de convenciones semánticas y señalar los sinónimos de un nombre registrado",
+      "exigencia": "GRADUABLE",
+      "fuente": "opentelemetry.io/docs/specs/semconv: convenciones semánticas y registro de atributos; opentelemetry.io/docs/specs/semconv/http/http-spans",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "api-en-bibliotecas",
+      "regla": "Library code depends only on @opentelemetry/api; only the application starts and configures the SDK.",
+      "dato": "the OpenTelemetry packages that library code and application code import",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports del código de biblioteca en busca de paquetes @opentelemetry/sdk-* u otros que no sean @opentelemetry/api",
+      "exigencia": "GRADUABLE",
+      "fuente": "opentelemetry.io/docs/concepts/instrumentation/libraries: las bibliotecas dependen solo de la API; la aplicación configura el SDK",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

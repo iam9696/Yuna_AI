@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/accommodation_food/rural_accommodation",
+  "contratos": [
+    {
+      "id": "registro-de-viajeros",
+      "regla": "Each guest lodged, a minor included with the relationship to the adult accompanying them, is entered in the guest register with the identity and stay data the guest-registration rules require, and that data is communicated to the Ministry of the Interior within 24 hours and kept for three years.",
+      "dato": "the guest data the artifact collects, communicates and keeps for each stay",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada estancia registrada tiene los datos del registro de viajeros, una comunicación con marca de tiempo dentro de las 24 horas y un plazo de conservación de tres años",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 933/2021, por el que se establecen las obligaciones de registro documental e información de las personas físicas o jurídicas que ejercen actividades de hospedaje y alquiler de vehículos a motor (incluye el alojamiento rural; datos de los viajeros, parentesco de los menores, comunicación al Ministerio del Interior y conservación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "estancia-combinada-es-viaje-combinado",
+      "regla": "A stay sold together with transport or car rental, or with another tourist service that is an essential feature of the offer or a quarter or more of its value, is a package travel and is not offered as a plain accommodation booking.",
+      "dato": "the combinations of a stay with other travel or tourist services that the artifact offers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2015/2302, relativa a los viajes combinados y a los servicios de viaje vinculados (definición de viaje combinado; el alojamiento con otros servicios turísticos es viaje combinado cuando estos son una característica esencial o una proporción significativa del valor, el 25 % o más); Real Decreto Legislativo 1/2007 (TRLGDCU), libro cuarto",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "turismo-activo-por-empresa-registrada",
+      "regla": "Active tourism activities offered with the stay, such as horse riding, canoeing, climbing or guided routes, are offered only as the input declares them provided by an active tourism company registered for them, with the insurance the regional rules require.",
+      "dato": "the outdoor and adventure activities the artifact offers with the stay and who it says provides them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Normativa autonómica de turismo activo (inscripción de las empresas de turismo activo en el registro de turismo de la comunidad autónoma y seguros obligatorios de responsabilidad civil y de accidentes)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Activities, meals, farm experiences, letting by rooms, pet policies, gift vouchers and local guides exist only as the input declares them; being a rural accommodation adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

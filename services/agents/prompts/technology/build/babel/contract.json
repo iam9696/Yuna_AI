@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "build/babel",
+  "contratos": [
+    {
+      "id": "configuracion-de-proyecto",
+      "regla": "Project-wide Babel configuration lives in a babel.config.* file at the project root; a .babelrc.* file applies only to the files of its own package.",
+      "dato": "the Babel configuration files the work writes and the folder each one sits in",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob de babel.config.* y .babelrc* con la carpeta de cada uno frente a la raíz y a cada package.json",
+      "exigencia": "GRADUABLE",
+      "fuente": "babeljs.io/docs/config-files: configuración de proyecto (babel.config.*) frente a configuración relativa al fichero (.babelrc.*)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "destinos-declarados",
+      "regla": "@babel/preset-env runs with declared targets, from its targets option or from a browserslist configuration.",
+      "dato": "the options of @babel/preset-env in the Babel configuration",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear la configuración de Babel y buscar targets en las opciones del preset, o una configuración de browserslist (clave browserslist del package.json o fichero .browserslistrc)",
+      "exigencia": "GRADUABLE",
+      "fuente": "babeljs.io/docs/babel-preset-env#targets: sin targets, Babel asume los navegadores más antiguos posibles",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-comprobacion-de-tipos",
+      "regla": "Babel removes TypeScript types without checking them; type errors are caught by a separate tsc --noEmit step.",
+      "dato": "the scripts that build and check the TypeScript sources",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los scripts del package.json y comprobar que alguno ejecuta tsc --noEmit además de la compilación con Babel",
+      "exigencia": "GRADUABLE",
+      "fuente": "babeljs.io/docs/babel-plugin-transform-typescript: el plugin añade la sintaxis de tipos pero no comprueba tipos; para eso hace falta TypeScript",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "modulos-aislados",
+      "regla": "Each TypeScript file compiles on its own: type-only imports and exports use import type and export type, and export = and import = are not used.",
+      "dato": "the imports and exports of each TypeScript file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "tsc --noEmit con isolatedModules activo marca cada construcción que no se compila fichero a fichero",
+      "exigencia": "GRADUABLE",
+      "fuente": "babeljs.io/docs/babel-plugin-transform-typescript, Caveats: se comporta siempre como con isolatedModules y no admite export = ni import =; typescriptlang.org/tsconfig#isolatedModules",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "orden-de-plugins",
+      "regla": "Plugins apply before presets, plugins from first to last and presets from last to first; the plugin whose transform must apply first is listed first.",
+      "dato": "the order of plugins and presets in the Babel configuration",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "babeljs.io/docs/plugins#plugin-ordering",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

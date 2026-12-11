@@ -1,0 +1,48 @@
+{
+  "eje": "domain",
+  "pieza": "sector/arts_sports_recreation",
+  "contratos": [
+    {
+      "id": "actividad-regulada-con-titulo",
+      "regla": "An activity offered as authorised, registered or licensed carries only the administrative title the input declares, issued by the authority and for the activity, establishment and territory it names.",
+      "dato": "each claim of administrative authorisation, registration or licensing for a cultural, sporting or recreational activity",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas (autorizaciones y declaraciones responsables); normativa autonómica de espectáculos públicos y actividades recreativas, actividad física y deporte, y juego. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "titulos-y-condiciones-literales",
+      "regla": "Programme titles, performance dates, event times, venue names, participant names, prices and stated restrictions reproduce the supplied facts exactly and are not completed from common sector practice.",
+      "dato": "each factual statement about a programme, event, venue, participant, price or access condition",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los campos publicados con un inventario estructurado de los hechos aportados por la entrada y señalar valores ausentes o distintos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Real Decreto Legislativo 1/2007 (Texto Refundido de la Ley General para la Defensa de los Consumidores y Usuarios), información sobre las características esenciales de los bienes y servicios; Directiva 2005/29/CE, prácticas comerciales engañosas. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Ticketing, memberships, schedules, venues, visitor facilities, competitions, catalogues, exhibitions and classes appear only as the input declares them; this sector supplies no presumed feature.",
+      "dato": "the cultural, sporting or recreational features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

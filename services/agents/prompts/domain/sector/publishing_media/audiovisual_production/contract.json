@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/publishing_media/audiovisual_production",
+  "contratos": [
+    {
+      "id": "autores-de-la-obra-audiovisual",
+      "regla": "The authors credited for an audiovisual work are, as the input gives them, its director, the authors of its plot, adaptation, script and dialogue, and the composers of music created for it; the producer is credited as producer, never as author.",
+      "dato": "the credits the artifact gives each audiovisual work and the role it attributes to each person or company",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/1996, texto refundido de la Ley de Propiedad Intelectual, art. 87 (autores de la obra audiovisual) y art. 14.3 (derecho a exigir el reconocimiento de la condición de autor)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "calificacion-por-edades",
+      "regla": "A film announced for release in Spain shows in its promotion the age rating the input gives from the classification authority; no rating is invented, and none is shown before it has been given.",
+      "dato": "the age rating the artifact shows for each film it promotes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la ficha y de la promoción de cada película que compare la calificación mostrada con la que da la entrada y falle si falta o si no coincide",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 55/2007, del Cine (calificación de las películas y obras audiovisuales por grupos de edad antes de su comercialización y constancia de la calificación en su promoción)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "menores-en-rodaje-con-autorizacion",
+      "regla": "A casting call or production that engages performers under 16 states that their participation needs the authorisation of the labour authority and the consent of their legal representatives, and never presents it as an ordinary job offer.",
+      "dato": "each casting call or engagement of minors the artifact publishes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 2/2015, texto refundido de la Ley del Estatuto de los Trabajadores, art. 6.4 (intervención de menores de dieciséis años en espectáculos públicos solo con autorización de la autoridad laboral); Real Decreto 1435/1985, relación laboral especial de los artistas en espectáculos públicos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Trailers, festival selections, awards, behind-the-scenes content, cast pages, casting calls and screening dates exist only as the input declares them; being an audiovisual producer adds none of them.",
+      "dato": "the works, content and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

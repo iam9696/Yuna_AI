@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "integration/identity_federation",
+  "contratos": [
+    {
+      "id": "codigo-con-pkce",
+      "regla": "Sign-in uses the authorization code flow with PKCE; the implicit grant and the resource owner password grant are not used.",
+      "dato": "the authorization requests and grants the work uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "inspeccionar las peticiones de autorización: response_type=code con code_challenge y code_challenge_method=S256, y ninguna con response_type=token ni grant_type=password",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RFC 9700 (Best Current Practice for OAuth 2.0 Security); RFC 7636 (Proof Key for Code Exchange by OAuth Public Clients)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "state-y-redireccion-exacta",
+      "regla": "The callback checks the state value bound to the user's session, and redirect URIs are registered and compared by exact string match.",
+      "dato": "the callback of the sign-in flow and the registered redirect URIs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "enviar al callback un state ajeno a la sesión y una redirección que difiera en un carácter de la registrada, y comprobar que ambos se rechazan",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RFC 6749 (The OAuth 2.0 Authorization Framework), §10.12 Cross-Site Request Forgery; RFC 9700: comparación exacta de las URI de redirección",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "validar-id-token",
+      "regla": "The ID token is validated before it is trusted: its signature, issuer, audience and expiry, and its nonce against the one sent with the request.",
+      "dato": "the validation applied to each ID token received",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que presenten tokens con la firma, el emisor, la audiencia, la caducidad o el nonce alterados y comprueben que se rechazan",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OpenID Connect Core 1.0 (openid.net/specs/openid-connect-core-1_0.html), §3.1.3.7 ID Token Validation",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "asercion-saml-validada",
+      "regla": "A SAML assertion is accepted only when its signature verifies and its audience, recipient, validity window and InResponseTo match the request.",
+      "dato": "the validation applied to each SAML assertion received",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas con aserciones sin firmar, caducadas, dirigidas a otra audiencia o con otro InResponseTo que comprueben el rechazo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OASIS, Profiles for the OASIS Security Assertion Markup Language (SAML) V2.0, Web Browser SSO Profile; OASIS, Assertions and Protocols for the OASIS SAML V2.0",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "identidad-por-emisor-y-sujeto",
+      "regla": "A local account is linked to the federated identity by the pair of issuer and subject, never by email address or name.",
+      "dato": "the key that links each federated identity to a local account",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OpenID Connect Core 1.0, §5.7 Claim Stability and Uniqueness: solo el par iss y sub identifica de forma estable al usuario final",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "secreto-solo-en-servidor",
+      "regla": "A client secret lives only in a confidential client on the server; a browser or mobile client is public and holds no secret.",
+      "dato": "where the client secret of each registered client is kept",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código y los paquetes que se sirven al navegador o a la aplicación móvil en busca del secreto del cliente",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RFC 6749 (The OAuth 2.0 Authorization Framework), §2.1 Client Types; RFC 8252 (OAuth 2.0 for Native Apps)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

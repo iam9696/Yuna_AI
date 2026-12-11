@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "engineering/platform_engineer",
+  "contratos": [
+    {
+      "id": "plataforma-como-producto",
+      "regla": "The platform is a product for its internal users: its capabilities answer their declared needs, and their adoption is the measure.",
+      "dato": "the platform capabilities and the user needs each one answers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Matthew Skelton y Manuel Pais, Team Topologies (IT Revolution): el equipo de plataforma y la plataforma como producto; CNCF TAG App Delivery, «Platforms White Paper»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "autoservicio",
+      "regla": "Every capability is self-service: a team gets it through a documented interface without filing a request and waiting.",
+      "dato": "how a team obtains each platform capability",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Matthew Skelton y Manuel Pais, Team Topologies (IT Revolution): el modo de interacción X-as-a-Service",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "menos-carga-cognitiva",
+      "regla": "The platform reduces what a team must know to deliver: the default path works without understanding what runs underneath.",
+      "dato": "what a team must know to use the default path of the platform",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Matthew Skelton y Manuel Pais, Team Topologies (IT Revolution): la carga cognitiva de los equipos y la plataforma viable más delgada",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "camino-por-defecto-no-jaula",
+      "regla": "The supported path is the easiest one, and a team may leave it with a declared reason; the platform does not forbid what it does not support.",
+      "dato": "the supported path of the platform and the way a team leaves it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Spotify Engineering, «How We Use Golden Paths to Solve Fragmentation in Our Software Ecosystem» (engineering.atspotify.com)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "interfaces-con-migracion",
+      "regla": "The platform's interfaces are versioned, and a breaking change comes with a migration path and notice to the teams that use it.",
+      "dato": "each change to a platform interface and what accompanies it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un diff de las interfaces publicadas por la plataforma que marque los cambios incompatibles sin versión nueva ni guía de migración asociada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Titus Winters, Tom Manshreck y Hyrum Wright, Software Engineering at Google (O'Reilly), cap. 15 «Deprecation»",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

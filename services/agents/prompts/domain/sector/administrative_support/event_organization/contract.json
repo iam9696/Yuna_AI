@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/administrative_support/event_organization",
+  "contratos": [
+    {
+      "id": "imagen-de-asistentes",
+      "regla": "A photo or video in which an attendee or speaker is identifiable and not merely incidental to the scene is published only with that person's consent, as the input declares it.",
+      "dato": "each photo and video of the event the artifact publishes and the people identifiable in it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 1/1982 (derecho al honor, a la intimidad personal y familiar y a la propia imagen), art. 2.2 (consentimiento expreso), art. 7.5 y art. 8.2, letra c) (imagen meramente accesoria en un acaecimiento público)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "necesidades-de-salud-con-consentimiento",
+      "regla": "Dietary or access needs that reveal health, such as an allergy or a disability, are asked as optional, with the attendee's explicit consent, and used only to cater for and give access to that event.",
+      "dato": "the registration fields that ask for dietary or access needs and the use made of their answers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del formulario de inscripción que compruebe que esos campos son opcionales y llevan su propio consentimiento sin marcar",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2016/679 (RGPD), art. 4.15 (datos relativos a la salud), art. 9.1 y 9.2, letra a) (consentimiento explícito), y art. 5.1, letra b) (limitación de la finalidad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "aforo-declarado",
+      "regla": "Registrations or tickets for a session never exceed the capacity the input declares for its venue or room.",
+      "dato": "the number of registrations or tickets each session accepts, against the declared capacity",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las inscripciones o entradas emitidas por sesión con el aforo que declara la entrada y comprobar que la venta se cierra al alcanzarlo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Código Técnico de la Edificación, Documento Básico SI, sección SI 3 (evacuación de ocupantes: cálculo de la ocupación); leyes autonómicas de espectáculos públicos y actividades recreativas (aforo autorizado), p. ej. Ley 17/1997 de la Comunidad de Madrid",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Ticketing, agendas, speaker pages, networking, live streaming, exhibitor areas and badge scanning exist only as the input declares them; organising events adds none of them.",
+      "dato": "the event features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

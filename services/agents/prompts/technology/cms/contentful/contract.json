@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "cms/contentful",
+  "contratos": [
+    {
+      "id": "entrega-y-vista-previa-separadas",
+      "regla": "Published content is read from the Content Delivery API with a delivery token, and draft content only from the Content Preview API (preview.contentful.com) with a preview token.",
+      "dato": "the host and the token of every read of content",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear la creación de clientes de lectura y fallar con un token de vista previa usado contra el host de entrega o un token de entrega contra preview.contentful.com",
+      "exigencia": "GRADUABLE",
+      "fuente": "contentful.com/developers/docs/references/content-preview-api/ y content-delivery-api/: la vista previa sirve borradores con su propio token",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "escritura-por-cma-en-servidor",
+      "regla": "Content is written only through the Content Management API with the contentful-management client, from server code; the delivery client never writes.",
+      "dato": "every create, update, publish or delete of entries and assets",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código servido al navegador en busca de contentful-management o de un token de gestión",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "contentful.com/developers/docs/references/content-management-api/: la API de gestión es de lectura y escritura con tokens de gestión personales o de OAuth",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "include-para-enlaces",
+      "regla": "Linked entries and assets the code reads are fetched with an include depth that reaches them, at most 10; a link left unresolved arrives with only its sys.",
+      "dato": "every query whose result the code follows into linked entries or assets",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "contentful.com/developers/docs/references/content-delivery-api/, Links: parámetro include (por defecto 1, máximo 10) y objetos Link con sys",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "locale-pedido",
+      "regla": "Each read names the locale it wants with the locale parameter; with locale set to '*', every field comes keyed by locale code.",
+      "dato": "the locale of every read of localized content",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "contentful.com/developers/docs/references/content-delivery-api/, Localization: parámetro locale y locale=*",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "rich-text-con-renderer",
+      "regla": "A Rich Text field is a JSON document rendered with the Contentful rich text renderers (@contentful/rich-text-react-renderer or @contentful/rich-text-html-renderer), never inserted as HTML.",
+      "dato": "the rendering of every Rich Text field",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los campos de texto enriquecido insertados con dangerouslySetInnerHTML o como cadena",
+      "exigencia": "GRADUABLE",
+      "fuente": "contentful.com/developers/docs/concepts/rich-text/ y github.com/contentful/rich-text: el campo es un documento JSON con sus renderizadores",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "limit-hasta-1000-con-skip",
+      "regla": "A collection query sets limit to at most 1000 and reads the rest with skip until total is reached.",
+      "dato": "every query that lists entries or assets",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las consultas con limit mayor que 1000, que la API rechaza, y las que leen una sola página de una colección con total mayor",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "contentful.com/developers/docs/references/content-delivery-api/, Collection resources and pagination: limit por defecto 100 y máximo 1000, con skip y total",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

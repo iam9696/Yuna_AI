@@ -1,0 +1,66 @@
+{
+  "eje": "surface",
+  "pieza": "data/export",
+  "contratos": [
+    {
+      "id": "campos-entrecomillados",
+      "regla": "In a delimited text export, every field that contains the delimiter, a double quote or a line break is enclosed in double quotes, and each double quote inside it is doubled.",
+      "dato": "the fields of each delimited text export",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "exportar valores con separadores, comillas dobles y saltos de línea y releer el fichero con un lector estricto: mismas filas y mismos valores",
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 4180, Common Format and MIME Type for Comma-Separated Values (CSV) Files, sección 2",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "codificacion-declarada",
+      "regla": "The export declares its character encoding.",
+      "dato": "the character encoding of each export",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "exportar texto con caracteres no ASCII y releerlo con la codificación declarada: mismos caracteres",
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 4180, sección 3: parámetro charset del tipo text/csv",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "formulas-neutralizadas",
+      "regla": "A cell whose value begins with =, +, -, @, a tab or a carriage return is written prefixed with a single quote.",
+      "dato": "the cells of each export whose value begins with a formula character",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "exportar valores que empiezan por esos caracteres y comprobar el prefijo en el fichero",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP, CSV Injection (owasp.org/www-community/attacks/CSV_Injection); MITRE CWE-1236, Improper Neutralization of Formula Elements in a CSV File",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fechas-iso",
+      "regla": "Dates and times are written in ISO 8601, times with their offset from UTC.",
+      "dato": "the date and time values of each export",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear cada columna de fecha y hora del fichero con un lector ISO 8601 estricto",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 8601, Date and time: representations for information interchange",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "exportacion-por-partes",
+      "regla": "A large export is produced in parts or outside the request, never by holding the whole result in memory at once.",
+      "dato": "the way each export is produced",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "OWASP API Security Top 10 (2023), API4:2023 Unrestricted Resource Consumption",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "solo-lo-autorizado",
+      "regla": "The export contains only the records and fields the requester may read, under the same filters as the view it comes from.",
+      "dato": "the records and fields each export contains, against the requester's access",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "exportar con una identidad de acceso restringido y comparar el fichero con lo que esa identidad ve en la vista de origen",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP API Security Top 10 (2023), API1:2023 Broken Object Level Authorization y API3:2023 Broken Object Property Level Authorization",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

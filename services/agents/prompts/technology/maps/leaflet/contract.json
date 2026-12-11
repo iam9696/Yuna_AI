@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "maps/leaflet",
+  "contratos": [
+    {
+      "id": "hoja-de-estilos-de-leaflet",
+      "regla": "leaflet.css from the installed leaflet package is loaded wherever a map is shown.",
+      "dato": "the stylesheets loaded by the code that shows a map",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las importaciones y las etiquetas link en busca de leaflet/dist/leaflet.css en el código que crea un mapa",
+      "exigencia": "GRADUABLE",
+      "fuente": "leafletjs.com/examples/quick-start: se incluye el CSS de Leaflet junto a su JavaScript",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contenedor-con-altura",
+      "regla": "The map container has a defined height when the map is created.",
+      "dato": "the element each map is created in",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el DOM renderizado y comprobar que el contenedor del mapa tiene altura mayor que cero al crearse",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "leafletjs.com/examples/quick-start: el div del mapa necesita una altura definida",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "latitud-primero",
+      "regla": "L.latLng, setView, markers and polylines take latitude first, [lat, lng]; GeoJSON data keeps longitude first and enters through L.geoJSON, which converts it.",
+      "dato": "the order of every coordinate pair passed to Leaflet",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "leafletjs.com/reference.html#latlng (LatLng: latitud y longitud, en ese orden); leafletjs.com/reference.html#geojson (coordsToLatLng convierte las posiciones GeoJSON); RFC 7946, §3.1.1 Position",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "atribucion-de-teselas",
+      "regla": "Every tile layer declares, in its attribution option, the attribution its tile provider requires, and the attribution control stays on the map.",
+      "dato": "the options of every tile layer and the controls of every map",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a L.tileLayer sin opción attribution y las creaciones de mapa con attributionControl: false",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "leafletjs.com/reference.html#tilelayer (opción attribution) y #control-attribution; openstreetmap.org/copyright: los datos de OpenStreetMap exigen el crédito «© OpenStreetMap contributors»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "solo-en-el-navegador",
+      "regla": "Leaflet is imported only in code that runs in the browser; no module evaluated on the server imports it.",
+      "dato": "every module that imports leaflet and where it is evaluated",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar el render en servidor y fallar con el error window is not defined, o seguir el grafo de importaciones del código de servidor hasta leaflet",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "react-leaflet.js.org/docs/start-introduction: Leaflet llama directamente al DOM al cargarse y no es compatible con el render en servidor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mapa-retirado-al-desmontar",
+      "regla": "A map is created once per container and removed with map.remove() when its container leaves the page; a second L.map on the same container throws Map container is already initialized.",
+      "dato": "the creation and teardown of every map",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que monte, desmonte y vuelva a montar el componente del mapa y espere que no salte el error Map container is already initialized",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "leafletjs.com/reference.html#map-remove: remove() destruye el mapa y limpia sus escuchas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

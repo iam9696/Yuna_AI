@@ -1,0 +1,56 @@
+{
+  "eje": "capability",
+  "pieza": "design/narrative_design",
+  "contratos": [
+    {
+      "id": "eleccion-con-consecuencia",
+      "regla": "Every choice offered to the player has a consequence the player can perceive; a choice without one is not offered as a choice.",
+      "dato": "each choice of the narrative and its consequences",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en el grafo narrativo, comprobar que cada opción de una elección lleva a un nodo distinto o fija un estado que algún nodo posterior lee",
+      "exigencia": "GRADUABLE",
+      "fuente": "Katie Salen y Eric Zimmerman, Rules of Play: Game Design Fundamentals: el juego significativo (meaningful play), con la relación entre acción y resultado discernible e integrada",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "coherente-con-el-estado",
+      "regla": "Every line and event agrees with the state the player has created: what they know, what they chose and what they did.",
+      "dato": "each line and event of the narrative, against the state of play when it appears",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Emily Short, «Beyond Branching: Quality-Based, Salience-Based, and Waypoint Narrative Structures» (emshort.blog, 2016): la narración gobernada por el estado acumulado del jugador",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "relato-y-mecanica-de-acuerdo",
+      "regla": "What the story says about a character or the world agrees with what the mechanics make the player do.",
+      "dato": "the claims of the story and the actions the mechanics reward",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Clint Hocking, «Ludonarrative Dissonance in Bioshock» (Click Nothing, clicknothing.typepad.com, 2007)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contado-por-el-entorno",
+      "regla": "The story is carried by spaces, objects and actions as well as by text and dialogue.",
+      "dato": "the means through which the narrative is told",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Henry Jenkins, «Game Design as Narrative Architecture» (en First Person, MIT Press, 2004): la narración ambiental",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ramas-que-terminan",
+      "regla": "Every node of the narrative is reachable from the start, and every path from it reaches an ending.",
+      "dato": "the nodes and paths of the narrative structure",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer el grafo narrativo desde el inicio y listar los nodos inalcanzables y los caminos que se cortan sin llegar a un final",
+      "exigencia": "GRADUABLE",
+      "fuente": "inkle, «Writing with Ink» (documentación de ink, github.com/inkle/ink): el compilador avisa de los cabos sueltos (loose ends) del flujo; Sam Kabo Ashwell, «Standard Patterns in Choice-Based Games» (heterogenoustasks.wordpress.com, 2015)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

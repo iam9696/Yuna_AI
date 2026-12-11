@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/trade",
+  "contratos": [
+    {
+      "id": "ventas-especiales-con-su-causa",
+      "regla": "Each special sale keeps to its legal type: a reduction (rebaja) covers only goods previously offered at their ordinary price, never damaged goods or goods bought to be sold cheaper; a closing-down sale (liquidación) is called so only for a cause the input declares (ending the business or a line of it, a substantial change of activity, moving or major works in the premises, or force majeure) and states it; clearance goods (saldos) are only goods whose value is reduced by damage, defect, disuse or obsolescence, and are labelled as such.",
+      "dato": "each sale or offer the artifact labels as reduction, closing-down sale or clearance",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 7/1996, de Ordenación del Comercio Minorista (ventas en rebajas, ventas en liquidación con sus supuestos tasados y ventas de saldos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "garantia-legal-de-tres-anos",
+      "regla": "Goods sold to a consumer carry the legal guarantee of conformity for three years from delivery, shortened only for second-hand goods by agreement and never below one year; a commercial guarantee is stated apart, with its content, duration and guarantor, and never replaces the legal one.",
+      "dato": "the guarantee information the artifact gives for each product sold to consumers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), en la redacción del Real Decreto-ley 7/2021 (plazo de tres años de la garantía legal de conformidad de los bienes; plazo pactado no inferior a un año para los bienes de segunda mano; garantía comercial adicional); Directiva (UE) 2019/771, relativa a los contratos de compraventa de bienes",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "informacion-en-castellano",
+      "regla": "The mandatory information of each product sold to consumers in Spain (characteristics, instructions, warnings and guarantee) is available at least in Spanish (castellano).",
+      "dato": "the language of the mandatory product information the artifact gives",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una detección de idioma sobre la ficha, las instrucciones y las advertencias de cada producto que falle si no hay versión en castellano",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), información básica de los bienes al menos en castellano; Real Decreto 1468/1988, Reglamento de etiquetado, presentación y publicidad de los productos industriales destinados a su venta directa a los consumidores y usuarios",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ficha-de-seguridad-a-distancia",
+      "regla": "Every non-food product offered at a distance shows at the offer, as the input gives them, the manufacturer's name or trademark with a postal and an electronic address, the responsible person in the Union when the manufacturer is outside it, the information that identifies the product, a picture and its type included, and its warnings or safety information.",
+      "dato": "the offer of each non-food product the artifact sells at a distance",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada oferta que busque el fabricante, su dirección postal y electrónica, la persona responsable en la Unión cuando proceda, la imagen, el tipo o identificador y las advertencias",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2023/988, relativo a la seguridad general de los productos (información obligatoria en las ofertas de venta a distancia)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online shops, carts, customer accounts, stock levels, store locators, click-and-collect, promotions and loyalty cards exist only as the input declares them; belonging to this sector adds none of them.",
+      "dato": "the products, channels and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

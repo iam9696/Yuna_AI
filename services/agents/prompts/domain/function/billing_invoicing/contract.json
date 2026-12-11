@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "function/billing_invoicing",
+  "contratos": [
+    {
+      "id": "simplificada-dentro-del-limite",
+      "regla": "A simplified invoice is issued only within the amount limits of the invoicing regulation: up to 400 euros, VAT included, or up to 3,000 euros, VAT included, for the activities the regulation lists that the input declares; beyond those amounts a full invoice is issued.",
+      "dato": "the type and the total of each invoice the artifact issues",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer las facturas simplificadas emitidas y fallar ante la que supera 400 euros con IVA, o 3.000 euros cuando la entrada declara una actividad de las del límite mayor",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1619/2012, Reglamento por el que se regulan las obligaciones de facturación, art. 4 (facturas simplificadas: límite general de 400 euros, IVA incluido, y de 3.000 euros para las actividades que enumera)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "contenido-de-la-simplificada",
+      "regla": "Each simplified invoice carries its number within its series, its issue date, the date of the operation when it differs, the issuer's tax identification number and name, the identification of the goods or services, the tax rate applied, optionally with the words «IVA incluido», and the total.",
+      "dato": "the content of each simplified invoice the artifact issues",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de cada factura simplificada emitida que compruebe la presencia de cada dato obligatorio",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1619/2012, art. 7.1 (contenido de la factura simplificada)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "plazo-de-expedicion",
+      "regla": "An invoice is issued when the operation is carried out; when the recipient is a business or professional acting as such, it is issued before the 16th day of the month after the one in which the tax became due.",
+      "dato": "the issue date of each invoice against the date of its operation and the type of recipient",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la fecha de expedición de cada factura con la de la operación y, cuando el destinatario es empresario o profesional, con el día 16 del mes siguiente al devengo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1619/2012, art. 11 (plazo para la expedición de las facturas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "mencion-de-exencion-o-regimen",
+      "regla": "An invoice for an exempt operation cites the provision that exempts it, and an invoice under reverse charge or a special scheme carries the mention the invoicing regulation sets for it, such as «inversión del sujeto pasivo», «régimen especial de las agencias de viajes» or «régimen especial de los bienes usados», as the input declares the scheme.",
+      "dato": "the exemption references and scheme mentions on each invoice the artifact issues",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer las facturas con cuota cero o con un régimen declarado en la entrada y fallar ante la que no lleva la referencia a la exención o la mención del régimen",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1619/2012, art. 6.1 (contenido de la factura: referencia a las disposiciones de la exención y menciones de la inversión del sujeto pasivo y de los regímenes especiales)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Recurring billing, payment links, payment reminders, multi-currency invoices, customer billing portals and automatic submission to the tax administration exist only as the input declares them; issuing invoices adds none of them.",
+      "dato": "the billing features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

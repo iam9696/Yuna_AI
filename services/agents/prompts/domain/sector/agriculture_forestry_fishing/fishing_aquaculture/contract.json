@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/agriculture_forestry_fishing/fishing_aquaculture",
+  "contratos": [
+    {
+      "id": "denominacion-comercial-y-nombre-cientifico",
+      "regla": "Each fishery or aquaculture product offered to the consumer shows its commercial designation and its scientific name as the input gives them; no species name is chosen for how it sounds or for a more valued species.",
+      "dato": "the commercial designation and the scientific name of each fishery or aquaculture product the artifact offers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar el par denominación comercial y nombre científico de cada oferta con el listado oficial de denominaciones comerciales admitidas en España y con lo que da la entrada, y fallar ante el que falte o no case",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1379/2013, por el que se establece la organización común de mercados en el sector de los productos de la pesca y de la acuicultura, art. 35 (información obligatoria al consumidor: denominación comercial de la especie y su nombre científico); listado de denominaciones comerciales de especies pesqueras y de acuicultura admitidas en España (Secretaría General de Pesca)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "metodo-de-produccion-declarado",
+      "regla": "Each fishery or aquaculture product offered to the consumer states its production method (caught at sea, caught in fresh water, or farmed) as the input declares it; a farmed product is never presented as wild or caught.",
+      "dato": "the production method each fishery or aquaculture product offer states",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada oferta que busque una de las tres indicaciones de método (capturado, capturado en aguas dulces, de cría) y la compare con la que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1379/2013, art. 35 (información obligatoria al consumidor: método de producción, «capturado», «capturado en aguas dulces» o «de cría»)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "zona-de-captura-y-arte-de-pesca",
+      "regla": "Each product offered to the consumer states the area where it was caught, by its FAO fishing area name, or the country where it was farmed, and, for a caught product, the category of fishing gear used, as the input gives them.",
+      "dato": "the catch area or farming country and the fishing gear category each offer states",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada oferta que compruebe que la zona es un nombre de la lista de zonas de pesca de la FAO o un país de cría, y que el producto capturado lleva una categoría de arte de pesca de la lista cerrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1379/2013, art. 35 (zona de captura o de cría y categoría de arte de pesca), art. 38 (indicación de la zona de captura o de producción) y anexo III (categorías de artes de pesca)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "descongelado-indicado",
+      "regla": "A product that was frozen and is sold defrosted says so (descongelado) as the input declares it; defrosted fish is never presented as fresh.",
+      "dato": "the frozen or defrosted condition each product offer states",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1379/2013, art. 35 (indicación de si el producto ha sido descongelado); Reglamento (UE) n.º 1169/2011, anexo VI, parte A (mención «descongelado»)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Daily catch boards, fish auctions, fresh-fish delivery, recipes, boat trips, sustainability seals and farm or vessel tours exist only as the input declares them; fishing or fish farming adds none of them.",
+      "dato": "the services, claims and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

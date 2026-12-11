@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "function/accounting",
+  "contratos": [
+    {
+      "id": "por-orden-de-fechas",
+      "regla": "The journal records operations day by day, in date order, with no blanks and no entry inserted between existing ones.",
+      "dato": "the order and dates of the journal entries the artifact records",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer el diario en su orden de registro y fallar ante un asiento con fecha anterior al precedente o intercalado entre asientos ya registrados",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Código de Comercio, art. 28.1 (el Libro Diario registra día a día todas las operaciones) y art. 29.1 (libros llevados por orden de fechas, sin espacios en blanco ni interpolaciones)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "asiento-cuadrado",
+      "regla": "In every entry the total debited equals the total credited.",
+      "dato": "the debit and credit amounts of each journal entry",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "sumar los cargos y los abonos de cada asiento y fallar ante el que no cuadra",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1514/2007, por el que se aprueba el Plan General de Contabilidad (definiciones y relaciones contables: cargo y abono de cada cuenta); Código de Comercio, art. 25.1 (contabilidad ordenada que permita elaborar balances e inventarios)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "corregir-con-asiento",
+      "regla": "A recorded entry is never altered or deleted; an error or omission is corrected with a new entry as soon as it is noticed.",
+      "dato": "every change the artifact allows on journal entries already recorded",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Código de Comercio, art. 29.1 (sin tachaduras ni raspaduras; los errores u omisiones se salvan a continuación, inmediatamente que se adviertan)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cuentas-anuales-completas",
+      "regla": "The annual accounts comprise the balance sheet, the profit and loss account, the statement of changes in equity, the cash-flow statement and the notes; the cash-flow statement is left out only where the input declares the company entitled to an abridged balance sheet.",
+      "dato": "the documents the artifact produces as annual accounts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que las cuentas anuales generadas contienen los cinco documentos y que falta el estado de flujos de efectivo solo cuando la entrada declara el balance abreviado",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Código de Comercio, art. 34.1 (documentos que comprenden las cuentas anuales; el estado de flujos de efectivo no es obligatorio cuando puede formularse balance abreviado); Real Decreto 1514/2007 (Plan General de Contabilidad), tercera parte, cuentas anuales",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Multi-currency books, cost centres, budgets, bank reconciliation, fixed-asset registers, consolidation and tax return drafting exist only as the input declares them; keeping accounts adds none of them.",
+      "dato": "the accounting features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

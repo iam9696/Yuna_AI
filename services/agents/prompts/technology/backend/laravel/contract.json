@@ -1,0 +1,90 @@
+{
+  "eje": "technology",
+  "pieza": "backend/laravel",
+  "contratos": [
+    {
+      "id": "fillable-declarado",
+      "regla": "A model filled through create, fill or update lists those attributes in its $fillable property.",
+      "dato": "the models the code mass-assigns and their $fillable",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que creen y actualicen cada modelo por asignación masiva; un atributo fuera de $fillable se descarta en silencio o lanza MassAssignmentException con preventSilentlyDiscardingAttributes",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "laravel.com/docs/eloquent (Mass Assignment): $fillable y $guarded",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "configuracion-por-config",
+      "regla": "env() is called only inside the files of the config directory; the rest of the code reads config().",
+      "dato": "every call to env() and the file it is in",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "laravel.com/docs/configuration (Configuration Caching): tras config:cache, env() fuera de los ficheros de configuración devuelve null",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "directiva-csrf",
+      "regla": "Every POST, PUT, PATCH or DELETE form of a web route includes @csrf.",
+      "dato": "the forms of the Blade views served by web routes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las vistas Blade en busca de formularios con método distinto de GET sin @csrf; enviarlos sin token y esperar 419",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "laravel.com/docs/csrf (Preventing CSRF Requests): @csrf en los formularios de las rutas web",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "autorizacion-con-gate",
+      "regla": "Authorization goes through policies or gates called with Gate::authorize, the can middleware or $user->can; $this->authorize is used only in a controller that uses the AuthorizesRequests trait.",
+      "dato": "every authorization check of the controllers and routes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a $this->authorize en controladores que no usan el trait AuthorizesRequests; en ejecución el método no existe",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "laravel.com/docs/authorization (Gates y Policies, Gate::authorize); laravel.com/docs/11.x/upgrade: el controlador base del esqueleto 11 ya no incluye AuthorizesRequests",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "arranque-en-bootstrap-app",
+      "regla": "Routing, middleware and exception handling are configured in bootstrap/app.php with withRouting, withMiddleware and withExceptions; no HTTP Kernel or exception Handler class is created.",
+      "dato": "where the application registers routes, middleware and exception handling",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "buscar app/Http/Kernel.php o app/Exceptions/Handler.php escritos por el trabajo y comprobar que el middleware nuevo aparece en withMiddleware",
+      "exigencia": "GRADUABLE",
+      "fuente": "laravel.com/docs/11.x/releases (Streamlined Application Structure): configuración en bootstrap/app.php",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "migraciones-con-artisan",
+      "regla": "Schema changes are migrations created with php artisan make:migration and applied with php artisan migrate.",
+      "dato": "the schema changes the work makes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar php artisan migrate sobre una base vacía y comprobar que termina sin error y produce las tablas que leen los modelos",
+      "exigencia": "GRADUABLE",
+      "fuente": "laravel.com/docs/migrations (Generating Migrations, Running Migrations)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

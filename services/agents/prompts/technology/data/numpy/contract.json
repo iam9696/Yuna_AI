@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "data/numpy",
+  "contratos": [
+    {
+      "id": "numpy-dimensiones-compatibles",
+      "regla": "Apply NumPy broadcasting only to shapes whose aligned trailing dimensions are equal or include a dimension of size one.",
+      "dato": "operand shapes in NumPy broadcast operations",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Ejecutar numpy.broadcast_shapes sobre las formas de los operandos de prueba.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "numpy.org user guide, Broadcasting: General broadcasting rules",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "numpy-logica-elemental",
+      "regla": "Use NumPy elementwise logical operations for array masks instead of Python and, or, or not.",
+      "dato": "boolean operations on NumPy masks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Ejecutar las operaciones sobre máscaras con varios elementos y detectar evaluación booleana ambigua.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "numpy.org reference, Logic functions: logical_and, logical_or, logical_not",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "numpy-copia-indexacion-avanzada",
+      "regla": "Assign through the original array's indexed target when an advanced-indexing selection must update that array.",
+      "dato": "mutations intended to affect NumPy arrays through advanced indexing",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "numpy.org user guide, Indexing on ndarrays: Advanced indexing",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "numpy-eje-reduccion",
+      "regla": "Select the NumPy reduction axis that corresponds to the dimension being aggregated, with axis=None reserved for reduction over all dimensions.",
+      "dato": "axis arguments of NumPy reductions",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "numpy.org reference, numpy.sum: axis",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

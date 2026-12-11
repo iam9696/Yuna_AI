@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "operations/reliability_engineering",
+  "contratos": [
+    {
+      "id": "objetivo-sobre-indicador",
+      "regla": "Each user-facing service has a declared service level objective on a measured service level indicator.",
+      "dato": "the service level objectives and indicators of each user-facing service",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada servicio declara un objetivo con su indicador y que el indicador existe entre las métricas que emite",
+      "exigencia": "GRADUABLE",
+      "fuente": "Betsy Beyer et al. (eds.), Site Reliability Engineering (O'Reilly), capítulo Service Level Objectives",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "presupuesto-de-error",
+      "regla": "The error budget the objective leaves governs the pace of releases: once it is spent, changes that put reliability at risk stop until it recovers.",
+      "dato": "the error budget of each service and the releases made against it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Beyer et al. (eds.), Site Reliability Engineering, capítulo Embracing Risk: presupuestos de error; Beyer et al. (eds.), The Site Reliability Workbook (O'Reilly), capítulo Implementing SLOs y su política de presupuesto de error",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "llamadas-con-tiempo-y-espera",
+      "regla": "Calls between services have timeouts and bounded retries with exponential backoff and jitter.",
+      "dato": "each call one service makes to another",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los clientes de cada llamada entre servicios y exigir tiempo máximo, número máximo de reintentos y espera exponencial con variación aleatoria",
+      "exigencia": "GRADUABLE",
+      "fuente": "Amazon Builders' Library, Timeouts, retries, and backoff with jitter (aws.amazon.com/builders-library); Michael T. Nygard, Release It! (Pragmatic Bookshelf): patrón Timeouts",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-punto-unico",
+      "regla": "Every component on the critical path survives the loss of one of its instances.",
+      "dato": "the components on the critical path and their instances",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un ensayo que retire una instancia de cada componente del camino crítico y mida si el servicio sigue dentro de su objetivo",
+      "exigencia": "GRADUABLE",
+      "fuente": "AWS Well-Architected Framework, Reliability Pillar: diseñar la carga para resistir fallos de componentes (sin puntos únicos de fallo)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "objetivo-menor-que-cien",
+      "regla": "No service level objective is 100%.",
+      "dato": "the value of each declared service level objective",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear los objetivos declarados y rechazar cualquiera igual al 100 %",
+      "exigencia": "GRADUABLE",
+      "fuente": "Beyer et al. (eds.), Site Reliability Engineering, capítulo Embracing Risk: el 100 % es el objetivo equivocado",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "degradar-bajo-sobrecarga",
+      "regla": "Under overload, the service sheds or degrades work instead of failing as a whole.",
+      "dato": "the behavior of each service beyond its capacity",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Beyer et al. (eds.), Site Reliability Engineering, capítulos Handling Overload y Addressing Cascading Failures",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

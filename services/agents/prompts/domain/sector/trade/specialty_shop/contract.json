@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/trade/specialty_shop",
+  "contratos": [
+    {
+      "id": "descuento-maximo-del-cinco-por-ciento",
+      "regla": "A title is sold to the final consumer at between 95% and 100% of its fixed price; a larger discount is offered only in an exception of the law the input declares.",
+      "dato": "the sale price and any discount the artifact applies to each book sold to consumers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el precio de venta de cada libro con el precio fijo que da la entrada y fallar ante un descuento superior al 5 % que la entrada no declare como excepción legal",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 10/2007, de la lectura, del libro y de las bibliotecas, capítulo sobre el precio fijo (precio de venta al consumidor final entre el 95 % y el 100 % del precio fijo, y excepciones tasadas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "advertencias-visibles-antes-de-comprar",
+      "regla": "The warnings of a toy, and the minimum or maximum age of its users where the input gives them, are clearly visible to the consumer before the purchase, also in an online sale.",
+      "dato": "where and when each offer of a toy shows its warnings and user age limits",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada oferta de juguete que busque las advertencias y la edad antes del paso de compra",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2009/48/CE, sobre la seguridad de los juguetes, art. 11 (advertencias claramente visibles para el consumidor antes de la compra, también en la compra en línea); Real Decreto 1205/2011, sobre la seguridad de los juguetes",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "metal-precioso-con-su-ley",
+      "regla": "An object is called gold, silver or platinum only as the input declares it made of that metal at a legal fineness, and it is described with its fineness in thousandths (ley) as the input gives it.",
+      "dato": "each precious metal the artifact attributes to an object for sale and the fineness it states",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las fichas que localice oro, plata y platino y falle ante el objeto sin ley en milésimas o con una ley distinta de la que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 17/1985, sobre objetos fabricados con metales preciosos; Real Decreto 197/1988, por el que se aprueba el Reglamento de la Ley de objetos fabricados con metales preciosos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-venta-de-perros-gatos-y-hurones",
+      "regla": "No dog, cat or ferret is sold, displayed for sale or offered for sale by the shop, in its premises or through the artifact.",
+      "dato": "the animals the artifact offers or shows for sale",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 7/2023, de protección de los derechos y el bienestar de los animales (prohibición de la venta de perros, gatos y hurones en tiendas; su venta solo directamente desde criadores registrados)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online shops, gift cards, gift wrapping, wish lists, workshops or events, personal shopping, reservations and loyalty cards exist only as the input declares them; running a specialty shop adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

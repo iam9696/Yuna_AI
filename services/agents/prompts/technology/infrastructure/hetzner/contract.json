@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/hetzner",
+  "contratos": [
+    {
+      "id": "firewall-adjunto",
+      "regla": "Every server has a Hetzner Cloud Firewall attached whose inbound rules allow only the ports the server serves; inbound traffic no rule allows is dropped.",
+      "dato": "the firewalls the definitions attach to each server and their inbound rules",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear las definiciones (hcloud_firewall y su adjunto, o la salida de hcloud firewall describe) y exigir un firewall por servidor sin reglas de entrada abiertas a 0.0.0.0/0 en puertos que el servidor no sirve",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.hetzner.com/cloud, Firewalls: con un firewall aplicado, el tráfico entrante que ninguna regla permite se descarta",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-ssh-al-crear",
+      "regla": "Every server is created with an SSH key assigned; no server is created to be reached with a root password.",
+      "dato": "the SSH keys of every server the definitions or commands create",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear las definiciones de servidor (ssh_keys de hcloud_server o --ssh-key de hcloud server create) y exigir al menos una clave",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.hetzner.com/cloud, Servers: sin clave SSH asignada al crear el servidor se genera una contraseña de root",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "red-privada-entre-servidores",
+      "regla": "Traffic between servers goes over a Hetzner Cloud Network attached to them, addressed by their private IPs, not over their public addresses.",
+      "dato": "the addresses one server uses to reach another",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.hetzner.com/cloud, Networks: redes privadas entre servidores del mismo proyecto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "volumen-en-su-ubicacion",
+      "regla": "A Volume is attached to one server at a time, and that server is in the same location as the Volume.",
+      "dato": "the Volumes the definitions create, their location and the server each is attached to",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear las definiciones y comparar la ubicación de cada volumen con la del servidor al que se adjunta, y que ningún volumen se adjunte a dos servidores",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.hetzner.com/cloud, Volumes: un volumen se adjunta a un solo servidor de su misma ubicación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

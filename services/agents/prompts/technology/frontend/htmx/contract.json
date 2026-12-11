@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "frontend/htmx",
+  "contratos": [
+    {
+      "id": "respuesta-en-html",
+      "regla": "An endpoint that an htmx request calls answers with an HTML fragment, not JSON.",
+      "dato": "the response body of each endpoint called through hx-get, hx-post, hx-put, hx-patch or hx-delete",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar las URL de los atributos hx-* con sus manejadores y comprobar que responden text/html",
+      "exigencia": "GRADUABLE",
+      "fuente": "htmx.org/docs/: htmx espera HTML en la respuesta y lo intercambia en el DOM",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "token-csrf-en-peticiones",
+      "regla": "Every non-GET htmx request carries the CSRF token the server checks, through hx-headers or a hidden field inside the form it submits.",
+      "dato": "the non-GET htmx requests and the CSRF token each one sends",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "htmx.org/docs/#csrf-prevention: el token se envía con hx-headers o como campo oculto en el formulario",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "delete-con-parametros-en-url",
+      "regla": "An hx-delete request carries its parameters in the query string, and its endpoint reads them from there.",
+      "dato": "the hx-delete requests and where their endpoints read parameters",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "htmx.org/migration-guide-htmx-1/: en htmx 2 las peticiones DELETE envían sus parámetros en la URL, no en un cuerpo de formulario",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sse-y-ws-por-extension",
+      "regla": "Server-sent events and WebSockets are used through their extensions loaded with hx-ext; the hx-sse and hx-ws attributes are not used.",
+      "dato": "the attributes that open event streams or sockets",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el marcado escrito en busca de los atributos hx-sse y hx-ws",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "htmx.org/migration-guide-htmx-1/: htmx 2 retira hx-sse y hx-ws del núcleo; su sustituto son las extensiones sse y ws",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "hx-on-por-evento",
+      "regla": "Inline handlers are written as one hx-on:<event> attribute per event; the single hx-on attribute with its own event syntax is not used.",
+      "dato": "the inline event handler attributes of the markup",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el marcado escrito en busca de atributos hx-on sin dos puntos tras el nombre",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "htmx.org/migration-guide-htmx-1/ y htmx.org/attributes/hx-on/: htmx 2 retira la forma hx-on=\"evento: …\" en favor de hx-on:evento",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

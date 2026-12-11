@@ -1,0 +1,58 @@
+{
+  "eje": "engagement",
+  "pieza": "repair/PERFORMANCE_TUNING",
+  "contratos": [
+    {
+      "id": "medir-antes",
+      "regla": "Each change targets a hotspot a measurement found, toward the target the input declares.",
+      "dato": "each change of the work and the measurement behind it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Steve McConnell, Code Complete (2.ª ed., 2004), cap. 25 «Code-Tuning Strategies» (medir para hallar los puntos calientes antes de ajustar); Donald E. Knuth, «Structured Programming with go to Statements», ACM Computing Surveys 6(4), 1974",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "medir-despues",
+      "regla": "Each change is measured after it is made; a change the measurement does not show improving is reverted.",
+      "dato": "the measurement before and after each change",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "correr la misma medición antes y después de cada cambio y comparar la cifra",
+      "exigencia": "GRADUABLE",
+      "fuente": "Steve McConnell, Code Complete (2.ª ed., 2004), cap. 25 «Code-Tuning Strategies» (medir cada mejora y volver al código guardado si no mejora)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "resultado-igual",
+      "regla": "The results are the same as before for every input; correctness is not traded for speed.",
+      "dato": "the results of the system before and after the tuning",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "correr la misma suite de pruebas del proyecto antes y después del ajuste y comparar resultados",
+      "exigencia": "GRADUABLE",
+      "fuente": "Steve McConnell, Code Complete (2.ª ed., 2004), cap. 25 «Code-Tuning Strategies» (el ajuste de código modifica código correcto para que corra con más eficiencia)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-funcion-nueva",
+      "regla": "No new feature or refactoring beyond what the hotspot requires; other weaknesses are reported as evidence.",
+      "dato": "the changes the work makes beyond the hotspots it tunes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "los problemas adyacentes son evidencia, no trabajo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

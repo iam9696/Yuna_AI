@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/product_detail",
+  "contratos": [
+    {
+      "id": "variantes-etiquetadas",
+      "regla": "Each variant choice is a labelled control, and the selected value is exposed as state and named in text, never by a colour swatch alone.",
+      "dato": "the variant controls of the product",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM y del árbol de accesibilidad: cada control de variante con etiqueta, el valor elegido expuesto como estado y con nombre de texto",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 1.3.1 (Info and Relationships), 3.3.2 (Labels or Instructions) y 1.4.1 (Use of Color)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "precio-de-la-variante",
+      "regla": "The price shown is the price of the selected variant, and it changes when the selection changes.",
+      "dato": "the displayed price, against the source data of each variant",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un navegador sin interfaz, elegir cada variante y comparar el precio mostrado con el de esa variante en los datos de origen",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2005/29/CE (prácticas comerciales desleales), art. 6.1.d: acción engañosa sobre el precio",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "imagenes-con-alternativa",
+      "regla": "Each product image has a text alternative naming the product and what the image shows of it.",
+      "dato": "the text alternative of every product image",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: toda imagen de producto con alternativa de texto no vacía que contiene el nombre del producto",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.1.1 (Non-text Content); W3C WAI Images Tutorial, Informative Images (w3.org/WAI/tutorials/images/informative/)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "resultado-anunciado",
+      "regla": "The result of the page's main action is announced as a status message, without moving focus.",
+      "dato": "the message the page gives after its main action",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "activar la acción principal en un navegador sin interfaz y leer la región de estado y el elemento activo",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 4.1.3 (Status Messages); su documento Understanding pone el ejemplo de añadir un producto al carrito",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "datos-del-producto",
+      "regla": "The name, price, description, images, variants and availability are those the source data carries; no attribute, review or rating is invented.",
+      "dato": "everything the page states about the product, against the source data",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2005/29/CE, art. 6.1.b: acción engañosa sobre las características principales del producto",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

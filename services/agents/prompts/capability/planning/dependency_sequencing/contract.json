@@ -1,0 +1,62 @@
+{
+  "eje": "capability",
+  "pieza": "planning/dependency_sequencing",
+  "contratos": [
+    {
+      "id": "dependencia-producto-predecesor",
+      "regla": "Name the prerequisite output or condition that justifies each dependency between work items.",
+      "dato": "justification of work-item dependencies",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, Practice Standard for Scheduling",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "dependencia-ciclo-explicito",
+      "regla": "Detect dependency cycles and identify the cycle that prevents a valid execution order.",
+      "dato": "cycles in the work dependency graph",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Detectar ciclos en el grafo declarado y devolver las aristas del ciclo.",
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, Practice Standard for Scheduling",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "dependencia-orden-comprobable",
+      "regla": "Validate a proposed order against every declared dependency edge.",
+      "dato": "the proposed work sequence and dependency edges",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comparar la posición de origen y destino de cada arista con el orden propuesto.",
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, Practice Standard for Scheduling",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "dependencia-preferencia-no-bloqueo",
+      "regla": "A preferred work order is not a hard dependency without a prerequisite that requires it.",
+      "dato": "classification of scheduling constraints",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, Practice Standard for Scheduling",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

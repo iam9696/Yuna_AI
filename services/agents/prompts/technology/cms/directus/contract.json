@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "cms/directus",
+  "contratos": [
+    {
+      "id": "sdk-componible",
+      "regla": "The SDK client is built with createDirectus(url) and composables such as rest(), authentication() or staticToken(), and requests are made with client.request() and command functions such as readItems or createItem.",
+      "dato": "every client of the Directus SDK and every request it makes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de new Directus( o de directus.items(, formas de los SDK anteriores a la 11 que no existen en el actual",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.directus.io, SDK: createDirectus con composables y client.request con funciones de comando (SDK 11 y posteriores)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "token-estatico-en-servidor",
+      "regla": "staticToken() is used only in server code; a browser client signs the user in through authentication() and carries that user's session.",
+      "dato": "where each client that uses staticToken() runs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código servido al navegador en busca de staticToken(",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.directus.io, Authentication y SDK: los tokens estáticos se asignan a un usuario y no caducan; authentication() gestiona la sesión",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "campos-relacionales-pedidos",
+      "regla": "Related items the code reads are requested in fields with dot notation, such as author.name or author.*; without it a relational field returns only the related key.",
+      "dato": "every query whose result the code reads related items from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.directus.io, Query parameters, Fields: notación con punto para relaciones",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "filtros-con-operadores-guion-bajo",
+      "regla": "Filters are objects with Directus operators prefixed with an underscore, such as _eq, _in or _contains, combined with _and and _or.",
+      "dato": "every query that filters items",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.directus.io, Filter rules: operadores _eq, _neq, _in, _contains… y grupos _and y _or",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "imagenes-por-assets",
+      "regla": "Images are served from the /assets/<file id> endpoint with transformation parameters such as width, height, fit and format, or a key preset.",
+      "dato": "every URL of a Directus file the work displays",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.directus.io, Files, Accessing files / Assets: parámetros de transformación y presets por key",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "extensiones-con-define",
+      "regla": "A custom hook or endpoint is exported with defineHook or defineEndpoint from @directus/extensions-sdk.",
+      "dato": "every hook and endpoint extension the work writes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los puntos de entrada de las extensiones y fallar si no exportan defineHook o defineEndpoint",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.directus.io, Extensions, Hooks y Endpoints: defineHook y defineEndpoint de @directus/extensions-sdk",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

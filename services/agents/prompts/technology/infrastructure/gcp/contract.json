@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/gcp",
+  "contratos": [
+    {
+      "id": "credenciales-por-adc",
+      "regla": "Client libraries authenticate through Application Default Credentials, with the attached service account where the code runs on Google Cloud; no service account key file is created, committed or loaded by the code.",
+      "dato": "how every Google Cloud client obtains its credentials, and the files the work commits",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los ficheros escritos en busca de JSON con \"type\": \"service_account\" y private_key, y el código en busca de keyFilename o credentials con clave literal",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "cloud.google.com/docs/authentication/application-default-credentials; cloud.google.com/iam/docs/best-practices-service-accounts: evitar las claves de cuenta de servicio y usar la cuenta adjunta",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "roles-predefinidos",
+      "regla": "A service account receives predefined or custom roles limited to what it uses; the basic roles Owner, Editor and Viewer are not granted to it.",
+      "dato": "every IAM binding the definitions declare for a service account",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear los bindings de IAM de las definiciones y rechazar roles/owner, roles/editor y roles/viewer para cuentas de servicio",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "cloud.google.com/iam/docs/roles-overview: los roles básicos son muy amplios y no se recomiendan en producción; cloud.google.com/iam/docs/using-iam-securely",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "buckets-sin-acceso-publico",
+      "regla": "Cloud Storage buckets use uniform bucket-level access with public access prevention enforced; private objects are shared through signed URLs.",
+      "dato": "the access settings of each bucket and how its objects reach readers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear las definiciones de los buckets y exigir uniform bucket-level access y publicAccessPrevention enforced, y rechazar bindings a allUsers o allAuthenticatedUsers",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "cloud.google.com/storage/docs/public-access-prevention; cloud.google.com/storage/docs/uniform-bucket-level-access; cloud.google.com/storage/docs/access-control/signed-urls",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "puerto-de-la-variable",
+      "regla": "A Cloud Run container listens on 0.0.0.0 at the port the PORT environment variable gives.",
+      "dato": "the address and port the container's server binds",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "arrancar la imagen con PORT distinto de 8080 y comprobar que el servidor responde en ese puerto en 0.0.0.0",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "cloud.google.com/run/docs/container-contract: el contenedor escucha en 0.0.0.0 en el puerto que indica la variable PORT",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "disco-efimero",
+      "regla": "A Cloud Run service writes nothing it must keep to its local file system, which is in memory and lost when the instance stops; durable data goes to a managed store.",
+      "dato": "the paths where the service writes data it reads back later",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "cloud.google.com/run/docs/container-contract: el sistema de ficheros es en memoria y no persiste al detenerse la instancia",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-trabajo-tras-responder",
+      "regla": "With request-based billing, a Cloud Run service finishes its work for a request before sending the response; nothing runs in the background after it.",
+      "dato": "the work a request handler starts and leaves running after the response",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "cloud.google.com/run/docs/configuring/billing-settings: con facturación por petición la CPU solo se asigna mientras se procesa una petición; cloud.google.com/run/docs/tips/general",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

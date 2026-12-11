@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "mobile/deep_link",
+  "contratos": [
+    {
+      "id": "enlace-web-verificado",
+      "regla": "A web address that opens the app is verified by the domain that publishes it; a link with a custom scheme carries no token, code or secret.",
+      "dato": "each address the app claims and the parameters each one carries",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir al dominio su fichero de asociación y comprobar que declara la app y las rutas que la app reclama; escanear los enlaces de esquema propio en busca de parámetros de token o de código",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Apple Developer Documentation, «Supporting associated domains» (el dominio sirve el fichero apple-app-site-association que asocia la app); Android Developers, «Verify App Links» (fichero assetlinks.json); OWASP MASTG, pruebas de deep links: un esquema propio lo puede registrar otra app",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "parametros-no-confiables",
+      "regla": "Every part of a link is validated as untrusted input before it selects a screen, and a link performs no change without the user confirming it on the screen it opens.",
+      "dato": "the parameters of each link and the actions the link can reach",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP MASVS, control MASVS-PLATFORM-1 (The app uses IPC mechanisms securely); OWASP Mobile Top 10, riesgo Insufficient Input/Output Validation",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "atras-como-navegando",
+      "regla": "A link to a screen deep in the app builds the path the user would have navigated, and back leads to that screen's parent, not out of the app.",
+      "dato": "the back path of each screen a link opens",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "abrir el enlace en un emulador con la app cerrada, pulsar atrás y comprobar que la pantalla que queda es la madre de la enlazada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Android Developers, «Principles of navigation»: «Deep linking simulates manual navigation»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "pagina-web-de-respaldo",
+      "regla": "Each web address the app claims is also a working web page for users who do not have the app.",
+      "dato": "the web addresses the app claims",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir por HTTP cada ruta que la app reclama y esperar una página que responda 200",
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Developer Documentation, «Allowing apps and websites to link to your content»: sin la app instalada, el enlace universal se abre en el navegador; Android Developers, «Create deep links»: los enlaces web no verificados como App Links se abren en el navegador por defecto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

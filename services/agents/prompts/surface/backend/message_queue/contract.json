@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "backend/message_queue",
+  "contratos": [
+    {
+      "id": "confirmar-tras-procesar",
+      "regla": "A consumer acknowledges a message only after the effects of processing it are committed.",
+      "dato": "the moment each consumer acknowledges a message",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RabbitMQ documentation, Consumer Acknowledgements and Publisher Confirms (rabbitmq.com/docs/confirms); Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Guaranteed Delivery y Transactional Client",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "consumidor-idempotente",
+      "regla": "Processing the same message twice leaves the same state as processing it once.",
+      "dato": "the effects of each consumer on a redelivered message",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "entregar el mismo mensaje dos veces y comparar el estado con el de una sola entrega",
+      "exigencia": "GRADUABLE",
+      "fuente": "Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Idempotent Receiver",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mensaje-que-siempre-falla",
+      "regla": "A message that keeps failing is moved, after a bounded number of attempts, to a dead-letter destination with its error, and the messages behind it keep being processed.",
+      "dato": "the handling of a message whose processing fails repeatedly",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "publicar un mensaje que siempre falla seguido de uno válido y comprobar que el primero acaba en el destino de mensajes muertos con su error y el segundo se procesa",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Dead Letter Channel",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "orden-no-supuesto",
+      "regla": "No consumer assumes messages arrive in order; where order matters, each message carries a sequence number or version that the consumer checks.",
+      "dato": "the order in which each consumer handles related messages",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Resequencer y Message Sequence",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "publicar-desde-el-cambio",
+      "regla": "A message that announces a change is written in the same transaction as the change and published from that record; the queue is never the only record of a change.",
+      "dato": "the write of the change and the publication of the message that announces it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Chris Richardson, Microservices Patterns, patrón Transactional Outbox (microservices.io/patterns/data/transactional-outbox.html)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

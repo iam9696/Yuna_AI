@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "backend/file_storage",
+  "contratos": [
+    {
+      "id": "tipo-por-contenido",
+      "regla": "The type of each received file is checked against an allow list by its content, not by its name or by the type the sender declares.",
+      "dato": "the type check made on each received file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "enviar un fichero con extensión y tipo declarado permitidos pero contenido de otro tipo y comprobar el rechazo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP File Upload Cheat Sheet: lista de extensiones permitidas, validar el tipo del fichero y no confiar en la cabecera Content-Type (cheatsheetseries.owasp.org)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tamano-limitado",
+      "regla": "A maximum file size is enforced where the file is received, and a file over it is not stored.",
+      "dato": "the size check made on each received file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "enviar un fichero mayor que el límite y comprobar el rechazo y que no queda nada almacenado",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP File Upload Cheat Sheet: fijar un límite de tamaño del fichero",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nada-se-ejecuta",
+      "regla": "Stored files are kept where nothing executes or interprets them.",
+      "dato": "the location where stored files are kept and served from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP File Upload Cheat Sheet: almacenar los ficheros fuera de la raíz web o en otro host, sin permisos de ejecución",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "acceso-comprobado",
+      "regla": "Every download of a file that is not public checks the requester's access to that file, or goes through a link that expires.",
+      "dato": "each download of a stored file that is not public",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir un fichero de otra cuenta y usar un enlace caducado y comprobar que ambos se rechazan",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP File Upload Cheat Sheet: solo usuarios autorizados; OWASP API Security Top 10 (2023), API1:2023 Broken Object Level Authorization",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nombre-generado",
+      "regla": "A stored file gets a name the system generates; the name the sender gave is kept only as metadata and never forms part of the storage path.",
+      "dato": "the storage name and path of each file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "enviar un fichero cuyo nombre contiene separadores de ruta y secuencias de directorio padre y comprobar la ruta con la que queda almacenado",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP File Upload Cheat Sheet: sustituir el nombre del fichero por uno generado por la aplicación; MITRE CWE-22, Path Traversal",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

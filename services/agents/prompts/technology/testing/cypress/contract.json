@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "testing/cypress",
+  "contratos": [
+    {
+      "id": "nombre-de-spec",
+      "regla": "End-to-end spec files end in .cy.ts or .cy.tsx (.cy.js or .cy.jsx without TypeScript), and the configuration lives in cypress.config with defineConfig.",
+      "dato": "the spec files the work writes and the Cypress configuration file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre los specs escritos y sobre cypress.config.*; un cypress.json es defecto",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.cypress.io, configuración e2e: specPattern por defecto cypress/e2e/**/*.cy.{js,jsx,ts,tsx}; guía de migración a Cypress 10: cypress.json deja de leerse y la configuración pasa a cypress.config con defineConfig",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "comandos-encolados",
+      "regla": "Cypress commands are enqueued, not awaited: a cy command is never awaited and its return value is never assigned; yielded values are read in .then() or through an alias.",
+      "dato": "every cy command in the specs and how its result is used",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del AST de los specs en busca de await delante de cy. y de asignaciones del valor devuelto por un comando cy",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.cypress.io, Introduction to Cypress: los comandos son asíncronos y no se puede asignar ni usar su valor de retorno; los comandos no son promesas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-esperas-fijas",
+      "regla": "No test waits a fixed time: cy.wait takes an alias of an intercepted request, never a number.",
+      "dato": "every cy.wait call in the specs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los specs en busca de cy.wait con un argumento numérico",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.cypress.io, Best Practices: Unnecessary Waiting",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "selectores-de-test",
+      "regla": "Elements are selected by a data-* attribute dedicated to tests or by their visible text, never by styling classes, tag names or DOM position.",
+      "dato": "the selectors passed to cy.get, cy.find and cy.contains",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear las cadenas de selector de cy.get y cy.find y marcar las que solo usan clases, etiquetas o pseudoclases de posición",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.cypress.io, Best Practices: Selecting Elements",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tests-aislados",
+      "regla": "Each test builds its own state in its body or in beforeEach and passes when run alone; no test relies on another having run first.",
+      "dato": "the setup of each test and the order dependence between tests",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.cypress.io, Best Practices: Having Tests Rely On The State Of Previous Tests; docs.cypress.io, Test Isolation (testIsolation activo por defecto desde Cypress 12)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "solo-la-aplicacion",
+      "regla": "cy.visit receives paths relative to baseUrl and reaches only the application under test; requests to third-party services are stubbed with cy.intercept.",
+      "dato": "the cy.visit calls and the outgoing requests of each spec",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los argumentos de cy.visit en busca de URLs absolutas de otro origen, y cruzar las peticiones de una ejecución con el origen de baseUrl",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.cypress.io, Best Practices: Visiting External Sites y Setting a Global baseUrl; docs.cypress.io/api/commands/intercept",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

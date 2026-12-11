@@ -1,0 +1,56 @@
+{
+  "eje": "capability",
+  "pieza": "engineering/concurrency",
+  "contratos": [
+    {
+      "id": "estado-compartido-sincronizado",
+      "regla": "Mutable state shared between concurrent executions is accessed only under one synchronization mechanism, and a check followed by an action on it is atomic.",
+      "dato": "each piece of mutable state shared between concurrent executions",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "MITRE CWE-362, Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition'); MITRE CWE-367, Time-of-check Time-of-use (TOCTOU) Race Condition",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-actualizacion-perdida",
+      "regla": "A read-modify-write on stored data is either one atomic operation or a write conditioned on the version that was read.",
+      "dato": "each update that reads a stored value and writes a value derived from it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications, cap. 7 Preventing Lost Updates: operaciones atómicas, bloqueo explícito y compare-and-set",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "orden-fijo-de-cerrojos",
+      "regla": "Code that holds more than one lock acquires them in one fixed order everywhere.",
+      "dato": "every code path that holds two or more locks at once",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "E. G. Coffman, M. J. Elphick y A. Shoshani, System Deadlocks (ACM Computing Surveys, 1971): la espera circular como condición del interbloqueo; Brian Goetz et al., Java Concurrency in Practice, cap. 10 Avoiding Liveness Hazards (lock-ordering deadlocks)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "unicidad-por-restriccion",
+      "regla": "A uniqueness rule or a limit across records is enforced by an atomic constraint of the store, never by a read made before the write.",
+      "dato": "each rule of uniqueness or limit that spans several records",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications, cap. 7 Write Skew and Phantoms",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-espera-con-cerrojo",
+      "regla": "No lock is held while waiting on input, output, the network or code the lock holder does not control.",
+      "dato": "what each code path does while it holds a lock",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Brian Goetz et al., Java Concurrency in Practice, cap. 10 Avoiding Liveness Hazards (open calls)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

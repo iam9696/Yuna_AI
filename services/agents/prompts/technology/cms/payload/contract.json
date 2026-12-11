@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "cms/payload",
+  "contratos": [
+    {
+      "id": "api-local-con-acceso-aplicado",
+      "regla": "A Local API call made on behalf of a user passes overrideAccess: false and that user; the Local API skips access control by default.",
+      "dato": "every payload.find, findByID, create, update and delete call that serves a user's request",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a la Local API dentro de rutas, acciones de servidor y componentes de servidor que no pasan overrideAccess: false con user",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "payloadcms.com/docs/local-api/overview, Local API access control: overrideAccess es true por defecto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "acceso-declarado-por-coleccion",
+      "regla": "Every collection declares its access functions for read, create, update and delete; the default lets any logged-in user perform all of them.",
+      "dato": "the access configuration of every collection",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la configuración con buildConfig y listar las colecciones sin access.read, access.create, access.update o access.delete",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "payloadcms.com/docs/access-control/collections: por defecto el acceso exige un usuario autenticado",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "acceso-de-campo-booleano",
+      "regla": "A field-level access function returns a boolean; only collection-level access may return a query constraint.",
+      "dato": "every access function declared on a field",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "payloadcms.com/docs/access-control/fields: el acceso de campo devuelve solo un booleano",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "req-en-llamadas-de-hooks",
+      "regla": "A Local API call inside a hook passes the hook's req and runs in the same transaction as the hook.",
+      "dato": "every Local API call made from a collection or field hook",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a la Local API dentro de hooks sin el argumento req",
+      "exigencia": "GRADUABLE",
+      "fuente": "payloadcms.com/docs/database/transactions: pasar req a las operaciones anidadas las mantiene en la transacción",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "depth-explicito",
+      "regla": "Each query sets depth to the relationship depth it reads, 0 when it reads only ids.",
+      "dato": "the depth of every Local API and REST query",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "payloadcms.com/docs/queries/depth: depth controla cuántos niveles de relaciones se pueblan",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "secreto-de-la-configuracion",
+      "regla": "buildConfig receives secret from an environment variable, never a literal.",
+      "dato": "the secret of the Payload configuration",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la llamada a buildConfig y fallar si secret falta o es una cadena literal",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "payloadcms.com/docs/configuration/overview: secret es obligatorio y se usa para firmar los tokens",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

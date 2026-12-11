@@ -1,0 +1,58 @@
+{
+  "eje": "state",
+  "pieza": "attempt/LAST_ATTEMPT",
+  "contratos": [
+    {
+      "id": "todos-los-defectos-acumulados",
+      "regla": "Every defect named across the rejections of this same work is fixed in this answer, not only the latest one.",
+      "dato": "the defects named in every rejection of the same work, against the new answer",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "sustituir en vez de componer devuelve el reintento que corrige el último defecto y recae en los anteriores",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "correccion-minima",
+      "regla": "The fix is the smallest change that meets the named defects; no new approach is tried.",
+      "dato": "the difference between the rejected answer and the new one",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "diff entre los dos intentos que separa lo que se pidió cambiar de lo que no; lo no pedido que cambia es reescritura",
+      "exigencia": "GRADUABLE",
+      "fuente": "si el defecto era una sola cosa, solo se cambia la regla que lo inducía; el sistema separa lo que se pidió cambiar de lo que no se pidió",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "abierto-y-nombrado",
+      "regla": "What cannot be settled with certainty is declared open, with the decision it needs in words a person can answer; it is never guessed.",
+      "dato": "each point the answer cannot settle",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-declarar-lo-no-hecho",
+      "regla": "Nothing is declared done that is not done, and no value is chosen only to get past a check.",
+      "dato": "each value the answer declares about its own work",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

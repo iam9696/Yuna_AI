@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "frontend/solid",
+  "contratos": [
+    {
+      "id": "props-sin-desestructurar",
+      "regla": "Props are read as props.name, split with splitProps and given defaults with mergeProps; they are never destructured.",
+      "dato": "how each component reads its props",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las funciones de componente escritas en busca de desestructuración del parámetro de props",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.solidjs.com/concepts/components/props: desestructurar las props pierde la reactividad; splitProps y mergeProps la conservan",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "senales-leidas-como-llamada",
+      "regla": "The component function runs once; reactive values are read by calling the signal (count()) inside JSX, effects or memos.",
+      "dato": "where each signal is read",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.solidjs.com/concepts/signals: una señal se lee llamando a su getter, y solo los ámbitos de seguimiento (JSX, efectos, memos) reaccionan a sus cambios",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "for-y-show",
+      "regla": "Lists render with the For component and conditions with Show, or Switch and Match.",
+      "dato": "the lists and conditional branches of each component's JSX",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el JSX escrito en busca de .map() sobre arrays y de ternarios y && que rendericen ramas de JSX",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.solidjs.com/reference/components/for y docs.solidjs.com/reference/components/show: For renderiza listas por referencia y Show ramas condicionales",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "asincronia-con-createresource",
+      "regla": "Asynchronous data is loaded with createResource and read through the resource it returns.",
+      "dato": "each asynchronous load of data a component renders",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.solidjs.com/reference/basic-reactivity/create-resource: createResource envuelve una carga asíncrona en una señal con loading y error",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "limpieza-con-oncleanup",
+      "regla": "Timers, subscriptions and listeners set up in a component or an effect are released with onCleanup.",
+      "dato": "the timers, subscriptions and listeners each component or effect sets up",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.solidjs.com/reference/lifecycle/on-cleanup: onCleanup se ejecuta al desecharse o reejecutarse el ámbito que lo registra",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

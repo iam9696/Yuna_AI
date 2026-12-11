@@ -1,0 +1,90 @@
+{
+  "eje": "technology",
+  "pieza": "backend/adonisjs",
+  "contratos": [
+    {
+      "id": "sin-rutas-ioc",
+      "regla": "No import uses the @ioc: paths of AdonisJS 5; services come from @adonisjs/core/services and the package subpaths of AdonisJS 6.",
+      "dato": "the imports of every file the work writes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports en busca del prefijo @ioc:; compilar con los tipos de AdonisJS 6 instalados: esos módulos no existen",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.adonisjs.com, guía de actualización de v5 a v6: los imports @ioc: desaparecen y los servicios se importan como módulos ESM",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "controladores-perezosos",
+      "regla": "Routes reference controllers through a lazy import of the controller module, passed as [Controller, 'method'].",
+      "dato": "the route definitions and how they reference controllers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el fichero de rutas y comprobar que cada controlador llega como función que devuelve import() en la tupla [Controller, 'método']",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.adonisjs.com/guides/basics/controllers (Lazy-loading controllers)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "validacion-con-vine",
+      "regla": "A request body is validated with request.validateUsing and a VineJS validator built with vine.compile, and the code uses the value it returns.",
+      "dato": "how each controller action reads the request body",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.adonisjs.com/guides/basics/validation: VineJS, vine.compile y request.validateUsing",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "entorno-declarado",
+      "regla": "Every environment variable is declared with its schema in start/env.ts and read through the env service, not process.env.",
+      "dato": "the environment variables the code reads and how it reads them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de process.env y comparar las claves de env.get con las declaradas en Env.create",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "middleware-en-el-kernel",
+      "regla": "Middleware is registered in start/kernel.ts as server, router or named middleware, and named middleware is applied to routes through the middleware collection.",
+      "dato": "the middleware the work adds and where it is registered and applied",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "migraciones-con-ace",
+      "regla": "Schema changes are Lucid migrations created with node ace make:migration and applied with node ace migration:run.",
+      "dato": "the schema changes the work makes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar node ace migration:run sobre una base vacía y comprobar que termina sin error y produce las tablas que leen los modelos",
+      "exigencia": "GRADUABLE",
+      "fuente": "lucid.adonisjs.com (Migrations): make:migration y migration:run",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

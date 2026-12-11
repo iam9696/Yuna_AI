@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "backend/koa",
+  "contratos": [
+    {
+      "id": "await-next",
+      "regla": "Middleware is an async (ctx, next) function that awaits, or returns, next() whenever the downstream middleware must run.",
+      "dato": "every middleware function and its call to next",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los middleware que llaman a next() sin await ni return; una prueba de una ruta tras ese middleware recibe 404 o el cuerpo de antes",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "koajs.com (Application, Cascading): la cascada sigue cuando el middleware espera a next()",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "respuesta-por-ctx",
+      "regla": "The response is set through ctx.body, ctx.status and ctx.set; ctx.res is not written to directly.",
+      "dato": "how each middleware and route writes the response",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de ctx.res.write, ctx.res.end y ctx.res.writeHead",
+      "exigencia": "GRADUABLE",
+      "fuente": "koajs.com (Context, ctx.res): saltarse el manejo de respuesta de Koa no está soportado",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cuerpo-con-bodyparser",
+      "regla": "Routes that read ctx.request.body sit behind a body-parsing middleware such as @koa/bodyparser.",
+      "dato": "the routes that read the request body and the middleware mounted before them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "enviar un cuerpo JSON a cada ruta que lee ctx.request.body y comprobar que llega; Koa no analiza cuerpos por sí mismo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/koajs/bodyparser (README): rellena ctx.request.body; el núcleo de Koa no incluye análisis de cuerpos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "router-montado",
+      "regla": "Routes are declared on a router such as @koa/router, mounted with app.use(router.routes()) and app.use(router.allowedMethods()).",
+      "dato": "how routes are declared and mounted",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el arranque y exigir los dos app.use del router; pedir una ruta con un método no declarado y esperar 405",
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/koajs/router (README, router.routes() y router.allowedMethods())",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "errores-en-el-primer-middleware",
+      "regla": "The first middleware wraps await next() in try/catch and turns the error into ctx.status and ctx.body, and app.on('error') logs it.",
+      "dato": "the error-handling middleware, its position and the app error listener",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "provocar un error en una ruta y comprobar el estado y el cuerpo de la respuesta y la línea de registro",
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/koajs/koa/wiki/Error-Handling; koajs.com (Application, Error Handling: evento error)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

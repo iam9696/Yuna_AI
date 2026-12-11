@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "styling/emotion",
+  "contratos": [
+    {
+      "id": "paquetes-de-emotion-11",
+      "regla": "Emotion is imported from its version 11 packages: css, Global, keyframes, ThemeProvider and useTheme from @emotion/react, styled from @emotion/styled; the version 10 packages emotion, @emotion/core and emotion-theming are not used.",
+      "dato": "the Emotion imports of every file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports en busca de 'emotion', '@emotion/core' y 'emotion-theming'",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "emotion.sh/docs/emotion-11 (Emotion 11): @emotion/core pasa a @emotion/react, emotion a @emotion/css y emotion-theming entra en @emotion/react",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fuente-jsx-de-emotion",
+      "regla": "The css prop is used only in files compiled with @emotion/react as the JSX import source: a @jsxImportSource @emotion/react pragma in the file, or the JSX setting the DATOS DE LA CORRIDA block declares.",
+      "dato": "the files that use the css prop and the JSX import source they compile with",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los ficheros que usan la prop css con el pragma @jsxImportSource del fichero y con jsxImportSource de la configuración de compilación",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "emotion.sh/docs/css-prop: la prop css necesita el JSX de @emotion/react, por pragma o por la configuración del compilador",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estilos-fuera-del-render",
+      "regla": "Styled components and style objects are defined at module scope, never inside a component's render.",
+      "dato": "where each styled component and each css style is declared",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido del AST que localice llamadas styled(...), styled.x`` y css(...) dentro del cuerpo de un componente",
+      "exigencia": "GRADUABLE",
+      "fuente": "emotion.sh/docs/best-practices (Best Practices): definir los estilos fuera de los componentes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tema-con-themeprovider",
+      "regla": "Theme values reach components through ThemeProvider and are read from the theme argument of a style function or from useTheme().",
+      "dato": "how components obtain the values of the theme",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "emotion.sh/docs/theming (Theming): ThemeProvider, el argumento theme y useTheme",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

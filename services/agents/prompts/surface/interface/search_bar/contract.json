@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "interface/search_bar",
+  "contratos": [
+    {
+      "id": "region-de-busqueda",
+      "regla": "The search field and its submit control sit in a region exposed as search.",
+      "dato": "the region that holds the search field",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad: una región de búsqueda que contiene el campo y su control de envío",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA 1.2, rol search; WAI-ARIA Authoring Practices Guide, Landmark Regions (search)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "nombres-accesibles",
+      "regla": "The search field and its submit control each have an accessible name, also when the control shows only an icon.",
+      "dato": "the accessible names of the search field and of its submit control",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad: nombre no vacío en el campo y en el control de envío",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 1.1.1 (Non-text Content), 3.3.2 (Labels or Instructions) y 4.1.2 (Name, Role, Value)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "escribir-no-cambia-de-contexto",
+      "regla": "Typing in the field never moves focus or navigates away; going to the results happens on submit, by Enter or by the control.",
+      "dato": "the behaviour of the search field while the user types",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escribir en el campo con un navegador sin interfaz y comprobar que la dirección y el elemento activo no cambian hasta enviar",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.2.2 (On Input)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sugerencias-por-teclado",
+      "regla": "Suggestions, when shown, are reached with the arrow keys, chosen with Enter and closed with Escape, and the field exposes that it controls the suggestion list.",
+      "dato": "the suggestion list attached to the search field",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer las sugerencias con las flechas, elegir con Enter y cerrar con Escape en un navegador sin interfaz; leer del árbol de accesibilidad la relación entre el campo y la lista",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA Authoring Practices Guide, Combobox Pattern",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "consulta-no-resultados",
+      "regla": "The search bar takes and submits the query; matching, ranking and showing results belong to the results surface.",
+      "dato": "the logic inside the search bar",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

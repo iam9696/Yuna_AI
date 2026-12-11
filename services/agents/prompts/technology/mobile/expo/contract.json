@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "mobile/expo",
+  "contratos": [
+    {
+      "id": "version-del-sdk",
+      "regla": "Packages with native code are at the version the project's Expo SDK expects, as npx expo install sets it and npx expo install --check verifies it.",
+      "dato": "the versions of the packages with native code against the Expo SDK of the project",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar npx expo install --check en el proyecto y exigir que no informe de ningún paquete incompatible",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.expo.dev/more/expo-cli, Install: expo install elige la versión compatible con el SDK del proyecto y --check informa de las incompatibles",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "config-nativa-en-app-config",
+      "regla": "Native configuration is declared in the app config (app.json or app.config.js / app.config.ts) and its config plugins, never edited by hand in the android and ios directories that npx expo prebuild generates.",
+      "dato": "where the native configuration of the app is written",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el trabajo no escribe en android/ ni ios/ cuando esas carpetas las genera prebuild (están fuera del control de versiones)",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.expo.dev/workflow/continuous-native-generation (Continuous Native Generation): prebuild regenera los proyectos nativos desde la app config",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "permisos-en-config-de-app",
+      "regla": "Every permission a module uses is declared in the app config: its iOS usage description under ios.infoPlist or through the module's config plugin, and its Android permission under android.permissions or through the same plugin.",
+      "dato": "the permissions the modules use against the declarations of the app config",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los módulos importados que piden permisos con ios.infoPlist, android.permissions y los plugins declarados en la app config",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.expo.dev/guides/permissions (Permissions): las descripciones de uso de iOS y los permisos de Android se declaran en la app config",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "prefijo-expo-public",
+      "regla": "App code reads from process.env only variables whose name starts with EXPO_PUBLIC_.",
+      "dato": "the environment variables the app code reads",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código de la app en busca de process.env.<NOMBRE> cuyo nombre no empiece por EXPO_PUBLIC_",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.expo.dev/guides/environment-variables: solo las variables con prefijo EXPO_PUBLIC_ se sustituyen en el código de la app",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "lectura-estatica-de-env",
+      "regla": "Each EXPO_PUBLIC_ variable is read by its full static name with dot notation (process.env.EXPO_PUBLIC_NAME), never through destructuring or a computed key.",
+      "dato": "every read of an environment variable in the app code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código de la app en busca de desestructuración de process.env o de accesos process.env[...]",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.expo.dev/guides/environment-variables: la sustitución solo alcanza las referencias estáticas process.env.EXPO_PUBLIC_*",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/households_as_employers",
+  "contratos": [
+    {
+      "id": "el-hogar-es-el-empleador",
+      "regla": "The employer of a domestic worker is the head of the household for whom the domestic tasks are performed; domestic work arranged through a company or a temporary work agency is not this employment relationship, and the household is not the employer there.",
+      "dato": "who the artifact presents as the employer of each domestic worker",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1620/2011 (relación laboral de carácter especial del servicio del hogar familiar), objeto, ámbito y exclusiones (relaciones concertadas por personas jurídicas o a través de empresas de trabajo temporal)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "alta-y-cotizacion-por-el-hogar",
+      "regla": "The household registers the domestic worker with Social Security before work starts and pays the contributions, whatever the number of hours worked.",
+      "dato": "the Social Security registration and contributions the artifact assigns for each domestic worker",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto-ley 16/2022 (mejora de las condiciones de trabajo y de Seguridad Social de las personas trabajadoras al servicio del hogar: el empleador asume las obligaciones de afiliación, alta y cotización en todos los casos); Real Decreto 84/1996 (alta previa al inicio de la actividad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "salario-no-inferior-al-minimo",
+      "regla": "Pay is never lower than the minimum interprofessional wage in force, prorated to the hours worked, nor lower than the hourly amount the minimum-wage rules set for domestic workers paid by the hour; the figures are those the input gives.",
+      "dato": "the pay the artifact calculates or proposes for each domestic worker",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el salario por hora calculado con el importe mínimo por hora y el salario mínimo prorrateado que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1620/2011 (retribuciones: garantía del salario mínimo interprofesional); el real decreto anual que fija el salario mínimo interprofesional (importe por hora efectivamente trabajada de las personas empleadas de hogar que trabajan por horas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "descansos-y-vacaciones",
+      "regla": "Schedules leave at least 12 hours between the end of one working day and the start of the next, reducible to 10 for a live-in worker with the difference made up within four weeks, a weekly rest of 36 consecutive hours, and 30 calendar days of paid vacation a year.",
+      "dato": "the working schedules and vacation the artifact plans or records for each domestic worker",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer los horarios generados y comprobar el descanso entre jornadas, el descanso semanal continuado y los días de vacaciones anuales",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1620/2011 (tiempo de trabajo, descansos y vacaciones); Estatuto de los Trabajadores, arts. 34.3, 37.1 y 38.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Payroll calculation, contract templates, time tracking, candidate matching and payment of wages through the artifact exist only as the input declares them; employing domestic staff adds none of them.",
+      "dato": "the employment features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

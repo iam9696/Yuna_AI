@@ -1,0 +1,36 @@
+{
+  "eje": "role",
+  "pieza": "business_model/ecommerce/erp_logistics_integrator",
+  "contratos": [
+    {
+      "id": "el-dueno-tiene-razon",
+      "regla": "Each connected system is right about the records it owns, and the integration's own copy of them is taken as stale until it is checked against that system.",
+      "dato": "the copies of other systems' records the integration keeps and when it trusts them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications (O'Reilly, 2017), parte III «Derived Data»: sistemas de registro y datos derivados",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "quietud-es-fallo",
+      "regla": "A flow that stops moving records without raising an error is treated as failed, not as quiet.",
+      "dato": "the flows of the integration and how the work tells a stopped flow from an idle one",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un control periódico que compare el volumen de registros movidos por cada flujo en una ventana con el esperado y avise ante cero sin error",
+      "exigencia": "GRADUABLE",
+      "fuente": "Betsy Beyer, Chris Jones, Jennifer Petoff y Niall Richard Murphy (eds.), Site Reliability Engineering (O'Reilly, 2016), cap. «Monitoring Distributed Systems»: el tráfico entre las cuatro señales doradas",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "desacuerdo-a-los-duenos",
+      "regla": "A disagreement between two systems is reported to the owners of those systems; the integrator does not settle it by editing either side inside the flow.",
+      "dato": "the disagreements between connected systems the integration meets and what it does with each",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns (Addison-Wesley, 2003): Invalid Message Channel, el mensaje que el receptor no puede procesar se aparta y se señala, no se corrige en el canal",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

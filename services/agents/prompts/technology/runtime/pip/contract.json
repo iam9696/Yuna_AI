@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "runtime/pip",
+  "contratos": [
+    {
+      "id": "pip-como-modulo",
+      "regla": "pip runs as python -m pip, bound to the interpreter of the environment it installs into.",
+      "dato": "the pip commands of scripts, CI and container files",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las órdenes de scripts, CI y ficheros de contenedor en busca de pip o pip3 invocados sin python -m",
+      "exigencia": "GRADUABLE",
+      "fuente": "pip.pypa.io/en/stable/user_guide/#running-pip: python -m pip ejecuta el pip del intérprete con el que se llama",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "solo-en-entorno-virtual",
+      "regla": "pip installs only into the active virtual environment; --break-system-packages, --user and sudo are not used.",
+      "dato": "the install commands and the environment they target",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las órdenes de instalación en busca de --break-system-packages, --user y sudo pip",
+      "exigencia": "GRADUABLE",
+      "fuente": "peps.python.org/pep-0668: el intérprete gestionado externamente rechaza las instalaciones de pip; pip.pypa.io/en/stable/cli/pip_install/ (--break-system-packages)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "versiones-exactas",
+      "regla": "A requirements file pins every package to an exact version with ==.",
+      "dato": "every line of the requirements files",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear los ficheros de requisitos y rechazar las líneas sin == (rangos, >=, ~= o sin versión)",
+      "exigencia": "GRADUABLE",
+      "fuente": "pip.pypa.io/en/stable/topics/repeatable-installs/: fijar cada dependencia con == para instalaciones repetibles",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "pip-check-limpio",
+      "regla": "The installed set passes pip check: no installed package has a missing or incompatible dependency.",
+      "dato": "the packages installed in the environment",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar python -m pip check en el entorno y leer su código de salida; ningún runner del repositorio lo hace hoy",
+      "exigencia": "GRADUABLE",
+      "fuente": "pip.pypa.io/en/stable/cli/pip_check/: comprueba que los paquetes instalados tienen dependencias compatibles",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "regulation/intellectual_property",
+  "contratos": [
+    {
+      "id": "material-con-derechos",
+      "regla": "Every text, image, illustration, music or video in the artifact is the client's own, licensed for this use, or in the public domain; being reachable on another site gives no right to reproduce it.",
+      "dato": "each work the artifact reproduces or makes available, and the right behind it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/1996 (Texto Refundido de la Ley de Propiedad Intelectual), art. 17 (derechos exclusivos de explotación), art. 18 (reproducción) y art. 20 (comunicación pública, incluida la puesta a disposición); Directiva 2001/29/CE, arts. 2 y 3",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "atribucion-exigida",
+      "regla": "Licensed or quoted material carries the attribution its author or its license requires.",
+      "dato": "the attribution shown next to each licensed or quoted work",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar el inventario de obras licenciadas con sus licencias y comprobar en el DOM la atribución que cada una exige",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/1996 (TRLPI), art. 14.3 (derecho a exigir el reconocimiento de la condición de autor)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cita-acotada",
+      "regla": "A fragment of someone else's published work enters only as a quotation for analysis, comment or critical judgment, for teaching or research purposes, to the extent the purpose justifies, with its source and author named.",
+      "dato": "each fragment of a third-party work included in the artifact without a license",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/1996 (TRLPI), art. 32.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "marcas-ajenas",
+      "regla": "Another company's trademark or logo appears only to refer to that company or its own goods and services, without suggesting a connection or endorsement the input does not declare.",
+      "dato": "each third-party trademark or logo the artifact shows and the context it appears in",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 17/2001 de Marcas, art. 34 (derechos conferidos) y art. 37 (limitación de los efectos de la marca); Reglamento (UE) 2017/1001 sobre la marca de la Unión Europea, art. 9 y art. 14",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "The material is the material the input provides or declares; no image, text, testimonial or client logo the input does not provide is added as if it were licensed.",
+      "dato": "the works and brands the artifact contains, against what the input provides",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

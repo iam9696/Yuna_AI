@@ -1,0 +1,104 @@
+{
+  "eje": "domain",
+  "pieza": "sector/water_waste/waste_management",
+  "contratos": [
+    {
+      "id": "contrato-y-documento-de-traslado",
+      "regla": "Each transfer of waste the artifact organises or records rests on a treatment contract with the receiving manager and travels with its identification document (documento de identificación).",
+      "dato": "each transfer of waste the artifact organises or records, with its treatment contract and identification document",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer los traslados registrados y fallar ante el que no tenga contrato de tratamiento con el gestor de destino o documento de identificación asociado",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 553/2020, por el que se regula el traslado de residuos en el interior del territorio del Estado (contrato de tratamiento y documento de identificación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "notificacion-previa-de-traslado",
+      "regla": "A transfer the input declares subject to prior notification is organised only once that notification has been filed with the competent authority ahead of the transfer, as the input declares it.",
+      "dato": "each transfer subject to prior notification the artifact organises, and the notification it attributes to it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 553/2020, por el que se regula el traslado de residuos en el interior del territorio del Estado (notificación previa de traslado)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "archivo-cronologico",
+      "regla": "Each waste the business receives, treats or delivers is entered in its chronological record with its quantity, origin, destination, means of transport and treatment operation.",
+      "dato": "the entries of the chronological record the artifact keeps",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer las entradas del archivo cronológico y fallar ante la que no tenga cantidad, origen, destino, medio de transporte u operación de tratamiento",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 7/2022, de residuos y suelos contaminados para una economía circular (archivo cronológico de los productores y gestores de residuos: cantidad, naturaleza, origen, destino, medio de transporte y método de tratamiento)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "clase-de-vertedero",
+      "regla": "Waste is offered for landfill only in the landfill class (inert, non-hazardous or hazardous waste) whose acceptance criteria its characterisation meets, as the input declares it.",
+      "dato": "each waste the artifact offers or records for landfill, and the landfill class it assigns to it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 646/2020, por el que se regula la eliminación de residuos mediante depósito en vertedero (clases de vertedero, caracterización básica y criterios de admisión)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tratamiento-previo-al-vertido",
+      "regla": "Waste is offered for landfill only after the prior treatment the input declares for it; untreated waste is never offered for landfill.",
+      "dato": "each waste the artifact offers or records for landfill, and the treatment it says preceded it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 646/2020, por el que se regula la eliminación de residuos mediante depósito en vertedero (solo se depositan residuos que hayan sido objeto de tratamiento previo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "codigo-de-operacion-d",
+      "regla": "Each disposal operation the artifact offers, records or documents is identified by its D code, from D1 to D15.",
+      "dato": "the disposal operation code of each operation the artifact offers, records or documents",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar cada código de operación de eliminación contra la lista cerrada D1 a D15 y fallar ante la operación sin código o con un código fuera de la lista",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2008/98/CE, sobre los residuos, anexo I (operaciones de eliminación); Ley 7/2022, anexo de operaciones de eliminación",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Skip and container hire, online collection booking, document portals for producers, confidential document destruction, emergency collection and route tracking exist only as the input declares them; managing waste adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

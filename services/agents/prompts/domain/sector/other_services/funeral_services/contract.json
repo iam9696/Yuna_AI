@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/other_services/funeral_services",
+  "contratos": [
+    {
+      "id": "libre-eleccion-de-funeraria",
+      "regla": "The family chooses the funeral company freely; no funeral company is presented as the exclusive or mandatory provider of a hospital, care home or municipality.",
+      "dato": "every statement the artifact makes about who may or must provide the funeral service",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto-ley 7/1996, sobre medidas urgentes de carácter fiscal y de fomento y liberalización de la actividad económica (liberalización de la prestación de los servicios funerarios)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-sepelio-antes-de-24-horas",
+      "regla": "No burial or cremation is scheduled earlier than 24 hours after death, except in the cases the input declares under the applicable mortuary health rules.",
+      "dato": "the time of death and the scheduled time of each burial or cremation the artifact records",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la hora del sepelio o la incineración programada con la hora del fallecimiento y fallar ante una diferencia menor de veinticuatro horas sin la excepción declarada en la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Decreto 2263/1974, Reglamento de Policía Sanitaria Mortuoria (plazo mínimo de veinticuatro horas desde el fallecimiento para la inhumación o la cremación), y los reglamentos autonómicos de sanidad mortuoria que lo sustituyen en su territorio",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "documentos-antes-del-sepelio",
+      "regla": "A burial or cremation is scheduled only with the medical death certificate and the registration of the death in the Civil Registry the input declares.",
+      "dato": "each burial or cremation the artifact schedules and the documents it records for it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada servicio programado lleva registrados el certificado médico de defunción y la inscripción de la defunción en el Registro Civil",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 20/2011, del Registro Civil (inscripción de la defunción a partir del certificado médico de defunción; la inscripción precede al enterramiento o la incineración)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "esquela-con-autorizacion",
+      "regla": "An obituary or memorial page publishes the deceased's data only as the input declares the family authorised it, and the persons linked to the deceased by family or de facto relationship and the heirs can request its rectification or deletion.",
+      "dato": "each obituary or memorial page the artifact publishes, its authorisation and the means to rectify or delete it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales, art. 3 (datos de las personas fallecidas: acceso, rectificación y supresión por las personas vinculadas por razones familiares o de hecho y por los herederos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online condolence books, ceremony live streams, flower orders, price calculators, prepaid funeral plans, repatriation services and 24-hour phone lines appear only as the input declares them; being a funeral company adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

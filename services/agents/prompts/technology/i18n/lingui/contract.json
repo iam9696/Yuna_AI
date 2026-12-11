@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "i18n/lingui",
+  "contratos": [
+    {
+      "id": "macros-con-su-transformacion",
+      "regla": "With Lingui 5, messages are marked with the macros (Trans, t, msg, plural, select) imported from @lingui/react/macro and @lingui/core/macro, and the build runs the Lingui macro transform.",
+      "dato": "the imports of the Lingui macros and the build configuration that compiles them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que renderice un componente con mensajes: sin la transformación, la macro lanza en tiempo de ejecución que se está ejecutando fuera de la compilación; escanear además los imports de @lingui/macro",
+      "exigencia": "GRADUABLE",
+      "fuente": "lingui.dev/ref/macro: las macros se compilan en el build y no corren en tiempo de ejecución; puntos de entrada @lingui/core/macro y @lingui/react/macro",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cargar-y-activar",
+      "regla": "Before rendering, the compiled catalog of the active locale is loaded and activated (i18n.loadAndActivate({ locale, messages }), or i18n.load then i18n.activate), and the tree is wrapped in I18nProvider.",
+      "dato": "how the app loads and activates the catalog of the active locale and provides it to the tree",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "lingui.dev/ref/core: i18n.load, i18n.activate e i18n.loadAndActivate; lingui.dev/ref/react: I18nProvider",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "msg-fuera-del-render",
+      "regla": "A message defined at module scope is a lazy descriptor made with msg and is translated at render with i18n._(descriptor) or the t of useLingui; the t macro is not called at module scope.",
+      "dato": "the messages defined outside components and where they are translated",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el nivel superior de los módulos escritos en busca de llamadas a la macro t",
+      "exigencia": "GRADUABLE",
+      "fuente": "lingui.dev/tutorials/react-patterns, Lazy Translations: msg define el mensaje y la traducción ocurre en el render con el locale activo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "plural-con-macro",
+      "regla": "A plural message is written with the plural macro or the Plural component, with # for the count and an other form.",
+      "dato": "the messages that vary with a count",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "lingui.dev/ref/macro, plural y Plural: formas por categoría con # para el número y other obligatoria",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

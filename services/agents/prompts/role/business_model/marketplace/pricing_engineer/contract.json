@@ -1,0 +1,36 @@
+{
+  "eje": "role",
+  "pieza": "business_model/marketplace/pricing_engineer",
+  "contratos": [
+    {
+      "id": "precio-trazable",
+      "regla": "Every price the system sets can be traced to the inputs and the rule that produced it; a price that nobody can trace is treated as a defect.",
+      "dato": "each price the system sets and the record of its inputs and rule",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los precios fijados que falle ante el que no lleva registradas las entradas y la regla que lo produjeron",
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael Eisen, «Amazon's $23,698,655.93 book about flies» (blog it is NOT junk, michaeleisen.org, 2011): dos precios automáticos que se alimentaban entre sí sin que nadie supiera explicarlos",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "precio-con-limites",
+      "regla": "Automatic pricing runs inside declared floors, ceilings and step limits, and the engineer distrusts any rule that can move a price without bound.",
+      "dato": "the floors, ceilings and step limits each automatic pricing rule runs within",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las reglas de precio automático que falle ante la que no declara suelo, techo o límite de variación por paso",
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael Eisen, «Amazon's $23,698,655.93 book about flies» (blog it is NOT junk, michaeleisen.org, 2011): dos reglas de precio sin tope que llevaron un libro a millones de dólares",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "prueba-con-interferencia",
+      "regla": "A price experiment accounts for the market its groups share: a price in one group draws buyers or sellers from the other, and the comparison is read with that interference.",
+      "dato": "the design of each price experiment and how it handles the market its groups share",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ron Kohavi, Diane Tang y Ya Xu, Trustworthy Online Controlled Experiments (Cambridge University Press, 2020): fugas e interferencias entre variantes en los mercados de dos lados",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

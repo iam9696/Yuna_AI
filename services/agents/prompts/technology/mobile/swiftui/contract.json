@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "mobile/swiftui",
+  "contratos": [
+    {
+      "id": "state-privado",
+      "regla": "@State properties are private to the view that declares them; a value a parent passes in arrives as a plain property or a @Binding.",
+      "dato": "the @State properties of each view and the values it receives from its parent",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las declaraciones @State sin el modificador private",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.apple.com/documentation/swiftui/state: declarar el estado como private en la vista que lo posee",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "modelo-observable",
+      "regla": "With a deployment target of iOS 17, macOS 14 or later, model types the views observe use the @Observable macro; the view that creates the model holds it in @State, and a view that receives it takes it as a plain property, as @Bindable or from @Environment.",
+      "dato": "the model types the views observe and how each view holds them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "con el destino de despliegue leído del proyecto, escanear ObservableObject, @Published, @StateObject y @ObservedObject en código nuevo",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro: el framework Observation está disponible desde iOS 17 y macOS 14",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "navigation-stack",
+      "regla": "Navigation uses NavigationStack or NavigationSplitView; NavigationView, deprecated since iOS 16, is not used.",
+      "dato": "the navigation containers of the views",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de NavigationView; el compilador avisa de su desaprobación",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.apple.com/documentation/swiftui/navigationview: desaprobado, sustituido por NavigationStack y NavigationSplitView",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tarea-de-la-vista",
+      "regla": "Asynchronous work a view starts when it appears goes in the .task modifier, not in a Task created inside onAppear.",
+      "dato": "the asynchronous work each view starts on appearing",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los cierres de .onAppear en busca de Task { … }",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.apple.com/documentation/swiftui/view/task(priority:_:): la tarea se cancela cuando la vista desaparece",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "foreach-identificable",
+      "regla": "ForEach and List over a collection use Identifiable elements or an id key path to a stable, unique value, never the indices of the collection or \\.self over values that can repeat.",
+      "dato": "the identity each ForEach and List gives to its elements",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.apple.com/documentation/swiftui/foreach: la identidad de cada elemento viene de Identifiable o del key path id",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

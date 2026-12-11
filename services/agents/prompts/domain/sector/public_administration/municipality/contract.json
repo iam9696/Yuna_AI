@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/public_administration/municipality",
+  "contratos": [
+    {
+      "id": "organo-municipal-competente",
+      "regla": "Ordinances and the budget are attributed to the plenary (Pleno), or to the neighbours' assembly in an open council, and decrees and proclamations (bandos) to the mayor; no decision is attributed to a body other than the one the input declares took it.",
+      "dato": "the municipal body the artifact names as author of each ordinance, budget, decree, proclamation and decision",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 7/1985, Reguladora de las Bases del Régimen Local (atribuciones del Alcalde, entre ellas dictar bandos; atribuciones del Pleno, entre ellas aprobar las ordenanzas y los presupuestos; régimen de concejo abierto; régimen de los municipios de gran población)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ordenanza-por-su-fase",
+      "regla": "Each ordinance is labelled by its stage, initially approved and open to public information, finally approved, or in force, and is presented as in force only once its full text has been published in the provincial official gazette, or in a single-province region the regional one, and its entry into force has arrived, as the input declares.",
+      "dato": "the stage the artifact gives each ordinance and the publication it cites for those in force",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada ordenanza listada lleva una fase de la lista cerrada y que las presentadas como vigentes citan la publicación íntegra de su texto en el boletín oficial que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 7/1985 (LRBRL) (aprobación de las ordenanzas: aprobación inicial por el Pleno, información pública y audiencia, aprobación definitiva; publicación íntegra en el Boletín Oficial de la Provincia y entrada en vigor tras el plazo de comunicación a la Administración del Estado y a la comunidad autónoma)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "padron-para-quien-vive-en-el-municipio",
+      "regla": "Registration in the municipal register of inhabitants (padrón) is open to every person whose usual home is in the municipality, and the procedure asks for no proof of legal residence or administrative status.",
+      "dato": "who the artifact says can register in the padrón and the documents the registration procedure asks for",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 7/1985 (LRBRL) (padrón municipal: toda persona que vive en España se inscribe en el padrón del municipio en que reside habitualmente); Ley Orgánica 4/2000, sobre derechos y libertades de los extranjeros en España (los ayuntamientos inscriben en el padrón a los extranjeros con domicilio habitual en el municipio); resolución conjunta del Instituto Nacional de Estadística y de la Dirección General de Cooperación Autonómica y Local sobre instrucciones técnicas a los ayuntamientos sobre la gestión del padrón municipal",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sesiones-del-pleno-publicas",
+      "regla": "Plenary sessions are announced as open to the public, and sessions of the local government board (Junta de Gobierno Local) are not.",
+      "dato": "how the artifact announces each session of the municipal bodies",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 7/1985 (LRBRL) (las sesiones del Pleno son públicas, salvo el debate y la votación secretos de los asuntos que afecten al derecho al honor, a la intimidad y a la propia imagen; las sesiones de la Junta de Gobierno Local no son públicas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Padrón certificates, local tax payment, waste collection requests, sports facility booking, incident reporting, events agendas, streamed plenary sessions and participatory budgets appear only as the input declares them; being a municipality adds none of them.",
+      "dato": "the services and sections the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

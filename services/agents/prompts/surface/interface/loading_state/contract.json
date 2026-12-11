@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "interface/loading_state",
+  "contratos": [
+    {
+      "id": "indicador-segun-la-espera",
+      "regla": "A wait longer than about one second shows an indicator in the region that is waiting, and a wait longer than about ten seconds shows how much is done when that amount is known.",
+      "dato": "the feedback shown in the waiting region, against the length of the wait",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, Response Times: The 3 Important Limits (Nielsen Norman Group: 0,1 s, 1 s y 10 s); Nielsen Norman Group, Progress Indicators Make a Slow System Less Insufferable",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "anunciado-sin-foco",
+      "regla": "The start and the end of loading are exposed to assistive technology as a busy state or a status message, without moving focus.",
+      "dato": "the accessibility state of the waiting region while loading starts and ends",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad al empezar y al terminar la carga: la región marcada como ocupada o un mensaje de estado, y el foco en el mismo elemento",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 4.1.3 (Status Messages); WAI-ARIA 1.2, estado aria-busy",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "espacio-reservado",
+      "regla": "The placeholder takes the space of the content it awaits, and the content arrives without moving what surrounds it.",
+      "dato": "the layout of the region before and after the content arrives",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "medir en un navegador sin interfaz el desplazamiento de maquetación (Layout Instability API) mientras llega el contenido",
+      "exigencia": "GRADUABLE",
+      "fuente": "web.dev, Cumulative Layout Shift (web.dev/articles/cls)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "siempre-termina",
+      "regla": "Loading always ends in content, an empty state or an error state; a request that fails or times out never leaves the indicator running.",
+      "dato": "what the region shows once the request has ended, for every outcome of the request",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "simular una petición fallida y otra que agota el tiempo y comprobar en el DOM que el indicador desaparece y aparece el estado de error",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, 10 Usability Heuristics for User Interface Design, heurísticas 1 (Visibility of system status) y 9 (Help users recognize, diagnose, and recover from errors)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "no-lleva-la-peticion",
+      "regla": "The loading state shows that something is pending; fetching, retrying and deciding what comes next belong to whoever owns the request.",
+      "dato": "the logic inside the loading state",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

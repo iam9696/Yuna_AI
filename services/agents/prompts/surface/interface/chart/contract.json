@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "interface/chart",
+  "contratos": [
+    {
+      "id": "alternativa-en-texto",
+      "regla": "Each chart has a text alternative stating what it shows and its main finding, and the values it plots are also available as text or as a table.",
+      "dato": "each chart and the text that accompanies it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: nombre o descripción accesible en el gráfico y una tabla o texto con los valores asociados",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.1.1 (Non-text Content); W3C WAI Images Tutorial, Complex Images (w3.org/WAI/tutorials/images/complex/)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "no-solo-color",
+      "regla": "Series and states are told apart by something besides colour: direct labels, patterns or marker shapes.",
+      "dato": "the encoding that distinguishes each series or state",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.4.1 (Use of Color)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contraste-de-marcas",
+      "regla": "Lines, bars and points have a contrast ratio of at least 3:1 against adjacent colours.",
+      "dato": "the colours of the plotted marks and of the background",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "calcular la razón de contraste entre el color de cada serie y el del fondo y las series vecinas",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.4.11 (Non-text Contrast)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "proporcional-al-valor",
+      "regla": "The drawn size of each mark is proportional to its value: bar and area lengths start at zero on the value axis.",
+      "dato": "the scale of the value axis",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el dominio del eje de valores en la configuración del gráfico de barras o áreas y comprobar que incluye el cero",
+      "exigencia": "GRADUABLE",
+      "fuente": "Edward R. Tufte, The Visual Display of Quantitative Information, cap. 2, Graphical Integrity (Lie Factor)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ejes-rotulados",
+      "regla": "Axes carry labels with their units.",
+      "dato": "the labels of each axis",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del gráfico renderizado: cada eje con un rótulo no vacío",
+      "exigencia": "GRADUABLE",
+      "fuente": "Edward R. Tufte, The Visual Display of Quantitative Information, cap. 2, Graphical Integrity: rotulado claro y detallado contra la distorsión y la ambigüedad",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

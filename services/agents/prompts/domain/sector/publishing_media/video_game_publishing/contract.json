@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/publishing_media/video_game_publishing",
+  "contratos": [
+    {
+      "id": "calificacion-pegi",
+      "regla": "Each game shows the PEGI age rating and content descriptors the input gives it, on its page and in its promotion; no rating is invented, lowered or shown before it has been given.",
+      "dato": "the age rating and content descriptors the artifact shows for each game",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la ficha y de la promoción de cada juego que compare la calificación y los descriptores mostrados con los que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "PEGI (Pan European Game Information), sistema de clasificación por edades y descriptores de contenido y Código de conducta de ISFE; Ley 3/1991, de Competencia Desleal (actos de engaño sobre las características del producto)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "compras-dentro-del-juego-declaradas",
+      "regla": "A game that offers in-game purchases says so before it is bought or downloaded, and says whether those purchases include paid random items.",
+      "dato": "the information on in-game purchases the artifact gives before each game is bought or downloaded",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la ficha de cada juego que la entrada declara con compras integradas y falle si falta el aviso o, cuando procede, la mención de objetos aleatorios de pago",
+      "exigencia": "GRADUABLE",
+      "fuente": "PEGI, descriptor de compras dentro del juego y aviso de objetos aleatorios de pago",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "precio-en-dinero-real",
+      "regla": "Every item offered for an in-game virtual currency also shows, clearly and at the point of offer, its price in real money.",
+      "dato": "the price the artifact shows for each item sold for virtual currency",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la tienda del juego que falle ante un objeto con precio en moneda virtual sin su equivalente en euros",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Red de Cooperación para la Protección de los Consumidores (CPC) y Comisión Europea, Key principles on in-game virtual currencies (2024); Directiva 2005/29/CE, relativa a las prácticas comerciales desleales (omisiones engañosas sobre el precio)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "desistimiento-de-la-descarga",
+      "regla": "A game bought for download loses the 14-day withdrawal right only when, before the download starts, the buyer expressly consents to immediate supply and acknowledges losing the right, and then receives confirmation of both.",
+      "dato": "the consent, acknowledgement and confirmation the artifact collects before a purchased game is downloaded",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer la compra de un juego descargable y comprobar que el consentimiento expreso y el reconocimiento de la pérdida del desistimiento se recogen antes de la descarga y que la confirmación los incluye",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), art. 103, letra m) (contenido digital sin soporte material); Directiva 2011/83/UE, art. 16, letra m)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Trailers, demos, early access, online play, player accounts, leaderboards, in-game stores and community features exist only as the input declares them; being a game publisher adds none of them.",
+      "dato": "the games, editions and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

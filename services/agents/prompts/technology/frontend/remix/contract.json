@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "frontend/remix",
+  "contratos": [
+    {
+      "id": "datos-del-loader",
+      "regla": "Route data comes from the route module's loader, which runs on the server, and the component reads it with useLoaderData.",
+      "dato": "the data each route renders and how it reaches the component",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "remix.run/docs/en/main/route/loader: el loader se ejecuta en el servidor y el componente lee sus datos con useLoaderData",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mutaciones-por-action",
+      "regla": "Mutations go through the route's action, submitted with a Form with a non-GET method or with a fetcher, and the page's loaders revalidate after it.",
+      "dato": "the writes each route performs and how they are submitted",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "remix.run/docs/en/main/route/action: la action recibe los envíos que no son GET y después Remix revalida los loaders de la página",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "modulos-de-servidor-aislados",
+      "regla": "A module that must never reach the browser bundle carries .server in its name and is imported only by loader and action code.",
+      "dato": "the server-only modules and the places that import them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar remix vite:build: importar un módulo .server desde código de cliente es error de build; ningún runner lo ejecuta hoy",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "remix.run/docs/en/main/file-conventions/-server: los módulos .server quedan fuera del paquete del cliente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "meta-como-array",
+      "regla": "The meta export returns an array of descriptor objects.",
+      "dato": "the meta export of each route module",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los módulos de ruta escritos: la función meta devuelve un array",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "remix.run/docs/en/main/route/meta: en Remix 2 meta devuelve un array de descriptores",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "errorboundary-con-userouteerror",
+      "regla": "Route errors render through the exported ErrorBoundary, which reads the error with useRouteError; CatchBoundary is not used.",
+      "dato": "the error handling exports of each route module",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los módulos de ruta escritos en busca de CatchBoundary y de ErrorBoundary que reciban el error por props",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "remix.run/docs/en/main/route/error-boundary: ErrorBoundary lee el error con useRouteError; Remix 2 retira CatchBoundary",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

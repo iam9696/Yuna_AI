@@ -1,0 +1,104 @@
+{
+  "eje": "domain",
+  "pieza": "sector/finance_insurance/banking",
+  "contratos": [
+    {
+      "id": "cobertura-de-depositos-hasta-100000",
+      "regla": "Deposits are said to be covered by the deposit guarantee scheme only up to 100,000 euros per depositor and per entity, and only as the input declares the entity a member of it; no deposit is presented as guaranteed beyond that amount or by any other guarantor.",
+      "dato": "what the artifact says about the guarantee of the deposits it offers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los textos sobre depósitos que localice las menciones de garantía y falle ante una cuantía distinta de 100.000 euros por depositante y entidad, o ante otro garante",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2014/49/UE, relativa a los sistemas de garantía de depósitos (nivel de cobertura de 100.000 euros por depositante y entidad); Real Decreto-ley 16/2011, por el que se crea el Fondo de Garantía de Depósitos de Entidades de Crédito; Real Decreto 2606/1996, sobre fondos de garantía de depósitos de entidades de crédito",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "formulario-de-informacion-al-depositante",
+      "regla": "The depositor receives the depositor information sheet of the deposit guarantee scheme before the deposit contract is concluded, and again at least once a year.",
+      "dato": "the moment the artifact gives the depositor information sheet, before contracting and afterwards",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer la contratación de un depósito y comprobar que el formulario de información al depositante se entrega antes del paso que la concluye",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2014/49/UE, relativa a los sistemas de garantía de depósitos (información a los depositantes antes de contratar mediante el formulario normalizado de su anexo I, y al menos una vez al año); Real Decreto 2606/1996",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tae-en-la-publicidad-de-depositos",
+      "regla": "Every advertisement of a deposit or a remunerated account that shows its return in figures shows the annual percentage rate (TAE) with at least the prominence of any other rate; the nominal rate (TIN) never appears alone.",
+      "dato": "the rates each advertisement of a deposit or remunerated account shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada anuncio de depósito o cuenta remunerada que falle si muestra un tipo en cifras sin la TAE, o con la TAE en menor tamaño que el otro tipo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Circular 4/2020 del Banco de España, sobre publicidad de los productos y servicios bancarios (inclusión de la TAE en la publicidad que muestra el coste o la rentabilidad en cifras); Orden EHA/2899/2011, de transparencia y protección del cliente de servicios bancarios (tasa anual equivalente)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "documento-informativo-de-comisiones",
+      "regla": "Before a payment account is contracted, the client receives the fee information document, which names each fee with the standardised terms.",
+      "dato": "the fee information the artifact gives before a payment account is contracted and the terms it uses for each fee",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer la contratación de una cuenta de pago y comprobar que el documento informativo de las comisiones se entrega antes del paso que la concluye, con las denominaciones normalizadas",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2014/92/UE, sobre la comparabilidad de las comisiones conexas a las cuentas de pago, el traslado de cuentas de pago y el acceso a cuentas de pago básicas, art. 4 (documento informativo de las comisiones y glosario con la terminología normalizada); Real Decreto-ley 19/2017, de cuentas de pago básicas, traslado de cuentas de pago y comparabilidad de comisiones",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "estado-de-comisiones-anual",
+      "regla": "The holder of a payment account receives, at least once a year, a statement of all the fees charged and the interest applied to the account.",
+      "dato": "the statement of fees the artifact produces for each payment account and its frequency",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada cuenta de pago genera al menos un estado de comisiones al año con las comisiones cobradas y los intereses aplicados",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2014/92/UE, art. 5 (estado de comisiones, al menos anual); Real Decreto-ley 19/2017, de cuentas de pago básicas, traslado de cuentas de pago y comparabilidad de comisiones",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "comision-por-servicio-prestado",
+      "regla": "A fee is charged only for a service the client has firmly requested or expressly accepted and that has actually been provided.",
+      "dato": "each fee the artifact charges or shows, and the service it charges for",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Orden EHA/2899/2011, de transparencia y protección del cliente de servicios bancarios (comisiones solo por servicios solicitados en firme o aceptados expresamente y efectivamente prestados)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Branch and cash machine locators, cards, mobile banking, instant transfers, welcome offers, accounts for minors and mortgages exist only as the input declares them; being a bank adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

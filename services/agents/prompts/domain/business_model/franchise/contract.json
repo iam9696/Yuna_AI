@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "business_model/franchise",
+  "contratos": [
+    {
+      "id": "franquiciado-identificado",
+      "regla": "Where a buyer contracts with an outlet, that outlet's franchisee is identified as the trader: name, address and contact.",
+      "dato": "the identification of the trader on each outlet's page or sale",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada página de establecimiento que busque la identidad del franquiciado y la compare con la que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 6.1, letras b) y c); Real Decreto Legislativo 1/2007 (TRLGDCU), art. 97.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "informacion-al-candidato",
+      "regla": "Pages for prospective franchisees do not replace the pre-contractual information, which the franchisor delivers in writing at least twenty days before any franchise contract or pre-contract is signed or any payment is made.",
+      "dato": "what the artifact tells prospective franchisees about the pre-contractual information",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 7/1996, de Ordenación del Comercio Minorista, art. 62.3; Real Decreto 201/2010, art. 2",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "contenido-de-la-informacion",
+      "regla": "That pre-contractual information covers the franchisor's identity, its rights over the brand, the business sector, the franchisor's experience, the content of the franchise, the structure of the network in Spain and the essential terms of the contract.",
+      "dato": "the pre-contractual information the artifact gives prospective franchisees",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 201/2010, por el que se regula el ejercicio de la actividad comercial en régimen de franquicia, art. 3",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "precio-recomendado",
+      "regla": "Prices the franchisor publishes for outlets run by franchisees are presented as recommended or maximum prices; each franchisee sets its own sale price.",
+      "dato": "the prices the artifact publishes for franchised outlets and how it presents them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2022/720, de exención por categorías de acuerdos verticales, art. 4, letra a); Ley 15/2007, de Defensa de la Competencia, art. 1.1, letra a)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Store locators, outlet pages, network figures, territories and expected earnings appear only as the input declares them; being a franchise adds none of them.",
+      "dato": "the network features and figures the artifact shows, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

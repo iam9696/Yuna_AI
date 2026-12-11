@@ -1,0 +1,104 @@
+{
+  "eje": "domain",
+  "pieza": "sector/finance_insurance/lending",
+  "contratos": [
+    {
+      "id": "ejemplo-representativo-en-la-publicidad",
+      "regla": "Every advertisement of consumer credit that gives an interest rate or any figure on the cost of the credit states, by means of a representative example, the borrowing rate, the annual percentage rate of charge (TAE), the total amount of credit and, where they apply, the duration, the total amount payable and the instalments.",
+      "dato": "each advertisement of consumer credit the artifact contains and the figures it shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada anuncio de crédito que, si muestra un tipo o una cifra de coste, falle cuando falte el ejemplo representativo con el tipo deudor, la TAE y el importe total del crédito",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 16/2011, de contratos de crédito al consumo, art. 9 (información básica en la publicidad mediante un ejemplo representativo); Directiva (UE) 2023/2225, relativa a los contratos de crédito al consumo (información básica en la publicidad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "informacion-normalizada-europea",
+      "regla": "Before the consumer is bound by a consumer credit agreement or offer, the consumer receives the Standard European Consumer Credit Information form with the conditions of that credit.",
+      "dato": "the moment the artifact gives the standard precontractual information of each consumer credit",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer la solicitud de un crédito al consumo y comprobar que la información normalizada europea se entrega antes del paso que vincula al consumidor",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 16/2011, de contratos de crédito al consumo, art. 10 (información previa al contrato mediante la Información normalizada europea sobre el crédito al consumo); Directiva (UE) 2023/2225 (información precontractual normalizada)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "evaluacion-de-solvencia",
+      "regla": "Credit is granted only after the lender assesses the borrower's creditworthiness, and no credit is presented as granted without that assessment.",
+      "dato": "the lending decision the artifact supports and how it presents approval",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 16/2011, de contratos de crédito al consumo, art. 14 (evaluación de la solvencia del consumidor); Ley 5/2019, reguladora de los contratos de crédito inmobiliario, art. 11 (evaluación de la solvencia del potencial prestatario); Directiva (UE) 2023/2225 (evaluación de la solvencia)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "desistimiento-del-credito-en-14-dias",
+      "regla": "The consumer can withdraw from a consumer credit agreement within 14 calendar days without giving reasons, and the artifact states that right and how to exercise it.",
+      "dato": "the withdrawal right the artifact states and allows for each consumer credit",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 16/2011, de contratos de crédito al consumo, art. 28 (derecho de desistimiento en el plazo de catorce días naturales); Directiva (UE) 2023/2225 (derecho de desistimiento)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "reembolso-anticipado",
+      "regla": "The borrower can repay the credit early, in whole or in part, at any time, and the total cost falls by the interest and costs of the remaining term; any compensation asked for it is the one the input declares within the legal limit.",
+      "dato": "the early repayment conditions the artifact states for each credit",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 16/2011, de contratos de crédito al consumo, art. 30 (reembolso anticipado y compensación limitada); Ley 5/2019, reguladora de los contratos de crédito inmobiliario, art. 23 (reembolso anticipado)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "fein-diez-dias-antes-de-firmar",
+      "regla": "For a real estate credit, the borrower receives the European Standardised Information Sheet (FEIN) and the other precontractual documents at least ten calendar days before signing the contract.",
+      "dato": "the date the artifact delivers the FEIN and the precontractual documents and the signing date it allows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la fecha de entrega de la FEIN y de la documentación precontractual con la fecha de firma que permite el artefacto y fallar si hay menos de diez días naturales",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 5/2019, reguladora de los contratos de crédito inmobiliario, art. 14 (entrega de la FEIN y de la documentación precontractual con una antelación mínima de diez días naturales a la firma)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Loan simulators, instant approval, pre-approved offers, credit cards, refinancing, mortgages and online signing exist only as the input declares them; being a lender adds none of them.",
+      "dato": "the credit products, tools and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

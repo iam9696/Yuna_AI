@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/accommodation_food/restaurant",
+  "contratos": [
+    {
+      "id": "aviso-de-pescado-congelado",
+      "regla": "Each sea fish or cephalopod dish served raw, marinated, salted or otherwise not cooked enough to kill anisakis tells the customer, on the menu or on a notice, that the product has been frozen or comes from aquaculture declared free of anisakis, as the input declares; no such dish is presented as never frozen unless the input declares that aquaculture origin.",
+      "dato": "the raw, marinated or salted fish and cephalopod dishes of the menu and what the artifact tells the customer about their freezing",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la carta que localice los platos de pescado o cefalópodo marcados en la entrada como crudos, marinados o en salazón y falle si no llevan el aviso de congelado o de acuicultura libre de anisakis, o si se anuncian como nunca congelados sin ese origen declarado",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1021/2022, requisitos de higiene de la producción y comercialización de los productos alimenticios en establecimientos de comercio al por menor, art. 8.1 (congelación a -20 °C durante al menos 24 horas o a -35 °C durante al menos 15 horas de los productos de la pesca, salvo los de aguas continentales, para consumir crudos, escabechados, en salazón o con tratamiento insuficiente; excepción de la acuicultura libre de anisakis con declaración), art. 8.2 (informar mediante carteles o cartas-menú de que el producto ha sido congelado o procede de esa acuicultura) y art. 8.3 (excepción del tratamiento térmico de 60 °C en el centro durante al menos un minuto)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "llevarse-lo-no-consumido",
+      "regla": "The customer can take away the food they leave unconsumed at no extra cost, save the charge the single-use plastic packaging rules allow, and the menu or the establishment says so clearly and visibly; only unlimited-consumption formats such as a free buffet are exempt.",
+      "dato": "the menu and the notices the artifact shows about taking away unconsumed food",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la carta que busque el aviso de que se puede llevar lo no consumido sin coste adicional y falle si falta o si le pone precio",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 1/2025, de prevención de las pérdidas y el desperdicio alimentario, art. 8 (facilitar que el consumidor se lleve sin coste adicional lo que no ha consumido, salvo el cobro de los envases de plástico de un solo uso; informar de forma clara y visible en el propio establecimiento, preferentemente en la carta o el menú; excepción de los formatos de bufé libre o similares); Real Decreto 1021/2022, art. 18.5",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-gluten-solo-declarado",
+      "regla": "A dish is said to be free of gluten only as the input declares it, and only with the permitted wordings: «gluten-free» for a dish that as served contains no more than 20 mg/kg of gluten, «very low gluten» only for foods with cereal ingredients specially processed to no more than 100 mg/kg; no other wording claims the absence or reduction of gluten.",
+      "dato": "the gluten claims the menu makes about each dish",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los textos de la carta que busque las declaraciones sobre el gluten, las compare con la lista cerrada de declaraciones permitidas y falle ante una declaración que la entrada no da para ese plato",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento de Ejecución (UE) n.º 828/2014, sobre los requisitos para la transmisión de información a los consumidores sobre la ausencia o la presencia reducida de gluten en los alimentos, art. 1, art. 3 y anexo («sin gluten»: no más de 20 mg/kg tal como se vende al consumidor final; «muy bajo en gluten»: alimentos procesados específicamente para reducir el gluten, no más de 100 mg/kg)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Table booking, tasting menus, a daily set menu, wine lists, chef profiles, takeaway, delivery, gift vouchers, private events and reviews exist only as the input declares them; being a restaurant adds none of them.",
+      "dato": "the services, menus and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "backend/fastify",
+  "contratos": [
+    {
+      "id": "esquema-de-entrada",
+      "regla": "Each route that receives a body, querystring or params declares a schema for them in its options, and Fastify validates the request against it before the handler runs.",
+      "dato": "the schema option of each route that receives input",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las rutas con cuerpo, querystring o params y exigir schema.body, schema.querystring o schema.params; enviar una entrada inválida y esperar el 400 sin que el handler se ejecute",
+      "exigencia": "GRADUABLE",
+      "fuente": "fastify.dev/docs/latest/Reference/Validation-and-Serialization/: validación con Ajv de body, querystring, params y headers",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "esquema-json-completo",
+      "regla": "Every route schema is a full JSON Schema, with type: 'object' and properties for body, querystring and params; the shorthand of bare properties is not used.",
+      "dato": "the form of every route schema",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "arrancar la aplicación con fastify 5 instalado: un esquema abreviado sin type lanza al registrar la ruta",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "fastify.dev/docs/latest/Guides/Migration-Guide-V5/ (Full JSON Schema is now required for querystring, params and body and response schemas)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "esquema-de-respuesta",
+      "regla": "Each route declares a response schema per status code, and Fastify serializes only the properties it lists.",
+      "dato": "the response schemas of each route",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las rutas y marcar las que no declaran schema.response para sus códigos de éxito",
+      "exigencia": "GRADUABLE",
+      "fuente": "fastify.dev/docs/latest/Reference/Validation-and-Serialization/ (Serialization): fast-json-stringify con el esquema de respuesta omite las propiedades no declaradas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "plugin-encapsulado",
+      "regla": "A plugin whose decorators or hooks must reach its parent scope is wrapped with fastify-plugin; any other plugin stays encapsulated.",
+      "dato": "the plugins the work registers and the scope their decorators and hooks must reach",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que pidan rutas del contexto padre que el hook del plugin debe cubrir y comprueben que se ejecuta y que el decorador existe",
+      "exigencia": "GRADUABLE",
+      "fuente": "fastify.dev/docs/latest/Reference/Encapsulation/ y fastify.dev/docs/latest/Reference/Plugins/ (fastify-plugin rompe la encapsulación)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "async-devuelve-o-envia",
+      "regla": "An async handler returns its payload, or calls reply.send and returns reply, never both.",
+      "dato": "the body of each async handler",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los handlers async que llaman a reply.send y además devuelven un valor distinto de reply; en ejecución Fastify registra «Reply was already sent»",
+      "exigencia": "GRADUABLE",
+      "fuente": "fastify.dev/docs/latest/Reference/Routes/ (Async Await): con async, devolver el valor o usar reply.send, no ambos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "listen-con-objeto",
+      "regla": "The server starts with fastify.listen({ port, host }), the options object being the only form.",
+      "dato": "the call that starts the server",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "arrancar con fastify 5 instalado: la firma variádica de listen no existe",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "fastify.dev/docs/latest/Guides/Migration-Guide-V5/: se retira la firma variádica de listen()",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

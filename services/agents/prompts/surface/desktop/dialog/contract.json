@@ -1,0 +1,66 @@
+{
+  "eje": "surface",
+  "pieza": "desktop/dialog",
+  "contratos": [
+    {
+      "id": "botones-con-verbo",
+      "regla": "Each button of a dialog names the action it performs; a choice is never offered as Yes and No, or OK and Cancel, alone.",
+      "dato": "the labels of the buttons of each dialog",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Alerts: títulos de botón con verbos ligados a la acción; Microsoft Learn, Dialog controls (Windows apps): texto de botón que identifica la respuesta concreta",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "por-defecto-la-segura",
+      "regla": "The default button is the safest response; a button that destroys data is never the default.",
+      "dato": "the default button of each dialog",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft, Windows User Experience Interaction Guidelines, Dialog Boxes: la respuesta por defecto es la más segura; Apple Human Interface Guidelines, Alerts: los botones destructivos se identifican como tales",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "intro-y-escape",
+      "regla": "Enter activates the default button and Escape activates the cancel or close response.",
+      "dato": "the keyboard handling of each dialog",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "abrir el diálogo en un banco de pruebas de interfaz, pulsar Enter y Escape y leer qué respuesta registra cada tecla",
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft Learn, Dialog controls (Windows apps): botón por defecto con Enter y respuesta de cierre con Escape; Apple Human Interface Guidelines, Alerts: Escape cancela la alerta",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "bloquea-solo-su-ventana",
+      "regla": "A dialog about one window blocks only that window; the application's other windows stay usable.",
+      "dato": "the windows the dialog blocks while it is open",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Sheets: el sheet va unido a una ventana concreta y solo la bloquea a ella",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "selector-del-sistema",
+      "regla": "Opening and saving files go through the platform's file dialog, not one the application draws.",
+      "dato": "the dialogs that open and save files",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, File management (paneles de abrir y guardar del sistema); Microsoft Learn, Common Item Dialog (Win32)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "solo-si-hay-decision",
+      "regla": "A dialog appears only for something the user has to decide or acknowledge to continue; information the user cannot act on does not open a dialog.",
+      "dato": "the reason each dialog opens",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Alerts: alertas con moderación, nunca solo para dar información sobre la que no se puede actuar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

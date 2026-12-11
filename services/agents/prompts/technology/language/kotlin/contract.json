@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "language/kotlin",
+  "contratos": [
+    {
+      "id": "sin-doble-exclamacion",
+      "regla": "Nullable values are handled with ?., ?:, let or a smart-cast check; the !! operator is not used.",
+      "dato": "every use of a nullable value",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los ficheros escritos en busca de !!; la regla UnsafeCallOnNullableType de detekt",
+      "exigencia": "GRADUABLE",
+      "fuente": "kotlinlang.org/docs/null-safety.html, Not-null assertion operator: !! convierte un nulo en NullPointerException",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "val-por-defecto",
+      "regla": "Properties and local variables are declared with val, and with var only when they are reassigned.",
+      "dato": "every property and local variable declaration",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "la regla VarCouldBeVal de detekt sobre los ficheros escritos",
+      "exigencia": "GRADUABLE",
+      "fuente": "kotlinlang.org/docs/coding-conventions.html, Immutability: preferir datos inmutables a mutables",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "colecciones-de-solo-lectura",
+      "regla": "A collection that is not mutated has a read-only type (List, Set, Map), not a mutable one.",
+      "dato": "the declared types of collections",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "kotlinlang.org/docs/coding-conventions.html, Immutability: usar las interfaces de colección inmutables para las colecciones que no se mutan",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-globalscope",
+      "regla": "Coroutines are launched in a scope tied to the lifetime of their owner; GlobalScope is not used.",
+      "dato": "every coroutine launch",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "el compilador marca GlobalScope como API delicada (@DelicateCoroutinesApi) y exige opt-in: escanear GlobalScope y los opt-in a esa anotación",
+      "exigencia": "GRADUABLE",
+      "fuente": "kotlinlang.org/api/kotlinx.coroutines (GlobalScope, anotado @DelicateCoroutinesApi); kotlinlang.org/docs/coroutines-basics.html, Structured concurrency",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "bloqueo-fuera-del-hilo-principal",
+      "regla": "Blocking input and output inside a coroutine runs under withContext(Dispatchers.IO); a suspend function is safe to call from the main thread.",
+      "dato": "the blocking calls made from coroutines and the dispatcher they run on",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "kotlinlang.org/docs/coroutine-context-and-dispatchers.html; developer.android.com/kotlin/coroutines/coroutines-best-practices (Suspend functions should be safe to call from the main thread)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cancelacion-relanzada",
+      "regla": "Code inside a coroutine that catches Exception or Throwable rethrows CancellationException; cancellation is never swallowed.",
+      "dato": "every catch block inside coroutine code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido del árbol de sintaxis que busque catch de Exception o Throwable en funciones suspend sin relanzar CancellationException",
+      "exigencia": "GRADUABLE",
+      "fuente": "kotlinlang.org/docs/cancellation-and-timeouts.html: la cancelación se propaga como CancellationException",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "eje": "capability",
+  "pieza": "design/visual_identity",
+  "contratos": [
+    {
+      "id": "logo-segun-sus-normas",
+      "regla": "The logo appears only in the versions the identity declares, with its clear space and at no less than its minimum size, never distorted, recolored or rotated.",
+      "dato": "each appearance of the logo in the work",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar cada logotipo de lo producido con los ficheros declarados por su huella, y su tamaño mostrado y el espacio libre a su alrededor con los mínimos declarados",
+      "exigencia": "GRADUABLE",
+      "fuente": "Alina Wheeler, Designing Brand Identity: el manual de normas de la marca (versiones del logotipo, área de protección, tamaño mínimo y usos incorrectos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "paleta-con-sus-papeles",
+      "regla": "Colors come from the declared palette, each in the role the identity gives it.",
+      "dato": "the colors the work uses and the role each one plays",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "extraer los colores de los estilos producidos y listar los que no están en la paleta declarada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Alina Wheeler, Designing Brand Identity: la paleta de color del sistema de identidad",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tipografias-declaradas",
+      "regla": "Only the declared typefaces and weights are used, each in the role the identity assigns it.",
+      "dato": "the typefaces and weights the work uses and the role each one plays",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "listar las familias y los pesos tipográficos de los estilos producidos y compararlos con los declarados",
+      "exigencia": "GRADUABLE",
+      "fuente": "Alina Wheeler, Designing Brand Identity: el sistema tipográfico de la identidad",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "imagen-de-un-solo-estilo",
+      "regla": "Photography, illustration and icons follow the one style the identity declares for each.",
+      "dato": "the photographs, illustrations and icons of the work",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Alina Wheeler, Designing Brand Identity: el estilo de imagen como parte del sistema de identidad",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "nada-deducido-del-sector",
+      "regla": "The identity is built from what the input declares about the brand — its name, audience and values — and nothing about it is inferred from its sector or from similar brands.",
+      "dato": "each element of the identity and what in the input it comes from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "marca-reconocible-reducida",
+      "regla": "The mark stays recognizable at its smallest size of use and in a single color.",
+      "dato": "the mark rendered at its smallest size of use and in one color",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Alina Wheeler, Designing Brand Identity: la flexibilidad entre los ideales de la identidad; el logotipo funciona en tamaños pequeños y a una tinta",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/terraform",
+  "contratos": [
+    {
+      "id": "configuracion-validada",
+      "regla": "The configuration passes terraform validate.",
+      "dato": "the .tf files of each root module and of the modules it calls",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar terraform init -backend=false y terraform validate en cada módulo raíz y exigir código de salida 0",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.hashicorp.com/terraform/cli/commands/validate",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "formato-canonico",
+      "regla": "The .tf files are formatted as terraform fmt writes them.",
+      "dato": "the layout of every .tf file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar terraform fmt -check -recursive y exigir código de salida 0",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.hashicorp.com/terraform/cli/commands/fmt: estilo canónico; -check falla si algún fichero no lo sigue",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "origen-de-proveedores",
+      "regla": "Every provider the configuration uses is declared in required_providers with its source address.",
+      "dato": "the terraform block of each module and the providers its resources use",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear los bloques terraform y exigir una entrada con source en required_providers por cada prefijo de tipo de recurso o de data source usado",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.hashicorp.com/terraform/language/providers/requirements: required_providers con source; sin él se supone hashicorp/<nombre>",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "valores-sensibles",
+      "regla": "A variable or an output that carries a secret is declared with sensitive = true.",
+      "dato": "the variable and output blocks that carry passwords, keys, tokens or connection strings",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear los bloques variable y output y exigir sensitive = true en los que tienen nombre o valor de secreto; terraform plan rechaza un output que expone un valor sensible sin marcarlo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.hashicorp.com/terraform/language/values/variables (Suppressing values in CLI output) y developer.hashicorp.com/terraform/language/values/outputs: argumento sensitive",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "for-each-con-claves",
+      "regla": "Instances of a resource that stand for distinct items are created with for_each over a map or a set of strings; count is used only for identical instances or to switch a resource on and off.",
+      "dato": "every resource and module block that uses count or for_each",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.hashicorp.com/terraform/language/meta-arguments/count (When to use for_each instead of count)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "moved-al-renombrar",
+      "regla": "A resource or module whose address changes in the code has a moved block from the old address to the new one; the plan keeps the existing object instead of destroying and recreating it.",
+      "dato": "the resource and module addresses that change between versions of the configuration",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar terraform plan sobre el estado existente y exigir que los recursos renombrados salgan como movidos, sin destroy ni create",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.hashicorp.com/terraform/language/modules/develop/refactoring: bloques moved, disponibles desde Terraform v1.1",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

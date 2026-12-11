@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/arts_sports_recreation/museums_heritage",
+  "contratos": [
+    {
+      "id": "identificacion-de-objeto-fiel",
+      "regla": "An object's creator, title, date, materials, dimensions, inventory number and provenance reproduce the supplied catalogue facts; an unknown or disputed element is identified as such and never completed by inference.",
+      "dato": "each collection object description and its supplied catalogue record",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Collections Trust, Spectrum 5.0, procedimientos de catalogación y documentación de colecciones; ICOM, Code of Ethics for Museums, documentación y procedencia de las colecciones. Sin verificación del texto oficial en esta sesión; no se citan apartados",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "atribucion-con-grado-declarado",
+      "regla": "Attribution wording distinguishes the supplied degree of certainty among by, attributed to, workshop of, circle of, follower of and reproduction after, and never upgrades an uncertain attribution into authenticated authorship.",
+      "dato": "the attribution qualifier attached to each artwork or heritage object",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Visual Resources Association Foundation y Art Libraries Society of North America, Cataloging Cultural Objects (CCO), atribución de autoría; International Council of Museums, International Guidelines for Museum Object Information: The CIDOC Information Categories. Sin verificación del texto oficial en esta sesión; no se citan apartados",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ubicacion-y-proteccion-actuales",
+      "regla": "An object is described as on display, on loan, in storage, under conservation or otherwise located only as the supplied current record states; a heritage protection designation uses the exact declared legal category and authority.",
+      "dato": "each statement of object location, exhibition status or heritage protection",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Collections Trust, Spectrum 5.0, ubicación y control de movimiento; Ley 16/1985, del Patrimonio Histórico Español, categorías y régimen de protección; normativa autonómica de patrimonio cultural. Sin verificación del texto oficial en esta sesión; no se citan artículos ni apartados",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Collection search, virtual tours, audio guides, educational activities, ticketing, object downloads and donation campaigns appear only as the input declares them; a museum or heritage institution adds none of them.",
+      "dato": "the museum or heritage features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

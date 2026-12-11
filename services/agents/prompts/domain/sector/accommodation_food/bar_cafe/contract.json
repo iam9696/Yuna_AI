@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/accommodation_food/bar_cafe",
+  "contratos": [
+    {
+      "id": "tabaco-sin-venta-ni-publicidad",
+      "regla": "The artifact does not sell, take orders for, deliver, advertise or promote tobacco products; in the establishment tobacco is supplied only from a vending machine under the direct and permanent watch of the staff, or by the manual sale of natural-wrapper cigars and cigarillos, as the input declares them.",
+      "dato": "the products the artifact offers for ordering or delivery, and what it says or shows about tobacco",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de la carta, del catálogo de pedido y de los textos que busque productos y marcas del tabaco y falle si se pueden pedir, entregar o se promocionan",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 28/2005, de medidas sanitarias frente al tabaquismo y reguladora de la venta, el suministro, el consumo y la publicidad de los productos del tabaco, art. 3 (venta solo en expendedurías y máquinas expendedoras; prohibida la venta a distancia y a menores de dieciocho años), art. 4 (máquinas en establecimientos de hostelería con vigilancia directa y permanente del titular o sus trabajadores; venta manual de cigarros y cigarritos de capa natural) y art. 9 (prohibición de toda publicidad y promoción, incluidos los servicios de la sociedad de la información)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "alcohol-no-a-menores",
+      "regla": "No alcoholic drink is sold, served or delivered to a person under eighteen, ordering and delivery at a distance included, and no advertisement or promotion of alcoholic drinks in the artifact is addressed to minors or shows people under eighteen.",
+      "dato": "the sale and delivery of alcoholic drinks the artifact handles and its advertising of them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Legislación autonómica sobre drogodependencias y consumo de alcohol (prohibición de la venta, el despacho y el suministro de bebidas alcohólicas a menores de dieciocho años y de la publicidad dirigida a ellos), p. ej. Ley 5/2002 de la Comunidad de Madrid, sobre Drogodependencias y otros Trastornos Adictivos, art. 27 (publicidad) y art. 30.1 (venta y suministro)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "llevarse-lo-no-consumido",
+      "regla": "The customer can take away the food they leave unconsumed at no extra cost, save the charge the single-use plastic packaging rules allow, and the menu or the establishment says so clearly and visibly; only unlimited-consumption formats such as a free buffet are exempt.",
+      "dato": "the menu and the notices the artifact shows about taking away unconsumed food",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la carta que busque el aviso de que se puede llevar lo no consumido sin coste adicional y falle si falta o si le pone precio",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 1/2025, de prevención de las pérdidas y el desperdicio alimentarios, art. 8 (obligaciones específicas de las empresas de hostelería y restauración: facilitar que el consumidor se lleve sin coste adicional lo que no ha consumido, informar de forma clara y visible, preferentemente en la carta, salvo los formatos de consumo ilimitado como el bufé libre)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Table ordering by code, terraces, happy hours, sport on screens, music, tapas lists, takeaway coffee, loyalty cards and delivery exist only as the input declares them; being a bar or a café adds none of them.",
+      "dato": "the services, offers and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

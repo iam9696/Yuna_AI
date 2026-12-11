@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/construction/residential_building",
+  "contratos": [
+    {
+      "id": "recepcion-con-acta",
+      "regla": "A building is presented as handed over only with the reception record signed by the developer and the builder, with its date and any reservations; the liability and guarantee periods run from the date of that record, and a building received with reservations is not shown as handed over without them.",
+      "dato": "the handover status and date the artifact gives each building, and the reception record and reservations it records",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada edificio que el artefacto marca como entregado tiene un acta de recepción declarada en la entrada, que la fecha de entrega y el inicio de los plazos coinciden con la del acta y que sus reservas aparecen",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 38/1999, de Ordenación de la Edificación (LOE), art. 6 (recepción de la obra: acta suscrita por el promotor y el constructor, con o sin reservas; los plazos de responsabilidad y garantía se cuentan desde la fecha del acta)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "jefe-de-obra-designado",
+      "regla": "Each building work has a site manager (jefe de obra) appointed by the builder, who represents it technically on site and holds the qualification or experience the characteristics and complexity of the work demand, as the input declares it.",
+      "dato": "the site manager the artifact records or presents for each building work",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 38/1999, de Ordenación de la Edificación (LOE), art. 11.2 (obligaciones del constructor: designar al jefe de obra, que asume su representación técnica en la obra con la capacitación adecuada a la obra)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "control-de-calidad-de-la-obra",
+      "regla": "Each building work records the reception control of the products incorporated, the control of execution and the control of the finished work, and the documentation of those controls is handed to the works direction.",
+      "dato": "the quality controls the artifact records or presents for each building work",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 314/2006, Código Técnico de la Edificación, parte I, art. 7 (condiciones en la ejecución de las obras: control de recepción en obra de los productos, control de ejecución de la obra y control de la obra terminada)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "libro-del-edificio",
+      "regla": "Each finished building has its building record (libro del edificio): the project with the approved modifications, the reception record, the list of the agents who took part and the use and maintenance instructions, delivered to the owners.",
+      "dato": "the documentation the artifact records or delivers for each finished building",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el registro de cada edificio terminado lleva los cuatro documentos (proyecto con sus modificaciones, acta de recepción, relación de agentes e instrucciones de uso y mantenimiento) y su entrega a los propietarios",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 38/1999, de Ordenación de la Edificación (LOE), art. 7 (documentación de la obra ejecutada, que constituye el Libro del Edificio y se entrega a los usuarios finales)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Show homes, plot finders, self-build packages, prefabricated or modular homes, turnkey prices, prices per square metre, finish customisers and energy labels such as nearly zero-energy or passive house appear only as the input declares them; building homes adds none of them.",
+      "dato": "the services, claims and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

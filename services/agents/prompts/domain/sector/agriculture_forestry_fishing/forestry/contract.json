@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/agriculture_forestry_fishing/forestry",
+  "contratos": [
+    {
+      "id": "certificacion-forestal-con-su-codigo",
+      "regla": "A forest, its timber or its forest products are called certified (FSC, PEFC) or show a certification logo only as the input declares the forest management or chain-of-custody certificate, and they carry the certificate or licence code as the input gives it.",
+      "dato": "each forest certification claim or logo the artifact shows and the code it goes with",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los textos y logotipos que localice FSC y PEFC y falle ante el que la entrada no declara certificado o no lleva el código de certificado o de licencia",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "FSC-STD-50-001, requisitos para el uso de las marcas registradas FSC por los titulares de certificados; PEFC ST 2001, PEFC Trademarks Rules; Directiva 2005/29/CE, relativa a las prácticas comerciales desleales, anexo I, punto 2 (exhibir un sello de confianza o de calidad sin la autorización necesaria)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "aprovechamiento-autorizado",
+      "regla": "A timber or firewood harvest (aprovechamiento) is planned, offered or recorded only with the authorisation or prior notification to the forest authority the input declares for that forest.",
+      "dato": "each harvest the artifact plans, offers or records and the authorisation or notification it records for it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer los aprovechamientos planificados o registrados y fallar ante el que no tenga autorización o notificación declarada en la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 43/2003, de Montes (aprovechamientos forestales maderables y leñosos sujetos a autorización o notificación previa al órgano forestal de la comunidad autónoma)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "uso-del-fuego-autorizado",
+      "regla": "No use of fire in or next to forest land (burning of cut remains, controlled burns) is planned or offered without the authorisation the input declares, and none in a period or area where the input declares it banned.",
+      "dato": "each burning the artifact plans, offers or records, its place and date, and the authorisation it records",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 43/2003, de Montes (prevención de incendios forestales: regulación del uso del fuego en los montes y en las áreas colindantes); normativa autonómica de prevención de incendios forestales",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "material-forestal-de-reproduccion",
+      "regla": "Forest reproductive material (seeds, plant parts and plants) offered for sale states its species, its category (source-identified, selected, qualified or tested) and its region of provenance as the input gives them.",
+      "dato": "the species, category and region of provenance of each lot of forest reproductive material the artifact offers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada oferta de semillas o plantas forestales que falle si falta la especie, la categoría de la lista cerrada de cuatro o la región de procedencia",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 1999/105/CE, sobre la comercialización de materiales forestales de reproducción (categorías identificado, seleccionado, cualificado y controlado; región de procedencia); Real Decreto 289/2003, sobre comercialización de los materiales forestales de reproducción",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Timber sales, firewood delivery, hunting, guided forest walks, carbon credits, forest maps and drone surveys exist only as the input declares them; managing forests adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

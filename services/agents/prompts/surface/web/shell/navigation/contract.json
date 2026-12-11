@@ -1,0 +1,131 @@
+{
+  "eje": "surface",
+  "pieza": "web/shell/navigation",
+  "contratos": [
+    {
+      "id": "region-con-nombre",
+      "regla": "The navigation is a navigation landmark, and when a page has more than one, each carries a distinct accessible name.",
+      "dato": "the navigation landmarks of each page and their names",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad de cada página: landmarks de navegación presentes y, si hay varios, con nombres accesibles distintos",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA 1.2, rol navigation; W3C WAI Page Structure Tutorial, Labeling Regions (w3.org/WAI/tutorials/page-structure/labels/)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Make the navigation a navigation landmark, and when a page has more than one, give each a distinct accessible name.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "entrada-de-la-pagina-actual",
+      "regla": "The entry of the page being viewed is identified in its state as the current page, and by more than its colour.",
+      "dato": "the state of the entry of the current page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad de cada página: la entrada que apunta a ella, y ninguna otra, expuesta como página actual",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA 1.2, atributo aria-current (valor page); W3C WAI Menus Tutorial (w3.org/WAI/tutorials/menus/); WCAG 2.2, criterio 1.4.1 (Use of Color)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Identify the entry of the page being viewed in its state as the current page, by more than its colour.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "submenu-por-teclado",
+      "regla": "A submenu opens and closes from a button operable by keyboard that exposes whether it is expanded.",
+      "dato": "the control of every submenu",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un navegador sin interfaz, enfocar el control de cada submenú, activarlo con Intro o Espacio y leer su estado expandido antes y después",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA Authoring Practices Guide, Disclosure Navigation Menu Example (w3.org/WAI/ARIA/apg/patterns/disclosure/); WCAG 2.2, criterios 2.1.1 (Keyboard) y 4.1.2 (Name, Role, Value)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Open and close each submenu from a button operable by keyboard that exposes whether it is expanded.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "mismo-orden",
+      "regla": "The entries keep the same relative order on every page.",
+      "dato": "the order of the entries across the pages of the site",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer las páginas del sitio y comparar el orden de las entradas de la navegación en cada una",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.2.3 (Consistent Navigation)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Keep the entries in the same relative order on every page.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "entradas-declaradas",
+      "regla": "Each entry leads to a page the site declares and that exists; no entry is added for a section the input does not declare.",
+      "dato": "the entries of the navigation, against the pages the input declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "seguir cada entrada y comprobar que responde sin error y que su destino figura entre las páginas declaradas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Lead each entry to a page the site declares and that exists; add no entry for a section the input does not declare.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    }
+  ]
+}

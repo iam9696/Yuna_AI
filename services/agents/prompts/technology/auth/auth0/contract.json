@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "auth/auth0",
+  "contratos": [
+    {
+      "id": "audiencia-en-la-peticion",
+      "regla": "Every request for an access token meant for an API passes that API's identifier as the audience parameter.",
+      "dato": "the authorization and token requests the code sends to Auth0",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "inspeccionar las peticiones a /authorize y a /oauth/token y exigir audience; decodificar el token recibido: sin audience llega opaco y no es un JWT",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Auth0 Docs, Get Access Tokens: sin audience, el token de acceso es opaco y solo vale para el endpoint /userinfo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "token-de-acceso-validado",
+      "regla": "The API accepts an access token only after verifying its RS256 signature with the tenant's JWKS, its issuer as the tenant URL with a trailing slash, its audience as the API identifier, and its expiry.",
+      "dato": "the validation the API applies to each access token it receives",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que presenten tokens con la firma, el emisor, la audiencia o la caducidad alterados y esperen el rechazo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Auth0 Docs, Validate Access Tokens y Validate JSON Web Tokens: firma con las claves del JWKS del tenant y comprobación de iss, aud y exp",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-id-token-en-la-api",
+      "regla": "Calls to an API carry the access token; the ID token is never sent to an API nor used to authorize a request.",
+      "dato": "the token each API call carries and the token each authorization decision reads",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "decodificar el token de la cabecera Authorization de cada llamada y comprobar que su aud es el identificador de la API y no el client id",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Auth0 Docs, ID Tokens: los ID tokens no se usan para obtener acceso a una API",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "api-de-gestion-desde-servidor",
+      "regla": "The Management API is called only from server code, with a token from the client credentials grant of a machine-to-machine application.",
+      "dato": "every call to the Auth0 Management API and the token it uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código servido al navegador en busca de llamadas a /api/v2/ y comprobar que el token de gestión sale de grant_type=client_credentials",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Auth0 Docs, Management API Access Tokens (Get Management API Access Tokens for Production): token por client credentials desde una aplicación máquina a máquina",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "extension-con-actions",
+      "regla": "Customization of the login and token flows is written as Actions; Rules and Hooks are not used.",
+      "dato": "the extensibility code the work adds to the tenant",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "buscar en el código y en la configuración exportada del tenant scripts con la firma de Rules (user, context, callback) o Hooks frente a exports de Actions (onExecutePostLogin…)",
+      "exigencia": "GRADUABLE",
+      "fuente": "Auth0 Docs, Migrate from Rules to Actions: Rules y Hooks están obsoletos y Actions los sustituye",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "refresco-con-offline-access",
+      "regla": "A refresh token is obtained by requesting the offline_access scope.",
+      "dato": "the scopes of the requests that expect a refresh token",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "inspeccionar el parámetro scope de las peticiones de autorización del flujo que usa refresh tokens",
+      "exigencia": "GRADUABLE",
+      "fuente": "Auth0 Docs, Get Refresh Tokens: se piden con el scope offline_access",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

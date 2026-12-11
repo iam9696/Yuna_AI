@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/professional_scientific_technical/architecture_studio",
+  "contratos": [
+    {
+      "id": "proyecto-de-edificio-por-arquitecto",
+      "regla": "The project of a building for administrative, health, religious, residential, educational or cultural use is drawn up and signed by an architect.",
+      "dato": "the building projects the artifact offers or shows and who it says draws them up",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 38/1999, de Ordenación de la Edificación (LOE), art. 2.1, letra a), y art. 10.2, letra a)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "agentes-de-la-edificacion",
+      "regla": "The roles of designer (proyectista), works director (director de obra) and works execution director (director de la ejecución de la obra) are named as the building law defines them, and for a building of those uses the works execution director is an arquitecto técnico.",
+      "dato": "the roles the artifact names in the services or team it presents",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "LOE, arts. 10, 12 y 13; art. 13.2, letra a) (titulación de arquitecto técnico para la dirección de la ejecución en los edificios del art. 2.1.a)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "obra-construida-o-no",
+      "regla": "Each project shown states whether it is built, under construction, or an unbuilt proposal or competition entry.",
+      "dato": "the status the artifact gives each project it shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada ficha de proyecto lleva un estado de la lista cerrada (construido, en construcción, no construido) que coincide con el que da la entrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Ley 3/1991, de Competencia Desleal, art. 5.1 (actos de engaño sobre la existencia o la naturaleza de la prestación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Portfolios, awards, publications, renders, virtual tours, fee estimates and descriptions of project stages appear only as the input declares them; being an architecture studio adds none of them.",
+      "dato": "the projects, credentials and services the artifact shows, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

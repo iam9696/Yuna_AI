@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "backend/hono",
+  "contratos": [
+    {
+      "id": "respuesta-del-contexto",
+      "regla": "Every handler returns a Response, built with c.json, c.text, c.html, c.body or c.redirect.",
+      "dato": "the return value of every handler",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir cada ruta y comprobar que responde; un handler que no devuelve nada hace que Hono lance «Context is not finalized»",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "hono.dev/docs/api/context: los helpers de respuesta de Context devuelven el Response que el handler retorna",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "adaptador-de-runtime",
+      "regla": "The app is started through the entry of its runtime: serve({ fetch: app.fetch }) from @hono/node-server on Node, export default app on Bun, Deno and Cloudflare Workers.",
+      "dato": "the entry file that starts the server and the runtime the DATOS DE LA CORRIDA block declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "arrancar el fichero de entrada en el runtime declarado y pedir una ruta",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "hono.dev/docs/getting-started/nodejs (@hono/node-server y serve), hono.dev/docs/getting-started/bun y hono.dev/docs/getting-started/cloudflare-workers (export default app)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "validado-con-valid",
+      "regla": "Input is validated with a validator middleware for its target (json, form, query, param, header) and the handler reads it with c.req.valid(target), not with c.req.json() or c.req.query().",
+      "dato": "how each handler reads its input",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los handlers que leen c.req.json(), c.req.parseBody() o c.req.query() sin validador en la ruta",
+      "exigencia": "GRADUABLE",
+      "fuente": "hono.dev/docs/guides/validation: validator() o @hono/zod-validator y c.req.valid()",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tipos-de-entorno",
+      "regla": "Bindings and context variables are typed in the Hono generic (Bindings, Variables) and read with c.env and c.get; on Cloudflare Workers bindings come from c.env, never from process.env.",
+      "dato": "how the code reads environment bindings and context variables",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar con los tipos de hono instalados: c.env y c.get sin genérico salen sin tipo; escanear process.env en código para Workers",
+      "exigencia": "GRADUABLE",
+      "fuente": "hono.dev/docs/api/hono (Generics: Bindings y Variables) y hono.dev/docs/getting-started/cloudflare-workers (Bindings en c.env)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "errores-con-onerror",
+      "regla": "Expected failures throw HTTPException with their status, and app.onError turns errors into the response.",
+      "dato": "how handlers signal failures and where errors become responses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "provocar un HTTPException y un error inesperado y comprobar el código y el cuerpo que devuelve app.onError",
+      "exigencia": "GRADUABLE",
+      "fuente": "hono.dev/docs/api/exception (HTTPException) y hono.dev/docs/api/hono (app.onError)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

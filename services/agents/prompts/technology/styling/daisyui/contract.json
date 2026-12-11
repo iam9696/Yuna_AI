@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "styling/daisyui",
+  "contratos": [
+    {
+      "id": "plugin-en-css",
+      "regla": "daisyUI 5 on Tailwind CSS 4 is loaded with @plugin \"daisyui\" in the CSS file that imports Tailwind, not in the plugins list of a tailwind.config.js.",
+      "dato": "the CSS entry file that imports Tailwind and the place daisyUI is registered",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la hoja que contiene @import \"tailwindcss\" y comprobar que lleva @plugin \"daisyui\"; escanear tailwind.config.* en busca de require('daisyui')",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "daisyui.com/docs/install: con Tailwind CSS 4, daisyUI 5 se declara con @plugin \"daisyui\" en el CSS",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "pareja-content",
+      "regla": "Content placed on a daisyUI color uses that color's -content pair: text on bg-primary is text-primary-content, text on bg-base-100 is text-base-content.",
+      "dato": "the background and text color classes of each element",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las listas de clases con bg-<color> de daisyUI y comprobar que el color del texto del mismo elemento es <color>-content",
+      "exigencia": "GRADUABLE",
+      "fuente": "daisyui.com/docs/colors: cada color semántico tiene su color -content para el contenido que va encima",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "temas-habilitados",
+      "regla": "Every theme named in a data-theme attribute is enabled in the themes option of the daisyUI plugin.",
+      "dato": "the data-theme values of the markup against the themes the plugin enables",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los valores de data-theme del marcado con la opción themes del bloque @plugin \"daisyui\"",
+      "exigencia": "GRADUABLE",
+      "fuente": "daisyui.com/docs/themes: solo los temas habilitados en la configuración del plugin se generan",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "modal-con-dialog",
+      "regla": "A modal is a dialog element with the modal class, opened with showModal() and closed through a form with method=\"dialog\" or close().",
+      "dato": "the markup and the code of each modal",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada elemento con la clase modal es un <dialog> y que el código lo abre con showModal()",
+      "exigencia": "GRADUABLE",
+      "fuente": "daisyui.com/components/modal: el modal se construye con el elemento HTML dialog",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

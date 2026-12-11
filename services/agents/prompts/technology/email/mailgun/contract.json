@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "email/mailgun",
+  "contratos": [
+    {
+      "id": "url-de-la-region",
+      "regla": "The client's base URL matches the region of the sending domain: https://api.eu.mailgun.net for a domain in the EU region, https://api.mailgun.net for one in the US region.",
+      "dato": "the url option of the client and the region of the domain it sends from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "documentation.mailgun.com, Base URLs: los dominios de la región EU se llaman en api.eu.mailgun.net y los de la región US en api.mailgun.net",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "dominio-del-envio",
+      "regla": "Each send names its sending domain in messages.create(domain, data), and its from address is on that same domain.",
+      "dato": "the domain argument and the from address of every send",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar en cada llamada a messages.create el dominio del primer argumento con el dominio de from",
+      "exigencia": "GRADUABLE",
+      "fuente": "documentation.mailgun.com, Messages API: POST /v3/{domain_name}/messages; README de mailgun.js, messages.create(domain, data)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-dominio-sandbox",
+      "regla": "The sandbox domain is used only in tests; real recipients receive mail from a verified sending domain.",
+      "dato": "the domain every send outside tests goes through",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código y la configuración fuera de las pruebas en busca de dominios sandbox*.mailgun.org",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "documentation.mailgun.com, Sandbox domain: solo entrega a destinatarios autorizados",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "variables-por-destinatario",
+      "regla": "A message to many independent recipients in one call carries recipient-variables, and each recipient gets an individual copy addressed only to itself.",
+      "dato": "every send that lists more than one recipient in to",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a messages.create con varias direcciones en to y sin recipient-variables",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "documentation.mailgun.com, Batch Sending: con recipient-variables cada destinatario recibe su copia y no ve a los demás",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "firma-del-webhook",
+      "regla": "A webhook request is accepted only when the HMAC-SHA256 of its timestamp concatenated with its token, keyed with the HTTP webhook signing key, equals its signature.",
+      "dato": "the handler that receives Mailgun webhooks and the signature object of each request",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que envíe al manejador una firma que no corresponde a timestamp y token y espere el rechazo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "documentation.mailgun.com, Securing Webhooks: firma HMAC-SHA256 hexadecimal de timestamp + token con la clave de firma de webhooks",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

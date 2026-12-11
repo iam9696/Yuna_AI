@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "search/typesense",
+  "contratos": [
+    {
+      "id": "campos-con-faceta",
+      "regla": "Every field used in facet_by is declared with facet: true in the collection schema.",
+      "dato": "the fields the searches facet on, against the collection schema",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los campos de facet_by con el esquema de la colección (GET /collections/<nombre>); facetar por un campo sin facet: true devuelve error",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "typesense.org/docs/latest/api/collections.html (Schema parameters): facet: true habilita el campo para facet_by",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "query-by-declarado",
+      "regla": "Every search names in query_by the fields it searches, and each one is a string or string[] field of the schema.",
+      "dato": "the query_by parameter of every search, against the collection schema",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los campos de query_by con el esquema; una búsqueda sin query_by o con un campo inexistente devuelve error",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "typesense.org/docs/latest/api/search.html: q y query_by son parámetros obligatorios de la búsqueda",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-de-busqueda-restringida",
+      "regla": "The admin API key stays on the server; client code searches with a key created with the documents:search action only.",
+      "dato": "the Typesense keys the client and server code use",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el paquete servido al navegador o distribuido en la app en busca de claves de Typesense y consultar sus actions con GET /keys",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "typesense.org/docs/latest/api/api-keys.html: clave de administración y claves de solo búsqueda con actions [\"documents:search\"]",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-con-ambito",
+      "regla": "Results restricted per user are enforced with a scoped search key generated on the server with the restricting filter_by embedded; a filter the client sends restricts nothing.",
+      "dato": "the way per-user visibility of documents is enforced",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "buscar con la clave de un usuario y con filtros manipulados y comprobar que no aparecen documentos ajenos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "typesense.org/docs/latest/api/api-keys.html (Generate Scoped Search Key): los parámetros incrustados no se pueden sobrescribir desde el cliente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "importacion-comprobada",
+      "regla": "Many documents are written with the import endpoint and an explicit action, such as upsert, and every line of its response is checked for success: true.",
+      "dato": "every bulk import and the handling of its response",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a import y exigir que se lea el success de cada resultado",
+      "exigencia": "GRADUABLE",
+      "fuente": "typesense.org/docs/latest/api/documents.html (Index multiple documents): acciones create, upsert, update y emplace; una línea de resultado por documento",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "alias-de-coleccion",
+      "regla": "Applications read and write through a collection alias; a schema change builds a new collection and then moves the alias to it.",
+      "dato": "the collection names the application code uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los nombres de colección del código con GET /aliases y señalar los que nombran una colección concreta",
+      "exigencia": "GRADUABLE",
+      "fuente": "typesense.org/docs/latest/api/collection-alias.html: alias para cambiar de colección sin parar la búsqueda",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

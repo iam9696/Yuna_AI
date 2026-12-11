@@ -1,0 +1,62 @@
+{
+  "eje": "surface",
+  "pieza": "game/level",
+  "contratos": [
+    {
+      "id": "objetivo-recordable",
+      "regla": "The level states its objective, and the player can recall it at any moment while playing.",
+      "dato": "the objective of the level and how the player reaches it during play",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines (gameaccessibilityguidelines.com), Indicate / allow reminder of current objectives during gameplay",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-destellos",
+      "regla": "Nothing in the level flashes more than three times in any one-second period, unless the flashes stay under the general flash and red flash thresholds.",
+      "dato": "the visual effects of the level",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "analizar fotograma a fotograma una captura de la partida con un detector de destellos con el umbral general y el rojo",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.3.1 (Three Flashes or Below Threshold); Game Accessibility Guidelines, Avoid flickering images and repetitive patterns",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "peligros-distinguibles",
+      "regla": "Hazards and interactive objects can be told apart without relying on colour alone or on sound alone.",
+      "dato": "how the level marks its hazards and interactive objects",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines, Ensure no essential information is conveyed by a fixed colour alone y Ensure no essential information is conveyed by sounds alone",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "nivel-como-datos",
+      "regla": "The level is data: its layout, spawn points, objectives and triggers are declared in it, and it holds no rule logic.",
+      "dato": "the content of the level and where its behaviour is decided",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Robert Nystrom, Game Programming Patterns, capítulo Type Object: lo que define cada tipo pasa del código a los datos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

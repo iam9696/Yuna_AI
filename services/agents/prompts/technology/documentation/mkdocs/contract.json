@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "documentation/mkdocs",
+  "contratos": [
+    {
+      "id": "mkdocs-navegacion-documentos",
+      "regla": "Resolve local document entries in MkDocs nav relative to docs_dir.",
+      "dato": "local document paths in MkDocs navigation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Parsear nav y comprobar la existencia de cada entrada local relativa a docs_dir.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "mkdocs.org/user-guide/configuration, nav",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "mkdocs-hojas-relativas",
+      "regla": "Resolve local MkDocs extra_css entries relative to docs_dir rather than the configuration file's directory.",
+      "dato": "local stylesheet paths declared in MkDocs extra_css",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "mkdocs.org/user-guide/configuration, extra_css",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "mkdocs-extension-habilitada",
+      "regla": "Enable the Python-Markdown extensions required by MkDocs document syntax through markdown_extensions.",
+      "dato": "MkDocs Markdown extension syntax and extension registration",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "mkdocs.org/user-guide/configuration, markdown_extensions",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "mkdocs-busqueda-en-lista",
+      "regla": "Include the search plugin in an explicit MkDocs plugins list when MkDocs built-in search is required.",
+      "dato": "explicit MkDocs plugin lists for sites requiring built-in search",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "mkdocs.org/user-guide/configuration, plugins",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

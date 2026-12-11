@@ -1,0 +1,66 @@
+{
+  "eje": "role",
+  "pieza": "engineering/release_engineer",
+  "contratos": [
+    {
+      "id": "version-con-significado",
+      "regla": "Every release carries a unique version whose increment says what kind of change it holds: incompatible, new capability or fix.",
+      "dato": "the version of each release against the changes it contains",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el incremento de versión con el diff de la interfaz pública entre la versión anterior y la nueva",
+      "exigencia": "GRADUABLE",
+      "fuente": "Semantic Versioning 2.0.0 (semver.org)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "construccion-reproducible",
+      "regla": "The same source and the same declared inputs build the same artifact bit for bit: dependencies are pinned and the build reads nothing from the clock or the machine.",
+      "dato": "the build of each release and its inputs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "construir dos veces desde la misma revisión en entornos limpios y comparar las huellas de los artefactos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Reproducible Builds (reproducible-builds.org), definición de construcción reproducible",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "artefacto-con-procedencia",
+      "regla": "Every release traces to the exact source revision, dependencies and build that produced it, and its artifact is signed.",
+      "dato": "the provenance record and the signature of each release artifact",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "verificar la firma del artefacto y su atestación de procedencia contra la revisión declarada",
+      "exigencia": "GRADUABLE",
+      "fuente": "SLSA, Supply-chain Levels for Software Artifacts (slsa.dev): procedencia de la construcción",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "vuelta-atras-preparada",
+      "regla": "Every release has a tested way back to the previous one, declared before it ships.",
+      "dato": "the rollback procedure of each release and its test",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jez Humble y David Farley, Continuous Delivery (Addison-Wesley): vuelta atrás de despliegues",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "exposicion-por-etapas",
+      "regla": "A release reaches users in stages, and each stage widens only while its health checks hold.",
+      "dato": "the stages of each rollout and the checks that gate each one",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Betsy Beyer y otros, The Site Reliability Workbook (O'Reilly), «Canarying Releases»; Site Reliability Engineering (O'Reilly), «Release Engineering»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "notas-para-quien-usa",
+      "regla": "Each release lists, for those who use it, what was added, changed, deprecated, removed, fixed and patched for security.",
+      "dato": "the release notes of each release",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada versión publicada tiene su entrada en las notas, con sus apartados por tipo de cambio",
+      "exigencia": "GRADUABLE",
+      "fuente": "Keep a Changelog (keepachangelog.com): tipos de cambio Added, Changed, Deprecated, Removed, Fixed y Security",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

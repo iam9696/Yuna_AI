@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "runtime/tsx",
+  "contratos": [
+    {
+      "id": "sin-comprobacion-de-tipos",
+      "regla": "tsx runs TypeScript without checking types; type errors are caught by a separate tsc --noEmit step.",
+      "dato": "the scripts that run and check the TypeScript sources",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los scripts del package.json y comprobar que alguno ejecuta tsc --noEmit además de los que ejecutan tsx",
+      "exigencia": "GRADUABLE",
+      "fuente": "tsx.is/typescript: tsx no comprueba tipos y remite a tsc --noEmit; tsx 4.23.15 en la sección dependencias de las mallas web-comercial-catalogo y web-pedidos-reserva",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "modulos-aislados",
+      "regla": "Each file compiles in isolation: isolatedModules is on in tsconfig.json, type-only imports use import type, and no code relies on emitDecoratorMetadata.",
+      "dato": "the compiler options of tsconfig.json and the imports and decorators of each TypeScript file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "tsc --noEmit con isolatedModules activo marca cada construcción que no se compila fichero a fichero; un escaneo de Reflect.getMetadata sobre tipos de diseño marca la dependencia de emitDecoratorMetadata",
+      "exigencia": "GRADUABLE",
+      "fuente": "tsx.is/typescript (tsconfig recomendado con isolatedModules); tsx transforma con esbuild: esbuild.github.io/content-types/#typescript-caveats (isolatedModules; emitDecoratorMetadata no se admite)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "watch-solo-en-desarrollo",
+      "regla": "tsx watch appears only in a development script; every other script runs tsx once and exits.",
+      "dato": "the scripts of package.json that call tsx",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los scripts del package.json en busca de tsx watch fuera del script de desarrollo",
+      "exigencia": "GRADUABLE",
+      "fuente": "tsx.is/watch-mode: tsx watch vuelve a ejecutar al cambiar un fichero y no termina",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "instalacion-local",
+      "regla": "tsx runs from the project's own installation, through a package script or the local binary; it is never installed globally.",
+      "dato": "the commands that invoke tsx",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer scripts, CI y ficheros de contenedor en busca de una instalación global de tsx",
+      "exigencia": "GRADUABLE",
+      "fuente": "tsx.is/getting-started: tsx se instala como dependencia de desarrollo del proyecto y se ejecuta desde sus scripts o con npx",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

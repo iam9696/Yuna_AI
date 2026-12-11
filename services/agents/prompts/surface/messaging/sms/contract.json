@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "messaging/sms",
+  "contratos": [
+    {
+      "id": "numero-e164",
+      "regla": "Every destination number is stored and sent in E.164 international format.",
+      "dato": "each phone number the work stores or sends to",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar cada número guardado o enviado contra la forma E.164: «+», código de país y un máximo de 15 dígitos",
+      "exigencia": "GRADUABLE",
+      "fuente": "UIT-T, Recomendación E.164 (plan internacional de numeración de telecomunicaciones públicas)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "un-segmento",
+      "regla": "The text fits one segment: at most 160 characters in the GSM 7-bit alphabet, or 70 when any character falls outside it.",
+      "dato": "the text of each message, with its variables at their longest",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "contar los caracteres de cada plantilla con sus variables a su longitud máxima y comprobar si todos están en el alfabeto GSM 7 bits",
+      "exigencia": "GRADUABLE",
+      "fuente": "3GPP TS 23.038 (alfabeto GSM 7 bits por defecto y UCS-2); 3GPP TS 23.040 (realización técnica del SMS: carga útil del mensaje corto)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "remitente-en-el-texto",
+      "regla": "The text names the sender in its first words.",
+      "dato": "the opening of each message",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "CTIA, «Messaging Principles and Best Practices»: el mensaje identifica al programa o la marca que lo envía",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "baja-de-la-serie",
+      "regla": "A message of a recurring series says how to stop the series, and a stop request ends later messages of that series to that number.",
+      "dato": "the messages of each recurring series and the stop requests received",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "simular la petición de baja de un número y comprobar que sale de la audiencia de los envíos siguientes de la serie",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "CTIA, «Messaging Principles and Best Practices»: baja por palabra clave en los programas recurrentes; Ley 34/2002 (LSSI-CE), art. 21.2 (oposición en cada comunicación comercial)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "solo-codigo-de-un-uso",
+      "regla": "The only secret a text carries is a one-time code that expires and works once; no password, full card or account number or other credential goes in it.",
+      "dato": "the variables each template writes into the text, and the codes it sends",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las plantillas en busca de variables de credencial, y una prueba que use el código dos veces y otra vez pasada su caducidad",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "NIST SP 800-63B, autenticadores fuera de banda: el secreto enviado caduca y se acepta una sola vez; MITRE CWE-319, Cleartext Transmission of Sensitive Information",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

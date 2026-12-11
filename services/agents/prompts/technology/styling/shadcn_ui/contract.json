@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "styling/shadcn_ui",
+  "contratos": [
+    {
+      "id": "anadir-con-cli",
+      "regla": "Components are added with the shadcn CLI (npx shadcn@latest add <component>), which writes their source into the project at the location components.json declares; no package of shadcn components is installed and none is copied by hand.",
+      "dato": "how each shadcn component enters the project",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que los componentes están en la ruta de aliases de components.json y que la lista de dependencias no trae un paquete de componentes shadcn",
+      "exigencia": "GRADUABLE",
+      "fuente": "ui.shadcn.com/docs/cli (shadcn add) y ui.shadcn.com/docs/components-json",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clases-con-cn",
+      "regla": "A class list that joins a component's base classes with conditional classes or with the className received from the caller goes through the cn() helper (clsx with tailwind-merge), with the received className last.",
+      "dato": "the className expressions of the components",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los className construidos con plantillas o concatenación que mezclan clases propias con className recibido sin pasar por cn()",
+      "exigencia": "GRADUABLE",
+      "fuente": "ui.shadcn.com/docs/installation/manual: la utilidad cn combina clsx y tailwind-merge",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "pareja-foreground",
+      "regla": "Text on a theme color uses that color's -foreground pair: text-primary-foreground on bg-primary, text-card-foreground on bg-card.",
+      "dato": "the background and text color classes of each element",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las listas de clases con bg-<color> del tema y comprobar que el texto del mismo elemento usa <color>-foreground",
+      "exigencia": "GRADUABLE",
+      "fuente": "ui.shadcn.com/docs/theming: convención background y foreground por color",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tema-en-variables-css",
+      "regla": "Theming changes the CSS variables of the theme (in :root and in .dark), not the classes of the components.",
+      "dato": "where the work changes the colors and radii of the theme",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ui.shadcn.com/docs/theming: el tema se define con variables CSS en :root y .dark",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "variantes-con-cva",
+      "regla": "A new variant of a component is added to its cva() variants definition and selected by prop, not built from conditional class strings where the component is used.",
+      "dato": "the variants of each component and how callers select them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ui.shadcn.com/docs/components/button (buttonVariants con cva); cva.style/docs (class-variance-authority)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

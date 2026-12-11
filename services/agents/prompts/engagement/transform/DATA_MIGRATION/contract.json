@@ -1,0 +1,71 @@
+{
+  "eje": "engagement",
+  "pieza": "transform/DATA_MIGRATION",
+  "contratos": [
+    {
+      "id": "ningun-registro-perdido",
+      "regla": "Every source record ends in the target or is left out by a rule the input declares; source and target counts reconcile.",
+      "dato": "the records of the source and of the target",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "contar los registros de origen, de destino y de los excluidos por regla declarada, y exigir que cuadren",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications (2017), cap. 4 «Encoding and Evolution» (los datos sobreviven al código)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "transformacion-declarada",
+      "regla": "Values change only as the declared mapping says; a value that does not fit the target is reported, never truncated or defaulted.",
+      "dato": "each value the migration transforms",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar campo a campo una muestra de origen y destino contra la correspondencia declarada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications (2017), cap. 4 «Encoding and Evolution» (la evolución del esquema sin perder datos: los campos que el lector no conoce se conservan)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "migracion-versionada",
+      "regla": "Each change to the shape of the data is a versioned migration applied in order, never a manual edit.",
+      "dato": "each change the work makes to the shape of the data",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada cambio de esquema es un fichero de migración versionado y que se aplican en orden",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Martin Fowler y Pramod Sadalage, «Evolutionary Database Design» (martinfowler.com/articles/evodb.html): todo cambio de base de datos es una migración en control de versiones, aplicada en secuencia",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "convivencia",
+      "regla": "While the move lasts, code still reading the old shape keeps working.",
+      "dato": "the code that reads the data during the migration",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Scott W. Ambler y Pramod J. Sadalage, Refactoring Databases (2006): el periodo de transición en que conviven el esquema viejo y el nuevo; Martin Kleppmann, Designing Data-Intensive Applications (2017), cap. 4 (compatibilidad hacia atrás y hacia delante)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-limpieza-oportunista",
+      "regla": "Data values the input does not ask to change are not cleaned or corrected; a value that looks wrong is recorded.",
+      "dato": "the values the migration changes beyond the declared mapping",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

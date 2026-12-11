@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/construction/civil_engineering",
+  "contratos": [
+    {
+      "id": "clasificacion-en-obra-publica-desde-500000",
+      "regla": "The company is presented as tendering for, or awarded, a public works contract with an estimated value of 500,000 euros or more only as the input declares the contractor classification that contract requires.",
+      "dato": "the public works contracts the artifact attributes to the company, their estimated value and the classification it declares for them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido de los contratos de obra pública que muestra el artefacto que falle ante uno de valor estimado igual o superior a 500.000 euros sin la clasificación que la entrada declara para él",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 9/2017, de Contratos del Sector Público, art. 77.1, letra a) (clasificación exigible en los contratos de obras de valor estimado igual o superior a 500.000 euros)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "impacto-ambiental-antes-de-autorizar",
+      "regla": "A project the input declares subject to environmental impact assessment is presented as authorised or ready to start only once the input declares its environmental impact statement or report issued; no project is said to be exempt from assessment unless the input declares it.",
+      "dato": "the authorisation status the artifact gives each project and what it says about its environmental assessment",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 21/2013, de evaluación ambiental (evaluación de impacto ambiental ordinaria y simplificada de proyectos; declaración de impacto ambiental e informe de impacto ambiental previos a la autorización del proyecto)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "inicio-con-acta-de-replanteo",
+      "regla": "A public works contract is shown as started only from the signing of its setting-out check record (acta de comprobación del replanteo), as the input declares it.",
+      "dato": "the start date and status the artifact gives each public works contract",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la fecha de inicio de cada contrato de obra pública que registra el artefacto con la fecha del acta de comprobación del replanteo que declara la entrada, y fallar si es anterior o si falta el acta",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 9/2017, de Contratos del Sector Público (ejecución del contrato de obras: comienza con el acta de comprobación del replanteo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "certificacion-de-obra-ejecutada",
+      "regla": "Each payment on account of a public works contract rests on a works certification issued by the works direction for the work actually executed in its period; no work that is not executed is shown as certified or billable.",
+      "dato": "the certifications and payments on account the artifact records or shows for each public works contract",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 9/2017, de Contratos del Sector Público (certificaciones mensuales de la obra ejecutada durante el periodo y abonos a cuenta)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "autorizacion-en-zona-de-carretera",
+      "regla": "A work inside the public domain or the protection zones of a road is presented as authorised only as the input declares the road owner's authorisation.",
+      "dato": "the works next to or on roads the artifact records or shows, and the authorisation it attributes to them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 37/2015, de carreteras (zonas de dominio público, de servidumbre y de afección de las carreteras del Estado; autorización previa del titular para las obras en ellas); leyes autonómicas de carreteras para las vías de su titularidad",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Machinery fleets, lists of tenders won, public clients' logos, kilometres built, BIM models and in-house laboratories appear only as the input declares them; being a civil engineering business adds none of them.",
+      "dato": "the services, claims and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

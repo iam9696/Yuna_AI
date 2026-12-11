@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "charts/echarts",
+  "contratos": [
+    {
+      "id": "registrar-con-use",
+      "regla": "With imports from echarts/core, every chart, component and renderer a chart uses is registered with echarts.use.",
+      "dato": "the echarts.use calls against the series types, components and renderer each option uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los type de series y los componentes de cada option con lo importado y registrado con echarts.use",
+      "exigencia": "GRADUABLE",
+      "fuente": "echarts.apache.org/handbook/en/basics/import: con echarts/core hay que importar y registrar con echarts.use los gráficos, componentes y el renderizador que se usan",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contenedor-con-tamano",
+      "regla": "The container passed to echarts.init has a width and a height when init runs.",
+      "dato": "the size of each chart container at the moment echarts.init is called",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer en el DOM el tamaño calculado del contenedor de cada gráfico al inicializarlo",
+      "exigencia": "GRADUABLE",
+      "fuente": "echarts.apache.org/handbook/en/concepts/chart-size: el gráfico toma el tamaño del contenedor, que debe tener anchura y altura",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "redimensionar-con-resize",
+      "regla": "When the container changes size, the instance's resize() is called.",
+      "dato": "the reaction of each chart instance to a change in its container size",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "echarts.apache.org/handbook/en/concepts/chart-size: al cambiar el tamaño del contenedor se llama a resize(); echarts.apache.org/en/api.html#echartsInstance.resize",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "una-instancia-liberada",
+      "regla": "A container holds one instance, and the instance is released with dispose() when its container leaves the page.",
+      "dato": "each echarts.init call and the teardown of its instance",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "echarts.apache.org/en/api.html#echarts.dispose y #echarts.getInstanceByDom: una instancia por contenedor, liberada con dispose",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "setoption-fusiona",
+      "regla": "setOption merges into the current option; removing series or components passes notMerge or replaceMerge.",
+      "dato": "the setOption calls that change an existing chart",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "echarts.apache.org/en/api.html#echartsInstance.setOption: por defecto fusiona la opción nueva con la actual; notMerge y replaceMerge sustituyen",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

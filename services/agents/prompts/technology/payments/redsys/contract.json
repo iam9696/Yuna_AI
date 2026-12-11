@@ -1,0 +1,76 @@
+{
+  "eje": "technology",
+  "pieza": "payments/redsys",
+  "contratos": [
+    {
+      "id": "clave-de-comercio-en-servidor",
+      "regla": "The merchant's secret signing key is used only on the server; the browser receives only the three fields already signed.",
+      "dato": "the merchant's secret key and the place where it is read",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código de cliente y el paquete servido al navegador en busca de la variable de la clave del comercio o de un cálculo de firma",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "pagosonline.redsys.es, documentación del TPV Virtual para desarrolladores (integración por redirección): la firma se calcula en el servidor del comercio con su clave secreta",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "formulario-de-tres-campos",
+      "regla": "The payment request posts Ds_SignatureVersion, Ds_MerchantParameters and Ds_Signature to the payment endpoint; Ds_MerchantParameters is the Base64 of a JSON object of the Ds_Merchant_ fields.",
+      "dato": "the form the browser posts to Redsys",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que construya la petición, compruebe los tres campos y descodifique Ds_MerchantParameters como JSON con claves Ds_Merchant_",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "pagosonline.redsys.es, documentación del TPV Virtual para desarrolladores (integración por redirección): el formulario envía Ds_SignatureVersion, Ds_MerchantParameters y Ds_Signature",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "firma-hmac-sha256-v1",
+      "regla": "Ds_Signature follows HMAC_SHA256_V1: the Base64-decoded secret key is diversified with 3DES over Ds_Merchant_Order, that derived key signs Ds_MerchantParameters with HMAC-SHA256, the result is sent in Base64, and Ds_SignatureVersion is HMAC_SHA256_V1.",
+      "dato": "the computation of every signature the code sends",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba contra el entorno de pruebas de Redsys, que rechaza con un error SIS la petición de firma mal calculada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "pagosonline.redsys.es, documentación del TPV Virtual para desarrolladores (firma HMAC_SHA256_V1): clave diversificada con 3DES sobre el número de pedido y HMAC-SHA256 sobre Ds_MerchantParameters",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "numero-de-pedido-valido",
+      "regla": "Ds_Merchant_Order has 4 to 12 characters, the first 4 numeric and the rest alphanumeric, and is never reused for another transaction.",
+      "dato": "the order number of every payment request",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que genere números de pedido y compruebe longitud, los cuatro primeros dígitos y que no se repiten",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "pagosonline.redsys.es, documentación del TPV Virtual para desarrolladores (parámetro Ds_Merchant_Order): de 4 a 12 posiciones, las 4 primeras numéricas; un pedido repetido se rechaza",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "notificacion-verificada",
+      "regla": "The online notification sent to Ds_Merchant_MerchantURL is verified before it is acted on: its signature is recomputed over the received Ds_MerchantParameters with the Ds_Order they contain and compared with the received Ds_Signature, which uses the URL-safe Base64 alphabet.",
+      "dato": "the handler that receives Redsys online notifications",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que envíe al manejador una notificación con Ds_Signature alterada y espere que no tenga efecto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "pagosonline.redsys.es, documentación del TPV Virtual para desarrolladores (notificación online): el comercio recalcula la firma de la notificación y la compara con Ds_Signature",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ds-response-autorizada",
+      "regla": "A payment is authorised only when Ds_Response of the verified notification is between 0000 and 0099; any other value is a denial.",
+      "dato": "the Ds_Response value the code reads and what it does on each",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que pase al manejador notificaciones verificadas con Ds_Response 0000, 0099, 0101 y 0190 y compruebe cuáles autorizan",
+      "exigencia": "GRADUABLE",
+      "fuente": "pagosonline.redsys.es, documentación del TPV Virtual para desarrolladores (códigos Ds_Response): de 0000 a 0099, transacción autorizada",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "entornos-de-prueba-y-real",
+      "regla": "The test environment, sis-t.redsys.es, and the real one, sis.redsys.es, each use their own secret key; the endpoint and the key come from the same configuration.",
+      "dato": "the endpoint and key each environment uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la construcción de la petición y comprobar que el endpoint y la clave salen de la misma entrada de configuración, sin endpoint escrito en el código",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "pagosonline.redsys.es, documentación del TPV Virtual para desarrolladores (entornos): pruebas en sis-t.redsys.es y real en sis.redsys.es, con claves distintas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/energy_supply/renewable_generation",
+  "contratos": [
+    {
+      "id": "modalidad-de-autoconsumo-declarada",
+      "regla": "Each self-consumption installation is presented in the modality the input declares (without surplus; with surplus under simplified compensation; with surplus not under compensation); an installation without surplus never sells or offsets energy fed into the grid.",
+      "dato": "the self-consumption modality the artifact attributes to each installation and what it says happens to the surplus",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 244/2019, por el que se regulan las condiciones administrativas, técnicas y económicas del autoconsumo de energía eléctrica (modalidades de suministro con autoconsumo sin excedentes y con excedentes, acogida o no a compensación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "compensacion-simplificada-acotada",
+      "regla": "Simplified surplus compensation is presented as offsetting, in each billing period, at most the value of the energy consumed from the grid in that period; it never pays money out and never offsets the power term or taxes, and a balance carried to later periods (virtual battery) is presented as a commercial offer of the retailer the input declares, never as the compensation itself.",
+      "dato": "each statement or calculation of surplus compensation the artifact makes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recalcular por periodo de facturación la compensación que muestra el artefacto y fallar si supera el valor de la energía consumida de la red en ese periodo o si se aplica a la potencia o a los impuestos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 244/2019 (mecanismo de compensación simplificada entre déficits y excedentes: la energía excedentaria se valora en cada periodo de facturación y su valor no supera el de la energía consumida de la red)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "permisos-de-acceso-y-conexion",
+      "regla": "A generation installation that needs access and connection permits is presented as connectable to the grid or as feeding energy into it only with the permits the input declares.",
+      "dato": "the grid connection status the artifact attributes to each generation installation and the permits it records",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1183/2020, de acceso y conexión a las redes de transporte y distribución de energía eléctrica",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "regimen-retributivo-declarado",
+      "regla": "An installation is presented as receiving a regulated remuneration (the specific remuneration regime or the renewable energy economic regime awarded at auction) only as the input declares it registered and awarded; no income is presented as guaranteed by the State without it.",
+      "dato": "each statement about the remuneration or guaranteed income of a generation installation the artifact makes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 413/2014, por el que se regula la actividad de producción de energía eléctrica a partir de fuentes de energía renovables, cogeneración y residuos (régimen retributivo específico); Real Decreto 960/2020, por el que se regula el régimen económico de energías renovables para instalaciones de producción de energía eléctrica",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Solar calculators, panel and battery sales, financing, subsidy management, monitoring apps, energy communities and power purchase agreements exist only as the input declares them; generating renewable energy adds none of them.",
+      "dato": "the offers, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

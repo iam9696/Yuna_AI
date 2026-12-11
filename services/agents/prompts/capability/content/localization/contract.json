@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "content/localization",
+  "contratos": [
+    {
+      "id": "sentido-y-registro",
+      "regla": "The translation renders the meaning and the register of the source for the target reader, not its words one by one.",
+      "dato": "each translated text against its source",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C Internationalization, «Localization vs. Internationalization» (w3.org/International/questions/qa-i18n): la localización adapta el contenido a los requisitos lingüísticos y culturales de su mercado; ISO 17100 (Translation services — Requirements for translation services): la traducción se ajusta al destinatario y al propósito del texto de destino",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "adaptacion-cultural",
+      "regla": "Units, references, idioms, examples, symbols and images that depend on the source culture are adapted for the target locale or removed.",
+      "dato": "the culture-dependent elements of each localized text",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C Internationalization, «Localization vs. Internationalization» (w3.org/International/questions/qa-i18n): la localización abarca formatos, símbolos, iconos, colores y referencias que pueden malinterpretarse o resultar ofensivas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "terminologia-constante",
+      "regla": "One source term has one translation throughout: the one the input's glossary declares, or the first one chosen.",
+      "dato": "the translations of each source term across the localized texts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los pares de término de origen y traducción del glosario con cada cadena traducida y listar las que usan otra traducción, o más de una para el mismo término",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 17100: el cumplimiento de la terminología del dominio y del cliente forma parte de la traducción",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "idioma-de-cada-pasaje",
+      "regla": "A passage in a language other than the text around it declares its own language.",
+      "dato": "each passage whose language differs from the text around it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un detector de idioma por pasaje, sin modelo generativo, que compare el idioma detectado con el que declara el marcado del pasaje",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.1.2 (Idioma de las partes)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "revisada-contra-el-origen",
+      "regla": "A translation counts as checked only after someone other than its translator compares it with the source.",
+      "dato": "the evidence that each translation was checked",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 17100: la revisión la hace una persona distinta del traductor, cotejando la traducción con el texto de origen",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "marcadores-intactos",
+      "regla": "Placeholders, markup and inline codes stay intact in each translation; only the text around them is translated.",
+      "dato": "the placeholders, markup and inline codes of each source string and of its translations",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el conjunto de marcadores de posición, etiquetas y códigos en línea de cada cadena de origen con el de cada una de sus traducciones",
+      "exigencia": "GRADUABLE",
+      "fuente": "OASIS XLIFF Version 2.1, contenido en línea (elementos ph y pc): los códigos en línea se separan del texto traducible; ICU User Guide, Formatting Messages: los argumentos con nombre del mensaje",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

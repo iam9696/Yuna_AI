@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "game/main_menu",
+  "contratos": [
+    {
+      "id": "navegable-con-toda-entrada",
+      "regla": "Every option is reachable with each input the game supports, and the option in focus is visibly marked.",
+      "dato": "the navigation of the main menu with each supported input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Xbox Accessibility Guidelines, UI navigation; WCAG 2.2, criterios 2.1.1 (Keyboard) y 2.4.7 (Focus Visible)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "volver-con-el-mismo-control",
+      "regla": "The same control goes back one screen in every menu screen.",
+      "dato": "the control that goes back on each menu screen",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.2.4 (Consistent Identification); Jakob Nielsen, 10 Usability Heuristics for User Interface Design, heurística 4 (Consistency and standards)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "texto-legible-y-ajustable",
+      "regla": "Menu text is readable at the default size, and its size can be adjusted.",
+      "dato": "the size of menu text by default and the setting that changes it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines (gameaccessibilityguidelines.com), Use an easily readable default font size y Allow the font size to be adjusted; Xbox Accessibility Guidelines, Text display",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "un-paso-a-jugar",
+      "regla": "Starting or continuing play takes one action from the main menu, with no chain of submenus.",
+      "dato": "the steps from the main menu to play",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines, Allow the game to be started without the need to navigate through multiple levels of menus",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

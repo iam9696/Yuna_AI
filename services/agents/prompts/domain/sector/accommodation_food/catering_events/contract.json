@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/accommodation_food/catering_events",
+  "contratos": [
+    {
+      "id": "comidas-testigo",
+      "regla": "Every event or group order of more than 40 people keeps test meals: at least one individual portion of 100 g or more of each meal served, clearly identified and dated, kept at 4 °C or below, or at -18 °C or below if frozen, for at least seven days.",
+      "dato": "the test meals the artifact records or plans for each event or group order",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "temperatura-de-la-comida-preparada",
+      "regla": "Prepared meals that are not served at once are held hot at 63 °C or above, chilled at 4 °C or below when their shelf life exceeds 24 hours or at 8 °C or below when it is shorter, or frozen at -18 °C or below.",
+      "dato": "the holding temperatures the artifact records, plans or states for the prepared meals of each service",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de los registros de temperatura de cada servicio que falle ante una comida caliente por debajo de 63 °C, una refrigerada por encima de 4 °C u 8 °C según su vida útil, o una congelada por encima de -18 °C",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1086/2020, art. 30.2 (servir lo antes posible salvo conservación a 63 °C o más), art. 30.3 (refrigeración a 4 °C si la vida útil supera veinticuatro horas, a 8 °C si es inferior) y art. 30.4 (congelación a -18 °C o menos), en la redacción del Real Decreto 1021/2022",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "registro-sanitario-declarado",
+      "regla": "The food business registration of the caterer, in the national register of food businesses or in the regional register of retail establishments, and its number appear only as the input declares them.",
+      "dato": "the sanitary registration and number the artifact attributes to the caterer",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del texto que busque menciones de un registro sanitario o de su número y las compare con las que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 191/2011, sobre el Registro General Sanitario de Empresas Alimentarias y Alimentos, art. 2.2 en la redacción de la disposición final primera del Real Decreto 1021/2022 (los establecimientos de comercio al por menor quedan fuera del registro general y se inscriben en los registros autonómicos por comunicación previa o declaración responsable)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Event menus, tasting sessions, quote requests, per-guest prices, venue lists, staff and equipment hire, decoration and photo galleries of past events exist only as the input declares them; being a caterer adds none of them.",
+      "dato": "the services, menus and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

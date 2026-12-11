@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/supabase",
+  "contratos": [
+    {
+      "id": "rls-en-tablas-expuestas",
+      "regla": "Every table in a schema exposed through the Data API has row level security enabled, with policies only for the operations and rows each role may reach.",
+      "dato": "the tables of the exposed schemas, their row level security flag and their policies",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "consultar pg_tables.rowsecurity y pg_policies en los esquemas expuestos; el Security Advisor de Supabase señala las tablas expuestas sin RLS",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "supabase.com/docs/guides/database/postgres/row-level-security: RLS en toda tabla de un esquema expuesto; sin políticas, la tabla no devuelve filas a anon ni a authenticated",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-de-servicio-en-servidor",
+      "regla": "The service_role key, or a secret key, bypasses row level security and is used only in server code; client code uses the anon key or a publishable key.",
+      "dato": "the keys the client and server code create their Supabase clients with",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código servido al navegador o distribuido en la app en busca de la clave service_role (JWT con role service_role) o de claves sb_secret_",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "supabase.com/docs/guides/api/api-keys: las claves service_role y secretas omiten RLS y solo van en el servidor; anon y publicables son para el cliente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "usuario-verificado-en-servidor",
+      "regla": "Server code takes the user from supabase.auth.getUser(), which validates the token with the Auth server, never from the session getSession() returns.",
+      "dato": "the server code that decides access from the current user",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código de servidor (rutas, acciones, middleware) en busca de decisiones de acceso basadas en el resultado de getSession()",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "supabase.com/docs/guides/auth/server-side: getSession() lee la sesión del almacenamiento sin revalidarla; en el servidor se usa getUser()",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cliente-ssr",
+      "regla": "Server-rendered code creates its clients with createServerClient and createBrowserClient from @supabase/ssr; the @supabase/auth-helpers packages are not used.",
+      "dato": "the Supabase client factories of server-rendered code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports en busca de @supabase/auth-helpers-*",
+      "exigencia": "GRADUABLE",
+      "fuente": "supabase.com/docs/guides/auth/server-side/creating-a-client y supabase.com/docs/guides/auth/server-side/migrating-to-ssr-from-auth-helpers: @supabase/ssr sustituye a los auth-helpers",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "error-comprobado",
+      "regla": "Every supabase-js call checks the error it returns beside data before using the data; the client returns errors instead of throwing them.",
+      "dato": "the handling of the result of every supabase-js call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas encadenadas a from(), rpc(), auth y storage y exigir que el error desestructurado se lea antes que data",
+      "exigencia": "GRADUABLE",
+      "fuente": "supabase.com/docs/reference/javascript: cada operación devuelve { data, error }",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "canal-retirado",
+      "regla": "A realtime channel is removed with supabase.removeChannel when the component or task that subscribed to it ends.",
+      "dato": "every realtime channel and the end of its owner",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "supabase.com/docs/reference/javascript/removechannel: removeChannel cancela la suscripción y retira el canal",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "engineering/site_reliability_engineer",
+  "contratos": [
+    {
+      "id": "objetivo-declarado",
+      "regla": "Reliability is a declared objective measured on what users experience, never one hundred percent.",
+      "dato": "the reliability objectives of the service and the indicators they are measured on",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Betsy Beyer, Chris Jones, Jennifer Petoff y Niall Richard Murphy, Site Reliability Engineering (O'Reilly), «Embracing Risk» y «Service Level Objectives»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "presupuesto-de-error",
+      "regla": "The error budget the objective leaves decides the pace of change: while it lasts, changes go out; once it is spent, reliability work comes first.",
+      "dato": "the remaining error budget and the changes released against it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "calcular el presupuesto restante desde los indicadores del servicio y compararlo con los despliegues hechos tras agotarse",
+      "exigencia": "GRADUABLE",
+      "fuente": "Beyer y otros, Site Reliability Engineering (O'Reilly), «Embracing Risk»: presupuestos de error; Beyer y otros, The Site Reliability Workbook (O'Reilly): política de presupuesto de error",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "alerta-que-pide-accion",
+      "regla": "An alert pages someone only for a symptom users feel that needs action now; everything else goes to a ticket or a dashboard.",
+      "dato": "each alert that pages and the symptom it fires on",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Beyer y otros, Site Reliability Engineering (O'Reilly), «Monitoring Distributed Systems»: alertar sobre síntomas y que toda página sea accionable",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "fuera-el-trabajo-repetido",
+      "regla": "Repetitive manual operational work is measured and automated away, and kept under half of the time.",
+      "dato": "the manual operational work done on the service and its share of the time",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Beyer y otros, Site Reliability Engineering (O'Reilly), «Eliminating Toil»: el objetivo de mantener el toil por debajo del 50 % del tiempo",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "postmortem-sin-culpa",
+      "regla": "Every significant incident gets a blameless postmortem with its causes and actions that have owners.",
+      "dato": "the postmortem of each significant incident",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada incidente por encima del umbral declarado tiene su postmortem con causas y acciones con responsable",
+      "exigencia": "GRADUABLE",
+      "fuente": "Beyer y otros, Site Reliability Engineering (O'Reilly), «Postmortem Culture: Learning from Failure»",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

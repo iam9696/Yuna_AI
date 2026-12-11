@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "architecture/multi_tenancy",
+  "contratos": [
+    {
+      "id": "inquilino-desde-la-identidad",
+      "regla": "Every data access is scoped to the tenant derived from the authenticated identity, never to a tenant value the client sends.",
+      "dato": "the tenant each data access is scoped to, and where that tenant comes from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Top 10:2021, A01 Broken Access Control: acceso a datos ajenos modificando un parámetro; AWS, SaaS Tenant Isolation Strategies (whitepaper), contexto de inquilino",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "modelo-de-aislamiento-declarado",
+      "regla": "The isolation model of each resource is declared: a resource per tenant, a shared resource partitioned by a tenant key, or a stated mix of both.",
+      "dato": "the isolation model of each resource that holds tenant data",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "AWS, SaaS Tenant Isolation Strategies (whitepaper): modelos silo, pool y bridge",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "todo-recurso-con-inquilino",
+      "regla": "Caches, queues, files, search indexes and logs are keyed by tenant just as the database is.",
+      "dato": "the keys of every store outside the database that holds tenant data",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "AWS, SaaS Tenant Isolation Strategies (whitepaper): el aislamiento se aplica a cada recurso que toca datos del inquilino, no solo a la base de datos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "prueba-entre-inquilinos",
+      "regla": "Isolation is evidenced by a test in which one tenant asks for another tenant's data and is refused.",
+      "dato": "the tests that exercise access across tenants",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba automática que autentique como un inquilino, pida recursos de otro por su identificador y exija el rechazo",
+      "exigencia": "GRADUABLE",
+      "fuente": "OWASP Web Security Testing Guide, WSTG-ATHZ-04 Testing for Insecure Direct Object References",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "aislamiento-no-por-ocultacion",
+      "regla": "A hard-to-guess identifier or a filter in the interface is not isolation; another tenant's record is out of reach because the query is scoped to the tenant.",
+      "dato": "the mechanism that keeps each tenant away from another tenant's records",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "MITRE CWE-639, Authorization Bypass Through User-Controlled Key",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "limite-por-inquilino",
+      "regla": "Each tenant has its own limits on requests and resource use; the load of one tenant cannot exhaust what the others share.",
+      "dato": "the limits applied per tenant on shared resources",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft Azure Architecture Center, Noisy Neighbor antipattern (learn.microsoft.com/azure/architecture/antipatterns/noisy-neighbor/noisy-neighbor)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

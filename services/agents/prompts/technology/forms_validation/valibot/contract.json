@@ -1,0 +1,76 @@
+{
+  "eje": "technology",
+  "pieza": "forms_validation/valibot",
+  "contratos": [
+    {
+      "id": "usar-la-salida",
+      "regla": "Untrusted data is checked with v.safeParse, or with v.parse inside a try, and the code goes on with the returned output, never with the original input.",
+      "dato": "each place where data is validated with a Valibot schema and the value used afterwards",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "valibot.dev/guides/parse-data: parse devuelve la salida validada y safeParse devuelve { success, output, issues }",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tipo-de-la-salida",
+      "regla": "The type of validated data comes from its schema with v.InferOutput, and v.InferInput for the input side; no hand-written type duplicates a schema.",
+      "dato": "the TypeScript types of the data each schema validates",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "valibot.dev/guides/infer-types: InferInput e InferOutput",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "validaciones-en-pipe",
+      "regla": "Validations and transformations are actions passed to v.pipe(schema, …actions); no method is chained onto a schema.",
+      "dato": "the validations and transformations of each schema",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "valibot.dev/guides/pipelines: las validaciones y transformaciones son acciones dentro de pipe",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "variantes-asincronas",
+      "regla": "A schema with an async check or transform is built with the async variants all the way up (v.pipeAsync, v.checkAsync, v.objectAsync…) and parsed with v.parseAsync or v.safeParseAsync.",
+      "dato": "the schemas that contain async checks or transforms and the calls that parse them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los esquemas escritos: una acción asíncrona dentro de un pipe, objeto o parse síncrono",
+      "exigencia": "GRADUABLE",
+      "fuente": "valibot.dev/guides/async-validation: lo asíncrono exige las variantes Async de los esquemas, de pipe y de parse hasta la raíz",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "objeto-segun-claves",
+      "regla": "An object that rejects unknown entries is v.strictObject and one that keeps them is v.looseObject; v.object removes them from the output.",
+      "dato": "the object schemas and how each treats entries it does not declare",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "valibot.dev/api/object, valibot.dev/api/strictObject y valibot.dev/api/looseObject",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

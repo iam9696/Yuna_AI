@@ -1,0 +1,58 @@
+{
+  "eje": "state",
+  "pieza": "attempt/REPEATED_DEFECT",
+  "contratos": [
+    {
+      "id": "otra-correccion",
+      "regla": "The correction differs in substance from the one that already failed; the same correction in other words is not a new attempt.",
+      "dato": "the part the defect names, in the failed attempt and in the new one",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el tramo señalado entre los dos intentos: igual o solo re-expresado es un intento sin progreso",
+      "exigencia": "GRADUABLE",
+      "fuente": "lo mismo re-expresado es un arreglo y lo distinto una reescritura",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "solo-lo-que-lo-induce",
+      "regla": "Only what produces the defect changes; everything else stays as it was.",
+      "dato": "the difference between the failed attempt and the new one outside the part the defect names",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "diff entre los dos intentos que separa lo pedido de lo no pedido",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-volver-a-lo-rechazado",
+      "regla": "The correction does not bring back a form an earlier attempt already had and that was rejected for another defect.",
+      "dato": "the new answer, against the forms of every earlier rejected attempt",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la forma nueva con la de cada intento rechazado del mismo trabajo; el trío ya lleva por ruta la secuencia de códigos de puerta que la rechazan",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "conflicto-declarado",
+      "regla": "When the defect and another rule of the contract cannot both be met, that conflict is stated instead of alternating between them.",
+      "dato": "each pair of rules the answer cannot meet together",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

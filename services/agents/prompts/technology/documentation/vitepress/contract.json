@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "documentation/vitepress",
+  "contratos": [
+    {
+      "id": "vitepress-recurso-con-base",
+      "regla": "Resolve dynamically generated VitePress asset URLs with withBase when they refer to assets under the site's deployment base.",
+      "dato": "dynamic asset URLs in VitePress components",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "vitepress.dev/guide/asset-handling, Base URL",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "vitepress-frontmatter-reactivo",
+      "regla": "Read VitePress frontmatter through the reactive frontmatter value returned by useData instead of capturing a nonreactive page snapshot.",
+      "dato": "VitePress page frontmatter consumed across client navigation",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "vitepress.dev/reference/runtime-api, useData",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "vitepress-parametros-ruta",
+      "regla": "Return a params object with the matching dynamic segment names for each route produced by a VitePress paths() loader.",
+      "dato": "parameter objects returned by VitePress dynamic route loaders",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Ejecutar paths y comparar las claves de params con los segmentos dinámicos de la ruta.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "vitepress.dev/guide/routing, Dynamic Routes: Paths Loader",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "vitepress-datos-serializables",
+      "regla": "Return JSON-serializable values from a VitePress data loader's load() function.",
+      "dato": "return values of VitePress build-time data loaders",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Ejecutar load y comprobar que el resultado se serializa a JSON sin valores incompatibles.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "vitepress.dev/guide/data-loading, Basic Usage",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

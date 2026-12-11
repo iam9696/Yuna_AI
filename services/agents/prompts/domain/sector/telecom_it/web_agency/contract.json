@@ -1,0 +1,48 @@
+{
+  "eje": "domain",
+  "pieza": "sector/telecom_it/web_agency",
+  "contratos": [
+    {
+      "id": "titularidad-del-sitio-entregado",
+      "regla": "A delivered website, its code and its original design are presented as the client's property, or their exploitation rights as transferred, only as the contract the input declares assigns them, with the rights, scope and term it states; otherwise the client holds only the use the contract grants.",
+      "dato": "what the artifact says about the ownership and the rights over the websites the agency delivers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/1996, texto refundido de la Ley de Propiedad Intelectual, art. 43 (la transmisión queda limitada a los derechos, modalidades, ámbito y plazo que se expresan) y art. 97 (titularidad de los derechos sobre los programas de ordenador)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "dominio-a-nombre-del-cliente",
+      "regla": "A domain name registered for a client names the client as its registrant, the holder of the domain, unless the input declares otherwise; the agency appears at most as a technical or administrative contact.",
+      "dato": "the registrant and contacts the artifact records or states for each domain registered for a client",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una consulta de los datos de registro de cada dominio que la entrada declara del cliente que compare el titular con el cliente",
+      "exigencia": "GRADUABLE",
+      "fuente": "ICANN, Registrants' Benefits and Responsibilities (el registrante es el titular del nombre de dominio); Orden ITC/1542/2005, por la que se aprueba el Plan Nacional de Nombres de Dominio de Internet bajo el código de país correspondiente a España (titular del nombre de dominio)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Portfolios, packages, maintenance plans, hosting, search positioning, content writing and online shops appear only as the input declares them; being a web agency adds none of them.",
+      "dato": "the services, projects and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

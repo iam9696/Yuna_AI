@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "repository/infrastructure_as_code",
+  "contratos": [
+    {
+      "id": "todo-declarado",
+      "regla": "Every resource the application needs is declared in the definitions; none exists only through a manual change.",
+      "dato": "the resources the application uses, against the resources the definitions declare",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Kief Morris, «Infrastructure as Code» (O'Reilly): definir todo como código; Martin Fowler, «SnowflakeServer» (martinfowler.com/bliki): el servidor configurado a mano no se puede reproducir",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "una-definicion-parametrizada",
+      "regla": "One set of definitions serves every environment; what differs between environments is passed as parameters, not as copied definitions.",
+      "dato": "the definitions of each environment and what differs between them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Kief Morris, «Infrastructure as Code», 2.ª edición (O'Reilly): patrón «Reusable Stack» y antipatrón «Copy-Paste Environments»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "versiones-fijadas",
+      "regla": "The versions of the tool and of every provider or module the definitions use are pinned, and the lock of those versions is committed.",
+      "dato": "the version constraints of the definitions and the lock file of their providers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada restricción de versión de la herramienta, de los proveedores y de los módulos es exacta y que el fichero de bloqueo de proveedores está en el índice",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.hashicorp.com/terraform/language/files/dependency-lock: el fichero de bloqueo de dependencias se incluye en el control de versiones; developer.hashicorp.com/terraform/language/expressions/version-constraints",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-secretos-en-las-definiciones",
+      "regla": "No secret value is written in the definitions or their variable files; secrets are read from a secret store when the definitions are applied.",
+      "dato": "the definitions and their variable files",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escáner de secretos sobre las definiciones y sus ficheros de variables",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Secrets Management Cheat Sheet (cheatsheetseries.owasp.org); MITRE CWE-798, Use of Hard-coded Credentials",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estado-fuera-del-repositorio",
+      "regla": "The record of deployed resources is kept in a shared remote store with locking and is never committed.",
+      "dato": "where the definitions keep the record of deployed resources, and the files the repository tracks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que ningún fichero de estado figura en el índice y que las definiciones declaran un almacén remoto con bloqueo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.hashicorp.com/terraform/language/state/remote: estado remoto compartido; developer.hashicorp.com/terraform/language/state/locking: bloqueo del estado; developer.hashicorp.com/terraform/language/state/sensitive-data: el estado puede contener datos sensibles",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

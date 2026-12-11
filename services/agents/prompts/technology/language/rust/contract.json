@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "language/rust",
+  "contratos": [
+    {
+      "id": "errores-propagados",
+      "regla": "A recoverable error is returned as a Result and propagated with ?; unwrap and expect appear only in tests or where the code has ruled the failure out.",
+      "dato": "every fallible call and how its error is handled",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cargo clippy con los lints unwrap_used y expect_used activados fuera de los tests",
+      "exigencia": "GRADUABLE",
+      "fuente": "doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html (To panic! or Not to panic!)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "unsafe-justificado",
+      "regla": "Every unsafe block is preceded by a // SAFETY: comment that states the invariant it relies on.",
+      "dato": "every unsafe block",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cargo clippy con el lint undocumented_unsafe_blocks activado",
+      "exigencia": "GRADUABLE",
+      "fuente": "rust-lang.github.io/rust-clippy, undocumented_unsafe_blocks; doc.rust-lang.org/reference/unsafety.html",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "errores-bien-formados",
+      "regla": "The error types a library exposes implement std::error::Error, Display and Debug.",
+      "dato": "the public error types of the crate",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Rust API Guidelines (rust-lang.github.io/api-guidelines), C-GOOD-ERR (Error types are meaningful and well-behaved)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "debug-en-publicos",
+      "regla": "Every public type implements Debug.",
+      "dato": "the public types of the crate",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar con el lint de rustc missing_debug_implementations como error",
+      "exigencia": "GRADUABLE",
+      "fuente": "Rust API Guidelines, C-DEBUG (All public types implement Debug)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "desbordamiento-explicito",
+      "regla": "Integer arithmetic that can overflow uses checked_, wrapping_, saturating_ or overflowing_ methods; plain operators are left only where overflow cannot happen.",
+      "dato": "the integer arithmetic of the code",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "doc.rust-lang.org/book/ch03-02-data-types.html, Integer Overflow: en debug el desbordamiento hace panic y en release da la vuelta en silencio",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

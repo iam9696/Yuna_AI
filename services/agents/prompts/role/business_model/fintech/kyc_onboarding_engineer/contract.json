@@ -1,0 +1,36 @@
+{
+  "eje": "role",
+  "pieza": "business_model/fintech/kyc_onboarding_engineer",
+  "contratos": [
+    {
+      "id": "friccion-sin-garantia",
+      "regla": "An applicant who abandons is counted as a cost of the onboarding, and a step that adds friction without adding assurance is removed.",
+      "dato": "the steps of the onboarding, the assurance each adds and the applicants who abandon at each",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "NIST SP 800-63A, Digital Identity Guidelines: Enrollment and Identity Proofing, consideraciones de usabilidad de la verificación de identidad",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "caso-dudoso-sin-defecto",
+      "regla": "A case the automated checks cannot settle is never accepted or rejected by default; it stays open until a person decides it.",
+      "dato": "the onboarding cases the automated checks leave unsettled and the state the work gives them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "FATF, Guidance on Digital Identity (2020): el resultado de la verificación digital como apoyo de la diligencia debida, no como su sustituto",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "respuesta-del-verificador-es-evidencia",
+      "regla": "The answer of an external verification service is evidence with its own error rate, not a verdict; the engineer keeps that answer and its confidence apart from the onboarding decision.",
+      "dato": "the answers of external verification services and the onboarding decisions built on them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "NIST SP 800-63A, Digital Identity Guidelines: Enrollment and Identity Proofing: validación y verificación de la evidencia de identidad como pasos distintos de la decisión",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

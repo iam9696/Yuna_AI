@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "backend/django",
+  "contratos": [
+    {
+      "id": "migraciones-al-dia",
+      "regla": "Every model change ships with the migration makemigrations generates for it, so makemigrations --check reports no pending change.",
+      "dato": "the models and the migration files the work writes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar python manage.py makemigrations --check --dry-run: sale con código distinto de cero si un cambio de modelo no tiene migración",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.djangoproject.com/en/stable/topics/migrations/; docs.djangoproject.com/en/stable/ref/django-admin/ (makemigrations --check)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "debug-apagado",
+      "regla": "DEBUG is False in the production settings.",
+      "dato": "the value of DEBUG in the settings used in production",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar python manage.py check --deploy con los ajustes de producción: avisa con DEBUG activo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.djangoproject.com/en/stable/ref/settings/ (DEBUG: nunca activo en producción); docs.djangoproject.com/en/stable/howto/deployment/checklist/",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "hosts-permitidos",
+      "regla": "ALLOWED_HOSTS in the production settings lists the host names the site is served under.",
+      "dato": "the value of ALLOWED_HOSTS in the settings used in production",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "con DEBUG en False, pedir el sitio con su host: un host fuera de ALLOWED_HOSTS devuelve 400",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.djangoproject.com/en/stable/ref/settings/ (ALLOWED_HOSTS: con DEBUG en False la lista vacía no admite ningún host)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "csrf-token-en-plantillas",
+      "regla": "Every POST form a template renders includes {% csrf_token %}, and csrf_exempt is not applied to views authenticated by the session cookie.",
+      "dato": "the POST forms of the templates and the decorators of the views",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las plantillas en busca de formularios method=post sin {% csrf_token %} y las vistas en busca de csrf_exempt",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.djangoproject.com/en/stable/howto/csrf/ (How to use Django's CSRF protection)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "orm-asincrono",
+      "regla": "Async views query the ORM with its async methods (aget, afirst, acount, async for) or through sync_to_async, never with a synchronous query.",
+      "dato": "the ORM calls made inside async views and functions",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar las pruebas de las vistas asíncronas: una consulta síncrona en contexto asíncrono lanza SynchronousOnlyOperation",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.djangoproject.com/en/stable/topics/async/ (Asynchronous support: async safety y la interfaz asíncrona del ORM)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "usuario-por-setting",
+      "regla": "The user model is referenced through settings.AUTH_USER_MODEL in model fields and get_user_model() in code, never by importing User from django.contrib.auth.models.",
+      "dato": "every reference to the user model",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports en busca de from django.contrib.auth.models import User",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.djangoproject.com/en/stable/topics/auth/customizing/ (Referencing the User model)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

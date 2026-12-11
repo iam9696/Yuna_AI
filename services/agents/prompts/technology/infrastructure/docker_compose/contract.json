@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/docker_compose",
+  "contratos": [
+    {
+      "id": "sin-clave-version",
+      "regla": "The Compose file has no top-level version key.",
+      "dato": "the top-level keys of the Compose file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el YAML y rechazar la clave version de primer nivel; docker compose config avisa de que es obsoleta",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.docker.com/reference/compose-file/version-and-name: el elemento version de primer nivel es obsoleto y Compose lo ignora",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "esperar-a-estar-listo",
+      "regla": "A service that needs another one accepting connections when it starts declares depends_on on it with condition: service_healthy; a plain depends_on only orders container start.",
+      "dato": "the depends_on entries of each service and what the service needs at startup",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.docker.com/compose/how-tos/startup-order: Compose espera a que el contenedor arranque, no a que esté listo; condition: service_healthy",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "healthcheck-de-la-dependencia",
+      "regla": "Every service named in a depends_on with condition: service_healthy has a healthcheck, defined on the service or inherited from its image.",
+      "dato": "the services named with condition: service_healthy and their healthcheck key",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el YAML: cada servicio citado con condition: service_healthy tiene healthcheck propio o heredado de su imagen; docker compose up falla si no lo tiene",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.docker.com/reference/compose-file/services: depends_on (condition: service_healthy) y healthcheck",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "volumenes-declarados",
+      "regla": "Data that must outlive the container lives in a named volume, and every named volume a service mounts is declared under the top-level volumes key.",
+      "dato": "the volumes each service mounts and the top-level volumes key",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar docker compose config: un volumen con nombre que ningún volumes de primer nivel declara hace fallar la validación",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.docker.com/reference/compose-file/volumes: los volúmenes con nombre se declaran en el elemento volumes de primer nivel",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "red-por-nombre-de-servicio",
+      "regla": "Services reach each other by service name and container port on the Compose network; no service addresses another as localhost or through a published host port.",
+      "dato": "the addresses one service uses to reach another",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.docker.com/compose/how-tos/networking: cada contenedor es alcanzable en la red por su nombre de servicio y el puerto del contenedor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "puertos-como-cadena",
+      "regla": "Port mappings in HOST:CONTAINER form are written as quoted strings.",
+      "dato": "the ports entries of each service",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el YAML sin coerción de tipos y exigir que cada entrada de ports con dos puntos sea una cadena entre comillas",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.docker.com/reference/compose-file/services (ports, sintaxis corta): YAML interpreta xx:yy como número en base 60; se recomienda escribir los mapeos como cadenas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

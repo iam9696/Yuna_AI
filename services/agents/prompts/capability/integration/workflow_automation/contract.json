@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "integration/workflow_automation",
+  "contratos": [
+    {
+      "id": "paso-repetible",
+      "regla": "Each step tolerates running again for the same trigger without repeating its effect.",
+      "dato": "each step of the workflow and the external effect it produces",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba de integración que entregue el mismo disparo dos veces y cuente los efectos externos de cada paso",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns (Addison-Wesley), patrón Idempotent Receiver",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tiempo-maximo",
+      "regla": "Every step that calls an external system has a timeout.",
+      "dato": "each call a step makes to an external system",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las llamadas salientes de cada paso que exija un tiempo máximo declarado en cada una",
+      "exigencia": "GRADUABLE",
+      "fuente": "Amazon Builders' Library, Timeouts, retries, and backoff with jitter (aws.amazon.com/builders-library)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reintento-acotado",
+      "regla": "A failed step is retried a bounded number of times with growing delays, and a step that still fails stops and goes with its input to a dead-letter destination.",
+      "dato": "the retry policy and the failure destination of each step",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la definición del flujo y exigir, por paso, un máximo de reintentos, una espera creciente y un destino de fallos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Amazon Builders' Library, Timeouts, retries, and backoff with jitter; Hohpe y Woolf, Enterprise Integration Patterns, patrón Dead Letter Channel",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estado-de-la-ejecucion",
+      "regla": "Each run records which steps completed and with what input, and a resumed run continues from the first step not completed.",
+      "dato": "the record each run keeps of its steps",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que interrumpa una ejecución a mitad, la reanude y compruebe que ningún paso completado vuelve a ejecutarse",
+      "exigencia": "GRADUABLE",
+      "fuente": "Hohpe y Woolf, Enterprise Integration Patterns, patrón Process Manager",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "disparo-verificado",
+      "regla": "An inbound trigger from an external sender is processed only after its signature or credential is verified.",
+      "dato": "each inbound trigger the workflow accepts from outside",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que envíe un disparo sin firma y otro con firma inválida y compruebe que no se ejecuta ningún paso",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "GitHub Docs, Validating webhook deliveries (docs.github.com); Stripe Docs, Webhooks, verificación de la firma de los eventos (docs.stripe.com/webhooks)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "compensacion-inversa",
+      "regla": "A run that fails after earlier steps produced external effects undoes each of them with its compensating step, in reverse order.",
+      "dato": "the steps with external effects and their compensating steps",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Hector Garcia-Molina y Kenneth Salem, «Sagas», ACM SIGMOD; Microsoft Azure Architecture Center, Saga distributed transactions pattern",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

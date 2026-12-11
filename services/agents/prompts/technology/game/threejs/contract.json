@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "game/threejs",
+  "contratos": [
+    {
+      "id": "proyeccion-three-actualizada",
+      "regla": "Call PerspectiveCamera.updateProjectionMatrix after changing its aspect, fov, near or far properties.",
+      "dato": "Three.js PerspectiveCamera projection property changes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "threejs.org/docs, PerspectiveCamera",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "recurso-three-liberado",
+      "regla": "Call dispose on Three.js geometries, materials and textures once they are no longer used; removing an Object3D does not release those resources.",
+      "dato": "lifetime of Three.js disposable resources",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "threejs.org/manual, How to dispose of objects",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "atributo-three-marcado",
+      "regla": "Set BufferAttribute.needsUpdate after changing an uploaded Three.js attribute array.",
+      "dato": "mutations of uploaded Three.js BufferAttribute arrays",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "threejs.org/docs, BufferAttribute.needsUpdate",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "transformacion-three-espacio",
+      "regla": "Use Object3D local transforms for parent-relative coordinates and world conversion methods for world-space coordinates.",
+      "dato": "coordinate spaces used by Three.js Object3D transforms",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "threejs.org/docs, Object3D.position; Object3D.worldToLocal; Object3D.localToWorld",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

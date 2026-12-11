@@ -1,0 +1,56 @@
+{
+  "eje": "capability",
+  "pieza": "design/sound_design",
+  "contratos": [
+    {
+      "id": "volumen-por-canal",
+      "regla": "Music, sound effects, speech and interface sounds have separate volume controls.",
+      "dato": "the volume controls the work offers and the sounds each one governs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los ajustes de audio y comprobar que música, efectos, voz e interfaz tienen cada uno su control, unido a su propio canal de mezcla",
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines (gameaccessibilityguidelines.com): «Provide separate volume controls or mutes for effects, speech and background / music»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "control-del-audio-automatico",
+      "regla": "Audio that plays on its own for more than three seconds can be paused or stopped, or its volume set independently of the system volume.",
+      "dato": "each sound that starts without user action, its duration and its controls",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un navegador sin interfaz que liste el audio que arranca solo y dura más de tres segundos y compruebe que hay un control que lo detiene o baja su volumen",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.4.2 (Control del audio)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "no-solo-por-sonido",
+      "regla": "No information the user needs is conveyed by sound alone; every sound that carries meaning has a visual equivalent.",
+      "dato": "each sound that carries information and its visual equivalent",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines (gameaccessibilityguidelines.com): «Ensure no essential information is conveyed by sounds alone»; WCAG 2.2, criterio 1.3.3 (Características sensoriales)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sonoridad-medida",
+      "regla": "Each asset is mixed to one shared loudness target measured in LUFS, the one the input declares, and none clips.",
+      "dato": "the integrated loudness and the true peak of each audio asset",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "medir la sonoridad integrada y el pico verdadero de cada recurso con un medidor conforme a ITU-R BS.1770 (por ejemplo, el filtro ebur128 de FFmpeg) y compararlos con el objetivo declarado",
+      "exigencia": "GRADUABLE",
+      "fuente": "Recomendación ITU-R BS.1770 (algoritmos de medida de la sonoridad y del pico verdadero); EBU R 128 (normalización de la sonoridad)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "habla-subtitulada",
+      "regla": "Speech has subtitles or captions that identify the speaker, and sounds that carry meaning are captioned too.",
+      "dato": "each line of speech and each meaningful sound, against the subtitles and captions",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar cada recurso de voz con las entradas de subtítulos y listar las líneas sin subtítulo o sin hablante",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.2.2 (Subtítulos, grabados) y su documento Understanding: los subtítulos recogen el diálogo, quién habla y los sonidos con significado; Game Accessibility Guidelines: «Provide subtitles for all important speech»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

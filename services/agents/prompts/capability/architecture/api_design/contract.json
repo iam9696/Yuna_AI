@@ -1,0 +1,86 @@
+{
+  "eje": "capability",
+  "pieza": "architecture/api_design",
+  "contratos": [
+    {
+      "id": "lectura-sin-efectos",
+      "regla": "GET and HEAD change no state on the server.",
+      "dato": "each read operation of the API and the HTTP method it is exposed with",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RFC 9110 (HTTP Semantics), §9.2.1 Safe Methods",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "repeticion-idempotente",
+      "regla": "PUT and DELETE leave the same state on the server however many times the same request is repeated.",
+      "dato": "each replace or delete operation of the API and the HTTP method it is exposed with",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RFC 9110 (HTTP Semantics), §9.2.2 Idempotent Methods",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estado-segun-resultado",
+      "regla": "The status code states the outcome: 2xx only when the operation succeeded, 4xx when the request is at fault and 5xx when the server is.",
+      "dato": "the status code each operation returns for each outcome",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas de contrato que llamen a cada operación con una entrada válida y otra inválida y lean el código de estado devuelto",
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 9110, §15 Status Codes: 15.3 Successful 2xx, 15.5 Client Error 4xx, 15.6 Server Error 5xx",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "error-con-una-forma",
+      "regla": "Every error response of the API carries one machine-readable body shape, with a stable error type and a human-readable detail.",
+      "dato": "the body of every error response of the API",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar cada respuesta de error contra un único esquema de error",
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 9457 (Problem Details for HTTP APIs), §3: miembros type, title, status, detail e instance",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "coleccion-paginada",
+      "regla": "An operation that returns a collection returns it in bounded pages, with a token or cursor that leads to the next page.",
+      "dato": "each operation that lists a collection",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la especificación de la API y comprobar que cada operación de lista declara un tamaño de página máximo y un token de página siguiente",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google AIP-158 (google.aip.dev/158), Pagination",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "campos-declarados",
+      "regla": "The published contract declares every field of each request and response with its type and whether it is required, and that declaration is the evidence of what callers rely on.",
+      "dato": "the fields of each request and response of the API",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar las peticiones y respuestas de las pruebas contra el esquema publicado",
+      "exigencia": "GRADUABLE",
+      "fuente": "OpenAPI Specification (spec.openapis.org/oas/latest), Schema Object y la lista required",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "compatibilidad-del-contrato",
+      "regla": "A published operation never removes, renames or retypes a field, nor makes an optional field required; a change that does goes into a new major version, and callers that still work today are no proof of compatibility.",
+      "dato": "each change to an operation already published",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la especificación publicada con la nueva y listar campos quitados, renombrados, con otro tipo o que pasan a obligatorios",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Google AIP-180 (google.aip.dev/180), Backwards compatibility; Google Cloud API Design Guide, Versioning (cloud.google.com/apis/design/versioning)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reintento-sin-duplicar",
+      "regla": "An operation that creates something or triggers an external effect accepts an idempotency key, and a repeated key returns the first result instead of repeating the effect.",
+      "dato": "each non-idempotent operation of the API",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Stripe API Reference, Idempotent requests (docs.stripe.com/api/idempotent_requests)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

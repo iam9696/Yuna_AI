@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "client_state/pinia",
+  "contratos": [
+    {
+      "id": "define-store-con-id",
+      "regla": "Each store is defined with defineStore and an id unique in the app, and the function it returns is named use<Name>Store.",
+      "dato": "each defineStore call, its id and the name of the function it returns",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a defineStore escritas y listar los id repetidos y las funciones que no siguen la forma use…Store",
+      "exigencia": "GRADUABLE",
+      "fuente": "pinia.vuejs.org/core-concepts/, Defining a Store: el id es obligatorio y Pinia lo usa para conectar el store; nombrar la función use…Store es la convención",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "store-to-refs",
+      "regla": "State and getters taken out of a store by destructuring go through storeToRefs; actions are destructured from the store directly.",
+      "dato": "each destructuring of a store",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las desestructuraciones del resultado de use…Store() que no pasan por storeToRefs y toman estado o getters",
+      "exigencia": "GRADUABLE",
+      "fuente": "pinia.vuejs.org/core-concepts/, Destructuring from a Store: desestructurar el store rompe la reactividad; storeToRefs crea refs del estado y los getters",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "state-como-funcion",
+      "regla": "In an option store, state is a function that returns the initial state.",
+      "dato": "the state option of each option store",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las opciones de defineStore en busca de un state que no sea una función",
+      "exigencia": "GRADUABLE",
+      "fuente": "pinia.vuejs.org/core-concepts/state: state se define como una función que devuelve el estado inicial",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "setup-devuelve-todo-el-estado",
+      "regla": "A setup store returns every ref and reactive it holds as state.",
+      "dato": "the refs and reactives declared in each setup store against what it returns",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las refs y reactives declaradas en la función de setup con las claves del objeto que devuelve",
+      "exigencia": "GRADUABLE",
+      "fuente": "pinia.vuejs.org/core-concepts/, Setup Stores: hay que devolver todas las propiedades de estado para que Pinia las reconozca; no hay estado privado",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "uso-tras-instalar-pinia",
+      "regla": "A store hook is called inside setup, a getter, an action or a function that runs after app.use(pinia), never at the top level of a module.",
+      "dato": "where each store hook is called",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "pinia.vuejs.org/core-concepts/outside-component-usage: el hook del store se llama cuando pinia ya está instalada, dentro de funciones y no al cargar el módulo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/other_services/hair_salon_barber",
+  "contratos": [
+    {
+      "id": "precio-por-trabajo-no-por-sexo",
+      "regla": "The price of a service depends on the work it involves, such as hair length, technique or time, never on the customer's sex; a women's and a men's price for the same work are not shown.",
+      "dato": "the price list of the services the artifact offers and what each price depends on",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de la lista de precios que señale servicios iguales con precio distinto según la etiqueta de mujer u hombre",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres, art. 69 (igualdad de trato en el acceso a bienes y servicios y su suministro); Directiva 2004/113/CE, por la que se aplica el principio de igualdad de trato entre hombres y mujeres al acceso a bienes y servicios y su suministro",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "alopecia-al-medico",
+      "regla": "Hair loss, alopecia or a scalp disease is not diagnosed or treated as a hairdressing service; hair transplants and medical scalp treatments are attributed only to a physician in an authorised health centre the input declares.",
+      "dato": "each hair or scalp service the artifact offers and the professional it attributes it to",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 44/2003, de ordenación de las profesiones sanitarias (diagnóstico y tratamiento reservados a las profesiones sanitarias); Real Decreto 1277/2003, sobre autorización de centros, servicios y establecimientos sanitarios; Ley Orgánica 10/1995 (Código Penal), art. 403 (intrusismo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "aviso-del-tinte-de-oxidacion",
+      "regla": "An oxidative hair dye whose label says it is not intended for persons under 16 is not applied to them, and the customer is told of its allergy warning before colouring.",
+      "dato": "each hair colouring service the artifact offers or books, the customer's age and the warning it gives",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Reglamento (CE) n.º 1223/2009, sobre los productos cosméticos, anexo III (advertencias obligatorias de los tintes capilares de oxidación: puede provocar una reacción alérgica)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online booking, stylist selection, style galleries, product shops, loyalty cards, gift vouchers and colour simulators appear only as the input declares them; being a hair salon or barber adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

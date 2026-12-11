@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/accommodation_food/hotel",
+  "contratos": [
+    {
+      "id": "registro-de-viajeros",
+      "regla": "Each guest lodged, a minor included with the relationship to the adult accompanying them, is entered in the guest register with the identity and stay data the guest-registration rules require, and that data is communicated to the Ministry of the Interior within 24 hours and kept for three years.",
+      "dato": "the guest data the artifact collects, communicates and keeps for each stay",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada estancia registrada tiene los datos del registro de viajeros, una comunicación con marca de tiempo dentro de las 24 horas y un plazo de conservación de tres años",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 933/2021, por el que se establecen las obligaciones de registro documental e información de las personas físicas o jurídicas que ejercen actividades de hospedaje y alquiler de vehículos a motor (datos de los viajeros, parentesco de los menores, comunicación al Ministerio del Interior y conservación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "estancia-combinada-es-viaje-combinado",
+      "regla": "A stay sold together with transport or car rental, or with another tourist service that is an essential feature of the offer or a quarter or more of its value, is a package travel and is not offered as a plain accommodation booking.",
+      "dato": "the combinations of a stay with other travel or tourist services that the artifact offers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2015/2302, relativa a los viajes combinados y a los servicios de viaje vinculados (definición de viaje combinado; el alojamiento con otros servicios turísticos es viaje combinado cuando estos son una característica esencial o una proporción significativa del valor, el 25 % o más); Real Decreto Legislativo 1/2007 (TRLGDCU), libro cuarto",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "habitaciones-para-fumadores",
+      "regla": "Smoking rooms are offered only where the input declares them designated, never more than three in ten rooms, all in separate areas with independent ventilation and signposted, and the guest is told the room is a smoking room before it is booked.",
+      "dato": "the smoking rooms the artifact offers and what it tells the guest before booking them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 28/2005, de medidas sanitarias frente al tabaquismo, en la redacción de la Ley 42/2010 (hoteles, hostales y establecimientos análogos: hasta un 30 % de habitaciones fijas para fumadores, en áreas separadas, con ventilación independiente, señalizadas e informando previamente al cliente)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Room types, rate plans, a booking engine, upgrades, spa or restaurant bookings, packages, guest areas and reviews exist only as the input declares them; being a hotel adds none of them.",
+      "dato": "the rooms, rates, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

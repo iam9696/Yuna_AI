@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "language/ruby",
+  "contratos": [
+    {
+      "id": "literales-congelados",
+      "regla": "Every Ruby file starts with the magic comment # frozen_string_literal: true.",
+      "dato": "the first lines of each Ruby file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "el cop Style/FrozenStringLiteralComment de RuboCop sobre los ficheros escritos",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.ruby-lang.org/en/master/syntax/comments_rdoc.html, Magic Comments (frozen_string_literal); RuboCop, Style/FrozenStringLiteralComment",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nombres-ruby",
+      "regla": "Methods, variables and file names are snake_case, classes and modules are CamelCase, and constants are SCREAMING_SNAKE_CASE.",
+      "dato": "the names declared in the code and the file names",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "los cops del departamento Naming de RuboCop (MethodName, VariableName, ClassAndModuleCamelCase, ConstantName, FileName)",
+      "exigencia": "GRADUABLE",
+      "fuente": "The Ruby Style Guide (rubystyle.guide), Naming Conventions",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "rescate-concreto",
+      "regla": "A rescue clause names the StandardError subclasses it handles; rescue Exception is not written.",
+      "dato": "every rescue clause",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "el cop Lint/RescueException de RuboCop",
+      "exigencia": "GRADUABLE",
+      "fuente": "The Ruby Style Guide, Exceptions: no rescatar la clase Exception",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ficheros-con-bloque",
+      "regla": "A file is opened with File.open and a block, or read and written whole with File.read and File.write; no file handle is left for the program to close by hand.",
+      "dato": "every opening of a file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a File.open sin bloque en los ficheros escritos",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.ruby-lang.org/en/master/File.html#method-c-open: con un bloque, el fichero se cierra al terminar el bloque",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-kernel-open",
+      "regla": "Kernel#open and URI.open are never called with a value that comes from input; such a value reaches only File methods or an HTTP client.",
+      "dato": "every call to open and the origin of its argument",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "el cop Security/Open de RuboCop",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.ruby-lang.org/en/master/Kernel.html#method-i-open: un argumento que empieza por | lanza un proceso; RuboCop, Security/Open",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "public-send",
+      "regla": "A method called by a computed name is called with public_send, not send.",
+      "dato": "every dynamic method call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a send y __send__ en los ficheros escritos",
+      "exigencia": "GRADUABLE",
+      "fuente": "The Ruby Style Guide, Metaprogramming: preferir public_send a send para no saltarse la visibilidad",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

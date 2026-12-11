@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "api/grpc",
+  "contratos": [
+    {
+      "id": "sintaxis-declarada",
+      "regla": "Each .proto file declares its syntax (syntax = \"proto3\";) or its edition as its first statement.",
+      "dato": "the first statement of each .proto file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la primera sentencia que no es comentario de cada fichero .proto escrito",
+      "exigencia": "GRADUABLE",
+      "fuente": "protobuf.dev/programming-guides/proto3, Defining A Message Type: la primera línea declara proto3; sin ella el compilador supone proto2",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "numeros-de-campo-reservados",
+      "regla": "A field number is never changed or reused; the number and name of a removed field go into reserved.",
+      "dato": "the field numbers of each message across versions of the .proto file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el .proto nuevo con el anterior (detector de cambios incompatibles de Buf, `buf breaking`); ningún runner del repositorio lo ejecuta hoy",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "protobuf.dev/programming-guides/proto3, Assigning Field Numbers y Reserved Fields: un número no se reutiliza y el de un campo borrado se reserva",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "enum-cero-sin-especificar",
+      "regla": "The first value of every enum is zero and is named with the enum name in UPPER_SNAKE_CASE plus _UNSPECIFIED, and every value carries that prefix.",
+      "dato": "the values of each enum in the .proto files",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "el compilador protoc rechaza en proto3 un enum cuyo primer valor no es cero; el prefijo y el sufijo los marca `buf lint` (ENUM_ZERO_VALUE_SUFFIX, ENUM_VALUE_PREFIX); ningún runner del repositorio los ejecuta hoy",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "protobuf.dev/programming-guides/proto3, Enumerations: el primer valor debe ser cero; protobuf.dev/programming-guides/style, Enums: valor cero con sufijo UNSPECIFIED y valores con el prefijo del enum",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mensajes-propios-por-rpc",
+      "regla": "Each RPC takes its own <Method>Request message and returns its own <Method>Response message; no message serves two RPCs, and no scalar wrapper or google.protobuf.Empty is a request or a response.",
+      "dato": "the request and response types of each RPC",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "`buf lint` con las reglas RPC_REQUEST_STANDARD_NAME, RPC_RESPONSE_STANDARD_NAME y RPC_REQUEST_RESPONSE_UNIQUE; ningún runner del repositorio lo ejecuta hoy",
+      "exigencia": "GRADUABLE",
+      "fuente": "buf.build/docs/lint/rules, categoría STANDARD: RPC_REQUEST_STANDARD_NAME, RPC_RESPONSE_STANDARD_NAME y RPC_REQUEST_RESPONSE_UNIQUE",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "plazo-en-cada-llamada",
+      "regla": "Every client call sets a deadline.",
+      "dato": "the options of each RPC call the client makes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "grpc.io/docs/guides/deadlines: por defecto una llamada no tiene plazo y el cliente debe fijarlo siempre",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "codigo-de-estado-canonico",
+      "regla": "A failed RPC ends with the canonical status code of its cause, never with OK and an error inside the response message, nor with UNKNOWN for a known cause.",
+      "dato": "the status each server method returns for each failure",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que provoquen cada fallo conocido de un método y lean el código de estado que recibe el cliente",
+      "exigencia": "GRADUABLE",
+      "fuente": "grpc.io/docs/guides/status-codes; github.com/grpc/grpc, doc/statuscodes.md: códigos canónicos y cuándo usar cada uno",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

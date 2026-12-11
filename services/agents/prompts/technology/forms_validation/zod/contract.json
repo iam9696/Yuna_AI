@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "forms_validation/zod",
+  "contratos": [
+    {
+      "id": "usar-lo-parseado",
+      "regla": "Untrusted data is checked with safeParse, or with parse inside a try, and the code goes on with the returned data, never with the original input.",
+      "dato": "each place where data is validated with a Zod schema and the value used afterwards",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "zod.dev/basics, Parsing data: parse devuelve una copia con la salida validada y transformada; safeParse devuelve { success, data } o { success, error }",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tipo-inferido",
+      "regla": "The type of validated data is inferred from its schema with z.infer, or z.input and z.output when the schema transforms; no hand-written type duplicates a schema.",
+      "dato": "the TypeScript types of the data each schema validates",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "zod.dev/basics, Inferring types: z.infer, z.input y z.output",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "asincrono-con-parseasync",
+      "regla": "A schema with an async refinement or transform is parsed with parseAsync or safeParseAsync.",
+      "dato": "the parse calls on schemas that contain async refinements or transforms",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que pase el esquema por la llamada escrita: parse y safeParse lanzan un error ante un refinamiento o una transformación asíncronos",
+      "exigencia": "GRADUABLE",
+      "fuente": "zod.dev/basics y zod.dev/api, Refinements: con refinamientos o transformaciones asíncronos hay que usar parseAsync o safeParseAsync",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "formatos-de-zod-4",
+      "regla": "With Zod 4, string formats are top-level schemas (z.email(), z.uuid(), z.url()) and a custom message is passed as error; the deprecated z.string().email() and message forms are not used.",
+      "dato": "the string formats and the custom error messages of each schema",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los esquemas escritos en busca de formatos encadenados a z.string() y del parámetro message; las formas obsoletas compilan, así que la puerta de tipos no las rechaza",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "zod.dev/v4/changelog: los formatos de cadena pasan a ser esquemas de primer nivel y el parámetro error unifica la personalización; las formas antiguas quedan obsoletas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "claves-desconocidas-explicitas",
+      "regla": "With Zod 4, an object that rejects unknown keys is z.strictObject and one that keeps them is z.looseObject; z.object drops them from the output, and .strict() and .passthrough() are not used.",
+      "dato": "the object schemas and how each treats keys it does not declare",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los esquemas escritos en busca de .strict() y .passthrough()",
+      "exigencia": "GRADUABLE",
+      "fuente": "zod.dev/api, Objects: z.object elimina las claves desconocidas, z.strictObject las rechaza y z.looseObject las conserva; zod.dev/v4/changelog: .strict() y .passthrough() quedan como formas heredadas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "errores-por-issues",
+      "regla": "Validation errors are read from error.issues, each with its path and message, or shaped with z.flattenError or z.treeifyError; the deprecated .flatten() and .format() are not used.",
+      "dato": "the code that reads the errors of a failed parse",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código escrito en busca de llamadas a .flatten() o .format() sobre un error de Zod",
+      "exigencia": "GRADUABLE",
+      "fuente": "zod.dev/error-formatting: z.treeifyError, z.flattenError y z.prettifyError; zod.dev/v4/changelog: .flatten() y .format() quedan obsoletos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

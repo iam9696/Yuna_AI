@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "plugin/permissions",
+  "contratos": [
+    {
+      "id": "solo-las-que-usa",
+      "regla": "The plugin declares only the permissions its code uses, and each declared permission has a use in the code.",
+      "dato": "the permissions the plugin declares, against the host calls its code makes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los permisos declarados en el manifiesto con las llamadas a la API del anfitrión que los exigen, en los dos sentidos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Chrome Web Store, Developer Program Policies, «Use of Permissions»: pedir los permisos más estrechos que la función necesita; Jerome Saltzer y Michael Schroeder, «The Protection of Information in Computer Systems» (1975), principio least privilege",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "alcance-estrecho",
+      "regla": "Access to sites or resources is limited to the ones the feature needs; no grant covers all sites or all resources.",
+      "dato": "the sites and resources each permission grants",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "buscar en el manifiesto patrones que cubren todos los sitios (`<all_urls>`, `*://*/*`) o todos los recursos del anfitrión",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Chrome for Developers, «Declare permissions»: permisos de host y «activeTab»; Chrome Web Store, Developer Program Policies, «Use of Permissions»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "opcionales-al-activar",
+      "regla": "A permission needed only by an optional feature is requested when the user turns that feature on, not at install.",
+      "dato": "the moment each permission is requested",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Chrome for Developers, «chrome.permissions»: los permisos opcionales se piden en tiempo de ejecución, tras un gesto del usuario; MDN Web Docs, «optional_permissions»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "retirada-tolerada",
+      "regla": "When an optional permission is denied or removed, the feature that needs it turns off and the rest of the plugin keeps working.",
+      "dato": "the behaviour of the plugin with each optional permission denied or removed",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "denegar o retirar cada permiso opcional y comprobar que las demás funciones siguen operando sin error",
+      "exigencia": "GRADUABLE",
+      "fuente": "Chrome for Developers, «chrome.permissions»: un permiso opcional se puede retirar en cualquier momento (permissions.remove, evento onRemoved); MDN Web Docs, «permissions.request»: la petición puede denegarse",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "uso-limitado",
+      "regla": "What a permission gives access to is used only for the feature it was granted for and is not sent to any other party.",
+      "dato": "the data each permission gives access to and where the plugin sends it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Chrome Web Store, Developer Program Policies, «Limited Use» de los datos del usuario",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

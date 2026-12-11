@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/manufacturing/textile_apparel",
+  "contratos": [
+    {
+      "id": "nombres-de-fibra-de-la-lista",
+      "regla": "Textile fibres are named only with the fibre names of the EU list (cotton, wool, silk, polyester, polyamide, viscose, elastane, among others) as the input gives them; no trade name or invented name takes the place of a listed one.",
+      "dato": "each fibre name the artifact uses in the composition of a textile product",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar cada nombre de fibra de las composiciones con la lista cerrada del anexo I del reglamento y fallar ante el que no figure",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1007/2011, relativo a las denominaciones de las fibras textiles y al etiquetado y marcado de la composición en fibras de los productos textiles, art. 5 y anexo I (denominaciones de las fibras textiles)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "composicion-en-porcentajes",
+      "regla": "A product made of two or more fibres states the name and percentage by weight of each fibre, in descending order of weight, as the input gives them.",
+      "dato": "the fibre composition each multi-fibre product the artifact labels or offers shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de cada composición que compruebe que los porcentajes suman cien, van en orden decreciente y coinciden con los que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1007/2011, art. 9 (productos textiles multifibras)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "puro-solo-una-fibra",
+      "regla": "«100 %», «pure» or «all» are said of a textile product only as the input declares it made of a single fibre.",
+      "dato": "each «100 %», «pure» or «all» claim the artifact makes about a textile product",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los textos que localice «100 %», «puro» o «todo» junto a una fibra y falle si la composición que da la entrada tiene más de una",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1007/2011, art. 7 (productos textiles de una sola fibra)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "composicion-antes-de-la-compra",
+      "regla": "The fibre composition of a textile product is shown to the consumer before the purchase, also in an online sale, and in Spanish.",
+      "dato": "where and in which language each offer of a textile product shows its fibre composition",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada oferta que busque la composición antes del paso de compra y una detección de idioma que falle si no está en castellano",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1007/2011, art. 16 (información sobre la composición antes de la compra, también por medios electrónicos, en la lengua oficial del Estado miembro)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "partes-de-origen-animal",
+      "regla": "A textile product with non-textile parts of animal origin (leather, fur, bone, horn, feathers) states «contains non-textile parts of animal origin» as the input declares them.",
+      "dato": "the indication each textile product with non-textile parts of animal origin shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de la ficha de cada producto que la entrada declara con partes de origen animal que busque la mención literal",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1007/2011, art. 12 (productos textiles con partes no textiles de origen animal)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online shops, size guides, lookbooks, made-to-measure services, care guides, sustainability pages and outlet sales exist only as the input declares them; making textiles or clothing adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

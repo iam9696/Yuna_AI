@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "desktop/tray",
+  "contratos": [
+    {
+      "id": "nombre-y-estado",
+      "regla": "The icon's tooltip and accessible name give the application's name and its current status.",
+      "dato": "the tooltip and the accessible name of the tray icon",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer en un banco de pruebas el tooltip y el nombre accesible del icono en cada estado de la aplicación",
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft, Windows User Experience Interaction Guidelines, Notification Area: el tooltip del icono da el nombre del programa y su estado",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "menu-mostrar-y-salir",
+      "regla": "The icon opens a menu that includes showing the application's window and quitting the application.",
+      "dato": "the items of the menu the tray icon opens",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la definición del menú del icono y comprobar que lleva un elemento que muestra la ventana y otro que cierra la aplicación",
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, The menu bar, apartado Menu bar extras: el icono abre un menú; Jakob Nielsen, 10 Usability Heuristics for User Interface Design, heurística 3 (User control and freedom)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "legible-en-claro-y-oscuro",
+      "regla": "The icon stays legible in both the light and the dark appearance of the system bar.",
+      "dato": "the image of the tray icon on each appearance of the system bar",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "renderizar el icono sobre el fondo claro y el oscuro de la barra del sistema y medir su contraste",
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, The menu bar, apartado Menu bar extras: imagen de plantilla monocroma que se adapta a la apariencia del sistema",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "el-usuario-lo-quita",
+      "regla": "A setting lets the user remove the tray icon.",
+      "dato": "the settings of the application",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, The menu bar, apartado Menu bar extras: el usuario decide si el icono aparece en la barra",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "solo-trabajo-en-segundo-plano",
+      "regla": "The application shows a tray icon only while it does background work the user needs to reach or watch with no window open; the icon is not a shortcut for launching the application.",
+      "dato": "the moments the tray icon is shown and what it is used for",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft, Windows User Experience Interaction Guidelines, Notification Area: iconos solo para el estado de procesos en segundo plano, nunca para lanzar programas; Apple Human Interface Guidelines, The menu bar, apartado Menu bar extras",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

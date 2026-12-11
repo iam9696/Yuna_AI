@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "game/leaderboard",
+  "contratos": [
+    {
+      "id": "validado-en-servidor",
+      "regla": "A submitted score is checked by the server against the range the game can produce before it is ranked; the number the client sends is never trusted alone.",
+      "dato": "each score submitted to the board",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "enviar en un banco de pruebas una puntuación fuera del rango posible y comprobar que no entra en la clasificación",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Google Play Games Services, Leaderboards: protección contra manipulación (tamper protection), que comprueba y oculta las puntuaciones manipuladas; OWASP Cheat Sheet Series, Input Validation Cheat Sheet: los controles de solo cliente son evitables, la entrada se valida en el servidor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "orden-declarado",
+      "regla": "Entries are ranked in the board's declared order, higher is better or lower is better.",
+      "dato": "the order of the entries the board shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que la lista que devuelve el tablero está ordenada según el orden que declara",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Play Games Services, Leaderboards: orden de la puntuación (mayor es mejor o menor es mejor)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "periodo-y-alcance",
+      "regla": "The board states the period of the ranking and who it ranks, such as all time or this week, everyone or friends.",
+      "dato": "the labels of the board",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Play Games Services, Leaderboards: periodos diario, semanal y de siempre, y colecciones pública y social; Apple Human Interface Guidelines, Game Center: clasificaciones recurrentes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "entrada-propia",
+      "regla": "The board shows the player's own entry and rank, also when it falls outside the entries listed.",
+      "dato": "the player's entry on the board",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Play Games Services, Leaderboards: resultados centrados en el jugador; Apple Human Interface Guidelines, Game Center",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nombre-publico",
+      "regla": "Entries show the public name each player chose to show, never an account identifier or contact data.",
+      "dato": "the player identity shown in each entry",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2016/679 (RGPD), art. 25.2: por defecto, los datos personales no se hacen accesibles a un número indeterminado de personas sin intervención del interesado",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "mobile/pwa",
+  "contratos": [
+    {
+      "id": "manifiesto-instalable",
+      "regla": "The pages link a web app manifest that declares name or short_name, icons of 192 and 512 pixels, start_url, and display set to standalone, fullscreen or minimal-ui.",
+      "dato": "the manifest link of the pages and the members of the web app manifest",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el <link rel=\"manifest\"> de las páginas, parsear el JSON del manifiesto y comprobar esos miembros y los tamaños de los iconos",
+      "exigencia": "GRADUABLE",
+      "fuente": "web.dev, What does it take to be installable? (criterios de instalación de Chrome); developer.mozilla.org/docs/Web/Manifest",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "alcance-del-service-worker",
+      "regla": "The service worker script is served from a path whose scope covers every page it must control; its default scope is the directory the script is served from.",
+      "dato": "the path of the service worker script, its registration scope and the pages it must control",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la ruta del script y el scope de register() con las rutas de las páginas que debe controlar",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.mozilla.org/docs/Web/API/ServiceWorkerContainer/register: el scope por defecto es el directorio del script y no puede quedar por encima de él sin la cabecera Service-Worker-Allowed",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "caches-versionadas",
+      "regla": "Each cache the service worker fills has a versioned name, and its activate handler deletes the caches of other versions.",
+      "dato": "the cache names the service worker opens and its activate handler",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.mozilla.org/docs/Web/API/Service_Worker_API/Using_Service_Workers, Deleting old caches",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "respaldo-sin-conexion",
+      "regla": "A navigation request that fails for lack of network is answered with an offline page the service worker cached when it installed.",
+      "dato": "the fetch handler of the service worker for navigation requests",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cargar la página con el service worker activo, cortar la red y comprobar que la navegación responde con la página sin conexión cacheada",
+      "exigencia": "GRADUABLE",
+      "fuente": "web.dev, Create an offline fallback page",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "eje": "domain",
+  "pieza": "regulation/consumer_protection",
+  "contratos": [
+    {
+      "id": "informacion-precontractual",
+      "regla": "Before the consumer is bound, the artifact gives in clear and comprehensible terms the main characteristics, the trader's identity, address and contact, the total price with taxes, the payment and delivery arrangements, whether a withdrawal right exists and its conditions, and a reminder of the legal guarantee of conformity.",
+      "dato": "the pre-contractual information and the moment the artifact gives it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del paso previo a contratar que busque cada uno de los datos exigidos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 6.1, letras a), b), c), e), g), h) y l); Real Decreto Legislativo 1/2007 (TRLGDCU), art. 97.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "boton-con-obligacion-de-pago",
+      "regla": "The control that places the order is labelled only with words stating that the order carries an obligation to pay.",
+      "dato": "the label of the control that places the order",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM que extraiga el texto del control de pedido y lo compare con las fórmulas admitidas",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "TRLGDCU, art. 98.2 (fórmula «pedido con obligación de pago» u otra análoga no ambigua); Directiva 2011/83/UE, art. 8.2, párrafo segundo",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "pagos-adicionales-expresos",
+      "regla": "No payment beyond the main price is taken without the consumer's express consent; a pre-selected option is not consent.",
+      "dato": "every option in the order that adds a payment and its initial state",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del pedido que compruebe que ninguna opción con coste viene marcada de inicio",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "TRLGDCU, art. 60 bis; Directiva 2011/83/UE, art. 22",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "formulario-de-desistimiento",
+      "regla": "The consumer receives the model withdrawal form and can withdraw with it or with any other unequivocal statement.",
+      "dato": "the withdrawal form the artifact provides and the ways it accepts a withdrawal",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el formulario modelo está disponible y que la vía de desistimiento no exige un formato único",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "TRLGDCU, art. 106.1 y anexo B; Directiva 2011/83/UE, art. 11.1 y anexo I, parte B",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "reembolso-en-14-dias",
+      "regla": "After a withdrawal, every payment received, standard delivery included, is refunded within 14 days of being informed, by the same payment method unless the consumer expressly agrees to another.",
+      "dato": "the refund the artifact performs after a withdrawal, its amount, timing and method",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "TRLGDCU, art. 107.1; Directiva 2011/83/UE, art. 13.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "confirmacion-en-soporte-duradero",
+      "regla": "The consumer receives confirmation of the contract on a durable medium within a reasonable time, at the latest at delivery or before the service starts.",
+      "dato": "the contract confirmation the artifact sends and its medium",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada pedido genera una confirmación enviada en soporte duradero, como un correo con las condiciones",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "TRLGDCU, art. 98.7; Directiva 2011/83/UE, art. 8.7",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "These rules apply to the contracts the input declares; no product, price, extra, guarantee or return policy the input does not declare is added.",
+      "dato": "the contracts, offers and terms the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "language/php",
+  "contratos": [
+    {
+      "id": "tipos-estrictos",
+      "regla": "Every PHP file declares declare(strict_types=1); as its first statement.",
+      "dato": "the opening statements of each PHP file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la primera sentencia tras la etiqueta de apertura de cada fichero escrito",
+      "exigencia": "GRADUABLE",
+      "fuente": "php.net/manual/en/language.types.declarations.php, Strict typing: sin strict_types los valores escalares se convierten en silencio",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tipos-en-firmas",
+      "regla": "Parameters, return values and class properties carry type declarations.",
+      "dato": "the signatures of functions and methods and the property declarations",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un análisis estático (PHPStan o Psalm) que exija tipos declarados en parámetros, retornos y propiedades",
+      "exigencia": "GRADUABLE",
+      "fuente": "php.net/manual/en/language.types.declarations.php; las propiedades tipadas existen desde PHP 7.4",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "comparacion-estricta",
+      "regla": "Comparisons use === and !==; == and != are not used.",
+      "dato": "every equality comparison",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los operadores == y != en los ficheros escritos",
+      "exigencia": "GRADUABLE",
+      "fuente": "php.net/manual/en/language.operators.comparison.php: == compara tras hacer malabares de tipos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "autocarga-psr4",
+      "regla": "Classes are loaded through Composer's PSR-4 autoloader: the namespace maps to the directory and the class name to the file name, and no class file is included with require or include.",
+      "dato": "the namespaces, file locations and include statements of the code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "composer dump-autoload --optimize --strict-psr avisa de cada clase que no sigue PSR-4; escanear require e include de ficheros de clase",
+      "exigencia": "GRADUABLE",
+      "fuente": "php-fig.org/psr/psr-4; getcomposer.org/doc/04-schema.md#psr-4",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estilo-per",
+      "regla": "Code follows the PER Coding Style of PHP-FIG.",
+      "dato": "the layout of the written PHP files",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "PHP-CS-Fixer con el conjunto de reglas @PER-CS en modo --dry-run",
+      "exigencia": "GRADUABLE",
+      "fuente": "php-fig.org/per/coding-style (PER Coding Style, que extiende y sustituye a PSR-12)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-funciones-retiradas",
+      "regla": "Code calls no function removed in PHP 8, such as each, create_function or money_format.",
+      "dato": "the function calls of the code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar las pruebas sobre PHP 8, o un análisis estático con PHPStan sobre esa versión: una llamada a una función retirada cae con Error de función no definida",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "php.net/manual/en/migration80.incompatible.php (Backward Incompatible Changes de PHP 8.0)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

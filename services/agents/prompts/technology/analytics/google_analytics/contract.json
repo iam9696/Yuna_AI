@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "analytics/google_analytics",
+  "contratos": [
+    {
+      "id": "ga4-no-universal",
+      "regla": "Measurement is sent to a Google Analytics 4 property through the Google tag (gtag.js); no analytics.js, ga() call or UA- property is used.",
+      "dato": "the analytics scripts the pages load and the measurement calls they make",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el HTML y el JS servidos en busca de analytics.js, de llamadas ga( y de identificadores con prefijo UA-",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "support.google.com/analytics, «Universal Analytics has been replaced by Google Analytics 4»: las propiedades estándar de Universal Analytics dejaron de procesar datos el 1 de julio de 2023",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "consentimiento-por-defecto",
+      "regla": "gtag('consent', 'default', …) sets ad_storage, ad_user_data, ad_personalization and analytics_storage before any config or event command, and gtag('consent', 'update', …) applies the visitor's choice when it is made.",
+      "dato": "the consent commands of the Google tag and their order against the config and event commands",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un navegador sin interfaz, registrar las entradas de dataLayer al cargar la página y exigir el comando consent default con los cuatro parámetros antes del primer config o event",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developers.google.com/tag-platform/security/guides/consent: consent mode, comandos default y update; ad_user_data y ad_personalization son los parámetros añadidos por consent mode v2",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nombres-de-evento",
+      "regla": "Custom event names start with a letter, contain only letters, digits and underscores, are at most 40 characters long and do not start with the reserved prefixes ga_, google_ or firebase_.",
+      "dato": "the name of every event the code sends",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "extraer los nombres de evento de las llamadas gtag('event', …) y validarlos contra ^[A-Za-z][A-Za-z0-9_]{0,39}$ y contra los prefijos reservados",
+      "exigencia": "GRADUABLE",
+      "fuente": "support.google.com/analytics, «[GA4] Event naming rules» y «[GA4] Collection and configuration limits»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "eventos-recomendados",
+      "regla": "An interaction that a recommended event covers is sent under that event's name with its documented parameters, never under a custom name.",
+      "dato": "the events the code sends and the interactions they record",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developers.google.com/analytics/devguides/collection/ga4/reference/events: eventos recomendados y sus parámetros",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-datos-personales",
+      "regla": "No event, parameter, user property, page URL or page title sent to Google Analytics carries an email address, phone number, name or other value that identifies a person.",
+      "dato": "everything the pages send to Google Analytics",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un navegador sin interfaz, capturar las peticiones de medición y buscar en ellas patrones de correo, teléfono y los valores de prueba introducidos en los formularios",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "support.google.com/analytics, «Best practices to avoid sending Personally Identifiable Information (PII)»; Google Analytics Terms of Service: prohíben enviar a Google datos que identifiquen a una persona",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "pagina-vista-una-vez",
+      "regla": "Each route change of a single-page application produces exactly one page_view: either the enhanced measurement page views based on browser history events, or manual page_view events with send_page_view set to false in the config, never both.",
+      "dato": "how the page views of a client-side route change are sent",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developers.google.com/analytics/devguides/collection/ga4/views (send_page_view); support.google.com/analytics, «[GA4] Enhanced measurement events»: page views basadas en los eventos del historial del navegador",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "language/bash",
+  "contratos": [
+    {
+      "id": "shebang-de-bash",
+      "regla": "Each script starts with a Bash shebang, #!/usr/bin/env bash or #!/bin/bash.",
+      "dato": "the first line of each script",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la primera línea de cada script escrito",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Shell Style Guide (google.github.io/styleguide/shellguide.html), Which Shell to Use: los ejecutables empiezan con #!/bin/bash",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "expansiones-entre-comillas",
+      "regla": "Every variable expansion and command substitution is double-quoted (\"$var\", \"$(cmd)\"), and arguments are passed on as \"$@\", never as an unquoted $* or $@.",
+      "dato": "each expansion and substitution in the scripts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar shellcheck sobre los scripts escritos (SC2086, SC2068); ningún runner del repositorio lo ejecuta hoy",
+      "exigencia": "GRADUABLE",
+      "fuente": "Bash Reference Manual (gnu.org/software/bash/manual), Word Splitting y Filename Expansion: lo que no va entre comillas se parte y se expande; ShellCheck, SC2086 y SC2068",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "listas-en-arrays",
+      "regla": "A list of arguments or file names is held in an array and expanded as \"${arr[@]}\", never kept in a space-separated string.",
+      "dato": "the variables that hold lists in the scripts",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Shell Style Guide, Arrays: las listas se guardan en arrays para evitar los problemas de comillas; Greg's Wiki, BashFAQ/050",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "pruebas-y-sustitucion",
+      "regla": "Tests use [[ … ]] and command substitution uses $( … ); test, [ … ] and backticks are not used.",
+      "dato": "the tests and command substitutions of the scripts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los scripts escritos en busca de comillas invertidas, test y corchetes simples; shellcheck marca las comillas invertidas (SC2006)",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Shell Style Guide, Test, [ … ], and [[ … ]] y Command Substitution",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "variables-locales",
+      "regla": "The variables of a function are declared local.",
+      "dato": "the variables assigned inside each function",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el cuerpo de cada función escrita en busca de asignaciones a variables no declaradas con local",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Shell Style Guide, Use Local Variables",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "pipefail",
+      "regla": "The script sets set -o pipefail before its first pipeline.",
+      "dato": "the shell options a script sets and its pipelines",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear cada script escrito: un set -o pipefail (o set -euo pipefail) antes de la primera tubería",
+      "exigencia": "GRADUABLE",
+      "fuente": "Bash Reference Manual, Pipelines y The Set Builtin: sin pipefail, el estado de una tubería es el de su último comando",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

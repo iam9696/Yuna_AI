@@ -1,0 +1,56 @@
+{
+  "eje": "capability",
+  "pieza": "content/technical_writing",
+  "contratos": [
+    {
+      "id": "un-tipo-de-documento",
+      "regla": "Each document is one kind — tutorial, how-to guide, reference or explanation — and does not mix them.",
+      "dato": "the kind of each document and the passages it contains",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Daniele Procida, Diátaxis (diataxis.fr): cuatro tipos de documentación (tutoriales, guías prácticas, referencia y explicación) que no se mezclan",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "pasos-numerados",
+      "regla": "A procedure is a numbered list of steps in the order they are performed, one action per step.",
+      "dato": "each procedure of the document",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google developer documentation style guide, «Procedures» (developers.google.com/style/procedures)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "segunda-persona-voz-activa",
+      "regla": "Instructions address the reader as \"you\", in active voice and present tense.",
+      "dato": "the person, voice and tense of each instruction",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un linter de prosa, como Vale con un paquete de reglas de estilo, que marque la voz pasiva, la primera persona y el futuro en las instrucciones",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google developer documentation style guide, «Second person» (developers.google.com/style/person), «Active voice» (developers.google.com/style/voice) y «Tense» (developers.google.com/style/tense)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fiel-a-lo-implementado",
+      "regla": "Names, commands, paths, parameters and outputs are written exactly as the work has them; nothing planned is described as existing.",
+      "dato": "each name, command, path, parameter and output the document cites",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "extraer de la documentación cada ruta, comando y símbolo en formato de código y comprobar que existe en el código entregado",
+      "exigencia": "GRADUABLE",
+      "fuente": "Write the Docs, «Documentation principles» (writethedocs.org/guide/writing/docs-principles): la documentación es actual, y la documentación incorrecta suele ser peor que ninguna",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ejemplo-que-funciona",
+      "regla": "Every code example runs as written, and the document states what it needs before it runs.",
+      "dato": "each code example of the document and its prerequisites",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "extraer los bloques de código de la documentación y ejecutarlos en un entorno aislado con los requisitos que el documento declara",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google developer documentation style guide, «Code samples» (developers.google.com/style/code-samples): los ejemplos de código funcionan tal como se publican",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

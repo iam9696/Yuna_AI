@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "build/esbuild",
+  "contratos": [
+    {
+      "id": "sin-comprobacion-de-tipos",
+      "regla": "esbuild strips TypeScript types without checking them; type errors are caught by a separate tsc --noEmit step.",
+      "dato": "the scripts that build and check the TypeScript sources",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los scripts del package.json y comprobar que alguno ejecuta tsc --noEmit además del build con esbuild",
+      "exigencia": "GRADUABLE",
+      "fuente": "esbuild.github.io/content-types/#typescript-caveats: esbuild no comprueba tipos; tsc --noEmit va aparte",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "modulos-aislados",
+      "regla": "Each file compiles in isolation: isolatedModules is on in tsconfig.json and type-only imports use import type.",
+      "dato": "the compiler options of tsconfig.json and the imports of each TypeScript file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "tsc --noEmit con isolatedModules activo marca cada construcción que no se compila fichero a fichero",
+      "exigencia": "GRADUABLE",
+      "fuente": "esbuild.github.io/content-types/#isolated-modules",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "bundle-explicito",
+      "regla": "Output that must contain its imports is built with bundle enabled; without it each file is transformed alone and its imports stay as written.",
+      "dato": "the build options of each esbuild entry point",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "esbuild.github.io/api/#bundle: el bundling no está activo por defecto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "plataforma-declarada",
+      "regla": "platform names where the output runs: browser (the default), node or neutral; Node built-in modules resolve only with platform node.",
+      "dato": "the platform option of each esbuild build and the modules its sources import",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar el build: con bundle y platform browser, el import de un módulo interno de Node falla con «Could not resolve»",
+      "exigencia": "GRADUABLE",
+      "fuente": "esbuild.github.io/api/#platform: browser es el valor por defecto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "valores-de-compilacion",
+      "regla": "Browser output reads build-time values only through identifiers that define replaces; it reads no process.env value other than NODE_ENV.",
+      "dato": "the build-time values that browser code reads",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "esbuild.github.io/api/#define; esbuild.github.io/api/#platform: con bundle y platform browser solo se define process.env.NODE_ENV",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "eje": "capability",
+  "pieza": "quality/test_automation",
+  "contratos": [
+    {
+      "id": "resultado-determinista",
+      "regla": "A test gives the same result on every run of the same code; the clock, the randomness and the network it depends on are controlled by the test.",
+      "dato": "each test the work writes and what it depends on at run time",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar la suite varias veces sobre el mismo código, una de ellas en orden barajado, y comparar el resultado de cada test entre pasadas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, Eradicating Non-Determinism in Tests (martinfowler.com/articles/nonDeterminism.html): falta de aislamiento, asincronía, servicios remotos y tiempo como causas",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "test-aislado",
+      "regla": "Each test builds the state it needs and passes when run alone and in any order with the others.",
+      "dato": "the setup of each test and its dependence on other tests",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar cada fichero de test por separado y la suite completa en orden barajado, y comparar los resultados con los de la pasada normal",
+      "exigencia": "GRADUABLE",
+      "fuente": "Gerard Meszaros, xUnit Test Patterns: Refactoring Test Code: el patrón Fresh Fixture y el olor Erratic Test por Interacting Tests",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "test-que-se-comprueba",
+      "regla": "Each test asserts an expected result that fails when the behavior under test breaks; code run without such an assertion is not a test.",
+      "dato": "the assertions of each test",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba de mutación que altere el código bajo prueba y compruebe que al menos un test cae; como mínimo, un escaneo del árbol sintáctico que exija una aserción por test",
+      "exigencia": "GRADUABLE",
+      "fuente": "Gerard Meszaros, xUnit Test Patterns: Refactoring Test Code: el patrón Self-Checking Test",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "nivel-mas-bajo",
+      "regla": "Each behavior is tested at the lowest level that can observe it; tests that run the whole system are kept for the paths that cross it.",
+      "dato": "the level at which each behavior is tested",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ham Vocke, The Practical Test Pyramid (martinfowler.com/articles/practical-test-pyramid.html): empujar los tests lo más abajo posible en la pirámide; Mike Cohn, Succeeding with Agile: la pirámide de automatización de tests",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "por-la-interfaz-publica",
+      "regla": "Tests call the unit through its public interface, as its callers do, and assert on what it returns or leaves observable, never on private state or the order of internal calls.",
+      "dato": "what each test calls and what it asserts on",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Titus Winters, Tom Manshreck y Hyrum Wright, Software Engineering at Google, capítulo Unit Testing: probar por las APIs públicas; probar el estado, no las interacciones",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "verde-al-entregar",
+      "regla": "Every test the work adds passes against the code the work delivers.",
+      "dato": "the result of the tests the work adds, run against the delivered code",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, Continuous Integration (martinfowler.com/articles/continuousIntegration.html): Make Your Build Self-Testing y Fix Broken Builds Immediately",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "dobles-en-la-frontera",
+      "regla": "Test doubles replace only collaborators that are slow, nondeterministic or outside the work; the unit under test is never replaced, and a fast, deterministic real implementation is used as it is.",
+      "dato": "each test double and the collaborator it replaces",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los módulos que cada test sustituye por dobles con el módulo que el mismo test importa como sujeto, y con los módulos que la propia obra escribe",
+      "exigencia": "GRADUABLE",
+      "fuente": "Titus Winters, Tom Manshreck y Hyrum Wright, Software Engineering at Google, capítulo Test Doubles: preferir las implementaciones reales cuando son rápidas y deterministas; Gerard Meszaros, xUnit Test Patterns: el patrón Test Double",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

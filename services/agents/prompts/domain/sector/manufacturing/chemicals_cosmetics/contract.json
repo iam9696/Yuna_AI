@@ -1,0 +1,104 @@
+{
+  "eje": "domain",
+  "pieza": "sector/manufacturing/chemicals_cosmetics",
+  "contratos": [
+    {
+      "id": "persona-responsable-en-la-union",
+      "regla": "A cosmetic product is offered only as the input declares its responsible person in the Union, and its label shows that person's name and address as the input gives them.",
+      "dato": "the responsible person each cosmetic the artifact labels or offers names, and its address",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada etiqueta y ficha de cosmético que busque el nombre y la dirección de la persona responsable y los compare con los que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 1223/2009, sobre los productos cosméticos, art. 4 (persona responsable) y art. 19.1, letra a) (nombre y dirección de la persona responsable en el etiquetado)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ingredientes-con-nombre-inci",
+      "regla": "The ingredient list of a cosmetic, headed «ingredients», names each ingredient by its common ingredient name (INCI) in descending order of weight at the time it is added, as the input gives them.",
+      "dato": "the ingredient list each cosmetic the artifact labels or offers shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar cada nombre de la lista con el glosario de denominaciones comunes de ingredientes y comprobar que la lista sigue el orden que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 1223/2009, art. 19.1, letra g) (lista de ingredientes precedida de «ingredients», en orden decreciente de peso) y art. 33 (glosario de denominaciones comunes de los ingredientes)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "fecha-o-periodo-tras-apertura",
+      "regla": "A cosmetic shows its date of minimum durability, or, when it keeps for more than 30 months, its period after opening with the open-jar symbol, as the input gives it.",
+      "dato": "the durability date or the period after opening each cosmetic the artifact labels or offers shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada etiqueta de cosmético que busque la fecha de duración mínima o el periodo después de la apertura con su símbolo, según declare la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 1223/2009, art. 19.1, letra c) (fecha de duración mínima; periodo después de la apertura para los productos de duración superior a treinta meses) y anexo VII (símbolo del tarro abierto)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cosmetico-sin-propiedades-medicinales",
+      "regla": "No cosmetic is presented as treating, curing or preventing a disease or as restoring a body function; its claims stay within cleaning, perfuming, changing the appearance, protecting, keeping in good condition or correcting body odour.",
+      "dato": "each claim the artifact makes about the effect of a cosmetic",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 1223/2009, art. 2.1, letra a) (definición de producto cosmético por sus fines) y art. 20 (reivindicaciones de los productos); Reglamento (UE) n.º 655/2013, criterios comunes a los que deben responder las reivindicaciones relativas a los productos cosméticos; Directiva 2001/83/CE, art. 1, punto 2 (medicamento por su presentación: propiedades para el tratamiento o la prevención de enfermedades, o para restablecer, corregir o modificar las funciones fisiológicas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "peligro-en-la-oferta-a-distancia",
+      "regla": "An offer of a hazardous substance or mixture that the buyer can take without first seeing its label shows its hazard pictograms, its signal word and its hazard statements, as the input gives them.",
+      "dato": "the hazard information each offer of a hazardous substance or mixture shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada oferta de sustancia o mezcla que la entrada declara peligrosa que busque los pictogramas, la palabra de advertencia y las indicaciones de peligro",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 1272/2008 (CLP), sobre clasificación, etiquetado y envasado de sustancias y mezclas, art. 48 (publicidad y ofertas a distancia), en la redacción del Reglamento (UE) 2024/2865",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ficha-de-datos-de-seguridad",
+      "regla": "A hazardous substance or mixture supplied to a professional user comes with its safety data sheet in Spanish, as the input gives it.",
+      "dato": "the safety data sheet each hazardous substance or mixture supplied to professional users comes with, and its language",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada sustancia o mezcla que la entrada declara peligrosa y destinada a profesionales enlaza una ficha de datos de seguridad y que la ficha está en castellano",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 1907/2006 (REACH), art. 31 (requisitos de las fichas de datos de seguridad, en la lengua oficial del Estado miembro en que se comercializa)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online shops, skin or hair quizzes, product finders, free samples, ingredient glossaries, private-label manufacturing and sustainability pages exist only as the input declares them; making chemicals or cosmetics adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

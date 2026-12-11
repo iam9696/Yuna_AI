@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "data/pandas",
+  "contratos": [
+    {
+      "id": "pandas-asignacion-unica",
+      "regla": "Update a pandas DataFrame through a single .loc assignment rather than chained indexing.",
+      "dato": "assignments intended to modify a pandas DataFrame",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "pandas.pydata.org user guide, Indexing and selecting data: Returning a view versus a copy",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "pandas-alineacion-etiquetas",
+      "regla": "Account for pandas label alignment when assigning a Series to a DataFrame column instead of assuming positional assignment.",
+      "dato": "Series indices and destination DataFrame indices during assignment",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "pandas.pydata.org user guide, Intro to data structures: Data alignment and arithmetic",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "pandas-nulos-con-isna",
+      "regla": "Detect missing pandas values with isna() or notna(), not equality comparisons to a missing-value sentinel.",
+      "dato": "missing-value checks on pandas objects",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "pandas.pydata.org user guide, Working with missing data: Values considered missing",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "pandas-cruce-claves-nulas",
+      "regla": "Exclude null keys from pandas merge matching when the required join semantics leave null keys unmatched.",
+      "dato": "null-key handling in pandas merge calls",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "pandas.pydata.org reference, pandas.merge: warning on null key matching",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

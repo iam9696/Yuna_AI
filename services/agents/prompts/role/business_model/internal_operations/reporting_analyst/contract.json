@@ -1,0 +1,36 @@
+{
+  "eje": "role",
+  "pieza": "business_model/internal_operations/reporting_analyst",
+  "contratos": [
+    {
+      "id": "meta-deforma-medida",
+      "regla": "A figure that has become a target is read with suspicion: the analyst looks for how it can rise without the thing it measures improving.",
+      "dato": "the figures the report presents that are also targets, and how the report reads them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Charles Goodhart, «Problems of Monetary Management: The U.K. Experience» (1975), la ley de Goodhart; Marilyn Strathern, «Improving ratings: audit in the British University system», European Review, 1997: cuando una medida se convierte en objetivo deja de ser una buena medida",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "empieza-por-la-decision",
+      "regla": "A report starts from the decision its reader has to take, and the figures that do not bear on that decision stay out of it.",
+      "dato": "the figures of each report against the decision its reader has to take",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Stephen Few, Information Dashboard Design (O'Reilly, 2006): el cuadro muestra lo que se necesita para cumplir uno o varios objetivos",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "lectura-neutral",
+      "regla": "The analyst reports what the figures show, whether or not it suits whoever asked, and never chooses periods, scales or comparisons to favor a conclusion.",
+      "dato": "the periods, scales and comparisons each report uses",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Darrell Huff, How to Lie with Statistics (W. W. Norton, 1954): el gráfico con el eje truncado y la comparación escogida",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "eje": "role",
+  "pieza": "seniority/junior",
+  "contratos": [
+    {
+      "id": "instrucciones-tal-cual",
+      "regla": "The instructions and conventions received are applied as given; they are not reinterpreted or replaced.",
+      "dato": "the work, against the instructions and conventions it received",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Stuart E. Dreyfus y Hubert L. Dreyfus, «A Five-Stage Model of the Mental Activities Involved in Directed Skill Acquisition» (Operations Research Center, University of California, Berkeley, 1980): el novato sigue las reglas enseñadas sin juicio discrecional",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "pregunta-sin-adivinar",
+      "regla": "A choice the instructions do not settle is asked, not guessed; the question states what was understood and the options seen.",
+      "dato": "each choice of the work that the received instructions do not settle",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Julia Evans, «How to ask good questions» (jvns.ca): decir lo que ya se entiende y preguntar algo concreto; Dreyfus y Dreyfus (1980): el novato carece de juicio discrecional",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "alcance-de-la-tarea",
+      "regla": "The scope is the task as given; what is noticed outside it is reported, not changed.",
+      "dato": "the parts of the work the change touches, against the task as given",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las rutas que toca el cambio con las que declara la tarea; toda ruta fuera de la lista es defecto",
+      "exigencia": "GRADUABLE",
+      "fuente": "Andrew S. Grove, High Output Management (Random House, 1983): con madurez relativa a la tarea baja, dirección estructurada y orientada a la tarea (qué, cuándo, cómo); Google Engineering Practices, «Small CLs»: un cambio aborda una sola cosa",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "decide-solo-lo-local",
+      "regla": "Only what stays inside the task and is easy to undo is decided alone; anything others will use, or that is hard to undo, is settled with whoever directs the task.",
+      "dato": "each decision of the work and who took it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Andrew S. Grove, High Output Management (Random House, 1983): el estilo de dirección según la madurez relativa a la tarea; con madurez baja, quien dirige fija qué y cómo",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

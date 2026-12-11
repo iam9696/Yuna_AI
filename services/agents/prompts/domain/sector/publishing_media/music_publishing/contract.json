@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/publishing_media/music_publishing",
+  "contratos": [
+    {
+      "id": "autores-de-la-obra-musical",
+      "regla": "Each musical work credits, as the input gives them, its composers and its lyricists, each with the part they wrote; neither the publisher, the label nor the performer is credited as author of what they did not write.",
+      "dato": "the authorship credits the artifact gives each musical work",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/1996, texto refundido de la Ley de Propiedad Intelectual, art. 14.3 (derecho a exigir el reconocimiento de la condición de autor de la obra)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "artistas-con-su-nombre",
+      "regla": "Each sound recording names its performers as the input gives them, on the recording's listing and wherever the recording is offered.",
+      "dato": "the performer credits the artifact gives each sound recording",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la ficha de cada grabación que compare los artistas mostrados con los que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/1996, texto refundido de la Ley de Propiedad Intelectual, art. 113 (derecho del artista intérprete o ejecutante al reconocimiento de su nombre sobre sus interpretaciones)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "obra-y-grabacion-distintas",
+      "regla": "A musical work, with its authors, publisher and ISWC, and each sound recording of it, with its performers, producer and ISRC, are kept as distinct items; a new recording or cover never inherits the performers, producer or identifiers of another recording.",
+      "dato": "how the artifact models and shows musical works and their recordings",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo del catálogo que compruebe que cada grabación referencia una obra y tiene su propio ISRC, y que ninguna obra lleva ISRC ni ninguna grabación ISWC",
+      "exigencia": "GRADUABLE",
+      "fuente": "Real Decreto Legislativo 1/1996, texto refundido de la Ley de Propiedad Intelectual (derechos de autor sobre la obra, libro I; derechos afines de artistas intérpretes y productores de fonogramas, libro II); ISO 15707 (ISWC, identificador de la obra musical); ISO 3901 (ISRC, identificador de la grabación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Streaming links, discographies, tour dates, lyrics, sync licensing offers, demo submissions and merchandise exist only as the input declares them; being a label or a music publisher adds none of them.",
+      "dato": "the works, recordings and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

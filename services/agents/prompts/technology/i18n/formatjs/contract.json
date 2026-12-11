@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "i18n/formatjs",
+  "contratos": [
+    {
+      "id": "sintaxis-icu",
+      "regla": "Messages use ICU MessageFormat: {name} for an argument, {count, plural, …} and {value, select, …} with # for the number inside a plural, and every plural and select carries an other branch.",
+      "dato": "the text of each message",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pasar los mensajes por el analizador de ICU MessageFormat (formatjs compile o el parser de intl-messageformat) y fallar ante un error de sintaxis o un plural o select sin other; ningún runner del repositorio lo ejecuta hoy",
+      "exigencia": "GRADUABLE",
+      "fuente": "formatjs.github.io/docs/core-concepts/icu-syntax: argumentos simples, plural con # y select; other es obligatorio",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "declaracion-estatica",
+      "regla": "Every message is declared statically, through FormattedMessage, intl.formatMessage or defineMessages, as an object literal with a defaultMessage and a description.",
+      "dato": "the declaration of each message in the code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar formatjs extract sobre el código escrito y listar los mensajes que no extrae o que salen sin defaultMessage o sin description; eslint-plugin-formatjs lo marca si la configuración del proyecto lo carga",
+      "exigencia": "GRADUABLE",
+      "fuente": "formatjs.github.io/docs/getting-started/message-declaration: los mensajes se declaran de forma analizable estáticamente, con defaultMessage y description para quien traduce",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "proveedor-con-locale-y-mensajes",
+      "regla": "The tree that formats messages is wrapped in IntlProvider with the active locale and the messages of that locale.",
+      "dato": "the IntlProvider of the tree and the locale and messages it receives",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "formatjs.github.io/docs/react-intl/components, IntlProvider: locale y messages",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "texto-enriquecido-por-etiquetas",
+      "regla": "Markup inside a message is written as tags in the message and rendered through a function per tag in values, never as HTML injected with dangerouslySetInnerHTML.",
+      "dato": "the messages that contain markup and how each is rendered",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código escrito en busca de dangerouslySetInnerHTML cuyo valor sale de formatMessage",
+      "exigencia": "GRADUABLE",
+      "fuente": "formatjs.github.io/docs/react-intl/components, Rich Text Formatting: etiquetas en el mensaje y una función por etiqueta en values",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

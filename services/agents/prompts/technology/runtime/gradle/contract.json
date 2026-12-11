@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "runtime/gradle",
+  "contratos": [
+    {
+      "id": "wrapper-versionado",
+      "regla": "The build runs through the committed Gradle Wrapper (gradlew, gradlew.bat and gradle/wrapper/), never through a Gradle installed on the machine.",
+      "dato": "the committed wrapper files and the gradle commands of scripts and CI",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre gradlew, gradlew.bat y gradle/wrapper/gradle-wrapper.properties, y una lectura de las órdenes que invocan gradle en lugar de gradlew",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.gradle.org/current/userguide/gradle_wrapper.html: la forma recomendada de ejecutar cualquier build es el Wrapper, versionado con el proyecto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "configuraciones-vigentes",
+      "regla": "Dependencies are declared with implementation, api, compileOnly, runtimeOnly and their test variants; compile, runtime, testCompile and testRuntime, removed in Gradle 7, are not used.",
+      "dato": "the dependencies blocks of the build scripts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar el build: Gradle 7 y posteriores fallan con «Could not find method compile()» ante una configuración retirada",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.gradle.org/current/userguide/java_library_plugin.html (configuraciones); docs.gradle.org/current/userguide/upgrading_version_6.html: compile, runtime, testCompile y testRuntime se retiran en Gradle 7",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "toolchain-declarado",
+      "regla": "The Java version is declared with a Java toolchain in the build, not taken from the JDK that runs Gradle.",
+      "dato": "the java block of each build script",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear los scripts de build en busca de java.toolchain.languageVersion",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.gradle.org/current/userguide/toolchains.html: el toolchain fija el JDK de compilación y ejecución con independencia del que lanza Gradle",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "registro-perezoso",
+      "regla": "Tasks are registered with tasks.register and configured lazily; tasks.create is not used.",
+      "dato": "the task declarations of the build scripts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los scripts de build en busca de tasks.create y de task con configuración inmediata",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.gradle.org/current/userguide/task_configuration_avoidance.html: register en lugar de create",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "versiones-fijas",
+      "regla": "Dependency versions are fixed: no dynamic version (a + suffix, latest.release or a range) and no changing module.",
+      "dato": "the version of every declared dependency",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las declaraciones de dependencias y el catálogo de versiones en busca de +, latest.*, rangos y changing = true",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.gradle.org/current/userguide/dynamic_versions.html: las versiones dinámicas y los módulos cambiantes hacen el build no reproducible",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

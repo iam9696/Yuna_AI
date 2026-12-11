@@ -1,0 +1,90 @@
+{
+  "eje": "capability",
+  "pieza": "diagnosis/dependency_conflict_resolution",
+  "contratos": [
+    {
+      "id": "informe-del-resolvedor",
+      "regla": "The conflict is diagnosed from the resolver's own report: the package in conflict, the version present, the range requested and the package that requests it.",
+      "dato": "the diagnosis of each dependency conflict, against the report of the package manager",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "npm Docs, npm explain (docs.npmjs.com/cli/commands/npm-explain): por qué está instalado un paquete y quién lo pide",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cambio-acotado-al-conflicto",
+      "regla": "Only the packages in the chain of the conflict change version; unrelated packages keep theirs.",
+      "dato": "the packages whose version the resolution changes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el lockfile antes y después y listar los paquetes que cambian de versión sin estar en la cadena del conflicto",
+      "exigencia": "GRADUABLE",
+      "fuente": "David J. Agans, Debugging: The 9 Indispensable Rules (2002), regla Change One Thing at a Time",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "instala-limpio",
+      "regla": "The resolved manifest installs from a clean state with no conflict reported.",
+      "dato": "the install of the resolved manifest from a clean state",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "npm Docs, peerDependencies en package.json (docs.npmjs.com/cli/configuring-npm/package-json): desde npm 7 las dependencias de pares se instalan por defecto y un conflicto detiene la instalación",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "manifiesto-y-lock-juntos",
+      "regla": "The manifest and the lockfile change together, and the lockfile matches the manifest.",
+      "dato": "the manifest and the lockfile after the resolution",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "npm Docs, npm ci (docs.npmjs.com/cli/commands/npm-ci): si las dependencias del lock no casan con las de package.json, npm ci sale con error",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-forzar",
+      "regla": "The conflict is never resolved by forcing the install past the resolver's checks with a flag or a setting that skips them.",
+      "dato": "the install commands, scripts and package manager settings the resolution leaves",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "buscar --force y --legacy-peer-deps en los scripts del manifiesto y force o legacy-peer-deps en el .npmrc del proyecto",
+      "exigencia": "GRADUABLE",
+      "fuente": "npm Docs, npm install (docs.npmjs.com/cli/commands/npm-install), opciones --force y --legacy-peer-deps",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "salto-mayor-es-ruptura",
+      "regla": "Moving a package across a major version is treated as a breaking change and checked against the code that uses that package.",
+      "dato": "each package the resolution moves to another major version and the code that uses it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Semantic Versioning 2.0.0 (semver.org), punto 8: la versión mayor se incrementa con cualquier cambio incompatible de la API pública",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

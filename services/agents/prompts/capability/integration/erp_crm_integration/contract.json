@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "integration/erp_crm_integration",
+  "contratos": [
+    {
+      "id": "direccion-por-campo",
+      "regla": "Each synchronized field declares its direction: owned by one system and copied to the other, or written on both sides.",
+      "dato": "the direction declared for each synchronized field",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada campo del mapeo declara su sistema dueño o su escritura en los dos lados",
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications, parte III: sistemas de registro y datos derivados",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "conflicto-declarado",
+      "regla": "A field written on both sides declares the rule that settles a conflicting write, and last-writer-wins is declared as discarding the overwritten change.",
+      "dato": "the conflict rule of each field written on both sides",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications, cap. 5: gestión de conflictos de escritura; la última escritura gana descarta las escrituras concurrentes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mapeo-explicito",
+      "regla": "Field mapping is explicit: units, currencies, enumerations and picklist values are translated, and a value with no mapping is reported, never replaced with a default.",
+      "dato": "the mapping of each field and value between the two systems",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar cada valor de enumeración del origen contra la tabla de mapeo y contar los que no tienen destino",
+      "exigencia": "GRADUABLE",
+      "fuente": "Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Message Translator y Canonical Data Model",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fallos-visibles",
+      "regla": "A record that fails to sync is set aside with its reason and retried or reported, and each batch records how many records it read, wrote, skipped and failed.",
+      "dato": "the records that fail to sync and the counts of each batch",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar en el registro de cada lote que los leídos suman los escritos, los omitidos y los fallidos, y que cada fallido lleva su motivo",
+      "exigencia": "GRADUABLE",
+      "fuente": "Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Dead Letter Channel",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-del-origen",
+      "regla": "Records are matched by the identifier of the system they come from, stored as a cross-reference, and written as idempotent upserts by that key; they are never matched by name.",
+      "dato": "the key each synchronized record is matched and written by",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "reejecutar la misma sincronización y comprobar que no crea registros nuevos; listar los cruces que usan campos de texto como clave",
+      "exigencia": "GRADUABLE",
+      "fuente": "Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Idempotent Receiver",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "incremental-con-punto-de-control",
+      "regla": "Synchronization reads the changes since a stored checkpoint, such as a modification timestamp or a change sequence, and moves the checkpoint only after the batch is committed.",
+      "dato": "the checkpoint of each synchronization and the moment it moves",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications, cap. 11: captura de cambios de datos y posición del consumidor en el log",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

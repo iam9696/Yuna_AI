@@ -1,0 +1,90 @@
+{
+  "eje": "capability",
+  "pieza": "research/requirements_elicitation",
+  "contratos": [
+    {
+      "id": "requisito-verificable",
+      "regla": "Each requirement states a condition that can be checked to tell whether it is met.",
+      "dato": "each requirement the elicitation records",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO/IEC/IEEE 29148, características de un requisito individual: verificable",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "requisito-singular",
+      "regla": "Each requirement states one thing; a statement that joins two needs is split into two requirements.",
+      "dato": "each requirement the elicitation records",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO/IEC/IEEE 29148, características de un requisito individual: singular",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "necesidad-no-solucion",
+      "regla": "A requirement states the need, not the design that meets it; a solution the input proposes is recorded as a proposal, next to the need it serves.",
+      "dato": "each requirement and each solution the input proposes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Karl Wiegers y Joy Beatty, Software Requirements (3.ª ed.): ante una solución propuesta, preguntar por la necesidad que la motiva",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "trazado-a-la-entrada",
+      "regla": "Each requirement traces to the statement of the input it comes from; what is typical for such a product is not a requirement unless the input states it.",
+      "dato": "each requirement and the statement of the input it comes from",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cada requisito lleva la cita de la entrada de la que sale, y se comprueba que la cita aparece literal en la entrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Karl Wiegers y Joy Beatty, Software Requirements (3.ª ed.): trazabilidad de cada requisito a su origen",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "vago-como-pregunta",
+      "regla": "A vague quality (fast, easy, secure, user-friendly) is recorded as an open question, never given a measure the input did not state.",
+      "dato": "each quality the input asks for without a measure",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los requisitos contra una lista cerrada de términos vagos y sin límite, que exija para cada aparición una medida citada de la entrada o una pregunta abierta",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO/IEC/IEEE 29148, criterios de lenguaje de los requisitos: términos subjetivos, superlativos y sin límite que se evitan",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "conflicto-sin-elegir",
+      "regla": "Two statements of the input that conflict are recorded as a conflict, citing both, and neither is chosen.",
+      "dato": "the statements of the input that contradict each other",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO/IEC/IEEE 29148, características de un conjunto de requisitos: consistente; Karl Wiegers y Joy Beatty, Software Requirements (3.ª ed.): los conflictos entre requisitos los resuelve quien tiene la decisión, no quien los recoge",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

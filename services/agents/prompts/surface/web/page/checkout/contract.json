@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/checkout",
+  "contratos": [
+    {
+      "id": "sin-cuenta-obligatoria",
+      "regla": "Placing the order does not require creating an account, unless the input requires one.",
+      "dato": "the steps between the cart and the placed order, against the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Baymard Institute, estadísticas de abandono del carrito (Cart Abandonment Rate): obligar a crear una cuenta está entre los primeros motivos de abandono",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "proposito-de-los-campos",
+      "regla": "The name, address, email, phone and card fields expose their input purpose.",
+      "dato": "the personal and payment fields of the checkout",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: cada campo de nombre, dirección, correo, teléfono y tarjeta con su propósito de entrada declarado",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.3.5 (Identify Input Purpose)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "nada-se-pide-dos-veces",
+      "regla": "Nothing already entered in the order is asked for again: going back between steps keeps it, and the delivery address can be reused for billing.",
+      "dato": "the values of the checkout fields across its steps",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "rellenar un paso, volver atrás y avanzar, y comprobar en el DOM que los valores siguen; comprobar que la facturación ofrece reutilizar la dirección de entrega",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.3.7 (Redundant Entry), con el ejemplo de la dirección de facturación igual a la de envío",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "revisar-antes-de-pagar",
+      "regla": "Before the order is placed, a review shows the items, the delivery address and method, the payment method and the total, and each can be changed.",
+      "dato": "the review step before the order is placed",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.3.4 (Error Prevention (Legal, Financial, Data)); GOV.UK Design System, patrón Check answers",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "carrito-tal-cual",
+      "regla": "Checkout takes the cart as it is and does not change its items or prices; coupons, gift options and payment methods appear only as the input declares them.",
+      "dato": "the items, prices and options of the checkout, against the cart and the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "it does not author it»",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

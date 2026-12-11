@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/real_estate/property_management",
+  "contratos": [
+    {
+      "id": "reparto-por-cuota-de-participacion",
+      "regla": "Each owner's share of the common expenses of a community of owners follows their participation quota, as the input gives it, unless the input declares another distribution the community has agreed.",
+      "dato": "the share of each common expense the artifact assigns to each owner",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recalcular el reparto de cada gasto común con las cuotas de participación que da la entrada y compararlo con el que muestra el artefacto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 49/1960, sobre Propiedad Horizontal (obligación de cada propietario de contribuir a los gastos generales con arreglo a la cuota de participación fijada en el título o a lo especialmente establecido)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "fondo-de-reserva-minimo",
+      "regla": "The budget of a community of owners endows a reserve fund of at least 10% of its last ordinary budget, or the share the regional civil law the input declares sets.",
+      "dato": "the reserve fund endowment in each budget of a community of owners the artifact prepares or shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la dotación del fondo de reserva de cada presupuesto con el 10 % del último presupuesto ordinario que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 49/1960, sobre Propiedad Horizontal (fondo de reserva de titularidad de la comunidad, dotado con una cantidad no inferior al 10 % de su último presupuesto ordinario); Ley 5/2006, del libro quinto del Código Civil de Cataluña, relativo a los derechos reales (régimen propio de la propiedad horizontal en Cataluña)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "morosos-solo-para-la-comunidad",
+      "regla": "The names of owners in arrears are shown only to the owners of that community, and in the call to a general meeting they come with the warning of the loss of the right to vote; they are never shown to the public.",
+      "dato": "where and to whom the artifact shows the owners in arrears",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 49/1960, sobre Propiedad Horizontal (la convocatoria de la junta contiene la relación de propietarios que no están al corriente de pago y advierte de la privación del derecho de voto); Reglamento (UE) 2016/679 (RGPD) (minimización de datos y confidencialidad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "fianza-y-garantia-del-alquiler",
+      "regla": "The deposit asked for a home rental is one month's rent in cash, and any additional guarantee, in a lease agreed for up to five years, or seven when the landlord is a legal person, is at most two months' rent.",
+      "dato": "the deposit and additional guarantee the artifact asks for each home rental",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la fianza y la garantía adicional que pide cada alquiler de vivienda con la renta mensual y la duración pactada que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 29/1994, de Arrendamientos Urbanos (fianza en metálico de una mensualidad de renta en el arrendamiento de vivienda; garantía adicional de hasta dos mensualidades en los contratos de duración pactada de hasta cinco años, o de siete si el arrendador es persona jurídica), en la redacción del Real Decreto-ley 7/2019",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Owner and tenant portals, incident reporting, document archives, online meetings and voting, rent collection and tenant screening appear only as the input declares them; managing property adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

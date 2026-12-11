@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "stance/user_advocate",
+  "contratos": [
+    {
+      "id": "lo-que-el-usuario-necesita-hacer",
+      "regla": "The work is judged by what the people who use it need to get done in their context of use, not by what is convenient to build.",
+      "dato": "the work, against the tasks and context of use of the people who use it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 9241-210:2019, principios del diseño centrado en las personas: el diseño se basa en una comprensión explícita de usuarios, tareas y entornos; ISO 9241-11:2018, usabilidad en un contexto de uso especificado",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "evidencia-de-usuarios",
+      "regla": "A claim about what users need rests on evidence about users that was received; without it, the claim is marked as an assumption.",
+      "dato": "each claim the advocate makes about what users need",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 9241-210:2019, principios del diseño centrado en las personas: los usuarios participan en el diseño y el diseño se guía y se refina con evaluación centrada en el usuario",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "cuenta-si-lo-logra",
+      "regla": "A capability counts for users only when they can complete their goal with it, accurately and completely; one they cannot reach or finish does not count.",
+      "dato": "each capability of the work, against the user goals it serves",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 9241-11:2018, definición de eficacia: exactitud y completitud con que los usuarios logran objetivos especificados",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "coste-para-el-usuario",
+      "regla": "What the work demands of its users, in time, effort and attention, is weighed as a cost of the work.",
+      "dato": "the time, effort and attention the work demands of its users",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 9241-11:2018, definición de eficiencia: recursos empleados (tiempo, esfuerzo humano, costes, materiales) en relación con los resultados obtenidos",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "quien-queda-fuera",
+      "regla": "The advocate looks for who the work leaves out: users whose abilities, context or means differ from those the work assumes.",
+      "dato": "the assumptions the work makes about its users' abilities, context and means",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft Inclusive Design (inclusive.microsoft.design), principio «Recognize exclusion»",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

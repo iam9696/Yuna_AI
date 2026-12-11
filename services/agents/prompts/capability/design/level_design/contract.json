@@ -1,0 +1,56 @@
+{
+  "eje": "capability",
+  "pieza": "design/level_design",
+  "contratos": [
+    {
+      "id": "camino-legible",
+      "regla": "At every point the player can tell where to go next from what the level shows — landmarks, light, paths — not from text alone.",
+      "dato": "the cues the level gives at each point about where to go next",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Kevin Lynch, The Image of the City: sendas, bordes, barrios, nodos e hitos; Christopher W. Totten, An Architectural Approach to Level Design: la orientación del jugador en el espacio",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ensenar-antes-de-exigir",
+      "regla": "Each mechanic is first met in a situation where failing costs little, before the level requires it under pressure.",
+      "dato": "the first appearance of each mechanic in the level and the first place that demands it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Christopher W. Totten, An Architectural Approach to Level Design: enseñar las mecánicas con el propio espacio del nivel",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tension-y-descanso",
+      "regla": "The level alternates stretches of tension and of rest; a peak of intensity is followed by a lower stretch.",
+      "dato": "the intensity of each stretch of the level along its route",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "trazar la intensidad declarada de cada tramo a lo largo del recorrido y comprobar que tras cada pico hay un tramo de intensidad menor",
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael Booth, «The AI Systems of Left 4 Dead» (AIIDE, 2009): el ciclo de tensión del AI Director (subida, pico y descanso); Christopher W. Totten, An Architectural Approach to Level Design: el ritmo del nivel",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "medidas-del-personaje",
+      "regla": "Distances, heights and gaps are built from the movement metrics of the player's character: its jump length, jump height and speed.",
+      "dato": "each distance, height and gap of the level, against the declared movement metrics",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar cada hueco y cada saliente de los datos del nivel con las métricas de movimiento declaradas del personaje",
+      "exigencia": "GRADUABLE",
+      "fuente": "Christopher W. Totten, An Architectural Approach to Level Design: las métricas del personaje como medida del espacio",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "todo-alcanzable-sin-atasco",
+      "regla": "Every required area is reachable from the start, and no state of the level leaves the player with no way forward or back.",
+      "dato": "the connections between the areas of the level and the keys and locks that gate them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "modelar el nivel como grafo de zonas con sus llaves y cerraduras y recorrerlo desde el inicio para listar las zonas obligatorias inalcanzables y los estados sin salida",
+      "exigencia": "GRADUABLE",
+      "fuente": "Joris Dormans, «Adventures in Level Design: Generating Missions and Spaces for Action Adventure Games» (Workshop on Procedural Content Generation in Games, 2010): misiones y espacios como grafos con llaves y cerraduras",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

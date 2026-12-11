@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "game/unity",
+  "contratos": [
+    {
+      "id": "componente-unity-no-constructor",
+      "regla": "Create Unity MonoBehaviour instances with AddComponent or by instantiating a GameObject that carries them, never with a C# constructor.",
+      "dato": "creation of Unity MonoBehaviour instances",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.unity3d.com, MonoBehaviour; GameObject.AddComponent",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "fisica-unity-paso-fijo",
+      "regla": "Apply repeated Unity Rigidbody forces in FixedUpdate.",
+      "dato": "recurring force application to Unity Rigidbody components",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.unity3d.com, MonoBehaviour.FixedUpdate; Rigidbody.AddForce",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "objeto-unity-hilo-principal",
+      "regla": "Access UnityEngine scene objects from Unity's main thread.",
+      "dato": "thread context of UnityEngine scene-object access",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.unity3d.com, Manual: Overview of .NET in Unity, thread safety",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "referencia-unity-objeto-destruido",
+      "regla": "Use UnityEngine.Object equality semantics to check whether a referenced Unity object has been destroyed, rather than relying on C# null-conditional or null-coalescing operators.",
+      "dato": "checks on UnityEngine.Object references after native object destruction",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.unity3d.com, Object.operator ==; Object",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

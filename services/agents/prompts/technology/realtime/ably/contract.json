@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "realtime/ably",
+  "contratos": [
+    {
+      "id": "token-en-clientes",
+      "regla": "Browser and app clients authenticate with Ably token authentication, through authUrl or authCallback against the server that issues the tokens; the API key is used only on the server.",
+      "dato": "the authentication options of every Ably client the code builds",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código que corre en el navegador o la app en busca de la opción key, o de una cadena con forma de clave, en el constructor del cliente",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ably.com/docs/auth: la autenticación básica con la clave de API es para servidores de confianza; los clientes usan autenticación por token",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "capacidades-acotadas",
+      "regla": "Each token the server issues carries a capability limited to the channels and operations its client uses; no token grants every operation on every channel.",
+      "dato": "the capability of every token request the server builds",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la capability de cada petición de token del servidor y rechazar el comodín * sobre canales y operaciones a la vez",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ably.com/docs/auth/capabilities",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "identidad-desde-el-token",
+      "regla": "A client that enters presence or publishes as a user has its clientId fixed in the token the server issues; the client never chooses its own clientId.",
+      "dato": "where the clientId of each client comes from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ably.com/docs/auth/identified-clients (clientId dentro del token emitido por el servidor); ably.com/docs/presence-occupancy/presence",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cliente-unico",
+      "regla": "One Realtime client is created per page or process and shared by all its channels; no client is created per component, request or render.",
+      "dato": "every construction of an Ably Realtime client",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ably.com/docs/connect: un cliente Realtime mantiene una conexión que multiplexa todos sus canales",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "api-de-promesas",
+      "regla": "With ably-js 2, operations that complete later (publish, attach, presence, history) return promises that are awaited; no callback is passed to them.",
+      "dato": "every call to an asynchronous Ably operation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar contra los tipos de ably 2: una llamada con callback no casa con la firma; escanear las llamadas con función como último argumento",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/ably/ably-js, guía de migración de la versión 1 a la 2: la API pasa a ser solo de promesas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "suscripcion-retirada",
+      "regla": "A listener added with subscribe is removed with unsubscribe, and a channel no longer used is detached, when the component or task that added it ends.",
+      "dato": "the subscriptions and attached channels and the end of their owner",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ably.com/docs/channels (subscribe, unsubscribe y detach)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/public_administration/regional_administration",
+  "contratos": [
+    {
+      "id": "competencia-autonomica-declarada",
+      "regla": "A service or procedure is presented as the region's own only where the input declares the region competent for it; one that belongs to the State or to a local entity is referred to that administration.",
+      "dato": "the services and procedures the artifact presents as the region's and the administration it attributes each one to",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Constitución Española (distribución de competencias entre el Estado y las comunidades autónomas); el Estatuto de Autonomía de la comunidad (competencias asumidas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lengua-cooficial-a-eleccion",
+      "regla": "Where the input declares a co-official language, the person can address the body and carry out every procedure in Spanish or in that language, as they choose.",
+      "dato": "the languages in which the artifact lets the person address the body and carry out each procedure",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Constitución Española (cooficialidad de las demás lenguas españolas en sus comunidades autónomas según sus Estatutos); Ley 39/2015, del Procedimiento Administrativo Común (la lengua de los procedimientos de las comunidades autónomas se ajusta a su legislación); el Estatuto de Autonomía y la ley lingüística de la comunidad",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "plazos-con-el-calendario-autonomico",
+      "regla": "A deadline given in days, unless the input declares it in calendar days, excludes Saturdays, Sundays and the non-business days of the calendar the region publishes, as the input gives it, and a day that is non-business where the person lives or where the body sits counts as non-business.",
+      "dato": "each deadline the artifact gives or computes in days",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recalcular cada fecha de fin de plazo que da el artefacto sobre el calendario de días inhábiles que da la entrada y compararla",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 39/2015, del Procedimiento Administrativo Común (plazos por días: hábiles salvo que una ley disponga otro cómputo, excluidos sábados, domingos y festivos; calendario de días inhábiles que fija cada comunidad autónoma; el día inhábil en el municipio o la comunidad del interesado o en la sede del órgano se considera inhábil)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Health cards, school admissions, grant calls, public employment calls, regional tax returns and appointment booking appear only as the input declares them; being a regional administration adds none of them.",
+      "dato": "the services and sections the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

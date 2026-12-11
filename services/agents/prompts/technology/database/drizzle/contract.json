@@ -1,0 +1,90 @@
+{
+  "eje": "technology",
+  "pieza": "database/drizzle",
+  "contratos": [
+    {
+      "id": "tablas-del-dialecto",
+      "regla": "Tables are declared with the table builder of the database dialect, pgTable, mysqlTable or sqliteTable, and column types from the same core module.",
+      "dato": "the schema files and the modules their builders come from",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports de los ficheros de esquema y marcar los que mezclan drizzle-orm/pg-core, drizzle-orm/mysql-core y drizzle-orm/sqlite-core",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "orm.drizzle.team/docs/sql-schema-declaration: pgTable, mysqlTable y sqliteTable con los tipos de columna de su módulo core",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "driver-declarado",
+      "regla": "drizzle() is imported from the subpath of the driver the DATOS DE LA CORRIDA block declares among the dependencies, such as drizzle-orm/node-postgres or drizzle-orm/better-sqlite3.",
+      "dato": "the import of drizzle() and the database drivers of the dependency list",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "orm.drizzle.team/docs/get-started (Database connection): un subpath de drizzle-orm por driver",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "configuracion-de-kit",
+      "regla": "drizzle.config.ts exports defineConfig({ dialect, schema, out, dbCredentials }) from drizzle-kit, with dialect set.",
+      "dato": "the drizzle-kit configuration file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar drizzle-kit generate: sin dialect o con la clave driver antigua la herramienta falla",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "orm.drizzle.team/docs/drizzle-config-file: defineConfig con dialect obligatorio",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "migraciones-generadas",
+      "regla": "Schema changes become SQL migrations with drizzle-kit generate and are applied with drizzle-kit migrate or migrate(); drizzle-kit push is not the way changes reach a shared or production database.",
+      "dato": "how the schema changes reach the database",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar drizzle-kit generate tras el cambio y comprobar que no produce una migración nueva respecto a las escritas; buscar drizzle-kit push en los scripts de despliegue",
+      "exigencia": "GRADUABLE",
+      "fuente": "orm.drizzle.team/docs/migrations (generate y migrate frente a push, pensado para prototipos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "relaciones-pasadas",
+      "regla": "Relational queries through db.query run on a drizzle() instance that receives the schema and the relations declared for those tables.",
+      "dato": "the drizzle() call and the db.query calls",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar con los tipos de drizzle-orm instalados: db.query.<tabla> no existe si la tabla no llega en el esquema; ejecutar una consulta con with",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "orm.drizzle.team/docs/rqb (Relational queries): el esquema y sus relaciones se pasan a drizzle()",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tipos-inferidos",
+      "regla": "Row types come from the table with typeof table.$inferSelect and typeof table.$inferInsert, not from hand-written interfaces.",
+      "dato": "the types the code uses for rows read and written",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "orm.drizzle.team/docs/goodies (Type API: $inferSelect y $inferInsert)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/health_social_work/nutrition_dietetics",
+  "contratos": [
+    {
+      "id": "alimento-sin-propiedades-curativas",
+      "regla": "No food, menu or diet is presented as preventing, treating or curing a human disease.",
+      "dato": "every claim the artifact makes about the effect of a food, a menu or a diet on a disease",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1169/2011, sobre la información alimentaria facilitada al consumidor, art. 7.3 (la información alimentaria no atribuye a ningún alimento propiedades de prevenir, tratar o curar una enfermedad humana, ni hace referencia a tales propiedades), aplicable también a la publicidad por el art. 7.4",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-ritmo-de-perdida-de-peso",
+      "regla": "No food or diet product the artifact sells or promotes is described by the rate or amount of weight loss it produces.",
+      "dato": "every claim about weight loss attached to a food or diet product the artifact sells or promotes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las fichas y anuncios de cada producto alimenticio que señale cifras de kilos o de tiempo de pérdida de peso",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 1924/2006, relativo a las declaraciones nutricionales y de propiedades saludables en los alimentos, art. 12, letra b) (prohibición de las declaraciones que hagan referencia al ritmo o la magnitud de la pérdida de peso)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-tocar-la-medicacion",
+      "regla": "Dietary advice does not stop, reduce or replace a medicine prescribed to the person; any change in medication is referred to the prescribing physician.",
+      "dato": "every recommendation the artifact gives that bears on a person's prescribed medication",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2015, Ley de garantías y uso racional de los medicamentos y productos sanitarios (la prescripción de medicamentos sujetos a receta corresponde a médicos, odontólogos y podólogos); Ley 44/2003, de ordenación de las profesiones sanitarias (funciones de los dietistas-nutricionistas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Diet plans, calorie calculators, recipe libraries, weight tracking, online consultations, supplement shops and before-and-after stories appear only as the input declares them; being a nutrition and dietetics practice adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

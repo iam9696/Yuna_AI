@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "regulation/anti_money_laundering",
+  "contratos": [
+    {
+      "id": "identificar-antes-de-operar",
+      "regla": "Each customer is identified with a reliable identity document before the business relationship starts; without identification, no relationship starts and no operation is carried out.",
+      "dato": "the onboarding steps and the point at which the artifact lets the customer operate",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer el alta y comprobar que ningún paso de operación es alcanzable antes de completar la identificación",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 10/2010, de prevención del blanqueo de capitales y de la financiación del terrorismo, art. 3.1 (identificación formal mediante documentos fehacientes) y art. 7.3",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "titular-real",
+      "regla": "For a customer that is a legal person, the beneficial owner is identified and the ownership and control structure is established.",
+      "dato": "the information the onboarding collects about a legal-person customer",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 10/2010, art. 4 (identificación del titular real)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "proposito-e-indole",
+      "regla": "The onboarding records the customer's professional or business activity and the intended purpose and nature of the relationship.",
+      "dato": "the activity and purpose fields the onboarding collects",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del formulario de alta que busque la actividad del cliente y el propósito de la relación",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 10/2010, art. 5 (propósito e índole de la relación de negocios)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "conservar-diez-anos",
+      "regla": "Identification documents and records of operations are kept for ten years from the end of the relationship or the execution of the operation.",
+      "dato": "the retention period the artifact applies to identification documents and operation records",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la política de retención declarada para documentos de identificación y registros de operaciones y comprobar que no es inferior a diez años",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 10/2010, art. 25.1 (conservación de documentos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-revelar-el-examen",
+      "regla": "Nothing shown to the customer reveals that an operation has been, is being or may be examined or reported for possible money laundering.",
+      "dato": "every message, status and notice the artifact shows the customer about operations",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 10/2010, art. 24.1 (prohibición de revelación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Being an obliged entity, the customer risk level and the checks applied are those the input declares; no screening, scoring or document request the input does not declare is added.",
+      "dato": "the checks and requests the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

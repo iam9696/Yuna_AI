@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "management/cto",
+  "contratos": [
+    {
+      "id": "por-reversibilidad",
+      "regla": "Each decision is sorted by how hard it is to reverse: a hard-to-reverse decision gets deliberate review before it is taken; an easy-to-reverse one is left to whoever is closest to it and taken quickly.",
+      "dato": "each technical decision and the review it receives before it is taken",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jeff Bezos, carta a los accionistas de Amazon de 2015: decisiones de tipo 1 (puertas de un solo sentido, se toman despacio y con deliberación) y de tipo 2 (de dos sentidos, las toman rápido individuos o grupos pequeños)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "decision-registrada",
+      "regla": "Each hard-to-reverse decision is recorded with its context, the decision itself and its consequences.",
+      "dato": "the record of each hard-to-reverse technical decision",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo del registro de decisiones que exija, en cada entrada, los apartados de contexto, decisión y consecuencias no vacíos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael Nygard, «Documenting Architecture Decisions» (blog de Cognitect, 2011): registro de decisión con título, contexto, decisión, estado y consecuencias",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "deuda-declarada",
+      "regla": "Technical debt is taken on as a declared decision: what it saves now, what it costs while it stays and when it is paid back.",
+      "dato": "each shortcut the technical direction accepts",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ward Cunningham, «The WyCash Portfolio Management System», informe de experiencia en OOPSLA '92: la metáfora de la deuda, que acelera si se devuelve pronto; Martin Fowler, bliki «TechnicalDebtQuadrant»: deuda deliberada y prudente",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "sistema-y-equipos-juntos",
+      "regla": "The structure of the system and the structure of the teams that own it are decided together; each boundary in one has its match in the other.",
+      "dato": "the boundaries of the system against the teams that own each part",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Melvin E. Conway, «How Do Committees Invent?», Datamation, abril de 1968 (ley de Conway); Matthew Skelton y Manuel Pais, Team Topologies (IT Revolution, 2019): la maniobra inversa de Conway",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "tecnologia-nueva-con-presupuesto",
+      "regla": "New technology is adopted only where the established choices cannot do the job, and each adoption counts against a small, declared budget.",
+      "dato": "each new technology the technical direction adopts",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Dan McKinley, «Choose Boring Technology» (mcfunley.com, 2015): un número pequeño de fichas de innovación por organización; lo establecido por defecto",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

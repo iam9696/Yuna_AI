@@ -1,0 +1,58 @@
+{
+  "eje": "state",
+  "pieza": "moment/RETRY/MISSING_MARKER",
+  "contratos": [
+    {
+      "id": "marcador-literal",
+      "regla": "The required marker is written exactly as the contract writes it: same brackets, capitals and words, untranslated.",
+      "dato": "the structural marker in the response",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "linea-propia-sin-adorno",
+      "regla": "The marker stands alone on its line, with no heading sign, bold, backticks or list dash around it.",
+      "dato": "the line that carries the structural marker",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "sin él se lee como cero elementos y se descarta en silencio",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "artefacto-propio",
+      "regla": "The answer is the artifact the contract asks for, not another contract's artifact and not prose about it.",
+      "dato": "the kind of artifact the response is",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "buscar en la respuesta los marcadores que derivan con parseContract los contratos de las demás fases",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "todo-tras-el-marcador",
+      "regla": "Everything the contract asks for comes after the marker; nothing required is left before it.",
+      "dato": "the position of the required parts relative to the marker",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

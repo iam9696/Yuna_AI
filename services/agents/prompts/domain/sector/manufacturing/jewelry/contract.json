@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/manufacturing/jewelry",
+  "contratos": [
+    {
+      "id": "metal-precioso-con-su-ley",
+      "regla": "An object is called gold, silver or platinum only as the input declares it made of that metal at a legal fineness, and it is described with its fineness in thousandths (ley) as the input gives it.",
+      "dato": "each precious metal the artifact attributes to an object and the fineness it states",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las fichas que localice oro, plata y platino y falle ante el objeto sin ley en milésimas o con una ley distinta de la que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 17/1985, sobre objetos fabricados con metales preciosos; Real Decreto 197/1988, por el que se aprueba el Reglamento de la Ley de objetos fabricados con metales preciosos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "chapado-no-es-macizo",
+      "regla": "A plated or gilded object (chapado, dorado, bañado) is named with that term every time its metal is mentioned, and is never called gold, silver or platinum without it.",
+      "dato": "the way the artifact names the metal of each plated or gilded object",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las fichas de los objetos que la entrada declara chapados o dorados que falle ante cada mención del metal precioso sin el término de chapado",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 17/1985, sobre objetos fabricados con metales preciosos (objetos chapados y su designación); Directiva 2005/29/CE, relativa a las prácticas comerciales desleales, art. 6.1, letra b) (composición del producto)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "contrastes-declarados",
+      "regla": "The hallmarks of an object (the registered mark of origin of its maker or importer and the fineness or guarantee mark) are shown or described as the input gives them; none is invented.",
+      "dato": "each hallmark the artifact shows or describes for an object",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 17/1985, sobre objetos fabricados con metales preciosos (contraste de identificación de origen y contraste de garantía); Real Decreto 197/1988",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "piedra-sintetica-nombrada",
+      "regla": "A synthetic or laboratory-grown stone, an imitation or a composite stone is named as such next to the stone's name every time; a stone is called natural, or by its bare name, only as the input declares it natural.",
+      "dato": "the name each gem the artifact describes or offers carries",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "CIBJO, The Diamond Book y The Gemstone Book (nomenclatura de piedras naturales, sintéticas, de imitación y compuestas); ISO 18323, joyería: confianza del consumidor en la industria del diamante; Directiva 2005/29/CE, art. 6.1, letra b)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tratamiento-declarado",
+      "regla": "Each treatment of a gem that the input declares (heating, fracture filling, dyeing, irradiation, coating) is stated with the stone.",
+      "dato": "the treatments the artifact states for each gem it describes or offers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los tratamientos que muestra cada ficha de piedra con los que declara la entrada y fallar ante el que falte",
+      "exigencia": "GRADUABLE",
+      "fuente": "CIBJO, The Gemstone Book (divulgación de los tratamientos); Directiva 2005/29/CE, art. 7 (omisiones engañosas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online shops, custom design, engraving, ring size guides, repairs, appraisals and virtual try-on exist only as the input declares them; making jewellery adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "ci_cd/github_actions",
+  "contratos": [
+    {
+      "id": "flujo-en-su-carpeta",
+      "regla": "Each workflow is a YAML file in .github/workflows/ with an on trigger and jobs, and every job declares runs-on.",
+      "dato": "the workflow files and their top-level keys",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre .github/workflows/*.{yml,yaml} y un parseo YAML que exija on, jobs y runs-on por job (o actionlint)",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.github.com, Workflow syntax for GitHub Actions: los flujos viven en .github/workflows; on, jobs y jobs.<job_id>.runs-on",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "checkout-antes-de-leer",
+      "regla": "A job that reads repository files runs actions/checkout before the first step that reads them.",
+      "dato": "the steps of each job and the order in which they read the repository",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/actions/checkout: el job empieza sin el repositorio; checkout lo descarga en $GITHUB_WORKSPACE",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "acciones-fijadas",
+      "regla": "Every uses reference carries an explicit ref, and third-party actions are pinned to a full-length commit SHA; no action points to a branch.",
+      "dato": "the uses references of every step",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo YAML de cada uses: ref ausente, nombre de rama, o acción ajena a actions/ sin SHA de 40 caracteres",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.github.com, Security hardening for GitHub Actions, Using third-party actions: fijar la acción a un SHA de commit completo es la única referencia inmutable",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "permisos-minimos",
+      "regla": "The workflow declares permissions for GITHUB_TOKEN, granting only the scopes its jobs use.",
+      "dato": "the permissions key of the workflow and of each job",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo YAML que exija permissions a nivel de flujo o de cada job y rechace write-all",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.github.com, Controlling permissions for GITHUB_TOKEN; Security hardening for GitHub Actions: conceder al GITHUB_TOKEN solo los permisos mínimos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "secretos-e-inyeccion",
+      "regla": "Secrets come only from the secrets context, never as literals; untrusted event values reach a run script through env, never interpolated with ${{ }} inside it.",
+      "dato": "the run scripts and the values they use",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los run en busca de ${{ github.event.* }} interpolado y de literales con forma de credencial",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.github.com, Security hardening for GitHub Actions: Using secrets; Understanding the risk of script injections (pasar la entrada no confiable por una variable de entorno)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fallo-que-falla",
+      "regla": "A step that checks the work fails the job when the check fails: it sets no continue-on-error and does not swallow the exit code.",
+      "dato": "the check steps and their exit handling",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo YAML en busca de continue-on-error: true en pasos de comprobación y de «|| true» en sus run",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.github.com, Workflow syntax for GitHub Actions: jobs.<job_id>.steps[*].continue-on-error deja pasar el job aunque el paso falle; un código de salida distinto de cero hace fallar el paso",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

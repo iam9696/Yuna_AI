@@ -1,0 +1,76 @@
+{
+  "eje": "capability",
+  "pieza": "research/competitive_analysis",
+  "contratos": [
+    {
+      "id": "alternativas-completas",
+      "regla": "The set of alternatives includes direct competitors, substitutes that meet the same need another way, and the customer doing nothing or doing it by hand.",
+      "dato": "the alternatives the analysis compares the product under study against",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael E. Porter, The Five Competitive Forces That Shape Strategy (Harvard Business Review): la amenaza de los sustitutos; April Dunford, Obviously Awesome: las alternativas competitivas son lo que el cliente haría si el producto no existiera, no hacer nada incluido",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "mismos-criterios",
+      "regla": "Every alternative is compared on the same criteria, fixed before comparing; a criterion the input does not answer for an alternative is marked unknown for it, not assumed.",
+      "dato": "the criteria of the comparison and the value given to each alternative on each criterion",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la tabla de comparación y exigir una celda por alternativa y criterio, con las celdas sin dato marcadas como desconocidas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Stuart Pugh, Total Design: Integrated Methods for Successful Product Engineering: la matriz de selección de conceptos compara todas las alternativas contra los mismos criterios",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "diferenciacion-contra-alternativa",
+      "regla": "A differentiator names the alternative it is measured against, the attribute that alternative lacks and the value that attribute gives a named customer.",
+      "dato": "each differentiator the analysis claims for the product under study",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "April Dunford, Obviously Awesome: los atributos únicos se definen frente a las alternativas competitivas y se traducen en valor para un cliente concreto",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "hechos-de-la-entrada",
+      "regla": "A fact about an alternative (what it offers, what it costs, whom it serves) is accepted only when the input states it; what is recalled from general knowledge is not evidence.",
+      "dato": "each fact the analysis states about an alternative",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "hueco-no-es-demanda",
+      "regla": "Something no alternative offers counts as an opportunity only with a customer need the input states.",
+      "dato": "each gap in the alternatives that the analysis presents as an opportunity",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "April Dunford, Obviously Awesome: un atributo importa por el valor que da a un cliente, no por ser único",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "eje": "engagement",
+  "pieza": "transform/REFACTOR_MODERNIZATION",
+  "contratos": [
+    {
+      "id": "comportamiento-observable-igual",
+      "regla": "Observable behavior is the same before and after the change; only the internal structure changes.",
+      "dato": "the behavior of the code the work restructures",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar la misma suite de tests sobre la base y sobre lo producido y exigir los mismos resultados",
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, Refactoring, 2.ª ed. (2018), cap. 2 «Defining Refactoring»: un cambio en la estructura interna del software que no cambia su comportamiento observable",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "lo-de-hoy-incluso-raro",
+      "regla": "The behavior kept is the one the code has today, including what looks like a bug; a suspected bug is recorded, not fixed.",
+      "dato": "each behavior of the existing code that the work changes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael C. Feathers, Working Effectively with Legacy Code (2004), cap. 13: los tests de caracterización fijan lo que el código hace de verdad, no lo que debería hacer",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "export-consumido-se-queda",
+      "regla": "An export that other code consumes is not removed or renamed; the new form is added beside the old one, which keeps working until its consumers move.",
+      "dato": "the exports of each file the work rewrites",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Martin Fowler, Refactoring, 2.ª ed. (2018), cap. 6 «Change Function Declaration»: en la mecánica de migración la declaración vieja se conserva delegando en la nueva mientras cambian los llamadores",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sustitucion-gradual",
+      "regla": "The new form replaces the old one piece by piece; at every step old and new coexist and the project works.",
+      "dato": "the order in which the work replaces old code with new",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, «Strangler Fig Application» (martinfowler.com/bliki/StranglerFigApplication.html): lo nuevo crece alrededor de lo viejo y lo sustituye poco a poco, con los dos funcionando a la vez",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-funcionalidad-nueva",
+      "regla": "No feature is added, however small; restructuring and adding behavior are separate changes.",
+      "dato": "the behavior the work adds",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, Refactoring, 2.ª ed. (2018), cap. 2 «The Two Hats» (Kent Beck): al reestructurar no se añade funcionalidad, y al añadirla no se reestructura",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "solo-lo-nombrado",
+      "regla": "Only the code the input names is restructured; a weakness noticed elsewhere is recorded, not reworked.",
+      "dato": "the files the work changes, against the code the input names",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

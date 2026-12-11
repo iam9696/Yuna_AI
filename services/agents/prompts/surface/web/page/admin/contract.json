@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/admin",
+  "contratos": [
+    {
+      "id": "permiso-en-cada-peticion",
+      "regla": "Every admin page and action checks the signed-in user's permission where the request is received; hiding a link or a button is not access control.",
+      "dato": "the permission check behind each admin page and action",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir cada ruta y acción de administración sin sesión y con una sesión sin permiso, y comprobar que todas se rechazan",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Authorization Cheat Sheet: denegar por defecto y validar los permisos en cada petición; OWASP Top 10:2021, A01 Broken Access Control",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "destructivo-confirmado",
+      "regla": "Deleting records, or changing them in bulk, asks for confirmation naming what and how many will change, or can be undone.",
+      "dato": "the destructive and bulk actions of the admin area",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.3.4 (Error Prevention (Legal, Financial, Data)); Jakob Nielsen, 10 Usability Heuristics for User Interface Design, heurística 5 (Error prevention)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "resultado-de-la-accion",
+      "regla": "Each action reports its result (done, failed or partly done) as a status message.",
+      "dato": "the feedback after each admin action",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar una acción que tenga éxito y otra que falle y leer del árbol de accesibilidad un mensaje de estado con el resultado de cada una",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 4.1.3 (Status Messages); Jakob Nielsen, 10 Usability Heuristics for User Interface Design, heurística 1 (Visibility of system status)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "aviso-antes-de-caducar",
+      "regla": "Before a session time limit ends, the user is warned and can extend it with a simple action.",
+      "dato": "the end of the admin session by time limit",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.2.1 (Timing Adjustable): aviso antes de que el tiempo expire y ampliación con una acción simple",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "gestiona-lo-declarado",
+      "regla": "The admin area manages only the records and users the input declares; no management screen is added for anything else.",
+      "dato": "the management screens of the admin area, against the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "engagement",
+  "pieza": "assess/TECHNICAL_DUE_DILIGENCE",
+  "contratos": [
+    {
+      "id": "verificado-o-afirmado",
+      "regla": "Each statement separates what the code and data show from what documents or owners claim; an unconfirmed claim is reported as unverified.",
+      "dato": "each statement of the examination and the evidence behind it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 19011:2018, cláusula 4 (principio del enfoque basado en la evidencia: la evidencia ha de ser verificable)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "riesgo-con-consecuencia",
+      "regla": "Each risk states what it puts at stake and the order of effort of its remedy, without carrying the remedy out.",
+      "dato": "each risk the examination reports",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ward Cunningham, «The WyCash Portfolio Management System», informe de experiencia de OOPSLA 1992 (la deuda técnica como coste que crece mientras no se paga); ISO 19011:2018, cláusula 4 (principio del enfoque basado en el riesgo)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "alcance-de-la-decision",
+      "regla": "The examination covers the scope the input declares for the decision.",
+      "dato": "the parts of the system examined, against the scope the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 19011:2018, cláusula 5 (los objetivos, el alcance y los criterios de cada auditoría se fijan antes de auditar)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "limitacion-declarada",
+      "regla": "What could not be examined is listed as a limitation of the evidence.",
+      "dato": "the parts of the system the examination could not reach",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 19011:2018, cláusula 4 (principio de presentación imparcial: los obstáculos significativos encontrados durante la auditoría se informan)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "no-se-modifica",
+      "regla": "The system is not changed in any way.",
+      "dato": "every path of the project before and after the work",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el árbol del proyecto antes y después del trabajo: ninguna ruta escrita, borrada ni movida",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "IEEE Std 1028-2008 (Standard for Software Reviews and Audits), definición de auditoría: examen independiente de un producto software para evaluar su conformidad con especificaciones, normas u otros criterios",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

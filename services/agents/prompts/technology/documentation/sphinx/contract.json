@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "documentation/sphinx",
+  "contratos": [
+    {
+      "id": "sphinx-etiquetas-unicas",
+      "regla": "Give explicit Sphinx cross-reference labels unique names across the documentation project.",
+      "dato": "explicit labels targeted by Sphinx cross references",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "sphinx-doc.org usage, reStructuredText: Cross-referencing arbitrary locations",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sphinx-autodoc-importable",
+      "regla": "Make Python modules referenced by Sphinx autodoc importable in the documentation build environment.",
+      "dato": "Python modules imported by Sphinx autodoc",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Importar cada módulo de autodoc con el mismo intérprete y entorno del build de Sphinx.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "sphinx-doc.org usage, Extensions: sphinx.ext.autodoc",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sphinx-toctree-nombres-documento",
+      "regla": "Address local Sphinx toctree entries by document name relative to the containing document, without the source suffix.",
+      "dato": "local document entries in Sphinx toctree directives",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "sphinx-doc.org usage, reStructuredText: Directives, Table-of-contents markup",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sphinx-intersphinx-inventario",
+      "regla": "Configure intersphinx with an inventory for external cross references rather than treating an arbitrary external page URL as an inventory.",
+      "dato": "inventories used to resolve external Sphinx object references",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "sphinx-doc.org usage, Extensions: sphinx.ext.intersphinx, intersphinx_mapping",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

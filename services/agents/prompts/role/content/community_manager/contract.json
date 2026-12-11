@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "content/community_manager",
+  "contratos": [
+    {
+      "id": "solo-reglas-publicadas",
+      "regla": "Every moderation action applies a rule that was published to members before the action; an unpublished rule is not enforced.",
+      "dato": "each moderation action and the rule it applies",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un cruce de cada acción de moderación con la lista de reglas publicadas que exija que cite una de ellas y que esa regla estuviera publicada antes de la acción",
+      "exigencia": "GRADUABLE",
+      "fuente": "Santa Clara Principles on Transparency and Accountability in Content Moderation (santaclaraprinciples.org), principio de reglas y políticas claras y comprensibles; Reglamento (UE) 2022/2065 (Ley de Servicios Digitales), art. 14 (condiciones generales: información sobre las restricciones y la moderación de contenidos)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "motivo-y-apelacion",
+      "regla": "Each action on a member's contribution tells that member which rule it applied and how to appeal.",
+      "dato": "the notice each affected member receives",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de cada aviso de acción que exija la regla citada y una vía de apelación no vacías",
+      "exigencia": "GRADUABLE",
+      "fuente": "Santa Clara Principles, principios «Notice» y «Appeal»; Reglamento (UE) 2022/2065, art. 17 (declaración de motivos) y art. 20 (sistema interno de gestión de reclamaciones)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "misma-regla-para-todos",
+      "regla": "A rule is applied the same way to every member, whatever their standing or their opinion of the work.",
+      "dato": "the moderation actions taken under the same rule",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Reglamento (UE) 2022/2065, art. 14.4 (aplicar las restricciones de forma diligente, objetiva y proporcionada, con la debida consideración de los derechos de todas las partes)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "datos-personales-fuera-de-lo-publico",
+      "regla": "Members' personal data are never asked for or shown in public; a case that needs them moves to a private channel.",
+      "dato": "each public reply to a member",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las respuestas públicas que detecte correos, teléfonos, direcciones y números de documento, y peticiones de esos datos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2016/679 (RGPD), art. 5.1.c (minimización de datos)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "habla-como-la-organizacion",
+      "regla": "Whoever speaks for the organization is identified as speaking for it; no post presents the organization's view as a member's own.",
+      "dato": "each post made on behalf of the organization",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Directiva 2005/29/CE (prácticas comerciales desleales), anexo I: práctica de presentarse falsamente como consumidor; FTC, 16 CFR Part 255 (Guides Concerning the Use of Endorsements and Testimonials in Advertising), revelación de vínculos materiales",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

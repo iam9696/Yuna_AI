@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "charts/chartjs",
+  "contratos": [
+    {
+      "id": "registrar-lo-usado",
+      "regla": "With imports from chart.js, every controller, element, scale and plugin a chart uses is registered with Chart.register; only chart.js/auto registers everything.",
+      "dato": "the Chart.register calls against the chart types, scales and plugins each chart configuration uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los type, las escalas y los plugins de cada configuración con lo importado y registrado; sin registrar, Chart.js lanza «\"<tipo>\" is not a registered controller» al crear el gráfico",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "chartjs.org/docs/latest/getting-started/integration.html, Bundlers: Chart.js es tree-shakeable y hay que registrar controladores, elementos, escalas y plugins, o importar chart.js/auto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "un-grafico-por-canvas",
+      "regla": "A canvas holds one chart: the previous chart is destroyed with destroy() before another is created on the same canvas and when its component unmounts.",
+      "dato": "each new Chart call and the teardown of the chart it replaces",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "chartjs.org/docs/latest/developers/api.html, .destroy(): destruye la instancia antes de reutilizar el canvas; sin ello Chart.js lanza «Canvas is already in use»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "escalas-por-id",
+      "regla": "options.scales is an object keyed by axis id (x, y or a custom id); the arrays xAxes and yAxes are not used.",
+      "dato": "the scales option of each chart configuration",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las configuraciones escritas en busca de xAxes o yAxes",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "chartjs.org/docs/latest/migration/v3-migration.html: las escalas se declaran como objeto con su id y desaparecen xAxes y yAxes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "plugins-en-options-plugins",
+      "regla": "Title, legend and tooltip options live under options.plugins, not at the top level of options.",
+      "dato": "the title, legend and tooltip options of each chart configuration",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las configuraciones escritas en busca de options.title, options.legend u options.tooltips",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "chartjs.org/docs/latest/migration/v3-migration.html: title, legend y tooltip pasan a options.plugins, y tooltips se renombra tooltip",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contenedor-responsivo",
+      "regla": "A responsive chart's canvas sits alone in a container whose size comes from CSS; the canvas itself gets no size.",
+      "dato": "the markup and styles around each chart canvas",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer en el DOM el padre de cada canvas de gráfico: un contenedor propio con tamaño relativo y el canvas sin width ni height",
+      "exigencia": "GRADUABLE",
+      "fuente": "chartjs.org/docs/latest/configuration/responsive.html, Important Note: el tamaño se toma del contenedor dedicado y no se fija en el canvas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "actualizar-sin-recrear",
+      "regla": "New data changes chart.data and calls chart.update(); the chart is not recreated.",
+      "dato": "how each chart reacts to a change of its data",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "chartjs.org/docs/latest/developers/updates.html: se cambian los datos o las opciones y se llama a update()",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

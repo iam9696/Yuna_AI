@@ -1,0 +1,56 @@
+{
+  "eje": "capability",
+  "pieza": "audit/regulatory_compliance",
+  "contratos": [
+    {
+      "id": "disposicion-citada",
+      "regla": "Each finding names the provision it measures, the instrument with its article or clause, and the place in the work where the evidence is.",
+      "dato": "each finding of the audit",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "exigir en cada hallazgo una referencia a instrumento y artículo de entre los declarados aplicables y un lugar que exista en lo producido",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 19011:2018 (Directrices para la auditoría de sistemas de gestión): los hallazgos resultan de evaluar la evidencia de auditoría frente a los criterios de auditoría",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cobertura-de-obligaciones",
+      "regla": "Every obligation of the applicable instruments is addressed; none is left out of the audit.",
+      "dato": "the obligations of each applicable instrument, against those the audit addresses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar la lista de obligaciones de los instrumentos declarados aplicables con las que trata la auditoría y listar las que faltan",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 37301:2021 (Sistemas de gestión del compliance): identificación de las obligaciones de compliance; ISO 19011:2018: el plan de auditoría cubre los criterios de auditoría",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "vinculante-o-recomendado",
+      "regla": "Binding text, such as statutes and regulations, is kept apart from guidance, such as authority guidelines and voluntary standards; not following guidance is not reported as a breach of law.",
+      "dato": "the nature of the text each finding relies on",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Tratado de Funcionamiento de la Unión Europea, art. 288: las recomendaciones y los dictámenes no son vinculantes; ISO/IEC Directives, Part 2, formas verbales: «shall» expresa requisito y «should» recomendación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-evidencia-no-demostrado",
+      "regla": "Conformity rests on verifiable evidence present in the work; an obligation with no evidence is not demonstrated, never assumed met.",
+      "dato": "the evidence behind each obligation the audit treats as met",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 19011:2018: la evidencia de auditoría es información verificable, pertinente para los criterios de auditoría",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "solo-lo-declarado-aplicable",
+      "regla": "Only the instruments the input declares applicable are measured; an obligation typical of the sector that the input does not declare is not added.",
+      "dato": "the instruments and obligations the audit measures, against those the input declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los instrumentos que citan los hallazgos con la lista de instrumentos que declara la entrada y listar los que no figuran en ella",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 19011:2018: el alcance y los criterios de auditoría se fijan antes de auditar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/transport_storage/courier_last_mile",
+  "contratos": [
+    {
+      "id": "operador-postal-inscrito",
+      "regla": "Postal services, letters and postal parcels included, are offered only as the input declares the company's entry in the register of postal service providers; no postal service is offered beyond the scope of that entry.",
+      "dato": "the postal services the artifact offers and the registration it attributes to the company",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 43/2010, del servicio postal universal, de los derechos de los usuarios y del mercado postal (inscripción en el Registro General de Empresas Prestadoras de Servicios Postales para prestar servicios postales)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "repartidor-de-plataforma-asalariado",
+      "regla": "People who deliver goods for a business that organises, directs and controls their work through a digital platform, by algorithmic management of the service or of the working conditions, are presumed employees and are never presented as self-employed.",
+      "dato": "the employment status the artifact gives to the riders or drivers who deliver through a digital platform",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 12/2021, por la que se modifica el texto refundido de la Ley del Estatuto de los Trabajadores para garantizar los derechos laborales de las personas dedicadas al reparto en el ámbito de plataformas digitales (presunción de laboralidad de la actividad de reparto gestionada por plataforma digital mediante gestión algorítmica)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "algoritmo-informado-a-la-representacion",
+      "regla": "The parameters, rules and instructions of the algorithms or artificial intelligence systems that affect the delivery workers' working conditions, access to work and its keeping, profiling included, are made available to the workers' legal representatives.",
+      "dato": "the information about the algorithms that assign, rate or dismiss delivery workers that the artifact makes available to the workers' representatives",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 12/2021 (derecho de información de la representación legal de las personas trabajadoras sobre los parámetros, reglas e instrucciones de los algoritmos o sistemas de inteligencia artificial que afectan a las condiciones de trabajo, incorporado al art. 64.4 del Estatuto de los Trabajadores)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Real-time tracking, delivery time windows, delivery to pickup points or lockers, proof-of-delivery photos, safe-place delivery, redelivery booking and same-day delivery exist only as the input declares them; delivering parcels adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

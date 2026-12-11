@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "game/pause_menu",
+  "contratos": [
+    {
+      "id": "detiene-el-tiempo",
+      "regla": "The pause menu opens at any moment of play, and in single-player play it stops game time: nothing the player can lose advances while it is open.",
+      "dato": "the game state while the pause menu is open",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "abrir el menú de pausa en una partida de un jugador en un banco de pruebas, esperar y comparar el estado de la partida antes y después",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 2.2.1 (Timing Adjustable) y 2.2.2 (Pause, Stop, Hide)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "se-pausa-sola",
+      "regla": "Single-player play pauses on its own when the controller in use disconnects.",
+      "dato": "the game state when the controller in use disconnects",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "simular en un banco de pruebas la desconexión del mando durante la partida y comprobar que se abre la pausa",
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft, Xbox Requirements (XR), XR-115 Addition and Removal of Users or Controllers During Gameplay; Apple Developer Documentation, Game Controller: atender la desconexión del mando",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "navegable-con-toda-entrada",
+      "regla": "Every option is reachable with each input the game supports, and the option in focus is visibly marked.",
+      "dato": "the navigation of the pause menu with each supported input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Xbox Accessibility Guidelines, UI navigation; WCAG 2.2, criterios 2.1.1 (Keyboard) y 2.4.7 (Focus Visible)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "salir-avisa-de-lo-que-se-pierde",
+      "regla": "Leaving to the main menu or quitting from the pause menu says what progress will be lost, before it is lost.",
+      "dato": "the exits of the pause menu and the unsaved progress at that moment",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, 10 Usability Heuristics for User Interface Design, heurística 5 (Error prevention)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

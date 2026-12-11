@@ -1,0 +1,66 @@
+{
+  "eje": "surface",
+  "pieza": "code/cli_command",
+  "contratos": [
+    {
+      "id": "estado-de-salida",
+      "regla": "The command exits with status zero when it succeeds and with a non-zero status when it fails.",
+      "dato": "the exit status of every invocation of the command",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "invocar el comando con una entrada válida y con una inválida y leer el código de salida de cada invocación",
+      "exigencia": "GRADUABLE",
+      "fuente": "clig.dev (Command Line Interface Guidelines), The Basics: cero al acabar bien, distinto de cero al fallar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "resultado-y-mensajes-separados",
+      "regla": "The result goes to standard output; progress, warnings and errors go to standard error.",
+      "dato": "what the command writes to each output stream",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "capturar por separado la salida estándar y el error estándar de una invocación que avisa o falla y comprobar que la salida estándar lleva solo el resultado",
+      "exigencia": "GRADUABLE",
+      "fuente": "clig.dev, The Basics: el resultado a stdout, los mensajes a stderr; POSIX.1-2017 (IEEE Std 1003.1), System Interfaces, stdin/stdout/stderr: el error estándar es para la salida de diagnóstico",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sintaxis-de-opciones",
+      "regla": "A short option is one character after one hyphen, a long option is a word after two hyphens, and the first -- ends the options: everything after it is an operand.",
+      "dato": "the options and operands the command accepts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "invocar el comando con sus opciones cortas y largas y con un operando que empieza por guion detrás de --, y comprobar que ese operando no se lee como opción",
+      "exigencia": "GRADUABLE",
+      "fuente": "POSIX.1-2017 (IEEE Std 1003.1), Base Definitions, cap. 12 Utility Conventions, 12.2 Utility Syntax Guidelines (directrices 3 y 10); GNU Coding Standards, Standards for Command Line Interfaces (opciones largas con dos guiones)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-preguntas-fuera-de-terminal",
+      "regla": "The command prompts only when standard input is a terminal, and every value it can prompt for is also accepted as an option or an argument.",
+      "dato": "every prompt the command shows and the options that replace it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "invocar el comando con la entrada estándar cerrada o redirigida y con tiempo máximo; lo que espera entrada agota el tiempo",
+      "exigencia": "GRADUABLE",
+      "fuente": "clig.dev, Interactivity: solo se pregunta si stdin es un terminal interactivo; clig.dev, Arguments and flags: nunca exigir una pregunta, siempre una vía por opciones o argumentos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "confirmar-lo-destructivo",
+      "regla": "An action that destroys data or cannot be undone asks for confirmation when it runs in a terminal, and otherwise proceeds only with an explicit option.",
+      "dato": "the destructive actions of the command and how each one is confirmed",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "clig.dev, Arguments and flags: confirmar antes de hacer algo peligroso, pidiendo «y» o «yes» en un terminal o exigiendo -f o --force fuera de él",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "color-solo-en-terminal",
+      "regla": "Colour and other formatting codes are written only to a terminal, and never when the NO_COLOR environment variable is set to a non-empty value.",
+      "dato": "the escape sequences in what the command writes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "invocar el comando con la salida redirigida a un fichero, y otra vez con NO_COLOR=1, y buscar secuencias de escape ANSI en lo escrito",
+      "exigencia": "GRADUABLE",
+      "fuente": "no-color.org: el software de línea de órdenes que colorea por defecto no añade color cuando NO_COLOR está presente y no vacía; clig.dev, Output: sin color si la salida no es un terminal interactivo o si NO_COLOR está definida",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

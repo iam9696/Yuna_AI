@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "data/machine_learning",
+  "contratos": [
+    {
+      "id": "prueba-apartada-antes",
+      "regla": "The test set is split off before any fitting, selection or tuning, and is used once, for the final evaluation.",
+      "dato": "the moment the test set is split off and every use made of it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Trevor Hastie, Robert Tibshirani y Jerome Friedman, The Elements of Statistical Learning (2.ª ed.), cap. 7 Model Assessment and Selection",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ajuste-solo-en-entrenamiento",
+      "regla": "Every preprocessing step that learns from data, such as scaling, imputation, encoding or feature selection, is fitted on the training data only and then applied to the rest.",
+      "dato": "the data each preprocessing step is fitted on",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un análisis del código de entrenamiento que detecte pasos de ajuste ejecutados sobre el conjunto completo antes de la partición",
+      "exigencia": "GRADUABLE",
+      "fuente": "Hastie, Tibshirani y Friedman, The Elements of Statistical Learning (2.ª ed.), §7.10.2 The Wrong and Right Way to Do Cross-validation; scikit-learn, Common pitfalls and recommended practices, Data leakage (scikit-learn.org/stable/common_pitfalls.html)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-fuga-temporal",
+      "regla": "Features use only information available at the moment of prediction, and data ordered in time is split by time, training on the past and evaluating on the future.",
+      "dato": "the information each feature uses and the way time-ordered data is split",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Shachar Kaufman, Saharon Rosset et al., Leakage in Data Mining: Formulation, Detection, and Avoidance (ACM Transactions on Knowledge Discovery from Data, 2012); Rob J. Hyndman y George Athanasopoulos, Forecasting: Principles and Practice, validación cruzada de series temporales",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "frente-a-linea-base",
+      "regla": "Every reported metric is compared with a simple baseline, such as the majority class or the mean, on the same split.",
+      "dato": "each metric reported for the model",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "calcular la métrica de un estimador trivial sobre la misma partición y compararla con la del modelo",
+      "exigencia": "GRADUABLE",
+      "fuente": "scikit-learn User Guide, Metrics and scoring, Dummy estimators (scikit-learn.org/stable/modules/model_evaluation.html)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "metrica-segun-desbalance",
+      "regla": "With imbalanced classes, results are reported with per-class precision and recall or the precision-recall curve, never with accuracy alone.",
+      "dato": "the metrics reported for a classifier and the class distribution of its data",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Takaya Saito y Marc Rehmsmeier, The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets (PLOS ONE, 2015)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "misma-transformacion-al-servir",
+      "regla": "Serving applies the same feature transformation code the model was trained with.",
+      "dato": "the feature transformation at training and at serving",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Zinkevich, Rules of Machine Learning: Best Practices for ML Engineering (developers.google.com/machine-learning/guides/rules-of-ml), training-serving skew; D. Sculley et al., Hidden Technical Debt in Machine Learning Systems (NeurIPS 2015)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

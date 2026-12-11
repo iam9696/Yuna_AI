@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "business_model/retail_omnichannel",
+  "contratos": [
+    {
+      "id": "precio-de-venta-y-por-unidad",
+      "regla": "Each product shows its selling price with taxes included and, unless it equals the selling price, its price per unit of measure.",
+      "dato": "the prices each product shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada ficha de producto que busque precio final y precio por unidad de medida",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 98/6/CE, sobre indicación de los precios, art. 3.1; Real Decreto 3423/2000, por el que se regula la indicación de los precios de los productos ofrecidos a los consumidores",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "pedido-online-recogido-en-tienda",
+      "regla": "An order concluded online keeps the distance-purchase withdrawal right when the goods are collected in a store.",
+      "dato": "the withdrawal information of orders placed online and collected in a store",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 2.7 (definición de contrato a distancia: hasta la celebración del contrato incluida); Real Decreto Legislativo 1/2007 (TRLGDCU), art. 92.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "devolucion-en-tienda-es-politica",
+      "regla": "A purchase made in a store carries a return right only as the store's policy grants it, and that policy states its conditions.",
+      "dato": "the return information for purchases made in a store",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "TRLGDCU, art. 68.2 (desistimiento en los supuestos legales o cuando se reconozca en la oferta o el contrato) y art. 79 (desistimiento reconocido contractualmente)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "rebaja-con-precio-anterior",
+      "regla": "A price reduction shows the previous price, which is the lowest price applied to that product in the previous 30 days.",
+      "dato": "every price reduction the artifact announces and the previous price it shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el precio anterior mostrado con el mínimo del histórico de precios de los 30 días previos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 7/1996, de Ordenación del Comercio Minorista, art. 20.1; Directiva 98/6/CE, art. 6 bis (introducido por la Directiva (UE) 2019/2161)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "oferta-con-existencias",
+      "regla": "A product offered at a price is one the trader can supply in reasonable quantities for that offer, or the offer states its limit.",
+      "dato": "the offers the artifact advertises and the stock behind them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2005/29/CE, anexo I, punto 5 (publicidad señuelo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Stores, stock per store, click-and-collect, returns of online orders in store and loyalty programmes exist only as the input declares them; selling through several channels adds none of them.",
+      "dato": "the channels and cross-channel features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

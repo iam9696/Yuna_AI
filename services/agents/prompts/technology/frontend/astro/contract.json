@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "frontend/astro",
+  "contratos": [
+    {
+      "id": "script-de-componente-en-servidor",
+      "regla": "The component script between the --- fences runs on the server and never touches window, document or another browser API; browser code goes in a script tag.",
+      "dato": "the code of the component script of each .astro file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar astro build: una lectura de window o document en el script del componente cae al renderizar; ningún runner la ejecuta hoy",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.astro.build/en/basics/astro-components/: el script del componente se ejecuta en el servidor; los <script> del cliente van en la plantilla",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "islas-con-directiva-client",
+      "regla": "A framework component that must be interactive carries a client:* directive (client:load, client:idle, client:visible, client:media or client:only); without one it ships as static HTML.",
+      "dato": "the interactive framework components used in .astro files and their directives",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.astro.build/en/reference/directives-reference/#client-directives: sin directiva client el componente se renderiza a HTML sin JavaScript",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "getstaticpaths-en-rutas-dinamicas",
+      "regla": "A prerendered page with a dynamic route segment exports getStaticPaths, which returns every params value to build.",
+      "dato": "each prerendered page whose file name has a dynamic segment",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "listar las páginas con segmento dinámico que se prerenderizan y comprobar que exportan getStaticPaths; astro build falla sin ella",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.astro.build/en/guides/routing/, Static (SSG) Mode: una ruta dinámica prerenderizada exporta getStaticPaths con todas las rutas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "imagenes-con-astro-assets",
+      "regla": "Local images are imported and rendered with the Image or Picture component of astro:assets, with an alt attribute.",
+      "dato": "the local images each page and component renders",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los .astro escritos en busca de <img> con src local y de Image o Picture sin alt",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.astro.build/en/guides/images/: Image y Picture de astro:assets optimizan las imágenes locales importadas y exigen alt",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "variables-publicas-con-prefijo",
+      "regla": "Client code reads only environment variables whose name starts with PUBLIC_; values without the prefix are read only in server code.",
+      "dato": "every read of import.meta.env and the place where the code runs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los scripts de cliente y los componentes con directiva client en busca de lecturas de import.meta.env sin el prefijo PUBLIC_",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.astro.build/en/guides/environment-variables/: solo las variables con prefijo PUBLIC_ llegan al código de cliente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

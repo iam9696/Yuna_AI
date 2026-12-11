@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "client_state/swr",
+  "contratos": [
+    {
+      "id": "clave-nula-para-esperar",
+      "regla": "A request that must wait passes null, or a function that returns null, as the key of useSWR; the hook itself is never called conditionally.",
+      "dato": "each useSWR call whose request depends on a condition",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "swr.vercel.app/docs/conditional-fetching: con una clave null o una función que devuelve null, SWR no lanza la petición",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "fetcher-que-lanza",
+      "regla": "The fetcher throws when the response has an error status; what it throws is the error of the hook.",
+      "dato": "the error path of each fetcher",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "swr.vercel.app/docs/error-handling: lo que lanza el fetcher llega como error del hook, y fetch no lanza por un estado HTTP de error",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "clave-con-sus-argumentos",
+      "regla": "The key holds every argument the fetcher needs; with SWR 2 an array key reaches the fetcher as one argument and is destructured there (([url, id]) => …).",
+      "dato": "the key and the fetcher signature of each useSWR call",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "swr.vercel.app/docs/arguments: la clave lleva todos los argumentos del fetcher; SWR 2.0 (swr.vercel.app/blog/swr-v2): una clave de array llega al fetcher como un solo argumento",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "revalidar-tras-mutar",
+      "regla": "A write to the server revalidates or updates the keys whose data it changes, with mutate(key), the bound mutate of the hook, or useSWRMutation.",
+      "dato": "each write to the server and the keys that read the data it changes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "swr.vercel.app/docs/mutation: mutate global y ligado, y useSWRMutation para mutaciones remotas",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

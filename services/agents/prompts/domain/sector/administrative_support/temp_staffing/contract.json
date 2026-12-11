@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/administrative_support/temp_staffing",
+  "contratos": [
+    {
+      "id": "puestas-a-disposicion-prohibidas",
+      "regla": "No worker is placed with a user company to replace its workers on strike, or placed with another temporary work agency.",
+      "dato": "each assignment the artifact offers or records and its user company",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 14/1994, de Empresas de Trabajo Temporal, art. 8, letras a) (sustitución de trabajadores en huelga) y d) (cesión a otras empresas de trabajo temporal)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "condiciones-iguales-que-en-plantilla",
+      "regla": "The pay and essential working conditions offered for an assignment are those the worker would have if hired directly by the user company for the same post.",
+      "dato": "the pay and working conditions of each assignment the artifact offers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 14/1994, art. 11.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "gratis-para-el-candidato",
+      "regla": "Job seekers are never charged, directly or indirectly, for placement or for an assignment.",
+      "dato": "every charge the artifact applies or announces to job seekers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Convenio n.º 181 de la OIT, sobre las agencias de empleo privadas, art. 7.1; Ley 3/2023, de Empleo (gratuidad de los servicios de colocación para las personas trabajadoras)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "oferta-sin-discriminacion",
+      "regla": "Job offers and selection criteria set no condition of sex, origin, age, disability, religion or belief, sexual orientation or another protected ground, unless the input declares it an essential occupational requirement of the post.",
+      "dato": "the text of each job offer and the criteria and data each selection process uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del texto de cada oferta y de los campos de cada candidatura que señale rangos de edad, sexo u otros motivos protegidos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 5/2000 (LISOS), art. 16.1, letra c); Estatuto de los Trabajadores, art. 17.1; Ley 15/2022, integral para la igualdad de trato y la no discriminación; Directiva 2000/78/CE, art. 4.1 (requisito profesional esencial y determinante)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Job boards, candidate accounts, CV uploads, automated screening, payroll and timesheets exist only as the input declares them; being a staffing business adds none of them.",
+      "dato": "the recruitment and staffing features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

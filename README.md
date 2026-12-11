@@ -5,6 +5,8 @@ Multi-agent LLM framework: the model generates, the system decides
 Personal project in AI systems architecture and engineering.
 **TypeScript · Node.js · Next.js · LLM APIs · Local models**
 
+*[Versión en español](README.es.md)*
+
 ---
 
 ## What it is
@@ -83,9 +85,21 @@ The system is split into two zones:
 | **Generative** | Proposes content: analysis, design, plans, code, reviews | Decides state or transitions |
 | **Deterministic** | Validates, persists, decides transitions and records evidence | Gets replaced by a model's judgement |
 
+## Repository contents
+
+| Folder | What it holds |
+|---|---|
+| `services/agents/` | The framework's modules. Apart from `prompts/` and the map in `docs/`, each module only carries a `CLAUDE.md` with its file and line counts: the code is not public. |
+| `services/agents/prompts/` | The prompt corpus, organised by axes: short pieces, each with verifiable contracts and a cited source, combined per task instead of one monolithic prompt per phase. |
+| `.claude/agents/` | The specialised agents that work on the project, each with its own zone and limits. |
+| `.claude/skills/` | Reusable procedures for AI assistants: verification, integration, diagnosis. |
+| `.claude/rules/`, `.claude/hooks/`, `CLAUDE.md` | Repository rules and a hook that blocks manual edits to execution state. |
+| `services/agents/docs/MAPA_BLOQUES.md` | The block-by-block architecture mapping method, with its contents anonymised. |
+| `scripts/visor-3d/` | 3D architecture viewer (React + Three.js), with anonymised data. |
+
 ## Status
 
-The project is under active development and its source code is not public. This repository will collect samples, standalone components and technical documentation.
+The project is under active development and its source code is not public. This repository holds a selected part: the prompt corpus, the agents and their rules, and visualisation tools.
 
 ## Stack
 

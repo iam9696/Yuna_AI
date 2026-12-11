@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "function/document_management",
+  "contratos": [
+    {
+      "id": "version-vigente-identificable",
+      "regla": "Each controlled document carries its version and its approval, the current version is the one offered for use, and superseded versions are marked as such and kept from unintended use.",
+      "dato": "the version, approval and status of each controlled document the artifact holds",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada documento controlado tiene versión y aprobación, que solo una versión figura como vigente y que las sustituidas están marcadas y fuera de la vista de uso",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 9001:2015, 7.5.2 (identificación, revisión y aprobación de la información documentada) y 7.5.3 (control de cambios y prevención del uso no intencionado de la información obsoleta)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "documento-capturado-inalterable",
+      "regla": "Once a document is captured as a record its content is not altered, and its metadata records who created or captured it, when, and every later action on it.",
+      "dato": "the content and the metadata of each record the artifact holds, and the actions it allows on them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 15489-1:2016, Información y documentación. Gestión de documentos (características de los documentos: autenticidad, fiabilidad, integridad y disponibilidad; metadatos de los documentos y de las acciones sobre ellos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "destruccion-registrada",
+      "regla": "No document is destroyed before the end of the retention period the input declares for it, and each destruction leaves a record of what was destroyed, when and under which retention rule.",
+      "dato": "each destruction of documents the artifact performs or allows, and its record",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la fecha de cada destrucción con el fin del plazo de conservación declarado para ese documento y comprobar que deja su registro con el documento, la fecha y la regla",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 15489-1:2016 (disposición de los documentos conforme a las reglas de conservación, con registro de la acción); ISO 9001:2015, 7.5.3.2 (conservación y disposición)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "digitalizacion-certificada",
+      "regla": "A paper invoice is replaced by its scanned copy, and the paper destroyed, only when the scan is made by certified digitisation with software homologated by the tax administration, as the input declares; otherwise the paper original is kept.",
+      "dato": "what the artifact does with paper invoices it scans",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Orden EHA/962/2007, por la que se desarrollan determinadas disposiciones sobre facturación telemática y conservación electrónica de facturas (digitalización certificada mediante software homologado por la Agencia Tributaria)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Full-text search, text recognition of scans, electronic signature, approval workflows, sharing links, folder templates and external storage integrations exist only as the input declares them; managing documents adds none of them.",
+      "dato": "the document features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

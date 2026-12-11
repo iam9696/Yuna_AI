@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "backend/nestjs",
+  "contratos": [
+    {
+      "id": "proveedor-exportado",
+      "regla": "A provider injected outside its module is listed in that module's exports, and the consuming module imports it.",
+      "dato": "the providers, exports and imports of each module",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "arrancar la aplicación: Nest lanza «Nest can't resolve dependencies» cuando un proveedor inyectado no está exportado por un módulo importado",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.nestjs.com/modules (Shared modules: exports e imports)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "dependencias-por-constructor",
+      "regla": "Dependencies reach a class through its constructor parameters; providers are never created with new.",
+      "dato": "how each class obtains its dependencies",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de new aplicado a clases decoradas con @Injectable",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.nestjs.com/providers (Dependency injection): Nest resuelve las dependencias por el constructor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "dto-con-pipe",
+      "regla": "Request DTOs are classes with class-validator decorators, and a ValidationPipe, global or on the route, enforces them.",
+      "dato": "the DTO classes and the validation pipe that applies them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "enviar a cada ruta un cuerpo que incumple su DTO y esperar el 400; sin ValidationPipe los decoradores no hacen nada",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.nestjs.com/techniques/validation (ValidationPipe con class-validator y class-transformer)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "guardias-de-acceso",
+      "regla": "Access decisions are guards, CanActivate classes applied with @UseGuards or registered globally with APP_GUARD; controllers do not check access inline.",
+      "dato": "where each access decision is made",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.nestjs.com/guards (CanActivate, @UseGuards, APP_GUARD)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "comodines-de-nest-11",
+      "regla": "Route and middleware wildcards use the named form of Express 5 (*splat, {*splat}) under NestJS 11.",
+      "dato": "the wildcard paths of controllers and of forRoutes calls",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "arrancar la aplicación con @nestjs/core 11 y la plataforma Express: un comodín sin nombre lanza o avisa al registrar la ruta",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.nestjs.com/migration-guide (NestJS 11: Express v5 por defecto, comodines con nombre)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "excepciones-http",
+      "regla": "Expected failures throw the built-in HttpException subclasses, NotFoundException, BadRequestException and the like, and the exception filter turns them into the response.",
+      "dato": "how handlers and services signal expected failures",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.nestjs.com/exception-filters (Built-in HTTP exceptions)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

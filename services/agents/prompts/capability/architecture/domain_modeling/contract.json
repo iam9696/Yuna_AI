@@ -1,0 +1,104 @@
+{
+  "eje": "capability",
+  "pieza": "architecture/domain_modeling",
+  "contratos": [
+    {
+      "id": "lenguaje-del-input",
+      "regla": "The model names its types, operations and states with the terms the input uses, and each term keeps one meaning within its context.",
+      "dato": "the names of the types, operations and states of the model, against the terms of the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Eric Evans, Domain-Driven Design, cap. 2 Communication and the Use of Language (Ubiquitous Language)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "invariante-en-un-agregado",
+      "regla": "A rule that must hold at every moment is enforced inside one aggregate, and one transaction changes one aggregate; rules across aggregates converge afterwards.",
+      "dato": "each invariant of the model and the transactions that change it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Vaughn Vernon, Effective Aggregate Design (dddcommunity.org): modelar las invariantes verdaderas dentro de la frontera de consistencia y usar consistencia eventual fuera; Vaughn Vernon, Implementing Domain-Driven Design, cap. 10 Aggregates",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "referencia-por-identidad",
+      "regla": "An aggregate refers to another aggregate by its identity, never by holding the other aggregate itself.",
+      "dato": "the references between aggregates",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Vaughn Vernon, Effective Aggregate Design (dddcommunity.org): referenciar otros agregados por su identidad",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "valor-inmutable",
+      "regla": "A value object is immutable and compared by its attributes; an entity is compared by its identity.",
+      "dato": "each value object and entity of the model",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Eric Evans, Domain-Driven Design, cap. 5 A Model Expressed in Software (Entities, Value Objects)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "invariante-declarada",
+      "regla": "Only rules the input states become invariants of the model; a rule usual in the subject that the input does not state is not modeled.",
+      "dato": "each invariant of the model, against the rules the input states",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Eric Evans, Domain-Driven Design, cap. 1 Crunching Knowledge: el modelo se destila de lo que dicen los expertos del dominio",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "logica-en-el-modelo",
+      "regla": "Domain rules live in the domain model, not in request handlers or persistence code; a data schema or a payload is not the domain model.",
+      "dato": "where each domain rule is implemented",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, AnemicDomainModel (martinfowler.com/bliki/AnemicDomainModel.html)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "contexto-delimitado",
+      "regla": "A term the input uses in two senses lives in two bounded contexts, and crossing between them goes through an explicit translation.",
+      "dato": "each term used with more than one meaning, and the boundaries between contexts",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Eric Evans, Domain-Driven Design, cap. 14 Maintaining Model Integrity (Bounded Context, Context Map, Anticorruption Layer)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

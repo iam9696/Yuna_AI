@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "monitoring/datadog",
+  "contratos": [
+    {
+      "id": "trazador-antes-que-todo",
+      "regla": "dd-trace is initialized before any other module is loaded: its init is the first statement of the entry file, or it is preloaded with Node's --require or --import.",
+      "dato": "the entry file of each Node service and the way dd-trace is loaded",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el fichero de entrada y el comando de arranque y exigir que la carga de dd-trace preceda a todo otro import o require",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.datadoghq.com/tracing/trace_collection/automatic_instrumentation/dd_libraries/nodejs: el trazador se inicializa antes de importar cualquier otro módulo instrumentado",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "etiquetado-unificado",
+      "regla": "Each service sets DD_ENV, DD_SERVICE and DD_VERSION, or the env, service and version tags, the same for its traces, metrics and logs.",
+      "dato": "the environment and tags each service runs with",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la definición de despliegue de cada servicio y exigir las tres variables o las tres etiquetas",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.datadoghq.com/getting_started/tagging/unified_service_tagging: etiquetas reservadas env, service y version",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "claves-por-uso",
+      "regla": "API keys and application keys stay on the server and in the Agent; code that runs in a browser or a mobile app sends data with a client token.",
+      "dato": "the Datadog keys and tokens the code and its configuration hold, and where each one runs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el paquete servido al navegador o distribuido en la app en busca de valores de DD_API_KEY o DD_APP_KEY y exigir clientToken en la inicialización de RUM y de los logs del navegador",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.datadoghq.com/account_management/api-app-keys: claves de API, claves de aplicación y client tokens para el navegador y el móvil",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "registros-con-traza",
+      "regla": "Log injection is on, with DD_LOGS_INJECTION=true or logInjection: true, and logs are written as JSON; the trace and span ids reach every log line.",
+      "dato": "the tracer configuration and the log format of each service",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la configuración del trazador y emitir un registro dentro de una petición: el JSON debe llevar dd.trace_id y dd.span_id",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.datadoghq.com/tracing/other_telemetry/connect_logs_and_traces/nodejs: inyección de dd.trace_id y dd.span_id en los registros JSON",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "etiquetas-acotadas",
+      "regla": "Custom metrics carry only tags with a bounded set of values; user ids, request ids, emails, timestamps and free text are never metric tags.",
+      "dato": "the tags of every custom metric the code submits",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas de métricas (StatsD, DogStatsD, API) en busca de etiquetas cuyo valor sale de identificadores, fechas o texto de entrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.datadoghq.com/metrics/custom_metrics: cada combinación única de nombre de métrica y valores de etiqueta cuenta como una métrica personalizada",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

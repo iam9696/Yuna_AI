@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "web/shell/language_switcher",
+  "contratos": [
+    {
+      "id": "pagina-equivalente",
+      "regla": "Each option leads to the equivalent page in its language.",
+      "dato": "the destination of each option of the switcher",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "seguir cada opción desde varias páginas y comprobar que el destino es la versión de esa misma página que el sitio declara para esa lengua",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, «Managing multi-regional and multilingual sites»: enlazar entre sí las versiones de idioma de cada página",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nombre-en-su-lengua",
+      "regla": "Each option's name is written in the language it names and is marked with that language.",
+      "dato": "the text and the declared language of each option",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: el idioma declarado de cada opción coincide con la lengua de su destino",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.1.2 (Language of Parts); W3C Internationalization, «Indicating the language of a link destination» (w3.org/International/questions/qa-link-lang)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "lengua-actual",
+      "regla": "The option of the current language is exposed as current, never marked by colour alone.",
+      "dato": "the state of the option of the current language",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad: la opción de la lengua activa, y ninguna otra, expuesta como actual",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA 1.2, atributo aria-current; WCAG 2.2, criterio 1.4.1 (Use of Color)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "direccion-por-lengua",
+      "regla": "Each language version of a page has its own address, and choosing an option changes the address.",
+      "dato": "the address of each language version of a page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "elegir cada opción en un navegador sin interfaz y comprobar que la dirección cambia y que abrirla directamente muestra esa lengua",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, «Managing multi-regional and multilingual sites»: una URL distinta para cada versión de idioma, no cookies ni ajustes del navegador",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-cambio-automatico",
+      "regla": "The language changes only by the visitor's choice; no redirect follows the browser's language or the visitor's location.",
+      "dato": "the response to a page requested with different browser languages",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir la misma dirección con distintas cabeceras Accept-Language y comprobar que no hay redirección y que la lengua servida es la de la dirección",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, «Managing multi-regional and multilingual sites»: evitar la redirección automática según la lengua percibida del usuario",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

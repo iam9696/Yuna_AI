@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "forms_validation/react_hook_form",
+  "contratos": [
+    {
+      "id": "registrar-o-controlar",
+      "regla": "A native input is connected with {...register('name')}; a controlled component is connected through Controller or useController, never through register.",
+      "dato": "how each field of the form is connected to useForm",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "react-hook-form.com/docs/useform/register; react-hook-form.com/docs/usecontroller/controller: Controller y useController para componentes controlados que no exponen la referencia del input",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "valores-por-defecto",
+      "regla": "useForm receives defaultValues for every field, none of them undefined.",
+      "dato": "the defaultValues of each form against its registered fields",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los nombres registrados en el formulario escrito con las claves de defaultValues y marcar los ausentes o con valor undefined",
+      "exigencia": "GRADUABLE",
+      "fuente": "react-hook-form.com/docs/useform, defaultValues: se aconseja dar valor por defecto a todos los campos, sin undefined (cadena vacía o null)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "validacion-por-resolver",
+      "regla": "A form validated by a schema receives it through resolver, and register carries no validation rules for that form.",
+      "dato": "the resolver of each form and the options passed to register",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los formularios escritos que pasan resolver a useForm y marcar las llamadas a register con reglas de validación (required, min, max, pattern, validate)",
+      "exigencia": "GRADUABLE",
+      "fuente": "react-hook-form.com/docs/useform, resolver: con un resolver la validación la hace el esquema y las reglas integradas de register no se aplican",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "envio-por-handlesubmit",
+      "regla": "The form submits through handleSubmit(onValid), and the handler works with the values it receives, never reading them from the DOM.",
+      "dato": "the submit handler of each form",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "react-hook-form.com/docs/useform/handlesubmit: handleSubmit recibe los datos del formulario cuando la validación pasa",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-field-id",
+      "regla": "Each item rendered from useFieldArray uses field.id as its key, never the index.",
+      "dato": "the key of each item rendered from the fields of useFieldArray",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los recorridos de fields escritos y marcar los que usan el índice como key",
+      "exigencia": "GRADUABLE",
+      "fuente": "react-hook-form.com/docs/usefieldarray: field.id, y no el índice, es la key de cada elemento",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "formstate-leido-en-render",
+      "regla": "The formState properties a component needs (errors, isSubmitting, isDirty…) are read during render by destructuring them from formState.",
+      "dato": "the formState properties each component reads and where it reads them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "react-hook-form.com/docs/useform/formstate: formState es un Proxy y solo se suscribe a las propiedades que se leen antes del render",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/finance_insurance",
+  "contratos": [
+    {
+      "id": "actividad-financiera-autorizada",
+      "regla": "A reserved financial activity (taking repayable deposits, investment services, insurance, insurance distribution, payment services or issuing electronic money) is offered only as the input declares the entity authorised and registered for it, and the supervisor and register number shown are the ones the input gives.",
+      "dato": "the financial activities the artifact offers and the supervisor and register number it attributes to the entity",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM que extraiga las actividades ofrecidas, el supervisor y el número de registro y los compare con los que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 10/2014, de ordenación, supervisión y solvencia de entidades de crédito (reserva de actividad); Ley 6/2023, de los Mercados de Valores y de los Servicios de Inversión (reserva de los servicios de inversión); Ley 20/2015, de ordenación, supervisión y solvencia de las entidades aseguradoras y reaseguradoras (autorización administrativa previa); Real Decreto-ley 3/2020, libro segundo (distribución de seguros: inscripción en el registro administrativo de distribuidores); Real Decreto-ley 19/2018, de servicios de pago y otras medidas urgentes en materia financiera (reserva de los servicios de pago)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "comunicacion-clara-con-riesgos",
+      "regla": "Every advertisement or communication of a financial product is clear, balanced and not misleading: its costs and main risks appear with at least the prominence of its benefits, and any return, saving or rate is shown with the conditions it requires.",
+      "dato": "each advertisement or commercial communication of a financial product the artifact contains",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Circular 4/2020 del Banco de España, sobre publicidad de los productos y servicios bancarios; Orden EHA/1718/2010, de regulación y control de la publicidad de los servicios y productos bancarios; Circular 2/2020 de la CNMV, sobre publicidad de los productos y servicios de inversión; Directiva 2014/65/UE (MiFID II) y Directiva (UE) 2016/97 (distribución de seguros): información imparcial, clara y no engañosa",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "indicador-de-riesgo",
+      "regla": "A product the input declares within the scope of the financial product risk-classification rules shows its risk indicator on the scale of six classes, and its liquidity and complexity alerts, in its advertising and before it is contracted, as the input gives them.",
+      "dato": "the risk indicator and the alerts of each product the artifact advertises or offers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la publicidad y de la información previa de cada producto que busque el indicador (de 1 a 6) y las alertas que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Orden ECE/2316/2015, relativa a las obligaciones de información y clasificación de productos financieros (indicador de riesgo y alertas sobre liquidez y complejidad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "reclamacion-ante-el-supervisor",
+      "regla": "The artifact states how to complain to the entity's customer service department and, after it, to the complaints service of the entity's supervisor (Bank of Spain, CNMV or DGSFP).",
+      "dato": "the complaint information the artifact gives",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM que busque la vía de reclamación ante el servicio de atención al cliente y ante el servicio de reclamaciones del supervisor que corresponde a la entidad",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Orden ECO/734/2004, sobre los departamentos y servicios de atención al cliente y el defensor del cliente de las entidades financieras; Ley 44/2002, de Medidas de Reforma del Sistema Financiero (servicios de reclamaciones del Banco de España, la CNMV y la DGSFP)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Product comparators, simulators, online onboarding, customer areas, chat, financial education content and promotions exist only as the input declares them; belonging to this sector adds none of them.",
+      "dato": "the products, tools and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

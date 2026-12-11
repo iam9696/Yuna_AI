@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "desktop/keyboard_shortcuts",
+  "contratos": [
+    {
+      "id": "modificador-de-la-plataforma",
+      "regla": "Shortcuts use the primary modifier of each platform the application runs on: Command on macOS, Control on Windows and Linux.",
+      "dato": "the modifier key of each shortcut, per platform",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la tabla de atajos de la aplicación y comprobar el modificador que asigna en cada plataforma",
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Keyboards; Microsoft Learn, Keyboard accelerators (Windows apps); GNOME Human Interface Guidelines, Keyboard",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "todo-por-teclado",
+      "regla": "Every command can be carried out from the keyboard.",
+      "dato": "the commands of the application and how each one is reached",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.1.1 (Keyboard)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tecla-sola-desactivable",
+      "regla": "A shortcut made of a single letter, number, punctuation or symbol key can be turned off or remapped, or works only while its control has focus.",
+      "dato": "the shortcuts that use no modifier key",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "listar los atajos sin modificador de la tabla de atajos y comprobar que un ajuste los desactiva o los reasigna, o que solo actúan con el foco en su control",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.1.4 (Character Key Shortcuts)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "visible-junto-al-comando",
+      "regla": "Each shortcut is shown next to its command in the menus and in the command's tooltip.",
+      "dato": "the menu items and tooltips of commands that have a shortcut",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar la tabla de atajos con las definiciones de menú y de tooltip y marcar el atajo que no aparece junto a su comando",
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft Learn, Keyboard accelerators (Windows apps): documentar cada acelerador con la etiqueta del elemento de menú o con el tooltip",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estandar-con-su-sentido",
+      "regla": "The platform's standard shortcuts, such as copy, paste, undo, save, find and quit, keep their standard meaning and are never assigned to another command.",
+      "dato": "the shortcut table, against the platform's standard shortcuts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la tabla de atajos con la lista de atajos estándar de la plataforma y marcar el que se asigna a otro comando",
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Keyboards: no se reasignan los atajos estándar; GNOME Human Interface Guidelines, Keyboard: atajos estándar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

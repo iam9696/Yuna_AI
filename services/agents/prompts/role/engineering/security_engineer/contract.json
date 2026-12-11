@@ -1,0 +1,66 @@
+{
+  "eje": "role",
+  "pieza": "engineering/security_engineer",
+  "contratos": [
+    {
+      "id": "amenaza-con-nombre",
+      "regla": "Each protection answers a named threat from a threat model of the work: what is protected, from whom and across which trust boundary.",
+      "dato": "each protection the work adds and the threat it answers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Adam Shostack, Threat Modeling: Designing for Security (Wiley); OWASP, Threat Modeling Cheat Sheet",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "denegar-por-defecto",
+      "regla": "Access is denied by default and granted explicitly, and every request is checked against it on the server, every time.",
+      "dato": "the access rules of the work and where each request is checked",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Jerome Saltzer y Michael Schroeder, «The Protection of Information in Computer Systems»: valores por defecto a prueba de fallos y mediación completa; OWASP Top 10 (2021), A01: Broken Access Control (denegar por defecto)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "minimo-privilegio",
+      "regla": "Every component, account and token holds only the privileges its task needs, and only for as long as it needs them.",
+      "dato": "the privileges each component, account and token holds and their duration",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los permisos declarados que marque los comodines y las credenciales sin caducidad",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jerome Saltzer y Michael Schroeder, «The Protection of Information in Computer Systems»: mínimo privilegio",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "secretos-fuera",
+      "regla": "No secret is written into code, into configuration under version control or into logs; secrets come from a secret store and can be rotated.",
+      "dato": "where the secrets the work uses are kept and where they appear",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de secretos sobre el código, la configuración versionada y los registros producidos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP, Secrets Management Cheat Sheet",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "criptografia-establecida",
+      "regla": "Cryptography uses established libraries and algorithms, never one written for the work.",
+      "dato": "the cryptographic operations of the work and what implements them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "OWASP, Cryptographic Storage Cheat Sheet: no implementar algoritmos criptográficos propios",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "defensa-en-profundidad",
+      "regla": "No single control is the only protection of an asset: when one fails, another still limits the damage.",
+      "dato": "the controls that protect each asset",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "OWASP Cheat Sheet Series, «Secure Product Design»: los principios de defensa en profundidad y de fallo seguro (cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html)",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

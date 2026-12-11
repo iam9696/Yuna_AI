@@ -1,0 +1,48 @@
+{
+  "eje": "domain",
+  "pieza": "sector/other_services/beauty_aesthetics",
+  "contratos": [
+    {
+      "id": "inyectables-fuera-de-la-estetica",
+      "regla": "Injectable treatments, such as botulinum toxin, fillers or mesotherapy, and any treatment that pierces the skin beyond its surface, are not offered as beauty services; they are attributed only to a physician in an authorised health centre the input declares.",
+      "dato": "each treatment the artifact offers and the professional and premises it attributes it to",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de la carta de servicios que señale toxina botulínica, rellenos, ácido hialurónico inyectado o mesoterapia ofrecidos sin un médico y un centro sanitario declarados",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 44/2003, de ordenación de las profesiones sanitarias (actos médicos reservados a los médicos); Real Decreto 1277/2003, por el que se establecen las bases generales sobre autorización de centros, servicios y establecimientos sanitarios (medicina estética como unidad asistencial de un centro sanitario); Real Decreto Legislativo 1/2015 (la toxina botulínica es un medicamento sujeto a prescripción médica)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "rayos-uva-solo-a-mayores-de-18",
+      "regla": "UV tanning sessions are not offered or sold to persons under 18.",
+      "dato": "each UV tanning session the artifact offers, books or sells, and the age of the customer",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el flujo de reserva o venta de sesiones de rayos UVA exige la mayoría de edad y rechaza a los menores de dieciocho años",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1002/2002, por el que se regulan la venta y utilización de aparatos de bronceado mediante radiaciones ultravioletas (prohibición de su uso por menores de dieciocho años)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online booking, gift vouchers, treatment packs, loyalty cards, before-and-after galleries, product shops and skin diagnosis tools appear only as the input declares them; being a beauty centre adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "business_model/pay_per_use",
+  "contratos": [
+    {
+      "id": "precio-por-unidad-antes-de-usar",
+      "regla": "Before use, the user sees the price per unit and what one unit is; when the total cannot be known in advance, the user sees how it is calculated.",
+      "dato": "the unit price, the unit definition and the moment the artifact shows them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del paso previo al primer uso que busque precio por unidad y definición de la unidad",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 6.1, letra e); Real Decreto Legislativo 1/2007 (TRLGDCU), art. 97.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "factura-con-unidades",
+      "regla": "Each complete invoice describes the units consumed and states the unit price before taxes.",
+      "dato": "the lines of each complete invoice the artifact issues",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de cada factura completa que compruebe cantidad de unidades y precio unitario sin impuesto en cada línea",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1619/2012, Reglamento por el que se regulan las obligaciones de facturación, art. 6.1, letra f)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "uso-dentro-del-desistimiento",
+      "regla": "Use within the 14-day withdrawal period starts only at the user's express request, with the user acknowledging that a use performed in full can no longer be withdrawn; withdrawing earlier costs only the part already supplied.",
+      "dato": "the start of use within the withdrawal period and the consent and acknowledgement the artifact collects",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del primer uso que busque la solicitud expresa y el reconocimiento de la pérdida del desistimiento",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 8.8, art. 14.3 y art. 16, letra a); TRLGDCU, art. 103, letra a), y art. 108.3",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-recargo-por-medio-de-pago",
+      "regla": "No surcharge is added for paying with a consumer card, a credit transfer or a direct debit.",
+      "dato": "the charges the artifact adds by payment method",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el total cobrado con cada medio de pago aceptado",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2015/2366 (PSD2), art. 62.4; TRLGDCU, art. 60 ter",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Credit packs, prepaid balances, spending caps, usage dashboards and alerts exist only as the input declares them; charging per use adds none of them.",
+      "dato": "the billing features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

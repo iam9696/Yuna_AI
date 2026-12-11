@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "ai/transformers",
+  "contratos": [
+    {
+      "id": "tokenizador-del-mismo-checkpoint",
+      "regla": "The tokenizer and the model are loaded with from_pretrained from the same checkpoint and revision.",
+      "dato": "every pair of tokenizer and model the code loads",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los identificadores y las revisiones pasados a AutoTokenizer.from_pretrained y al from_pretrained del modelo que lo usa",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "huggingface.co/docs/transformers, Auto Classes y Tokenizers: el tokenizador se carga del mismo repositorio que el modelo preentrenado",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "codigo-remoto-con-revision-fijada",
+      "regla": "trust_remote_code=True is passed only together with revision set to a commit hash of the reviewed repository.",
+      "dato": "every from_pretrained or pipeline call with trust_remote_code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas con trust_remote_code=True y fallar si revision no es un hash de commit",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "huggingface.co/docs/transformers, Customizing models / Using a model with custom code: con trust_remote_code se recomienda fijar revision a un hash de commit",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "entradas-en-el-dispositivo-del-modelo",
+      "regla": "The tensors passed to the model are moved to the model's device before the call, with .to(model.device).",
+      "dato": "the inputs of every forward or generate call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar la inferencia en un dispositivo acelerador en una prueba; tensores en dispositivos distintos lanzan RuntimeError",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "huggingface.co/docs/transformers, Generation with LLMs: model_inputs = tokenizer(...).to(model.device); PyTorch, Tensor.to",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "conversacion-con-apply-chat-template",
+      "regla": "A conversation for a chat model is formatted with tokenizer.apply_chat_template, with add_generation_prompt=True before generation.",
+      "dato": "the text a chat model receives for each generation",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "huggingface.co/docs/transformers, Chat templates: apply_chat_template y add_generation_prompt",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "relleno-a-la-izquierda-al-generar",
+      "regla": "A batch for a decoder-only model to generate from is padded on the left, with the tokenizer's padding_side set to left and the attention_mask passed to generate.",
+      "dato": "the padding of every batch passed to generate on a decoder-only model",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a generate sobre lotes con relleno cuyo tokenizador no fija padding_side='left'",
+      "exigencia": "GRADUABLE",
+      "fuente": "huggingface.co/docs/transformers, Generation with LLMs, Common pitfalls: wrong padding side",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "longitud-con-max-new-tokens",
+      "regla": "The length of a generation is bounded with max_new_tokens, not with max_length.",
+      "dato": "the length limit of every generate call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a generate y las GenerationConfig que fijan max_length sin max_new_tokens",
+      "exigencia": "GRADUABLE",
+      "fuente": "huggingface.co/docs/transformers, Generation with LLMs, Common pitfalls: generated output is too short/long (max_new_tokens)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

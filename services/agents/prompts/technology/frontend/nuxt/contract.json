@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "frontend/nuxt",
+  "contratos": [
+    {
+      "id": "datos-con-usefetch",
+      "regla": "Data a page needs when it renders is fetched with useFetch or useAsyncData in setup, not with a bare $fetch, which repeats the request on the client.",
+      "dato": "the data requests made in the setup of pages and components",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los <script setup> escritos en busca de llamadas a $fetch fuera de useAsyncData y de manejadores de eventos",
+      "exigencia": "GRADUABLE",
+      "fuente": "nuxt.com/docs/getting-started/data-fetching: useFetch y useAsyncData pasan al cliente lo obtenido en el servidor; $fetch solo en setup pide dos veces",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "configuracion-con-useruntimeconfig",
+      "regla": "Runtime configuration is read with useRuntimeConfig(); the values the client reads sit under runtimeConfig.public.",
+      "dato": "every read of configuration values and the place where the code runs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código de cliente en busca de process.env y de lecturas de useRuntimeConfig() fuera de .public",
+      "exigencia": "GRADUABLE",
+      "fuente": "nuxt.com/docs/guide/going-further/runtime-config: useRuntimeConfig() da la configuración; en el cliente solo existen las claves de public",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "navegador-solo-en-cliente",
+      "regla": "Code that touches window, document or another browser API runs in onMounted, inside ClientOnly, or in a .client plugin or component, never in setup on the server.",
+      "dato": "the reads of browser APIs in components, composables and plugins",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "renderizar las páginas en el servidor con nuxt build y una petición por ruta: una lectura de window o document en setup cae; ningún runner lo ejecuta hoy",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "nuxt.com/docs/api/components/client-only y nuxt.com/docs/guide/directory-structure/plugins (sufijo .client): el código de navegador se limita al cliente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estado-compartido-con-usestate",
+      "regla": "State shared between components is held with useState and a key; no ref or reactive is created at module level.",
+      "dato": "the shared state of the application and where it is created",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los módulos escritos en busca de ref() o reactive() en el nivel superior, fuera de setup y de funciones",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "nuxt.com/docs/getting-started/state-management: useState es seguro con SSR; un ref fuera de setup se comparte entre todas las peticiones del servidor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "navegar-con-navigateto",
+      "regla": "Programmatic navigation uses navigateTo, and a route middleware returns navigateTo(…) or abortNavigation() to redirect or stop.",
+      "dato": "the programmatic navigations and the return values of route middleware",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "nuxt.com/docs/api/utils/navigate-to y nuxt.com/docs/guide/directory-structure/middleware: el middleware devuelve navigateTo o abortNavigation",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

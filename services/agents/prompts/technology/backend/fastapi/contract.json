@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "backend/fastapi",
+  "contratos": [
+    {
+      "id": "pydantic-v2",
+      "regla": "Request and response models are Pydantic v2 models: model_dump, model_validate and model_config are used, and .dict(), .json(), parse_obj and class Config are not.",
+      "dato": "the Pydantic models and the calls made on them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de .dict(, .json(, parse_obj y class Config dentro de modelos; ejecutarlo con -W error::DeprecationWarning y Pydantic 2 instalado",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.pydantic.dev/latest/migration/ (Migration Guide de v1 a v2): dict pasa a model_dump, parse_obj a model_validate y Config a model_config",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "modelo-de-respuesta",
+      "regla": "Each path operation declares its response model, through the return type or response_model, and returns only the fields of that model.",
+      "dato": "the response declaration of each path operation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el esquema OpenAPI generado y marcar las operaciones sin esquema de respuesta",
+      "exigencia": "GRADUABLE",
+      "fuente": "fastapi.tiangolo.com/tutorial/response-model/: el tipo de retorno o response_model valida y filtra la salida",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "dependencias-inyectadas",
+      "regla": "Database sessions, the current user and shared resources reach path operations through Depends, and a dependency that must release a resource uses yield.",
+      "dato": "how path operations obtain sessions, the current user and shared resources",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "fastapi.tiangolo.com/tutorial/dependencies/ y fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "async-sin-bloqueo",
+      "regla": "An async def path operation awaits only non-blocking calls; a path operation that calls blocking I/O is declared with def.",
+      "dato": "the calls made inside async def path operations and dependencies",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "fastapi.tiangolo.com/async/ (Concurrency and async / await): las funciones def corren en un pool de hilos y las async def en el bucle de eventos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "arranque-con-lifespan",
+      "regla": "Startup and shutdown logic lives in the lifespan async context manager passed to FastAPI(); @app.on_event is not used.",
+      "dato": "the startup and shutdown code of the app",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de on_event(",
+      "exigencia": "GRADUABLE",
+      "fuente": "fastapi.tiangolo.com/advanced/events/ (Lifespan Events): on_event está obsoleto en favor de lifespan",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

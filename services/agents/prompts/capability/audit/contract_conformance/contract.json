@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "audit/contract_conformance",
+  "contratos": [
+    {
+      "id": "cada-clausula-normativa",
+      "regla": "Every normative statement of the specification (MUST, SHALL, REQUIRED and their negations) is checked against the implementation; a clause with no check is untested, not conforming.",
+      "dato": "the normative statements of the specification and the check run on each",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "extraer de la especificación las frases con palabras clave normativas en mayúsculas y cruzarlas con las comprobaciones ejecutadas; las que no tengan comprobación salen como no probadas",
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 2119 (Key words for use in RFCs to Indicate Requirement Levels); RFC 8174 (las palabras clave son normativas solo en mayúsculas)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "errores-declarados",
+      "regla": "The error and edge responses the specification declares are checked like the successful ones: their status, their body shape and the condition that produces each.",
+      "dato": "each error and edge response the specification declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que provoquen cada respuesta de error declarada y validen su código y su cuerpo contra la especificación",
+      "exigencia": "GRADUABLE",
+      "fuente": "OpenAPI Specification (spec.openapis.org/oas/latest), Responses Object: cada código de respuesta declarado con su esquema",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "comportamiento-no-declarado",
+      "regla": "Observable behavior the specification does not declare, such as an extra field, status code, operation or side effect, is a deviation, not a bonus.",
+      "dato": "the observable behavior of the implementation that the specification does not declare",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar las respuestas registradas contra el esquema cerrado (sin propiedades adicionales) y listar las operaciones expuestas que la especificación no declara",
+      "exigencia": "GRADUABLE",
+      "fuente": "Titus Winters, Tom Manshreck y Hyrum Wright, Software Engineering at Google (O'Reilly, 2020), Hyrum's Law: todo comportamiento observable acaba teniendo quien dependa de él",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ejecutado-contra-la-especificacion",
+      "regla": "Conformance is shown by checks executed against the specification, such as real requests and responses validated against its schemas; the producer's statement and a reading of the code are not proof.",
+      "dato": "the evidence offered for each conformance claim",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar las peticiones y respuestas que registra una prueba contra los esquemas de la especificación",
+      "exigencia": "GRADUABLE",
+      "fuente": "OpenAPI Specification (spec.openapis.org/oas/latest), Schema Object; JSON Schema Validation, draft 2020-12 (json-schema.org)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "version-nombrada",
+      "regla": "Conformance is stated against one named version of the specification; a clause of another version is not evidence.",
+      "dato": "the version of the specification each check is run against",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Semantic Versioning 2.0.0 (semver.org), puntos 1 y 8: la API pública se declara y una versión mayor nueva marca un cambio incompatible",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ambiguedad-nombrada",
+      "regla": "An ambiguous or contradictory clause is named as a defect of the specification, never resolved silently in favor of the implementation.",
+      "dato": "each clause of the specification that admits more than one reading",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO/IEC/IEEE 29148:2018, características de un requisito bien formado: inequívoco y verificable",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

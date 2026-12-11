@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/telecom_it/it_consulting",
+  "contratos": [
+    {
+      "id": "certificaciones-personales-y-de-empresa",
+      "regla": "A professional certification is attributed to the consultant who holds it, and a vendor partnership level to the firm, only as the input declares them; neither is turned into the other, and a consultant's certificate is never shown as the firm's.",
+      "dato": "the professional certifications and partnership levels the artifact attributes to consultants and to the firm",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 3/1991, de Competencia Desleal (actos de engaño sobre las cualificaciones y las características del prestador); Directiva 2005/29/CE, relativa a las prácticas comerciales desleales (acciones engañosas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-cesion-de-trabajadores",
+      "regla": "Staff augmentation is never offered as placing the firm's employees under the client's direction and organisation; the firm keeps the direction of its own staff, and only a temporary work agency supplies workers to work under another company's direction.",
+      "dato": "the way the artifact describes the provision of consultants to clients",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 2/2015, texto refundido de la Ley del Estatuto de los Trabajadores, art. 43 (la contratación de trabajadores para cederlos temporalmente a otra empresa solo puede efectuarse a través de empresas de trabajo temporal); Ley 14/1994, por la que se regulan las empresas de trabajo temporal",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "medios-o-resultado",
+      "regla": "Each engagement states whether the firm commits to providing a service for a time (hours or days, at a rate) or to delivering a defined result for a price, and what is delivered or charged on each basis.",
+      "dato": "the commitment and price basis the artifact states for each engagement or proposal",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Código Civil, art. 1544 (arrendamiento de obras o servicios: ejecutar una obra o prestar un servicio por precio cierto)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Methodologies, technology partners, audits, roadmaps, training, managed services and staff profiles appear only as the input declares them; being an IT consultancy adds none of them.",
+      "dato": "the services, claims and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

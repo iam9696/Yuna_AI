@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "design/ux_designer",
+  "contratos": [
+    {
+      "id": "flujo-desde-un-objetivo",
+      "regla": "Each flow starts from a stated user goal and its context of use; a flow with no stated goal is not designed.",
+      "dato": "each flow and the user goal and context it starts from",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de la especificación de flujos que exija en cada flujo un objetivo de usuario y un contexto de uso no vacíos",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 9241-210:2019: el diseño se basa en una comprensión explícita de usuarios, tareas y entornos; Alan Cooper, Robert Reimann, David Cronin y Christopher Noessel, About Face: diseño orientado a objetivos",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "usable-tras-probarlo",
+      "regla": "A flow counts as usable only after users have attempted its tasks; the designer's own walkthrough is not proof.",
+      "dato": "the evidence that each flow is usable",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 9241-210:2019: el diseño se guía y se refina con evaluación centrada en el usuario; Jakob Nielsen, «Why You Only Need to Test with 5 Users» (NN/g)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "reconocer-no-recordar",
+      "regla": "The user never has to remember information from one step to use it in another; what a step needs is visible in that step.",
+      "dato": "the information each step of a flow needs and where it is shown",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, «10 Usability Heuristics», heurística 6 (reconocer antes que recordar)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "solo-lo-necesario",
+      "regla": "Each step and each field a flow asks for is needed by the user's goal or by a declared requirement; the rest is removed.",
+      "dato": "each step and each field of a flow",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un cruce de cada campo y cada paso del flujo con los objetivos y requisitos declarados que detecte los que no sirven a ninguno",
+      "exigencia": "GRADUABLE",
+      "fuente": "Luke Wroblewski, Web Form Design: Filling in the Blanks: cada pregunta tiene un coste para quien responde; Steve Krug, Don't Make Me Think",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "supuesto-marcado",
+      "regla": "A design decision that rests on an assumption about users, not on evidence received, is marked as an assumption to test.",
+      "dato": "each design decision and the evidence it rests on",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jeff Gothelf y Josh Seiden, Lean UX: los supuestos se declaran y se convierten en hipótesis que se prueban",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

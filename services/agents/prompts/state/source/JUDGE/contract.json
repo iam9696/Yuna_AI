@@ -1,0 +1,71 @@
+{
+  "eje": "state",
+  "pieza": "source/JUDGE",
+  "contratos": [
+    {
+      "id": "contrato-y-lugar",
+      "regla": "Each point of the judgment is answered against the contract it cites and the place in the work it names.",
+      "dato": "each point of the judgment and the part of the work it names",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "hecho-comprobado",
+      "regla": "A fact the judgment states about the work, that something exists, is missing or has a value, is checked in the work before it is acted on.",
+      "dato": "each factual claim of the judgment about the work",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "contrastar cada afirmación de existencia o de valor del juicio con el disco de la sede y con lo producido antes de que entre en la corrección",
+      "exigencia": "GRADUABLE",
+      "fuente": "nada que produce el LLM se convierte en estado sin pasar por un filtro determinista",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "el-arreglo-es-tuyo",
+      "regla": "The judgment names and the fix belongs to the producer; a fix it suggests is checked against the producer's contract before it is used.",
+      "dato": "each fix the judgment suggests",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Engineering Practices, How to write code review comments: arreglar el cambio es responsabilidad de quien lo produce",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-contrato-se-sopesa",
+      "regla": "A point that cites no contract the producer received is weighed, not obeyed; when it is not followed, that is said.",
+      "dato": "each point of the judgment that cites no received contract",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Engineering Practices, The Standard of Code Review: los hechos técnicos prevalecen sobre las preferencias personales",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "todo-punto-respondido",
+      "regla": "Every point of the judgment receives an answer: fixed, or declined with the contract that backs the decline.",
+      "dato": "the points of the judgment, against the new answer",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los puntos numerados del juicio con la respuesta nueva: cada uno arreglado en el trabajo o citado con su contrato al declinarlo",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

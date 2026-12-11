@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "language/python",
+  "contratos": [
+    {
+      "id": "nombres-pep8",
+      "regla": "Modules, functions, methods and variables are snake_case, classes are CapWords, and module-level constants are UPPER_CASE.",
+      "dato": "the names declared in the code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ruff con las reglas pep8-naming (N) sobre los ficheros escritos",
+      "exigencia": "GRADUABLE",
+      "fuente": "peps.python.org/pep-0008, Naming Conventions",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "anotaciones-de-tipo",
+      "regla": "Public functions and methods annotate every parameter and their return type.",
+      "dato": "the signatures of public functions and methods",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "mypy con --disallow-untyped-defs, o ruff con las reglas flake8-annotations (ANN)",
+      "exigencia": "GRADUABLE",
+      "fuente": "peps.python.org/pep-0484 (Type Hints); Google Python Style Guide (google.github.io/styleguide/pyguide.html), Type Annotations",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-defectos-mutables",
+      "regla": "No default argument value is a mutable object such as a list, dict or set; the default is None and the function creates the object.",
+      "dato": "the default values of function parameters",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ruff o flake8-bugbear, regla B006",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.python.org/3/tutorial/controlflow.html#default-argument-values: el valor por defecto se evalúa una sola vez",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "excepciones-concretas",
+      "regla": "An except clause names the exceptions it handles; no bare except: is written.",
+      "dato": "every except clause",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ruff, regla E722 (bare except)",
+      "exigencia": "GRADUABLE",
+      "fuente": "peps.python.org/pep-0008, Programming Recommendations: nombrar las excepciones concretas en vez de un except: desnudo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "recursos-con-with",
+      "regla": "Files, locks, connections and other resources that must be released are opened in a with statement.",
+      "dato": "every acquisition of a resource that must be released",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ruff, regla SIM115 (open sin gestor de contexto); el resto de recursos, por lectura",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files (usar with con objetos de fichero); docs.python.org/3/reference/compound_stmts.html#the-with-statement",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "none-con-is",
+      "regla": "Comparisons with None use is or is not, never == or !=.",
+      "dato": "every comparison with None",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ruff, regla E711",
+      "exigencia": "GRADUABLE",
+      "fuente": "peps.python.org/pep-0008, Programming Recommendations: las comparaciones con singletons como None se hacen con is o is not",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "eje": "engagement",
+  "pieza": "evolve/REDESIGN",
+  "contratos": [
+    {
+      "id": "funcion-y-contenido-intactos",
+      "regla": "What the product does and the content it shows stay as they are, except where the input changes them.",
+      "dato": "the functions and the content of the product before and after the redesign",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ley de Hyrum (hyrumslaw.com; Software Engineering at Google, 2020, cap. 1)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "direcciones-que-resuelven",
+      "regla": "Every address the product serves keeps resolving, at the same address or by a permanent redirect to the new one.",
+      "dato": "every address the product served before the redesign",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir cada dirección de la lista previa al rediseño y exigir respuesta directa o redirección permanente (301 o 308)",
+      "exigencia": "GRADUABLE",
+      "fuente": "Tim Berners-Lee, «Cool URIs don't change» (w3.org/Provider/Style/URI, 1998); RFC 9110, §15.4.2 (301 Moved Permanently)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "diseno-completo-en-su-alcance",
+      "regla": "Within the scope the input names, the new design replaces the old one entirely; old and new conventions do not mix inside it.",
+      "dato": "the presentation of every part inside the redesign scope",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, 10 Usability Heuristics for User Interface Design (nngroup.com/articles/ten-usability-heuristics/), heurística 4 «Consistency and standards»",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "logica-fuera",
+      "regla": "Data, logic and integrations the redesign does not need are not changed.",
+      "dato": "the changes the work makes outside presentation and structure",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "problemas-adyacentes",
+      "regla": "Defects noticed outside the redesign are reported as evidence, not fixed.",
+      "dato": "the defects the work finds outside the redesign scope",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

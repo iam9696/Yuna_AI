@@ -1,0 +1,66 @@
+{
+  "eje": "surface",
+  "pieza": "backend/api_endpoint",
+  "contratos": [
+    {
+      "id": "entrada-validada",
+      "regla": "The input of each request is validated against its declared shape (types, required fields, lengths and ranges) before any effect, and an invalid request changes nothing.",
+      "dato": "the input of each request and the effects that follow it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "enviar a cada punto de entrada entradas con tipo erróneo, campos ausentes y valores fuera de rango, y comprobar el rechazo y que el estado persistido no cambia",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Input Validation Cheat Sheet: validación sintáctica y semántica en el servidor, por lista de permitidos, antes de procesar la entrada",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "solo-campos-escribibles",
+      "regla": "Only the fields the endpoint declares writable are written; any other field in the input is rejected or ignored, never bound to the record.",
+      "dato": "the fields of the input that reach the stored record",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "enviar campos no declarados como escribibles (rol, propietario, identificador) y comprobar que el registro guardado no los toma",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Mass Assignment Cheat Sheet; OWASP API Security Top 10 (2023), API3:2023 Broken Object Property Level Authorization",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "lectura-sin-efectos",
+      "regla": "A request that only reads changes no state.",
+      "dato": "the effects of each read request",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el estado persistido antes y después de cada petición de lectura",
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 9110 (HTTP Semantics), sección 9.2.1, Safe Methods",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reintento-sin-duplicar",
+      "regla": "A request that creates something or triggers an effect accepts an idempotency key, and a retry with the same key returns the first result without applying the effect again.",
+      "dato": "the requests that create something or trigger an effect, and their retries",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "repetir la misma petición con la misma clave de idempotencia y comprobar un solo efecto y la misma respuesta",
+      "exigencia": "GRADUABLE",
+      "fuente": "Stripe API Reference, Idempotent requests (docs.stripe.com/api/idempotent_requests); IETF HTTPAPI, borrador The Idempotency-Key HTTP Header Field",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "listas-acotadas",
+      "regla": "A list endpoint returns bounded pages, with a maximum page size enforced on the server whatever the request asks for.",
+      "dato": "the size of each list response",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir una página mayor que el máximo, y otra sin tamaño, y comprobar que ninguna respuesta lo supera",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP API Security Top 10 (2023), API4:2023 Unrestricted Resource Consumption",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-reglas-de-negocio",
+      "regla": "The endpoint validates, calls the application and maps the result to the response; it decides no business rule itself.",
+      "dato": "the logic inside each endpoint",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Alistair Cockburn, Hexagonal Architecture (Ports and Adapters): los adaptadores traducen entre el exterior y la aplicación, y la lógica vive en la aplicación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

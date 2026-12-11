@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "animation/react_spring",
+  "contratos": [
+    {
+      "id": "importar-de-web",
+      "regla": "Animation of DOM elements imports its hooks and animated from @react-spring/web.",
+      "dato": "the react-spring imports of each file that animates DOM elements",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports de los ficheros que usan useSpring, useTransition o animated y listar los que no vienen de @react-spring/web",
+      "exigencia": "GRADUABLE",
+      "fuente": "react-spring.dev/docs/getting-started: para la web se instala e importa @react-spring/web",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "valores-en-animated",
+      "regla": "Spring values are rendered only through animated elements (animated.div…) or components wrapped with animated(); a plain element does not update from them.",
+      "dato": "the elements that receive the values returned by the spring hooks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "seguir los valores devueltos por useSpring, useSprings, useTrail y useTransition hasta el JSX y listar los que llegan a un elemento que no es animated",
+      "exigencia": "GRADUABLE",
+      "fuente": "react-spring.dev/docs/concepts/animated-elements: los SpringValue se aplican fuera del render de React solo a través de elementos animated",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "control-con-api",
+      "regla": "Animations started by events use the api returned by the function form of useSpring, useSprings or useTrail and call api.start().",
+      "dato": "how each animation triggered by an event is started",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "react-spring.dev/docs/components/use-spring: con una función como argumento el hook devuelve [springs, api] y api.start() lanza la animación de forma imperativa",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "montaje-con-usetransition",
+      "regla": "Elements that animate as they mount and unmount render through useTransition, with a key for each item.",
+      "dato": "the elements that enter or leave the page with an animation",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "react-spring.dev/docs/components/use-transition: from, enter y leave animan la entrada y la salida, y keys identifica cada elemento",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

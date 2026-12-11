@@ -1,0 +1,62 @@
+{
+  "eje": "capability",
+  "pieza": "engineering/state_management",
+  "contratos": [
+    {
+      "id": "estado-un-dueno-logico",
+      "regla": "Assign one authoritative owner to each mutable fact shared by multiple consumers.",
+      "dato": "ownership of shared mutable facts",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "David Harel, Statecharts: A Visual Formalism for Complex Systems; Redux documentation, Style Guide",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "estado-derivado-no-duplicado",
+      "regla": "Compute a value derivable from authoritative state rather than storing an independently mutable copy.",
+      "dato": "values derivable from authoritative state",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "David Harel, Statecharts: A Visual Formalism for Complex Systems; Redux documentation, Style Guide",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "estado-transiciones-verificadas",
+      "regla": "Demonstrate state-machine behavior with checks of both permitted and forbidden transitions.",
+      "dato": "evidence of state-transition behavior",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "David Harel, Statecharts: A Visual Formalism for Complex Systems; Redux documentation, Style Guide",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "estado-banderas-no-modelo",
+      "regla": "Independent boolean flags do not establish a valid state model when their combinations admit contradictory states.",
+      "dato": "validity of composite state representations",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "David Harel, Statecharts: A Visual Formalism for Complex Systems; Redux documentation, Style Guide",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

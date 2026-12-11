@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/mining_quarrying",
+  "contratos": [
+    {
+      "id": "titulo-minero-declarado",
+      "regla": "The business is presented as extracting a resource only under the exploitation authorisation or concession the input declares for it; an exploration or investigation permit is never presented as a right to exploit.",
+      "dato": "each extraction the artifact attributes to the business and the mining right it presents behind it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 22/1973, de Minas (clasificación de los recursos en secciones; autorizaciones de explotación, permisos de exploración, permisos de investigación y concesiones de explotación); Ley 54/1980, que modifica la Ley de Minas (sección D)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "plan-de-restauracion-aprobado",
+      "regla": "An extraction is presented as authorised only with the restoration plan for the affected area approved by the competent authority, as the input declares it.",
+      "dato": "each extraction the artifact presents as authorised or active, and the restoration plan it attributes to it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 975/2009, sobre gestión de los residuos de las industrias extractivas y de protección y rehabilitación del espacio afectado por actividades mineras (plan de restauración aprobado junto con la autorización o concesión)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "restauracion-terminada-declarada",
+      "regla": "An area affected by extraction is presented as restored or rehabilitated only once the input declares its restoration finished.",
+      "dato": "each statement the artifact makes about the restoration or rehabilitation of an area affected by extraction",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 975/2009 (ejecución del plan de restauración y rehabilitación del espacio afectado); Directiva 2005/29/CE, relativa a las prácticas comerciales desleales, art. 6.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "director-facultativo",
+      "regla": "Each mine or quarry is presented with the director facultativo responsible for its works, with the qualification the mining safety rules require, as the input declares them.",
+      "dato": "who the artifact presents as technically responsible for each mine or quarry, and the qualification it attributes to that person",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 863/1985, por el que se aprueba el Reglamento General de Normas Básicas de Seguridad Minera (dirección facultativa de las explotaciones)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "voladuras-con-artillero",
+      "regla": "Blasting is offered or described only as carried out by staff holding the shot-firer licence (cartilla de artillero) the input declares.",
+      "dato": "each blasting service or operation the artifact offers or describes, and who it says carries it out",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 863/1985, Reglamento General de Normas Básicas de Seguridad Minera, y sus instrucciones técnicas complementarias sobre explosivos (cartilla de artillero); Real Decreto 130/2017, por el que se aprueba el Reglamento de Explosivos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online orders of aggregates, prices per tonne, truck delivery, quarry visits, fleet listings, geological surveys and mineral sales exist only as the input declares them; belonging to this sector adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

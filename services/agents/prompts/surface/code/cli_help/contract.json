@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "code/cli_help",
+  "contratos": [
+    {
+      "id": "ayuda-por-opcion",
+      "regla": "-h and --help print the help to standard output and exit with status zero.",
+      "dato": "the output and exit status of the command invoked with -h or --help",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "invocar el comando con -h y con --help, capturar los dos flujos y leer el código de salida",
+      "exigencia": "GRADUABLE",
+      "fuente": "GNU Coding Standards, sección --help: documentación breve de cómo invocar el programa en la salida estándar y salida con éxito; clig.dev (Command Line Interface Guidelines), Help: mostrar la ayuda con -h o --help",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "version-por-opcion",
+      "regla": "--version prints the program name and its version to standard output and exits with status zero.",
+      "dato": "the output and exit status of the command invoked with --version",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "invocar el comando con --version y comprobar que la salida estándar lleva el nombre y la versión y que el código de salida es cero",
+      "exigencia": "GRADUABLE",
+      "fuente": "GNU Coding Standards, sección --version: nombre y versión del programa en la salida estándar y salida con éxito",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "uso-con-notacion",
+      "regla": "The help opens with a usage line in utility notation: optional parts in square brackets, mutually exclusive parts separated by a vertical bar, repeatable parts followed by an ellipsis.",
+      "dato": "the usage line of the help",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la primera línea de uso de la ayuda y comprobar que sus corchetes, barras y puntos suspensivos casan con las opciones y operandos que el comando acepta",
+      "exigencia": "GRADUABLE",
+      "fuente": "POSIX.1-2017 (IEEE Std 1003.1), Base Definitions, cap. 12 Utility Conventions, 12.1 Utility Argument Syntax",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "opciones-fieles",
+      "regla": "The help lists every option and subcommand the command accepts, each with a one-line description, and lists none that it does not accept.",
+      "dato": "the options and subcommands listed in the help, against those the command accepts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "extraer las opciones y subórdenes del texto de ayuda, invocar cada una y compararlas con las que declara el analizador de argumentos del comando",
+      "exigencia": "GRADUABLE",
+      "fuente": "GNU Coding Standards, sección --help: la ayuda documenta cómo invocar el programa; clig.dev, Help",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ayuda-no-ejecuta",
+      "regla": "With -h, --help or --version present, the command ignores its other options and arguments and does not perform its normal action.",
+      "dato": "the effects of an invocation that carries a help or version option",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "invocar el comando con --help o --version junto a opciones que tendrían efecto y comprobar que no escribe ni cambia nada fuera de la salida estándar",
+      "exigencia": "GRADUABLE",
+      "fuente": "GNU Coding Standards, secciones --help y --version: vistas esas opciones, el resto se ignora y el programa no hace su función normal",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

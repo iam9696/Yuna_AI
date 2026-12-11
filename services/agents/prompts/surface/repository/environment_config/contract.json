@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "repository/environment_config",
+  "contratos": [
+    {
+      "id": "solo-nombres-y-marcadores",
+      "regla": "The committed template holds setting names and placeholders only; no real value is committed.",
+      "dato": "each value written in the committed template",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escáner de secretos sobre la plantilla y la comprobación de que cada valor está vacío o es un marcador",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "The Twelve-Factor App, III. Config (12factor.net/config): el código se podría abrir en cualquier momento sin comprometer credenciales; MITRE CWE-798, Use of Hard-coded Credentials",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nombres-portables",
+      "regla": "Setting names use only uppercase letters, digits and underscores, and do not start with a digit.",
+      "dato": "each setting name in the template",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar cada nombre de la plantilla contra el patrón ^[A-Z_][A-Z0-9_]*$",
+      "exigencia": "GRADUABLE",
+      "fuente": "POSIX.1-2017 (IEEE Std 1003.1), Base Definitions, cap. 8, «Environment Variables»: los nombres portables son mayúsculas, dígitos y guion bajo, y no empiezan por dígito",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "una-plantilla",
+      "regla": "One template serves every environment; no committed file groups values under an environment name.",
+      "dato": "the configuration files the repository commits",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob de ficheros de entorno commiteados cuyo nombre lleva un entorno (development, staging, production…) y que contienen valores",
+      "exigencia": "GRADUABLE",
+      "fuente": "The Twelve-Factor App, III. Config: agrupar la configuración en entornos con nombre no escala; las variables de entorno son controles granulares e independientes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fichero-real-ignorado",
+      "regla": "The file that holds real values is excluded by the version-control ignore rules and never committed.",
+      "dato": "the ignore rules of the repository and the files it tracks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el patrón del fichero de valores reales está en las reglas de exclusión del control de versiones y que el fichero no figura en el índice",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "dotenv (github.com/motdotla/dotenv), README, «Should I commit my .env file?»: no; git-scm.com/docs/gitignore",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

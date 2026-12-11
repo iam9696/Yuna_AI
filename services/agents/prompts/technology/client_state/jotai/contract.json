@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "client_state/jotai",
+  "contratos": [
+    {
+      "id": "atomo-fuera-del-render",
+      "regla": "Atoms are created at module scope, or memoized with useMemo or useRef when they depend on props; no atom is created anew on each render.",
+      "dato": "where each atom is created",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los cuerpos de los componentes escritos en busca de llamadas a atom() fuera de useMemo o useRef",
+      "exigencia": "GRADUABLE",
+      "fuente": "jotai.org/docs/core/atom: un átomo creado en el render necesita useMemo o useRef para conservar su referencia; si no, entra en bucle",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "hook-segun-uso",
+      "regla": "A component that only reads an atom uses useAtomValue, one that only writes it uses useSetAtom, and useAtom is used only to do both.",
+      "dato": "the hook each component uses for each atom and what it does with the result",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a useAtom cuyo resultado se desestructura dejando vacío el valor o el setter",
+      "exigencia": "GRADUABLE",
+      "fuente": "jotai.org/docs/core/use-atom: useAtomValue para leer, useSetAtom para escribir sin suscribirse al valor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "derivado-de-lectura",
+      "regla": "A value computed from other atoms is a read-only derived atom, atom((get) => …), not an effect that copies it into another atom.",
+      "dato": "the values computed from other atoms",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "jotai.org/docs/core/atom: átomos derivados de solo lectura con get",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "asincrono-bajo-suspense",
+      "regla": "A component that reads an async atom renders under a Suspense boundary, or reads the atom through loadable or unwrap.",
+      "dato": "the components that read async atoms and what wraps them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "jotai.org/docs/guides/async: un átomo asíncrono suspende el componente que lo lee; jotai.org/docs/utilities/async: loadable y unwrap evitan la suspensión",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

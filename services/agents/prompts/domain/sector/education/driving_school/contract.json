@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/education/driving_school",
+  "contratos": [
+    {
+      "id": "autoescuela-y-profesorado-autorizados",
+      "regla": "Driver training for official licences is offered only by the driving school, teachers and vehicles whose authorisation or recognition the input declares; no instructor or centre is presented as authorised without that support.",
+      "dato": "the school, teachers and vehicles attributed with official driver-training authorisation",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 818/2009, Reglamento General de Conductores, formación y profesorado de escuelas particulares de conductores; normativa de la Dirección General de Tráfico y de las jefaturas provinciales de tráfico. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "formacion-no-es-examen-oficial",
+      "regla": "Lessons, practice drives, mock tests and internal assessments are not official traffic-authority examinations and do not guarantee a pass, licence issuance or a test appointment; official results are only those supplied by the competent authority.",
+      "dato": "the distinction between training, internal assessment, official examinations, test appointments and licence issuance",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 818/2009, Reglamento General de Conductores, exámenes de aptitud y obtención de permisos y licencias; Dirección General de Tráfico, procedimientos de examen. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "permiso-y-requisitos-sin-inferencia",
+      "regla": "Licence categories, minimum ages, prerequisites, validity periods and test requirements reproduce the supplied current official rules for that category; no category is inferred from another or given an invented requirement.",
+      "dato": "each licence category and every age, prerequisite, validity or testing requirement stated",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Real Decreto 818/2009, Reglamento General de Conductores, clases, equivalencias y requisitos de permisos y licencias de conducción; Reglamento General de Circulación. Sin verificación del texto oficial en esta sesión; no se citan artículos, edades ni anexos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "aptitud-psicofisica-externa",
+      "regla": "A driving school's training or assessment is not the psychophysical aptitude report required for a licence; that report is attributed only to the recognised driver assessment centre the input declares.",
+      "dato": "the issuer and stated effect of every psychophysical aptitude assessment or report",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 818/2009, Reglamento General de Conductores, aptitud psicofísica y centros de reconocimiento; Dirección General de Tráfico, normativa de centros de reconocimiento de conductores. Sin verificación del texto oficial en esta sesión; no se citan artículos ni números de orden",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online theory tests, intensive courses, test appointment management, licence categories, pickup for lessons and multilingual instruction appear only as the input declares them; a driving school adds none of them.",
+      "dato": "the driving-school services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

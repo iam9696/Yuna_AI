@@ -1,0 +1,76 @@
+{
+  "eje": "capability",
+  "pieza": "ux/accessibility_design",
+  "contratos": [
+    {
+      "id": "contraste-no-textual",
+      "regla": "Component boundaries, component states and the graphics needed to understand content have a contrast ratio of at least 3:1 against adjacent colors.",
+      "dato": "the colors of controls, their states and informative graphics against their adjacent colors",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "calcular en el DOM renderizado la razón de contraste del borde y de cada estado de los controles frente al color contiguo",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.4.11 Non-text Contrast",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tamano-del-objetivo",
+      "regla": "Pointer targets are at least 24 by 24 CSS pixels, or a 24-pixel-diameter circle centered on each intersects no other target and no other such circle.",
+      "dato": "the size and spacing of each pointer target",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "medir en el DOM renderizado la caja de cada control y la distancia a sus vecinos",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.5.8 Target Size (Minimum)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reflujo-y-texto-ampliado",
+      "regla": "Content reflows to a width of 320 CSS pixels without horizontal scrolling, and stays usable with text resized to 200%.",
+      "dato": "the layout of each page at narrow widths and with enlarged text",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "renderizar cada página a 320 px de ancho y con el texto al 200 % y comprobar que no aparece desplazamiento horizontal ni contenido recortado",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 1.4.10 Reflow y 1.4.4 Resize Text",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "etiqueta-visible-en-el-nombre",
+      "regla": "Every input has a visible label, and the accessible name of each control contains its visible label text.",
+      "dato": "the labels of inputs and the accessible names of controls",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM que exija una etiqueta visible por campo y compare el nombre accesible de cada control con su texto visible",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 3.3.2 Labels or Instructions y 2.5.3 Label in Name",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contraste-del-texto",
+      "regla": "Text has a contrast ratio of at least 4.5:1 against its background, and large text at least 3:1, computed from the rendered colors.",
+      "dato": "each pair of text color and background color",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "calcular la razón de contraste de cada par de color de texto y fondo en el DOM renderizado",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.4.3 Contrast (Minimum)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "no-solo-el-color",
+      "regla": "Color is never the only means of conveying information, indicating an action or distinguishing an element.",
+      "dato": "each cue the design conveys through color",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.4.1 Use of Color",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "foco-visible",
+      "regla": "Every focusable element shows a visible focus indicator, and the focused element is never entirely hidden by other content.",
+      "dato": "the focus state of each focusable element",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer cada página con el tabulador en un navegador sin interfaz y comparar cada elemento con y sin foco y frente al contenido que lo cubre",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 2.4.7 Focus Visible y 2.4.11 Focus Not Obscured (Minimum)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

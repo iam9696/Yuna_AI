@@ -1,0 +1,71 @@
+{
+  "eje": "engagement",
+  "pieza": "transform/FRAMEWORK_UPGRADE",
+  "contratos": [
+    {
+      "id": "version-del-bloque",
+      "regla": "The target version is the one the DATOS DE LA CORRIDA block declares; no API of any other version is assumed.",
+      "dato": "the version the work targets and the APIs it uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "cambio-solo-por-ruptura",
+      "regla": "Existing code changes only where the target version removes, renames or changes what that code uses; every other line keeps its shape.",
+      "dato": "each change the work makes to existing code",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "semver.org (Semantic Versioning 2.0.0), punto 8: la versión mayor sube cuando se introducen cambios incompatibles en la API pública; react.dev/blog/2024/04/25/react-19-upgrade-guide: la guía de una versión mayor enumera lo que rompe (sección «Breaking Changes»)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "camino-documentado",
+      "regla": "A breaking change is resolved the way the framework's own upgrade guide documents it, with its official codemod where one exists.",
+      "dato": "the resolution of each breaking change",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "react.dev/blog/2024/04/25/react-19-upgrade-guide: la guía de actualización publica codemods para aplicar automáticamente los cambios que rompen",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "deprecado-sigue",
+      "regla": "What the target version deprecates but still supports keeps working as it is, and the deprecation is recorded.",
+      "dato": "the uses of APIs the target version deprecates",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "semver.org (Semantic Versioning 2.0.0), punto 7: marcar algo como deprecado es un cambio menor y compatible; FAQ «How should I handle deprecating functionality?»: se depreca en una versión menor antes de retirarlo en una mayor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-funcionalidad-nueva",
+      "regla": "The upgrade adds no feature or improvement, including those the target version makes possible; one noticed is recorded for a separate change.",
+      "dato": "the behavior the work adds beyond the upgrade",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, Refactoring, 2.ª ed. (2018), cap. 2 «The Two Hats» (Kent Beck): añadir funcionalidad y reestructurar no se hacen a la vez",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

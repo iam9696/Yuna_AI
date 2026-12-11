@@ -1,0 +1,56 @@
+{
+  "eje": "engagement",
+  "pieza": "assess/AUDIT_ASSESSMENT",
+  "contratos": [
+    {
+      "id": "hallazgo-con-evidencia-y-criterio",
+      "regla": "Each finding cites its evidence in the system and the criterion it is measured against.",
+      "dato": "each finding of the assessment",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura que exija en cada hallazgo una ruta que exista en el proyecto y un criterio de los que declara la entrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 19011:2018, cláusula 3 (criterios, evidencia y hallazgos de auditoría: el hallazgo es la evaluación de la evidencia frente a los criterios) y cláusula 4 (principio del enfoque basado en la evidencia)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "criterios-declarados",
+      "regla": "Only the criteria the input declares are applied; an undeclared criterion is not applied.",
+      "dato": "the criteria the findings are measured against, against the criteria the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 19011:2018, cláusula 5 (los objetivos, el alcance y los criterios de cada auditoría se fijan antes de auditar)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "orden-por-riesgo",
+      "regla": "Findings are ordered by the risk they carry, highest first.",
+      "dato": "the order of the findings",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 19011:2018, cláusula 4 (principio del enfoque basado en el riesgo)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "limitacion-declarada",
+      "regla": "What could not be examined is reported as a limitation with what prevented it, never as conforming.",
+      "dato": "the parts of the system the assessment did not examine",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 19011:2018, cláusula 4 (principio de presentación imparcial: los obstáculos significativos encontrados durante la auditoría se informan)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "no-se-modifica",
+      "regla": "The system is not changed in any way, not even to fix a finding the assessment reports.",
+      "dato": "every path of the project before and after the work",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el árbol del proyecto antes y después del trabajo: ninguna ruta escrita, borrada ni movida",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "IEEE Std 1028-2008 (Standard for Software Reviews and Audits), definición de auditoría: examen independiente de un producto software para evaluar su conformidad con especificaciones, normas u otros criterios",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

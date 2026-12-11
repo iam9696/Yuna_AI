@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "repository/container_image",
+  "contratos": [
+    {
+      "id": "base-fijada",
+      "regla": "The base image is pinned by version tag and digest, never by a floating tag.",
+      "dato": "each base image the definition names",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear la definición de la imagen y exigir en cada imagen base una etiqueta de versión y un digest (`@sha256:`), y rechazar `latest` o la etiqueta ausente",
+      "exigencia": "GRADUABLE",
+      "fuente": "Docker Docs, «Building best practices» (docs.docker.com/build/building/best-practices), «Pin base image versions»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "etapas-separadas",
+      "regla": "Build tools stay in a build stage; the final image carries only what runs.",
+      "dato": "the stages of the definition and the contents of the final image",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "inspeccionar el sistema de ficheros de la imagen final y buscar compiladores, gestores de paquetes de desarrollo y fuentes sin construir",
+      "exigencia": "GRADUABLE",
+      "fuente": "Docker Docs, «Multi-stage builds» (docs.docker.com/build/building/multi-stage)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "usuario-no-root",
+      "regla": "The process runs as a non-root user.",
+      "dato": "the user the final image runs as",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la configuración de la imagen construida (campo User) y exigir un usuario distinto de root y de 0",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Docker Docs, «Building best practices», «USER»; CIS Docker Benchmark, recomendación de crear un usuario propio para el contenedor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-secretos-en-la-imagen",
+      "regla": "No secret is copied into the image or passed as a build argument; secrets reach the container when it runs.",
+      "dato": "the files copied into the image, its build arguments and its environment",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escáner de secretos sobre las capas, el historial y la configuración de la imagen construida",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Docker Docs, «Build secrets» (docs.docker.com/build/building/secrets): los argumentos de construcción y las variables de entorno persisten en la imagen final; MITRE CWE-798, Use of Hard-coded Credentials",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contexto-acotado",
+      "regla": "The build context leaves out what the image does not need: version-control data, local environment files and dependencies installed on the host.",
+      "dato": "the exclusion rules of the build context",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el fichero de exclusiones del contexto (`.dockerignore`) cubre los datos del control de versiones, los ficheros de entorno locales y las dependencias instaladas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Docker Docs, «Building best practices», «Exclude with .dockerignore»; Docker Docs, «Build context»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

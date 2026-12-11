@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "language/cpp",
+  "contratos": [
+    {
+      "id": "propiedad-raii",
+      "regla": "Owned heap objects are held by std::unique_ptr or std::shared_ptr, created with std::make_unique or std::make_shared; no explicit new or delete appears outside a resource-managing class.",
+      "dato": "every heap allocation and release in the code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los ficheros escritos en busca de expresiones new y delete fuera de una clase que gestione el recurso; clang-tidy cppcoreguidelines-owning-memory",
+      "exigencia": "GRADUABLE",
+      "fuente": "C++ Core Guidelines (isocpp.github.io/CppCoreGuidelines), R.11 (Avoid calling new and delete explicitly), R.22 y R.23 (make_shared, make_unique)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "regla-de-cero-o-cinco",
+      "regla": "A class that defines or deletes any of the destructor, copy constructor, copy assignment, move constructor or move assignment defines or deletes all five; a class that needs none declares none.",
+      "dato": "the special member functions of each class",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "clang-tidy cppcoreguidelines-special-member-functions sobre los ficheros escritos",
+      "exigencia": "GRADUABLE",
+      "fuente": "C++ Core Guidelines, C.20 (If you can avoid defining default operations, do) y C.21 (If you define or =delete any copy, move, or destructor function, define or =delete them all)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contenedores-acotados",
+      "regla": "Sequences live in std::vector, std::array or std::string and are passed as a container reference or a std::span (C++20); no C array is passed as a bare pointer and no pointer arithmetic walks one.",
+      "dato": "the arrays, buffers and sequence parameters of the code",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "C++ Core Guidelines, SL.con.1 (Prefer using STL array or vector instead of a C array) e I.13 (Do not pass an array as a single pointer)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-referencias-colgantes",
+      "regla": "No pointer, reference, iterator or std::string_view is used after the object it refers to is destroyed, or after an operation on its container invalidates it.",
+      "dato": "every pointer, reference, iterator and view and the lifetime of what it refers to",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar las pruebas con -fsanitize=address y ejecutarlas: AddressSanitizer cae ante un acceso a memoria liberada o fuera de ámbito",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "C++ Core Guidelines, ES.65 (Don't dereference an invalid pointer); cppreference.com (en.cppreference.com/w/cpp/container), Iterator invalidation",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "casts-con-nombre",
+      "regla": "Conversions use static_cast, const_cast, reinterpret_cast or dynamic_cast; no C-style or functional cast is written.",
+      "dato": "every explicit type conversion",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar con -Wold-style-cast de GCC o Clang",
+      "exigencia": "GRADUABLE",
+      "fuente": "C++ Core Guidelines, ES.48 (Avoid casts) y ES.49 (If you must use a cast, use a named cast)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "override-explicito",
+      "regla": "A function that overrides a virtual function is marked override or final and does not repeat virtual.",
+      "dato": "the declarations of overriding member functions",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar con -Wsuggest-override de GCC o -Winconsistent-missing-override de Clang; clang-tidy modernize-use-override",
+      "exigencia": "GRADUABLE",
+      "fuente": "C++ Core Guidelines, C.128 (Virtual functions should specify exactly one of virtual, override, or final)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "data/polars",
+  "contratos": [
+    {
+      "id": "polars-alias-en-contexto-posterior",
+      "regla": "Reference a newly created Polars column alias in a subsequent expression context, not as a sibling expression in the same with_columns call.",
+      "dato": "dependencies between Polars expressions and new column aliases",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Ejecutar la expresión con un esquema que aún no contenga el alias y detectar ColumnNotFoundError.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.pola.rs user guide, Expressions and contexts",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "polars-recoger-plan",
+      "regla": "Materialize a Polars LazyFrame with collect() at the point that an eager DataFrame is required.",
+      "dato": "Polars lazy plans passed to eager consumers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Ejecutar el consumidor con el tipo de marco producido y verificar que recibe un DataFrame.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.pola.rs user guide, Lazy API: Collecting a LazyFrame",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "polars-nan-distinto-nulo",
+      "regla": "Handle Polars floating-point NaN with NaN-specific expressions rather than expecting null expressions to match it.",
+      "dato": "floating-point NaN handling in Polars expressions",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.pola.rs user guide, Expressions: Missing data, Not a Number or NaN values",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "polars-conservar-marco-devuelto",
+      "regla": "Use the DataFrame returned by Polars with_columns rather than expecting the original frame to gain the columns in place.",
+      "dato": "return values of Polars with_columns calls",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.pola.rs Python API reference, polars.DataFrame.with_columns",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

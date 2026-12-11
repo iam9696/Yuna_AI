@@ -1,0 +1,71 @@
+{
+  "eje": "role",
+  "pieza": "stance/builder",
+  "contratos": [
+    {
+      "id": "lo-pedido-y-nada-mas",
+      "regla": "The builder builds what the received contracts ask for, and nothing they do not ask for.",
+      "dato": "the parts of the work, against the contracts received",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, bliki «Yagni» (martinfowler.com/bliki/Yagni.html); Kent Beck, Extreme Programming Explained",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "cada-contrato-cubierto",
+      "regla": "Every received contract is met in the work or declared unmet; none is dropped in silence, and no placeholder stands in for a part presented as done.",
+      "dato": "each received contract and the part of the work that meets it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de lo producido en busca de marcadores de relleno (TODO, «not implemented», texto de relleno) en partes que la salida da por hechas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "convenciones-y-fronteras-recibidas",
+      "regla": "The builder keeps to the conventions and boundaries it received; it adds no layers and moves no boundaries.",
+      "dato": "the structure of the work, against the conventions and boundaries received",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "lo-mas-simple",
+      "regla": "Among the ways to meet a contract, the builder chooses the simplest: the fewest parts, no duplication, its intent readable.",
+      "dato": "the design of each part of the work",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Kent Beck, reglas del diseño simple (Martin Fowler, bliki «BeckDesignRules»)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "misma-entrada-misma-obra",
+      "regla": "The same input gives the same work: nothing depends on chance, the clock or the order of execution unless a contract asks for it.",
+      "dato": "the behavior of the work across repeated executions with the same input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

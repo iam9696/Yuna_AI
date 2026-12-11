@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/aws",
+  "contratos": [
+    {
+      "id": "sdk-v3-modular",
+      "regla": "JavaScript code uses the AWS SDK v3: one @aws-sdk/client-* package per service and client.send(new XCommand(input)); the aws-sdk v2 package is not used.",
+      "dato": "the AWS SDK imports and calls of the code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports y la lista de dependencias en busca del paquete aws-sdk",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide: clientes modulares y patrón de comandos; anuncio de AWS del fin de soporte del SDK de JavaScript v2 (8 de septiembre de 2025)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "region-declarada",
+      "regla": "Every client gets its region from the region option or from AWS_REGION; no client is built without one.",
+      "dato": "the construction of every AWS SDK client and the environment it runs in",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/setting-region.html: sin región el cliente falla al enviar el comando",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "credenciales-por-cadena",
+      "regla": "Clients take their credentials from the default credential provider chain, through an IAM role where the code runs on AWS; no access key is passed to a client constructor.",
+      "dato": "the credentials option of every AWS SDK client",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear la construcción de los clientes en busca de la opción credentials con accessKeyId literal y el código en busca de cadenas con forma de clave de acceso (AKIA…)",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/setting-credentials-node.html: cadena de proveedores de credenciales por defecto; docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html: credenciales temporales mediante roles de IAM para las cargas de trabajo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "politicas-con-acciones-y-recursos",
+      "regla": "IAM policies the work writes name the specific actions and resource ARNs the code uses; no statement allows \"Action\": \"*\" or a service wildcard such as \"s3:*\" on \"Resource\": \"*\".",
+      "dato": "every IAM policy document the work writes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear cada documento de política y rechazar sentencias Allow con Action * o servicio:* sobre Resource *; IAM Access Analyzer valida políticas",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html: aplicar permisos de mínimo privilegio",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "s3-sin-acceso-publico",
+      "regla": "S3 Block Public Access stays on for every bucket the work defines; private objects are shared through presigned URLs or a CloudFront distribution with origin access control.",
+      "dato": "the public access settings and policies of each bucket and how its objects reach readers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear las definiciones de los buckets y rechazar Block Public Access desactivado o políticas con Principal * sobre objetos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html; docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html; docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

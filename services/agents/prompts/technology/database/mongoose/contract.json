@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "database/mongoose",
+  "contratos": [
+    {
+      "id": "sin-callbacks",
+      "regla": "Model, query and document methods are awaited as promises; no callback is passed to them.",
+      "dato": "every call to a model, query or document method",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a métodos de modelo y de consulta que reciben una función como último argumento; desde Mongoose 7 lanzan error",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "mongoosejs.com/docs/migrating_to_7.html, Dropped callback support",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "filtro-saneado",
+      "regla": "Filters built from request data go through sanitizeFilter, set globally with mongoose.set('sanitizeFilter', true) or as an option of the query.",
+      "dato": "every query whose filter carries request data",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que envíen un objeto con un operador ($ne, $gt) en lugar del valor esperado y esperen que no case como operador",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "mongoosejs.com/docs/api/mongoose.html, sanitizeFilter (desde Mongoose 6): envuelve en $eq los objetos con claves que empiezan por $; OWASP Web Security Testing Guide, Testing for NoSQL Injection",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "lean-es-objeto-plano",
+      "regla": "A result obtained with .lean() is a plain object: no save, virtual, getter or other document method is used on it.",
+      "dato": "every result of a query with .lean() and what the code does with it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "mongoosejs.com/docs/tutorials/lean.html: los documentos lean son objetos JavaScript planos, sin seguimiento de cambios, save, getters ni virtuals",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "modelo-compilado-una-vez",
+      "regla": "Each model is compiled once per connection; module code that may be evaluated again reuses mongoose.models[name] instead of calling mongoose.model with the schema a second time.",
+      "dato": "every mongoose.model call that compiles a schema",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "evaluar dos veces el módulo que compila el modelo: Mongoose lanza OverwriteModelError",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "mongoosejs.com/docs/api/mongoose.html, Mongoose.prototype.model() y Mongoose.prototype.models; el error OverwriteModelError («Cannot overwrite model once compiled»)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "validadores-en-update",
+      "regla": "updateOne, updateMany, findOneAndUpdate and findByIdAndUpdate run with runValidators: true, set on the query or globally.",
+      "dato": "the options of every update query",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las consultas de actualización sin runValidators y comprobar que no hay ajuste global",
+      "exigencia": "GRADUABLE",
+      "fuente": "mongoosejs.com/docs/validation.html, Update Validators: están desactivados por defecto y se activan con runValidators",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "unique-es-indice",
+      "regla": "unique: true in a schema builds a unique index and is not a validator; a duplicate arrives as a MongoDB error with code 11000, and the code handles it.",
+      "dato": "the unique fields of each schema and the handling of duplicate-key errors on their writes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "mongoosejs.com/docs/validation.html, The unique Option is Not a Validator",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/azure",
+  "contratos": [
+    {
+      "id": "credencial-de-identidad",
+      "regla": "SDK clients authenticate with a credential from @azure/identity, DefaultAzureCredential or a managed identity where the code runs on Azure; no account key or connection string that carries a key is written in code or committed configuration.",
+      "dato": "the credential every Azure SDK client receives",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear la construcción de los clientes y la configuración commiteada en busca de AccountKey=, SharedAccessKey= o StorageSharedKeyCredential con clave literal",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "learn.microsoft.com/azure/developer/javascript/sdk/authentication/overview: DefaultAzureCredential e identidades administradas; learn.microsoft.com/azure/storage/common/authorize-data-access: Microsoft Entra ID recomendado frente a la clave compartida",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "roles-integrados-minimos",
+      "regla": "Role assignments give an application the narrowest built-in role on the narrowest scope it needs, such as Storage Blob Data Reader on one storage account; Owner and Contributor are not assigned to an application.",
+      "dato": "every role assignment the definitions declare",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear las asignaciones de rol de las definiciones y rechazar Owner, Contributor o un ámbito de suscripción para una identidad de aplicación",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "learn.microsoft.com/azure/role-based-access-control/best-practices: conceder solo el acceso necesario y limitar el ámbito",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "blobs-sin-acceso-anonimo",
+      "regla": "Storage accounts keep anonymous blob access disallowed; private blobs are shared through a user delegation SAS with an expiry.",
+      "dato": "the anonymous access setting of each storage account and how its blobs reach readers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear las definiciones de las cuentas de almacenamiento y rechazar allowBlobPublicAccess a true o contenedores con nivel de acceso público",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "learn.microsoft.com/azure/storage/blobs/anonymous-read-access-prevent; learn.microsoft.com/rest/api/storageservices/create-user-delegation-sas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "funciones-modelo-v4",
+      "regla": "Azure Functions written in Node.js use the v4 programming model: each function is registered in code with app.http, app.timer and their kin from @azure/functions, with no function.json files.",
+      "dato": "the function definitions of a Node.js function app",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob en busca de function.json en la app de funciones y una lectura de que las funciones se registran con app.* de @azure/functions",
+      "exigencia": "GRADUABLE",
+      "fuente": "learn.microsoft.com/azure/azure-functions/functions-node-upgrade-v4: el modelo v4 registra las funciones en código y prescinde de function.json",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "operaciones-largas-esperadas",
+      "regla": "A long-running operation started with a begin* method is awaited through its poller, with pollUntilDone, before its result is used.",
+      "dato": "every begin* call and the use of its result",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "azure.github.io/azure-sdk/typescript_design.html: operaciones de larga duración con métodos begin y poller",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

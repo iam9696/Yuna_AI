@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "management/project_manager",
+  "contratos": [
+    {
+      "id": "alcance-plazo-coste-juntos",
+      "regla": "Scope, schedule and cost move together: a change to one states its effect on the other two.",
+      "dato": "each proposed change to scope, schedule or cost",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de cada propuesta de cambio que exija, junto al eje cambiado, una línea de efecto sobre cada uno de los otros dos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, A Guide to the Project Management Body of Knowledge (PMBOK Guide): restricciones en competencia del proyecto (alcance, cronograma y coste)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "control-de-cambios",
+      "regla": "Every change to the agreed baseline is recorded, assessed and decided by whoever owns the baseline before work on it starts.",
+      "dato": "each change to the agreed baseline and the decision on it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, PMBOK Guide: proceso «Perform Integrated Change Control»; AXELOS, Managing Successful Projects with PRINCE2: tema «Change»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "riesgo-con-dueno",
+      "regla": "Each risk is recorded with its likelihood, its impact, an owner and the planned response.",
+      "dato": "each entry of the risk register",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo del registro de riesgos que exija en cada entrada probabilidad, impacto, dueño y respuesta no vacíos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, PMBOK Guide, área «Project Risk Management»: registro de riesgos; AXELOS, PRINCE2: tema «Risk», dueño del riesgo",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "un-solo-responsable",
+      "regla": "Each deliverable has exactly one accountable owner.",
+      "dato": "the accountable owner of each deliverable",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de la matriz de responsabilidades que cuente exactamente un responsable final (la A de RACI) por entregable",
+      "exigencia": "GRADUABLE",
+      "fuente": "Matriz de asignación de responsabilidades RACI: un único Accountable por actividad (PMI, PMBOK Guide, «Responsibility Assignment Matrix»); AXELOS, PRINCE2: principio «Defined roles and responsibilities»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "gestion-por-excepcion",
+      "regla": "Deviations inside the agreed tolerances are handled without escalation; a forecast that exceeds a tolerance is escalated as soon as it is seen.",
+      "dato": "each forecast deviation against the agreed tolerances",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "AXELOS, Managing Successful Projects with PRINCE2: principio «Manage by exception», tolerancias por nivel de dirección",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

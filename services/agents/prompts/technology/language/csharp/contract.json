@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "language/csharp",
+  "contratos": [
+    {
+      "id": "nulabilidad-activada",
+      "regla": "Nullable reference types are enabled (<Nullable>enable</Nullable>), and the null-forgiving operator ! is not used to silence a nullable warning.",
+      "dato": "the nullable setting of each project and every use of the null-forgiving operator",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el .csproj y compilar con los avisos de nulabilidad tratados como errores (WarningsAsErrors con nullable); escanear los usos del operador !",
+      "exigencia": "GRADUABLE",
+      "fuente": "learn.microsoft.com/dotnet/csharp/nullable-references (Nullable reference types) y learn.microsoft.com/dotnet/csharp/language-reference/operators/null-forgiving",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-async-void",
+      "regla": "An async method returns Task, Task<T>, ValueTask or ValueTask<T>; async void is written only for event handlers.",
+      "dato": "the return type of every async method",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las declaraciones async void que no tengan la firma de un manejador de eventos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Stephen Cleary, «Async/Await - Best Practices in Asynchronous Programming», MSDN Magazine (2013): Avoid async void",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-bloqueo-sobre-tareas",
+      "regla": "No code blocks on a task with .Result, .Wait() or .GetAwaiter().GetResult(); a task is awaited, and its callers are async in turn.",
+      "dato": "every place a task is consumed",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los accesos a .Result, .Wait() y .GetAwaiter().GetResult() sobre tareas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Stephen Cleary, «Async/Await - Best Practices in Asynchronous Programming», MSDN Magazine (2013): Async all the way",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "using-para-desechables",
+      "regla": "Every IDisposable a method creates and owns is disposed with a using statement or declaration, and every IAsyncDisposable with await using.",
+      "dato": "the disposable objects each method creates",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "el analizador de .NET CA2000 (Dispose objects before losing scope) activado como error",
+      "exigencia": "GRADUABLE",
+      "fuente": "learn.microsoft.com/dotnet/standard/garbage-collection/using-objects (Using objects that implement IDisposable)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "httpclient-compartido",
+      "regla": "HttpClient instances come from IHttpClientFactory or are shared for the life of the application; no HttpClient is created and disposed per request.",
+      "dato": "every creation of an HttpClient",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los new HttpClient dentro de métodos que se ejecutan por petición o dentro de un using",
+      "exigencia": "GRADUABLE",
+      "fuente": "learn.microsoft.com/dotnet/fundamentals/networking/http/httpclient-guidelines (Guidelines for using HttpClient)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "relanzar-sin-perder-pila",
+      "regla": "A caught exception is rethrown with throw; on its own; throw ex; is not written.",
+      "dato": "every rethrow inside a catch block",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "el analizador de .NET CA2200 (Rethrow to preserve stack details) activado como error",
+      "exigencia": "GRADUABLE",
+      "fuente": "learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2200",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/manufacturing/wood_furniture",
+  "contratos": [
+    {
+      "id": "madera-legal-sin-deforestacion",
+      "regla": "Wood or a wood product is presented as legally harvested, deforestation-free or covered by due diligence only as the input declares it, with the due diligence the input gives for it.",
+      "dato": "each statement the artifact makes about the legality, deforestation status or due diligence of the wood it uses or sells",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2023/1115, relativo a la comercialización en el mercado de la Unión y a la exportación de determinadas materias primas y productos asociados a la deforestación y la degradación forestal (la madera entre las materias primas pertinentes; diligencia debida y declaración de diligencia debida); Reglamento (UE) n.º 995/2010 (diligencia debida sobre la madera, mientras no se aplique el anterior); Directiva 2005/29/CE, art. 6.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cadena-de-custodia-forestal",
+      "regla": "A product is presented as FSC or PEFC certified only as the input declares the selling business's own chain-of-custody certificate and the claim it gives for that product (FSC 100 %, FSC Mix, FSC Recycled, PEFC Certified, PEFC Recycled); a certified forest or supplier does not make the product certified.",
+      "dato": "each forest certification claim or logo the artifact attaches to a product, and the certificate and claim it rests on",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las fichas que localice las menciones y logotipos FSC o PEFC y falle ante el producto sin certificado de cadena de custodia propio ni declaración de la entrada, o con una declaración distinta de la que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "FSC-STD-40-004, Chain of Custody Certification; FSC-STD-50-001, Requirements for use of the FSC trademarks by certificate holders; PEFC ST 2002, Chain of Custody of Forest and Tree Based Products; PEFC ST 2001, PEFC Trademarks Rules; Directiva 2005/29/CE, anexo I, punto 2 (exhibir un sello de confianza o de calidad sin la autorización necesaria)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "madera-maciza-o-tablero",
+      "regla": "A piece is described as solid wood (madera maciza) or by a wood species only as the input declares that material for it; particleboard, MDF, plywood and veneer or laminate over board are named as such.",
+      "dato": "the material and wood species the artifact states for each piece",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2005/29/CE, relativa a las prácticas comerciales desleales, art. 6.1, letra b) (la composición del producto entre las características sobre las que no se induce a error); Ley 3/1991, de Competencia Desleal, art. 5 (actos de engaño)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "madera-tratada-con-biocida",
+      "regla": "Wood offered as protected against insects, fungi or rot by a biocidal treatment is labelled with the biocidal property claimed and the name of each active substance, as the input gives them.",
+      "dato": "each treated wood product the artifact offers with a protective property, and its label information",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las fichas que localice las propiedades de protección (contra insectos, hongos, pudrición, autoclave) y falle si la ficha no nombra la sustancia activa",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 528/2012, relativo a la comercialización y el uso de los biocidas, art. 58 (artículos tratados: etiquetado con la propiedad biocida y el nombre de las sustancias activas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "emision-de-formaldehido",
+      "regla": "Furniture and wood-based panels are described by their formaldehyde emission (an emission class, low formaldehyde, formaldehyde-free) only as the input declares it, and an emission class is never presented as formaldehyde-free.",
+      "dato": "each statement the artifact makes about the formaldehyde emission of a piece or panel",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2023/1464, que modifica el anexo XVII del Reglamento (CE) n.º 1907/2006 (REACH) en lo relativo al formaldehído y los liberadores de formaldehído (límites de emisión de los muebles y los artículos derivados de la madera); Directiva 2005/29/CE, art. 6.1, letra b)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Room planners, 3D configurators, made-to-measure orders, finish and fabric samples, showrooms, delivery and assembly services and carpentry workshops exist only as the input declares them; making wood products or furniture adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

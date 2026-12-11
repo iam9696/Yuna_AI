@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "database/kysely",
+  "contratos": [
+    {
+      "id": "sql-crudo-con-plantilla",
+      "regla": "Raw SQL is written with the sql template tag, whose interpolated values become parameters; identifiers go through sql.ref, sql.table or sql.id, and sql.raw never receives a value from input.",
+      "dato": "every raw SQL fragment and what is interpolated into it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de sql.raw y de sql.lit alcanzados por datos de entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "kysely.dev/docs/recipes/raw-sql: los valores interpolados en sql`` se pasan como parámetros; sql.raw inserta el texto tal cual",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "interfaz-de-la-base",
+      "regla": "The Kysely instance is typed with a database interface that lists every table; columns the database fills are Generated<T>, and columns whose select, insert and update types differ are ColumnType<S, I, U>.",
+      "dato": "the database interface the Kysely instance is created with",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "tsc --noEmit marca cada consulta a una tabla o columna que la interfaz no declara",
+      "exigencia": "GRADUABLE",
+      "fuente": "kysely.dev/docs/getting-started, Types: la interfaz Database con Generated, ColumnType, Selectable, Insertable y Updateable",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ejecucion-explicita",
+      "regla": "Every built query ends in execute, executeTakeFirst or executeTakeFirstOrThrow, and the result of executeTakeFirst is handled as possibly undefined.",
+      "dato": "every query the builder constructs and how its result is read",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "tsc --noEmit en modo estricto marca el uso de executeTakeFirst sin contemplar undefined; un constructor que no llega a execute se detecta con un escaneo",
+      "exigencia": "GRADUABLE",
+      "fuente": "kysely.dev/docs/getting-started y la referencia de SelectQueryBuilder (execute, executeTakeFirst, executeTakeFirstOrThrow): nada se envía a la base hasta ejecutar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "trx-dentro-de-la-transaccion",
+      "regla": "A transaction runs as db.transaction().execute(async (trx) => ...), and every query inside the callback is built on trx, never on db.",
+      "dato": "the queries inside each transaction callback",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "kysely.dev/docs/examples/transactions: las consultas de la transacción se construyen sobre trx",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "migraciones-congeladas",
+      "regla": "Each migration exports up and down functions that take Kysely<any> and do not import the application's database interface or other application code.",
+      "dato": "every migration file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los imports de cada fichero de migración y listar los que importan código de la aplicación o tipan con la interfaz de la base",
+      "exigencia": "GRADUABLE",
+      "fuente": "kysely.dev/docs/migrations: las migraciones no dependen del código actual de la aplicación y usan Kysely<any>",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

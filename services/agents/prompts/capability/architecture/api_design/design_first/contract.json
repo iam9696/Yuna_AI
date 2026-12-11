@@ -1,0 +1,49 @@
+{
+  "eje": "capability",
+  "pieza": "architecture/api_design/design_first",
+  "enfoqueDe": "architecture/api_design",
+  "deLaPieza": [
+    "lectura-sin-efectos",
+    "repeticion-idempotente",
+    "estado-segun-resultado",
+    "error-con-una-forma",
+    "coleccion-paginada",
+    "campos-declarados",
+    "compatibilidad-del-contrato",
+    "reintento-sin-duplicar"
+  ],
+  "orden": [
+    "contrato-antes-que-codigo",
+    "campos-declarados",
+    "lectura-sin-efectos",
+    "repeticion-idempotente",
+    "estado-segun-resultado",
+    "error-con-una-forma",
+    "coleccion-paginada",
+    "reintento-sin-duplicar",
+    "declaracion-como-fuente-unica",
+    "compatibilidad-del-contrato"
+  ],
+  "contratos": [
+    {
+      "id": "contrato-antes-que-codigo",
+      "regla": "The published contract of each operation is written before its implementation, and the implementation is checked against it; the contract is never read off the code.",
+      "dato": "the order in which the contract and the implementation of each operation are produced",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "OpenAPI Initiative, Best Practices (learn.openapis.org/best-practices.html): diseño primero",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "declaracion-como-fuente-unica",
+      "regla": "The published declaration is the one source that code, tests and documentation follow; none of them states the API differently from it.",
+      "dato": "the declaration of the API and every artifact that describes or implements it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar las peticiones y respuestas de las pruebas contra la declaración publicada y comparar la documentación generada con ella",
+      "exigencia": "GRADUABLE",
+      "fuente": "OpenAPI Initiative, Best Practices (learn.openapis.org/best-practices.html): una sola fuente de verdad",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

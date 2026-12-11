@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "ci_cd/gitlab_ci",
+  "contratos": [
+    {
+      "id": "fichero-y-etapas",
+      "regla": "The pipeline is defined in .gitlab-ci.yml at the repository root; every job has a script and a stage that the stages list declares.",
+      "dato": "the pipeline file, its stages list and the stage and script of each job",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo YAML de .gitlab-ci.yml que cruce el stage de cada job con la lista stages y exija script (o el linter de CI de GitLab)",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.gitlab.com/ci/yaml/: stages, stage y script; el fichero por defecto es .gitlab-ci.yml en la raíz",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "rules-no-only",
+      "regla": "When a job runs is decided with rules; only and except are not used, and never in the same job as rules.",
+      "dato": "the keys that decide when each job runs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo YAML en busca de only/except; GitLab rechaza el fichero si un job mezcla rules con only o except",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.gitlab.com/ci/yaml/#only--except: only y except no se desarrollan activamente y rules es la palabra clave preferida; no se combinan en el mismo job",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "secretos-en-variables",
+      "regla": "Secrets live in masked CI/CD variables of the project settings, never in .gitlab-ci.yml, which carries only non-sensitive configuration.",
+      "dato": "the variables and values that .gitlab-ci.yml declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear variables y script de .gitlab-ci.yml en busca de literales con forma de credencial",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.gitlab.com/ci/variables/: las variables del .gitlab-ci.yml son visibles para quien accede al repositorio y solo guardan configuración no sensible; las sensibles van en la configuración del proyecto, enmascaradas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "artefactos-no-cache",
+      "regla": "Files a later job needs pass as artifacts; cache holds only re-downloadable dependencies, and no job depends on the cache being present.",
+      "dato": "the artifacts and cache keys of each job and what later jobs read",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.gitlab.com/ci/caching/: cache para dependencias y artifacts para pasar resultados entre etapas; la caché es una optimización sin garantía de estar disponible",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fallo-que-falla",
+      "regla": "A job that checks the work fails when the check fails: it sets no allow_failure and does not swallow the exit code.",
+      "dato": "the check jobs and their exit handling",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo YAML en busca de allow_failure en jobs de comprobación y de «|| true» en sus script",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.gitlab.com/ci/yaml/#allow_failure; docs.gitlab.com/ci/yaml/#script: un comando con código de salida distinto de cero hace fallar el job",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

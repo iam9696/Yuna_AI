@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "design/illustrator",
+  "contratos": [
+    {
+      "id": "un-estilo-documentado",
+      "regla": "All illustrations of the work follow one documented style: line, palette, proportions and level of detail.",
+      "dato": "the illustrations of the work and their style",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Alina Wheeler, Designing Brand Identity: la imaginería como parte de las normas de identidad",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "cada-imagen-con-funcion",
+      "regla": "Each illustration has a stated job (explain, guide, set the tone); one that does no stated job is not added.",
+      "dato": "each illustration and the job it does",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Richard E. Mayer, Multimedia Learning: principio de coherencia (se excluyen las imágenes ajenas al propósito)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "legible-a-su-tamano",
+      "regla": "Each illustration reads at the smallest size and on every background it is used on, and its meaningful parts meet the non-text contrast minimum.",
+      "dato": "each illustration at its sizes and backgrounds of use",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un cálculo del contraste de las partes con significado de cada ilustración contra cada fondo de uso, frente a 3:1",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.4.11 (Contraste no textual)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "lo-que-dice-para-su-alternativa",
+      "regla": "Each illustration is delivered with the information it carries, for its text alternative, or marked as decorative.",
+      "dato": "the information or decorative mark delivered with each illustration",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del DOM que exija a cada imagen un texto alternativo no vacío o la marca explícita de decorativa",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.1.1 (Contenido no textual); W3C WAI, Images Tutorial: árbol de decisión de texto alternativo",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "original-o-con-licencia",
+      "regla": "Each illustration is original or built from material licensed for this use, and it does not imitate a recognizable work of another author.",
+      "dato": "each illustration and the material it is built from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/1996 (TRLPI), art. 17 (derechos exclusivos de explotación); Directiva 2001/29/CE, arts. 2 (reproducción) y 3 (comunicación al público)",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

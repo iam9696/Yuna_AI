@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "desktop/preferences",
+  "contratos": [
+    {
+      "id": "abre-desde-lo-estandar",
+      "regla": "The settings window opens from the platform's standard settings command and its standard shortcut.",
+      "dato": "the command and the shortcut that open the settings window",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la definición de menús y atajos y comprobar que el comando y el atajo de ajustes son los estándar de la plataforma",
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Settings: en macOS, Settings en el menú de la aplicación con Command-Comma; GNOME Human Interface Guidelines: Preferences en el menú principal y Ctrl+Comma en los atajos estándar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "aplica-al-momento",
+      "regla": "A changed setting takes effect as soon as it changes, with no OK or Apply step.",
+      "dato": "the moment each changed setting takes effect",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft Learn, Guidelines for app settings (Windows apps): al cambiar un ajuste, la aplicación refleja el cambio al momento, sin botón de confirmación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "agrupado",
+      "regla": "Settings are grouped into a few labeled sections, each holding related settings.",
+      "dato": "the organisation of the settings window",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Settings: agrupar los ajustes relacionados en pocas secciones",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "persiste-por-usuario",
+      "regla": "Every setting persists across restarts and updates of the application, stored in the platform's per-user settings location.",
+      "dato": "where each setting is stored and its value after a restart or an update",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cambiar un ajuste, reiniciar la aplicación y leerlo de nuevo; registrar las escrituras y comprobar que caen en la ubicación de ajustes por usuario de la plataforma",
+      "exigencia": "GRADUABLE",
+      "fuente": "freedesktop.org, XDG Base Directory Specification ($XDG_CONFIG_HOME); Apple Developer Documentation, File System Programming Guide (Library/Preferences y Application Support); Microsoft Learn, Known Folders (RoamingAppData y LocalAppData)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

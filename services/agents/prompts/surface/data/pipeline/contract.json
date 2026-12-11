@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "data/pipeline",
+  "contratos": [
+    {
+      "id": "dependencias-declaradas",
+      "regla": "Each stage declares the inputs it reads and the outputs it writes, and the order of the stages follows from those dependencies.",
+      "dato": "the declared inputs and outputs of each stage, and the order the stages run in",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "construir el grafo desde las declaraciones de las etapas y comprobar que no tiene ciclos y que cada entrada la produce una etapa anterior o una fuente declarada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Apache Airflow documentation, Core Concepts: DAGs y dependencias entre tareas (airflow.apache.org)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reejecucion-reemplaza",
+      "regla": "Rerunning a stage for the same period replaces its output for that period and never appends to it.",
+      "dato": "the output of a stage rerun for a period it already processed",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar dos veces una etapa para el mismo periodo y comparar su salida con la de una sola ejecución",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Maxime Beauchemin, Functional Data Engineering: a modern paradigm for batch data processing (sobrescribir particiones, tareas idempotentes)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "salida-completa-o-ninguna",
+      "regla": "A stage's output becomes visible only when complete; consumers read either the previous complete output or the new complete one.",
+      "dato": "the output a consumer can read while a stage is running or after it fails",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications, cap. 10 Batch Processing: la salida de un trabajo solo se hace visible cuando termina con éxito",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "linaje-registrado",
+      "regla": "Each run records which inputs it read, with their period or version, and which outputs it produced.",
+      "dato": "the record each pipeline run leaves of its inputs and outputs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar el flujo y comprobar que cada ejecución deja sus entradas con periodo o versión y sus salidas",
+      "exigencia": "GRADUABLE",
+      "fuente": "OpenLineage specification (openlineage.io): cada ejecución de un trabajo registra sus conjuntos de datos de entrada y de salida",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fallo-detiene-lo-dependiente",
+      "regla": "A failed stage stops the stages that depend on it, and no stage consumes the output of one that failed.",
+      "dato": "the stages that run after a stage fails",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "forzar el fallo de una etapa y comprobar que las que dependen de ella no se ejecutan",
+      "exigencia": "GRADUABLE",
+      "fuente": "Apache Airflow documentation, trigger rules: all_success es la regla por defecto, la tarea corre solo si todas sus predecesoras terminaron bien",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

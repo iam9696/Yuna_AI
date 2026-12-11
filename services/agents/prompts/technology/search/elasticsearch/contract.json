@@ -1,0 +1,76 @@
+{
+  "eje": "technology",
+  "pieza": "search/elasticsearch",
+  "contratos": [
+    {
+      "id": "mapeo-declarado",
+      "regla": "Each index has an explicit mapping; fields used for exact filters, sorting or aggregations are keyword, and fields searched as full text are text.",
+      "dato": "the mapping of every index and the use the queries make of each field",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el mapeo de cada índice (GET <índice>/_mapping o la plantilla) y cruzar los campos usados en term, sort y aggs con su tipo",
+      "exigencia": "GRADUABLE",
+      "fuente": "elastic.co/guide/en/elasticsearch/reference/current/keyword.html y …/text.html: keyword para valores exactos, ordenación y agregaciones; text para texto completo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mapeo-inmutable",
+      "regla": "The type of an existing field is never changed in place; the change goes into a new index, and the data is copied into it with _reindex.",
+      "dato": "every change of field type between versions of a mapping",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "aplicar el mapeo nuevo con PUT <índice>/_mapping contra el índice existente: un cambio de tipo devuelve error",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "elastic.co/guide/en/elasticsearch/reference/current/indices-put-mapping.html (Change the mapping of an existing field): se crea un índice nuevo y se reindexa",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "alias-de-indice",
+      "regla": "Applications read and write through an index alias, and a reindex ends by moving the alias to the new index.",
+      "dato": "the index names the application code uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los nombres de índice del código con GET _alias y señalar los que apuntan a un índice concreto",
+      "exigencia": "GRADUABLE",
+      "fuente": "elastic.co/guide/en/elasticsearch/reference/current/aliases.html: alias y su cambio atómico con _aliases",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contexto-de-filtro",
+      "regla": "Conditions that must not affect relevance, such as status, ranges and permissions, go in the filter clause of a bool query, not in must.",
+      "dato": "the clauses of every bool query",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las consultas en busca de term, terms y range dentro de must",
+      "exigencia": "GRADUABLE",
+      "fuente": "elastic.co/guide/en/elasticsearch/reference/current/query-filter-context.html: el contexto de filtro no puntúa y se cachea",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "paginacion-profunda",
+      "regla": "Paging beyond index.max_result_window, 10,000 hits by default, uses search_after with a point in time; from and size page only within that window.",
+      "dato": "the pagination of every search that can go deep",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir una página con from + size mayor que index.max_result_window: la búsqueda devuelve error",
+      "exigencia": "GRADUABLE",
+      "fuente": "elastic.co/guide/en/elasticsearch/reference/current/paginate-search-results.html: from y size limitados por index.max_result_window; search_after con point in time",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "bulk-con-errores",
+      "regla": "Many documents are written with the _bulk API, and its response is checked item by item; a 200 response can still carry failed items.",
+      "dato": "every bulk request and the handling of its response",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código que llama a _bulk o al helper bulk y exigir que lea errors y el estado de cada item",
+      "exigencia": "GRADUABLE",
+      "fuente": "elastic.co/guide/en/elasticsearch/reference/current/docs-bulk.html: la respuesta lleva errors y el resultado de cada acción",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "texto-de-usuario-sin-query-string",
+      "regla": "User text is searched with match, multi_match or simple_query_string; query_string never receives user input.",
+      "dato": "the queries that carry text typed by users",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las consultas en busca de query_string alimentado con entrada de usuario; buscar con sintaxis inválida y exigir que no haya error",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html: query_string devuelve error con sintaxis inválida y no se recomienda para cajas de búsqueda; simple_query_string no lanza errores",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/extraterritorial_organisations",
+  "contratos": [
+    {
+      "id": "regimen-de-datos-propio",
+      "regla": "The personal data rules named are those that bind the organisation: for a Union institution, body, office or agency, the data protection regulation for Union institutions and bodies; for an international organisation or a foreign State's mission, the rules the input declares; the GDPR is never assumed.",
+      "dato": "the data protection rules the artifact names and applies",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2016/679 (RGPD), art. 2.3 (las instituciones y órganos de la Unión se rigen por su propio reglamento) y art. 4.26 (definición de organización internacional); Reglamento (UE) 2018/1725, art. 2.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "acto-del-que-lo-expide",
+      "regla": "Each document, decision or procedure is attributed to the organisation or the sending State that issues it; none is presented as issued by the host State's administration or as a procedure before it.",
+      "dato": "each document, decision and procedure the artifact describes and the authority it attributes it to",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Convención de Viena sobre Relaciones Consulares, art. 5 (funciones consulares ejercidas en nombre del Estado que envía: pasaportes, visados, actos notariales y de registro civil); Convención de Viena sobre Relaciones Diplomáticas, art. 3.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "personal-bajo-su-estatuto",
+      "regla": "Jobs at the organisation are presented under the staff regulations and the tax regime the input declares for it; the host State's employment contract types, collective agreements and income tax are not applied to them by default.",
+      "dato": "the vacancies and employment conditions the artifact presents",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Estatuto de los funcionarios de la Unión Europea y Régimen aplicable a los otros agentes; Protocolo n.º 7 sobre los privilegios y las inmunidades de la Unión Europea, art. 12 (impuesto en beneficio de la Unión y exención de los impuestos nacionales sobre sueldos); Convención sobre Prerrogativas e Inmunidades de las Naciones Unidas, art. V, sección 18, letra b)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Consular procedures, visa applications, appointment booking, vacancies, document requests and press areas exist only as the input declares them; being an international organisation or a foreign mission adds none of them.",
+      "dato": "the services and sections the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

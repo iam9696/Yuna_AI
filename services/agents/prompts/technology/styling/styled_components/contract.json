@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "styling/styled_components",
+  "contratos": [
+    {
+      "id": "estilos-fuera-del-render",
+      "regla": "Styled components and style objects are defined at module scope, never inside a component's render.",
+      "dato": "where each styled component and each css style is declared",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido del AST que localice llamadas styled(...), styled.x`` y css`` dentro del cuerpo de un componente",
+      "exigencia": "GRADUABLE",
+      "fuente": "styled-components.com/docs/faqs, Why should I avoid declaring styled components in the render method?",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "props-transitorias",
+      "regla": "A prop that only styles a component is named with the $ prefix of transient props ($variant, $active), or is filtered with shouldForwardProp.",
+      "dato": "the props passed to styled components and read only by their styles",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar las props leídas en las interpolaciones de cada styled component con su nombre: sin $ y sin shouldForwardProp que las filtre",
+      "exigencia": "GRADUABLE",
+      "fuente": "styled-components.com/docs/api, Transient props; styled-components.com/docs/faqs, migración a v6: la v6 ya no filtra las props por defecto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tema-con-themeprovider",
+      "regla": "Theme values reach components through ThemeProvider and are read from the theme argument of a style function or from useTheme().",
+      "dato": "how components obtain the values of the theme",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "styled-components.com/docs/advanced, Theming: ThemeProvider, props.theme y useTheme",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "attrs-para-valores-cambiantes",
+      "regla": "A style value that changes often, such as a position or a size driven by input or animation, is passed through .attrs() as an inline style, not interpolated into the template.",
+      "dato": "the interpolations of styled components whose value changes on every update",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "styled-components.com/docs/api, .attrs: valores que cambian a menudo como estilo en línea; el aviso de más de 200 clases generadas para un componente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "globales-con-createglobalstyle",
+      "regla": "Global styles are declared with createGlobalStyle, and its component is rendered once, at the root of the tree.",
+      "dato": "the global style rules and where their component is rendered",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "localizar las llamadas a createGlobalStyle y comprobar que su componente se renderiza una sola vez, en la raíz",
+      "exigencia": "GRADUABLE",
+      "fuente": "styled-components.com/docs/api, createGlobalStyle",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

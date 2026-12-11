@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/other_services/spa_wellness",
+  "contratos": [
+    {
+      "id": "sin-pretension-curativa",
+      "regla": "No spa, massage, hydrotherapy or wellness service is presented as preventing, treating or curing a disease or as relieving a medical condition.",
+      "dato": "every effect the artifact attributes to each spa or wellness service",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1907/1996, sobre publicidad y promoción comercial de productos, actividades o servicios con pretendida finalidad sanitaria, art. 4 (prohibiciones y limitaciones)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-promesa-adelgazante",
+      "regla": "No spa, massage or wellness service is credited with a slimming effect, fat reduction or an effect against obesity.",
+      "dato": "every claim about slimming or fat reduction the artifact attaches to a spa or wellness service",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del texto de cada servicio que señale términos de adelgazamiento, reducción de grasa, quema de grasa o tratamiento de la obesidad",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1907/1996, sobre publicidad y promoción comercial de productos, actividades o servicios con pretendida finalidad sanitaria, art. 4 (prohibición de atribuir efectos adelgazantes o contra la obesidad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "masaje-no-es-fisioterapia",
+      "regla": "A massage or body treatment delivered by someone the input does not declare a physiotherapist is not called physiotherapy, therapeutic massage, rehabilitation or treatment of a condition.",
+      "dato": "each massage or body treatment the artifact offers, its name and the professional it attributes it to",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 44/2003, de ordenación de las profesiones sanitarias (fisioterapeuta como profesión sanitaria titulada: tratamientos con medios y agentes físicos); Ley Orgánica 10/1995 (Código Penal), art. 403 (intrusismo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "balneario-y-aguas-declaradas",
+      "regla": "A centre is called a balneario, and its water mineral-medicinal or thermal, only as the input declares that official recognition; a pool or circuit of mains water is not described as thermal or mineral-medicinal.",
+      "dato": "the name of the centre and the classification the artifact gives to the water of each pool, bath or circuit",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del texto que señale balneario, termal o mineromedicinal y lo cruce con el reconocimiento de las aguas que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 22/1973, de Minas (aguas minerales y termales; declaración de la condición de mineromedicinales); legislación autonómica de aguas minerales y termales y establecimientos balnearios, como la Ley 5/1995 de Galicia, de regulación de las aguas minerales, termales, de manantial y de los establecimientos balnearios",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online booking, circuit time slots, day passes, gift vouchers, treatment packs, memberships, couples' rituals, accommodation and product shops exist only as the input declares them; being a spa or wellness centre adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

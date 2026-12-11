@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/manufacturing/toys_sports_goods",
+  "contratos": [
+    {
+      "id": "advertencia-menores-de-36-meses",
+      "regla": "A toy that can be dangerous for children under 36 months shows the warning «Not suitable for children under 36 months» or its pictogram, with a brief indication of the specific hazard, as the input gives them.",
+      "dato": "the age warning and hazard indication each toy the artifact labels or offers shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de la ficha y la etiqueta de cada juguete que la entrada declara no apto para menores de 36 meses que busque la advertencia o el pictograma y la indicación del peligro",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2009/48/CE, sobre la seguridad de los juguetes, anexo V (advertencias: juguetes no destinados a niños menores de 36 meses); Real Decreto 1205/2011, sobre la seguridad de los juguetes",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "advertencias-visibles-antes-de-comprar",
+      "regla": "The warnings of a toy, and the minimum or maximum age of its users where the input gives them, are clearly visible to the consumer before the purchase, also in an online sale.",
+      "dato": "where and when each offer of a toy shows its warnings and user age limits",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada oferta de juguete que busque las advertencias y la edad antes del paso de compra",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2009/48/CE, art. 11 (advertencias claramente visibles para el consumidor antes de la compra, también en la compra en línea); Real Decreto 1205/2011",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "proteccion-solo-si-es-epi",
+      "regla": "Sports equipment is presented as protecting its user (helmets, pads, guards, protective eyewear) only as the input declares it personal protective equipment, with the standard it meets as the input gives it.",
+      "dato": "each protective claim the artifact makes for sports equipment and the PPE status and standard it shows",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2016/425, relativo a los equipos de protección individual",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "clase-de-uso-del-equipo-de-entrenamiento",
+      "regla": "Stationary training equipment is offered for the class of use the input declares (home use, or professional and commercial use); equipment for home use is never presented as suited to gyms or other commercial use.",
+      "dato": "the class of use the artifact states for each piece of stationary training equipment and the settings it suggests",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "UNE-EN ISO 20957-1, equipos de entrenamiento fijos: requisitos generales de seguridad y métodos de ensayo (clases de uso)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online shops, age or skill filters, gift guides, product videos, team or club orders, personalisation and spare parts exist only as the input declares them; making toys or sports goods adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

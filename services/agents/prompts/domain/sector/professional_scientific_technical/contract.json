@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/professional_scientific_technical",
+  "contratos": [
+    {
+      "id": "titulo-profesional-declarado",
+      "regla": "A regulated professional title, such as lawyer, architect or engineer, and the activities reserved to it are attributed only to the persons the input declares as holding that title and, where the law requires it, registered with the professional association.",
+      "dato": "each professional title and reserved activity the artifact attributes to a person or to the firm",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 2/1974, de Colegios Profesionales, art. 3.2 (colegiación obligatoria cuando así lo establezca una ley estatal); Ley Orgánica 10/1995 (Código Penal), art. 403 (intrusismo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "seguro-de-responsabilidad-informado",
+      "regla": "The professional liability insurance or guarantee the input declares is made available with the insurer's or guarantor's contact details and its territorial coverage.",
+      "dato": "the professional insurance information the artifact makes available",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM que busque la aseguradora o el garante y el ámbito territorial del seguro que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2006/123/CE (servicios en el mercado interior), art. 22.1, letra k), y art. 23.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sociedad-profesional-en-la-denominacion",
+      "regla": "A firm the input declares a professional company carries in its company name its company form together with the word «profesional» or its abbreviation, such as «S.L.P.».",
+      "dato": "the company name the artifact publishes for a professional company",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de la denominación social publicada que busque «profesional» o la abreviatura junto a la forma social",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 2/2007, de sociedades profesionales (denominación social: indicación de la forma social y de la expresión «profesional»)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "honorarios-sin-baremo-colegial",
+      "regla": "Fees are the provider's own; none is presented as set, recommended or guided by a scale of the professional association.",
+      "dato": "the fees the artifact shows and how it presents their origin",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ley 2/1974, de Colegios Profesionales, art. 14 (prohibición de baremos orientativos y de cualquier recomendación sobre honorarios profesionales)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Credentials, memberships, awards, case studies, publications, published fees and online booking appear only as the input declares them; belonging to this sector adds none of them.",
+      "dato": "the credentials, cases and services the artifact shows, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

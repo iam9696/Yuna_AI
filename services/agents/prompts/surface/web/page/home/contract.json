@@ -1,0 +1,106 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/home",
+  "contratos": [
+    {
+      "id": "quien-y-que",
+      "regla": "The home page states, at its start and in the words of the input, who runs the site and what it offers.",
+      "dato": "the opening content of the home page",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, «Top Ten Guidelines for Homepage Usability» (nngroup.com): nombre de la empresa visible y una frase que resuma qué hace el sitio; Jakob Nielsen y Marie Tahir, «Homepage Usability: 50 Websites Deconstructed» (New Riders)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "State at the start of the home page, in the words of the input, who runs the site and what it offers.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "secciones-a-un-paso",
+      "regla": "Every main section of the site is reachable from the home page in one step.",
+      "dato": "the links of the home page, against the main sections the site declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la página de inicio: cada sección principal declarada tiene un enlace directo desde ella",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen y Marie Tahir, «Homepage Usability: 50 Websites Deconstructed» (New Riders): la página de inicio da acceso directo a las áreas principales del sitio",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Make every main section of the site reachable from the home page in one step.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "titulo-con-el-nombre",
+      "regla": "The document title of the home page names the site.",
+      "dato": "the document title of the home page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el título del documento de la página de inicio y compararlo con el nombre del sitio que declara la entrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.4.2 (Page Titled)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Name the site in the document title of the home page.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "contenido-de-la-entrada",
+      "regla": "Every claim, figure, image and highlight on the home page comes from the input; nothing typical of the sector is added.",
+      "dato": "the content of the home page, against the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Put on the home page only what the input gives — every claim, figure, image and highlight; add nothing typical of the sector.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    }
+  ]
+}

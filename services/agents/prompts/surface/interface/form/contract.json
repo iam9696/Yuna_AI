@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "interface/form",
+  "contratos": [
+    {
+      "id": "etiqueta-visible-asociada",
+      "regla": "Every field has a visible label programmatically associated with it; placeholder text is never the label.",
+      "dato": "the label of each field and its association with the field",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad: cada campo con nombre accesible que procede de una etiqueta visible y no del texto de ejemplo",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 1.3.1 (Info and Relationships), 3.3.2 (Labels or Instructions) y 4.1.2 (Name, Role, Value); W3C WAI Forms Tutorial (w3.org/WAI/tutorials/forms/): el texto de ejemplo no sustituye a la etiqueta",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "obligatorio-y-formato",
+      "regla": "Required fields and the expected format of a value are stated before the user types.",
+      "dato": "the instructions attached to each required or formatted field",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.3.2 (Labels or Instructions)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "error-en-el-campo-y-resumen",
+      "regla": "A failed submission names each error in text next to its field, with how to fix it, and a summary at the start of the form links to each failing field.",
+      "dato": "the error messages and the error summary after a failed submission",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "enviar el formulario con campos inválidos y leer del DOM el texto de error asociado a cada campo y un resumen al principio con un enlace a cada uno",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 3.3.1 (Error Identification) y 3.3.3 (Error Suggestion); GOV.UK Design System, componentes Error summary y Error message",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "conserva-lo-escrito",
+      "regla": "A failed submission keeps every value already entered, passwords and security codes aside.",
+      "dato": "the values of the fields after a failed submission",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "enviar con un campo inválido y comprobar en el DOM que los demás campos conservan su valor",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.3.7 (Redundant Entry), con su excepción de seguridad",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "validacion-donde-se-recibe",
+      "regla": "Validation in the form does not replace the validation made where the data is received.",
+      "dato": "the checks on the submitted values and where each one runs",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Input Validation Cheat Sheet: la validación del lado del cliente se puede eludir y no es un control de seguridad; se valida en el servidor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

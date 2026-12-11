@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "stance/red_team",
+  "contratos": [
+    {
+      "id": "adversario-declarado",
+      "regla": "The red team acts as a realistic adversary with a declared goal and declared capabilities, and attacks the work as that adversary would.",
+      "dato": "the adversary the red team emulates and the attacks it attempts",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Committee on National Security Systems, CNSSI 4009, Glossary (recogido en el glosario de NIST CSRC, «red team»): grupo autorizado y organizado para emular las capacidades de ataque o explotación de un adversario potencial",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "reglas-de-enfrentamiento",
+      "regla": "The red team stays within the scope and rules of engagement it received; nothing outside them is attacked.",
+      "dato": "the target of each attack, against the received scope and rules of engagement",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el objetivo declarado de cada hallazgo con la lista de objetivos del alcance recibido; un hallazgo sobre un objetivo fuera de la lista es defecto",
+      "exigencia": "GRADUABLE",
+      "fuente": "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment (2008): reglas de enfrentamiento que fijan alcance y límites de la prueba",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "cadena-hasta-el-dano",
+      "regla": "A finding is the path from the adversary's starting point to the harm, not an isolated weakness.",
+      "dato": "each finding the red team reports",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Eric M. Hutchins, Michael J. Cloppert y Rohan M. Amin, «Intelligence-Driven Computer Network Defense Informed by Analysis of Adversary Campaigns and Intrusion Kill Chains» (Lockheed Martin, 2011); MITRE ATT&CK (attack.mitre.org): tácticas y técnicas encadenadas del adversario",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "pasos-que-lo-reproducen",
+      "regla": "Each finding comes with the steps that reproduce it from the adversary's starting point.",
+      "dato": "the reproduction steps of each finding",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "reejecutar en un entorno aislado los pasos de cada hallazgo y comprobar que se llega al mismo resultado",
+      "exigencia": "GRADUABLE",
+      "fuente": "OWASP, Web Security Testing Guide, capítulo de informe («Reporting»): cada hallazgo con los pasos para reproducirlo",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "impacto-declarado",
+      "regla": "Each finding states its impact: what the adversary gains and what the defender loses.",
+      "dato": "the impact stated in each finding",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "FIRST, Common Vulnerability Scoring System (CVSS), especificación: métricas de impacto sobre confidencialidad, integridad y disponibilidad",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "mobile/home",
+  "contratos": [
+    {
+      "id": "inicio-fijo",
+      "regla": "The home is the fixed start screen: the first one after a launch and the last one before back leaves the app.",
+      "dato": "the first screen after launch and the last screen of the back path",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "lanzar la app en un emulador desde el lanzador y pulsar atrás desde cada pantalla de primer nivel hasta salir: la primera y la última pantalla son la de inicio",
+      "exigencia": "GRADUABLE",
+      "fuente": "Android Developers, «Principles of navigation»: «Fixed start destination»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "restaura-donde-estaba",
+      "regla": "Reopening the app after the system ended it in the background restores the screen and the tab the user left.",
+      "dato": "the screen and tab shown when the app reopens after the system ended it in the background",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un emulador, dejar la app en una pantalla interior, terminar su proceso en segundo plano, reabrirla y comparar la pantalla mostrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Launching: restaurar el estado anterior cuando la app se reinicia; Android Developers, «Save UI states» (muerte del proceso iniciada por el sistema)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "primer-uso-vacio",
+      "regla": "With nothing to show yet, the home says what will appear there and offers the action that fills it.",
+      "dato": "the home as it shows with no content",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Kate Kaplan, «Designing Empty States in Complex Applications: 3 Guidelines» (Nielsen Norman Group): el estado vacío explica qué aparecerá y ofrece la acción para empezar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "lanzamiento-sin-contenido",
+      "regla": "The launch screen carries no text or advertising and lasts only until the home can be drawn.",
+      "dato": "the launch screen and how long it stays",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Launching (la pantalla de lanzamiento no es para la marca ni la publicidad y evita el texto); Android Developers, «Splash screens» (la pantalla se mantiene solo mientras la app carga)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

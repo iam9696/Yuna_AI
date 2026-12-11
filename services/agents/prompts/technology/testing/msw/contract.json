@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "testing/msw",
+  "contratos": [
+    {
+      "id": "api-http-y-httpresponse",
+      "regla": "Handlers are built with http or graphql and their resolvers return HttpResponse, reading request and params from their argument; rest, res and ctx are not used.",
+      "dato": "the request handlers and their resolvers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los imports de msw en busca de rest y de resolvers con la firma (req, res, ctx)",
+      "exigencia": "GRADUABLE",
+      "fuente": "mswjs.io/docs/migrations/1.x-to-2.x: rest pasa a http, res(ctx.*) pasa a HttpResponse y el resolver recibe un objeto con request y params",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "entrada-por-entorno",
+      "regla": "setupServer is imported from msw/node for code that runs in Node, and setupWorker from msw/browser for code that runs in the browser.",
+      "dato": "the imports of setupServer and setupWorker",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los imports: setupServer fuera de msw/node o setupWorker fuera de msw/browser es defecto",
+      "exigencia": "GRADUABLE",
+      "fuente": "mswjs.io/docs/integrations/node (setupServer desde msw/node); mswjs.io/docs/integrations/browser (setupWorker desde msw/browser); mswjs.io/docs/migrations/1.x-to-2.x",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ciclo-del-servidor",
+      "regla": "In tests, the server listens before all tests, resets its handlers after each test and closes after all tests.",
+      "dato": "the test setup that starts and stops the server",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del setup de los tests en busca de server.listen en beforeAll, server.resetHandlers en afterEach y server.close en afterAll",
+      "exigencia": "GRADUABLE",
+      "fuente": "mswjs.io/docs/integrations/node, integración con el test runner: listen, resetHandlers y close",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cambios-con-use",
+      "regla": "A test that needs another network behavior prepends a handler with server.use inside that test; the shared handlers keep the default behavior.",
+      "dato": "the handlers each test adds and the shared handler list",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "mswjs.io/docs/best-practices/network-behavior-overrides",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-asertar-peticiones",
+      "regla": "Tests assert on what the code does with the mocked response, never on whether or how a request reached a handler.",
+      "dato": "the assertions of the tests that use the mocked network",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "mswjs.io/docs/best-practices/avoid-request-assertions",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

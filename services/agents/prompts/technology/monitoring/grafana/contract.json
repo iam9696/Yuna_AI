@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "monitoring/grafana",
+  "contratos": [
+    {
+      "id": "provision-por-ficheros",
+      "regla": "Data sources and dashboards are provisioned from files: YAML provisioning files with apiVersion: 1, and dashboard JSON files that a dashboard provider loads.",
+      "dato": "the provisioning files and the dashboard JSON files the work writes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear los YAML de provisión (apiVersion, datasources, providers con su path) y comprobar que cada JSON de panel cae bajo la ruta de un proveedor",
+      "exigencia": "GRADUABLE",
+      "fuente": "grafana.com/docs/grafana/latest/administration/provisioning: provisión de data sources y de dashboards con proveedores de ficheros",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "uid-estable",
+      "regla": "Each dashboard JSON carries a fixed uid of its own, and its id is null.",
+      "dato": "the uid and id fields of every dashboard JSON",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear los JSON de panel y exigir uid no vacío y único entre ellos e id null",
+      "exigencia": "GRADUABLE",
+      "fuente": "grafana.com/docs/grafana/latest/dashboards/build-dashboards/view-dashboard-json-model: uid identifica el dashboard entre instancias; id es el identificador de la base de datos de una instancia",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fuente-por-uid",
+      "regla": "Panels and queries reference their data source as an object with type and uid, or through a data source template variable, never by its display name.",
+      "dato": "the datasource field of every panel and query of the dashboards",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear los JSON de panel y señalar todo campo datasource que sea una cadena distinta de una variable",
+      "exigencia": "GRADUABLE",
+      "fuente": "grafana.com/docs/grafana/latest/dashboards/build-dashboards/view-dashboard-json-model y grafana.com/docs/grafana/latest/dashboards/variables (variable de tipo data source)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "intervalo-de-rate",
+      "regla": "rate() and increase() in Prometheus panel queries take $__rate_interval as their range.",
+      "dato": "the range of every rate() and increase() in the panel queries",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las expresiones PromQL de los paneles en busca de rate( o increase( con un rango fijo o con $__interval",
+      "exigencia": "GRADUABLE",
+      "fuente": "grafana.com/docs/grafana/latest/datasources/prometheus/template-variables ($__rate_interval)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "secretos-en-securejsondata",
+      "regla": "Passwords, tokens and keys of a provisioned data source go in secureJsonData and are taken from environment variables with $NAME or ${NAME}; none is written in jsonData or as a literal.",
+      "dato": "the jsonData and secureJsonData of every provisioned data source",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear los YAML de provisión y exigir que cada valor de secureJsonData sea una referencia a variable de entorno y que jsonData no lleve claves con nombre de secreto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "grafana.com/docs/grafana/latest/administration/provisioning: secureJsonData se cifra; los ficheros de provisión expanden variables de entorno con $NAME y ${NAME}",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "alertas-unificadas",
+      "regla": "Alerts are Grafana-managed alert rules of Grafana Alerting; the legacy panel alerts, removed in Grafana 11, are not used.",
+      "dato": "the alert definitions the work writes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear los JSON de panel en busca de la clave alert dentro de un panel y exigir que las alertas se provisionen como reglas de alerta",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "grafana.com/docs/grafana/latest/alerting/set-up/migrating-alerts: el alerting heredado se retiró en Grafana 11",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

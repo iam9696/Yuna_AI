@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "build/nx",
+  "contratos": [
+    {
+      "id": "tareas-por-nx",
+      "regla": "Tasks are invoked through Nx (nx run <project>:<target>, nx run-many, nx affected), never by calling the underlying tool directly inside a project folder.",
+      "dato": "the commands that build, test and lint the projects of the workspace",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los scripts y los ficheros de CI y marcar las órdenes de herramienta lanzadas dentro de la carpeta de un proyecto sin pasar por nx",
+      "exigencia": "GRADUABLE",
+      "fuente": "nx.dev, Run Tasks (nx run, nx run-many, nx affected)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "dependencias-de-tarea",
+      "regla": "A target that needs the outputs of the projects it depends on declares dependsOn with the ^ prefix (^build).",
+      "dato": "the dependsOn of each target in project.json, in the nx section of package.json or in targetDefaults",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "nx.dev, Project Configuration: dependsOn; el prefijo ^ remite al mismo target de los proyectos de los que depende",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cache-con-entradas-y-salidas",
+      "regla": "A cached target declares outputs covering every file it writes and inputs covering everything that changes its result; a target whose result is not deterministic sets cache to false.",
+      "dato": "the cache, inputs and outputs of each target",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "nx.dev, How Caching Works; nx.dev, Project Configuration: cache, inputs, outputs",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "limites-de-modulo",
+      "regla": "A project imports another only through the entry point that project exposes, never through a path inside it; the tag constraints of @nx/enforce-module-boundaries hold.",
+      "dato": "the imports between projects of the workspace",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "nx.dev, Enforce Module Boundaries",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "eje": "technology",
+  "pieza": "game/unreal",
+  "contratos": [
+    {
+      "id": "objeto-unreal-con-fabrica",
+      "regla": "Create dynamic Unreal UObject instances outside Actor spawning and default-subobject construction through NewObject rather than plain C++ new.",
+      "dato": "allocation of Unreal non-Actor UObject instances",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "dev.epicgames.com/documentation, Unreal Engine: UObject Instance Creation; Spawning Actors",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "actor-unreal-generado",
+      "regla": "Create Unreal Actor instances through the world's SpawnActor API rather than NewObject or plain C++ new.",
+      "dato": "creation of Unreal Actor instances",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "dev.epicgames.com/documentation, Unreal Engine: Spawning Actors",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "referencia-unreal-visible",
+      "regla": "Keep persistent strong UObject member references visible to Unreal's garbage collector through UPROPERTY or another supported strong-reference mechanism.",
+      "dato": "persistent strong UObject references held in reflected objects",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "dev.epicgames.com/documentation, Unreal Engine: Object Handling; Object Pointers",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "actor-unreal-inicializacion",
+      "regla": "Use BeginPlay for Unreal Actor initialization that depends on the running world instead of doing it in the Actor constructor.",
+      "dato": "world-dependent initialization in Unreal Actor lifecycle",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "dev.epicgames.com/documentation, Unreal Engine: Actor Lifecycle",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "modulo-unreal-declarado",
+      "regla": "Declare required Unreal module dependencies in the consuming module's Build.cs.",
+      "dato": "module dependencies of Unreal C++ code",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "dev.epicgames.com/documentation, Unreal Engine: Modules",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "modulo-unreal-visibilidad",
+      "regla": "Give Unreal module dependencies public visibility when exposed through public headers and private visibility when used only in private implementation.",
+      "dato": "visibility of Unreal module dependencies",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "dev.epicgames.com/documentation, Unreal Engine: Modules",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

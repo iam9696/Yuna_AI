@@ -1,0 +1,76 @@
+{
+  "eje": "technology",
+  "pieza": "runtime/deno",
+  "contratos": [
+    {
+      "id": "permisos-minimos",
+      "regla": "Each run command grants only the permissions the program uses, scoped to the hosts and paths it touches; -A and --allow-all are not used.",
+      "dato": "the permission flags of the deno commands and tasks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las tareas de deno.json y las órdenes deno de los scripts en busca de -A, --allow-all o --allow-* sin lista",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "cada --allow-* admite una lista de hosts o rutas",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "especificadores-de-paquete",
+      "regla": "npm packages are imported with npm:, JSR packages with jsr: or through the imports map of deno.json, and Node built-in modules with the node: prefix.",
+      "dato": "the specifiers of every import",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "deno check falla ante un especificador desnudo que no resuelve ni el mapa de imports ni el package.json",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "extension-en-imports",
+      "regla": "A local import carries the full file extension.",
+      "dato": "the relative and absolute local imports",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "deno check falla con «Module not found» ante un import local sin extensión",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "comprobacion-de-tipos",
+      "regla": "deno run executes without checking types; a deno check step type-checks the sources.",
+      "dato": "the tasks and CI commands that check the TypeScript sources",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las tareas de deno.json y el CI y exigir deno check sobre el punto de entrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "deno check sí",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lock-congelado",
+      "regla": "deno.lock is committed, and CI runs with --frozen.",
+      "dato": "the committed files and the deno commands of CI",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre deno.lock y una lectura de las órdenes del CI; con --frozen, Deno sale con error si el lockfile está desfasado",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

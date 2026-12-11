@@ -1,0 +1,90 @@
+{
+  "eje": "technology",
+  "pieza": "language/javascript",
+  "contratos": [
+    {
+      "id": "igualdad-estricta",
+      "regla": "Comparisons use === and !==; == and != are not used.",
+      "dato": "every equality comparison",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.mozilla.org/docs/Web/JavaScript/Equality_comparisons_and_sameness: == convierte los tipos antes de comparar",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "const-y-let",
+      "regla": "Variables are declared with const, or with let when they are reassigned; var is not used.",
+      "dato": "every variable declaration",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "las reglas no-var y prefer-const de ESLint sobre los ficheros escritos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google JavaScript Style Guide (google.github.io/styleguide/jsguide.html), Use const and let: var no se usa",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "promesas-atendidas",
+      "regla": "Every promise is awaited, returned, or given a rejection handler; none is left floating.",
+      "dato": "every expression that produces a promise",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "la regla catch-or-return de eslint-plugin-promise, o @typescript-eslint/no-floating-promises con información de tipos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "nodejs.org/api/cli.html#--unhandled-rejectionsmode: desde Node.js 15 un rechazo sin manejar termina el proceso; developer.mozilla.org/docs/Web/JavaScript/Guide/Using_promises",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-modificar-nativos",
+      "regla": "Built-in objects are never modified: no method or property is added to a built-in constructor or prototype.",
+      "dato": "every assignment to a built-in object or its prototype",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "la regla no-extend-native de ESLint sobre los ficheros escritos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google JavaScript Style Guide, Modifying builtin objects: nunca se modifican los tipos nativos ni sus prototipos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "for-of-en-arrays",
+      "regla": "Arrays are iterated with for...of or array methods; for...in iterates only the keys of plain objects.",
+      "dato": "every loop over an array",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/for...in, Array iteration and for...in",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "valor-por-defecto-con-nulidad",
+      "regla": "A default for a missing value is given with ??, not with ||, wherever 0, an empty string or false are valid values.",
+      "dato": "every expression that supplies a default value",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.mozilla.org/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing: ?? solo sustituye null y undefined",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

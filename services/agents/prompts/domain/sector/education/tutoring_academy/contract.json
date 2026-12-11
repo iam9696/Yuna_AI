@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/education/tutoring_academy",
+  "contratos": [
+    {
+      "id": "certificado-de-delitos-sexuales",
+      "regla": "A tutor is assigned to or offered for classes with minors only as the input declares that tutor holds the negative certificate of the Central Register of Sex Offenders.",
+      "dato": "each tutor the artifact assigns to or offers for classes with minors, and the certificate the input declares for that tutor",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar cada tutor asignado a un grupo o alumno menor de edad con la marca de certificado negativo que la entrada declara para ese tutor y fallar ante la asignación sin ella",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 1/1996, de Protección Jurídica del Menor, art. 13.5 (requisito de no haber sido condenado por delitos contra la libertad e indemnidad sexual para las profesiones con contacto habitual con menores, acreditado con certificación del Registro Central de Delincuentes Sexuales); Ley Orgánica 8/2021, de protección integral a la infancia y la adolescencia frente a la violencia (requisito para el acceso y ejercicio de las actividades que implican contacto habitual con menores)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-aprobado-garantizado",
+      "regla": "No pass, grade or result in a school, university-entrance or other examination is promised to a student.",
+      "dato": "every claim the artifact makes about the exam results a student will obtain",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 3/1991, de Competencia Desleal, art. 5 (actos de engaño sobre los resultados que pueden esperarse del servicio); Real Decreto Legislativo 1/2007 (TRLGDCU), prácticas comerciales desleales con los consumidores",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tasa-de-aprobados-con-su-base",
+      "regla": "A pass rate or grade improvement is shown only as the input gives it, with the examination, the period and the number of students it refers to.",
+      "dato": "each pass rate, success rate or grade improvement figure the artifact shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada cifra de aprobados o de mejora que compruebe que va acompañada del examen, el periodo y el número de alumnos y que coincide con la que da la entrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Ley 3/1991, de Competencia Desleal, art. 5 (actos de engaño); Directiva 2005/29/CE, relativa a las prácticas comerciales desleales (omisión engañosa de información sustancial)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "matricula-por-el-representante",
+      "regla": "The enrolment of a minor student is made and accepted by the parent or legal guardian the input declares, not by the minor.",
+      "dato": "who the artifact records as making and accepting the enrolment of each minor student",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada matrícula de un alumno menor de edad lleva como contratante a un adulto que la entrada declara progenitor o tutor legal",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Código Civil, art. 1263 (los menores no emancipados no prestan consentimiento contractual salvo en los contratos que las leyes les permitan o los de la vida corriente propios de su edad); Código Civil, art. 162 (representación legal de los hijos menores por quienes ostentan la patria potestad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Trial classes, placement tests, homework help, progress reports for parents, intensive exam courses, online classes and summer courses appear only as the input declares them; being a tutoring academy adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

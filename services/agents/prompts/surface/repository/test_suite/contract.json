@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "repository/test_suite",
+  "contratos": [
+    {
+      "id": "pasa-entera",
+      "regla": "Every test passes in one run of the test command the repository declares.",
+      "dato": "the result of each test when the system runs the suite",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, «Continuous Integration» (martinfowler.com), «Make Your Build Self-Testing» y «Fix Broken Builds Immediately»",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "una-pasada",
+      "regla": "The suite finishes in one non-interactive run, with no watch mode and no input.",
+      "dato": "the test command as the system executes it",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, «Continuous Integration», «Automate the Build»: la construcción, tests incluidos, se lanza con una sola orden y sin intervención",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "aislados",
+      "regla": "Each test sets up what it needs and leaves nothing behind; no test depends on another test or on the order in which tests run.",
+      "dato": "the setup and teardown of each test and the state shared between tests",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar la suite en orden aleatorio y cada fichero por separado, y comparar los resultados con la pasada completa",
+      "exigencia": "GRADUABLE",
+      "fuente": "Gerard Meszaros, «xUnit Test Patterns» (Addison-Wesley): patrón «Fresh Fixture» y el olor «Interacting Tests» como causa de «Erratic Test»",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "afirma-y-puede-fallar",
+      "regla": "Each test asserts a result of the code under test and fails when that result is wrong.",
+      "dato": "the assertions of each test",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los tests sin aserción, y pruebas de mutación: alterar el código probado y exigir que caiga algún test",
+      "exigencia": "GRADUABLE",
+      "fuente": "Gerard Meszaros, «xUnit Test Patterns»: patrón «Self-Checking Test»; Kent Beck, «Test-Driven Development: By Example» (Addison-Wesley): el test se ve fallar antes de pasar",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "dobles-para-lo-externo",
+      "regla": "Tests reach no real network, external service or production data, and depend on no clock or random value they do not fix; what lies outside the code under test is replaced by a test double.",
+      "dato": "what each test reaches outside the code under test",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar la suite sin red y con el reloj y la semilla fijados, y comparar con la pasada normal",
+      "exigencia": "GRADUABLE",
+      "fuente": "Gerard Meszaros, «xUnit Test Patterns»: patrón «Test Double»; Martin Fowler, «Eradicating Non-Determinism in Tests» (martinfowler.com/articles/nonDeterminism.html): servicios remotos y tiempo",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

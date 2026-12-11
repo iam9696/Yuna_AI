@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "content/ux_writing",
+  "contratos": [
+    {
+      "id": "etiqueta-que-dice-la-accion",
+      "regla": "Each button and link names what it does or where it leads; a generic label such as \"Click here\" or \"Submit\" does not stand alone.",
+      "dato": "the text of each button and link of the interface",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer el DOM y listar los botones y enlaces cuyo texto accesible está vacío o coincide con una lista cerrada de etiquetas genéricas",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 2.4.4 (Propósito de los enlaces, en contexto) y 2.4.6 (Encabezados y etiquetas)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "etiqueta-visible-en-el-campo",
+      "regla": "Every input field has a visible label that stays while the field is filled; placeholder text is not a label.",
+      "dato": "the label of each input field",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer el DOM y listar los campos de entrada sin una etiqueta asociada con texto visible, o cuyo único texto es el de marcador de posición",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.3.2 (Etiquetas o instrucciones); Nielsen Norman Group, «Placeholders in Form Fields Are Harmful» (nngroup.com/articles/form-design-placeholders)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "error-que-ayuda",
+      "regla": "An error message says what went wrong and how to fix it, in plain words, next to where it happened, without blaming the user.",
+      "dato": "each error message of the interface and where it appears",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Nielsen Norman Group, «Error-Message Guidelines» (nngroup.com/articles/error-message-guidelines); WCAG 2.2, criterios 3.3.1 (Identificación de errores) y 3.3.3 (Sugerencias ante errores)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "vacio-con-salida",
+      "regla": "An empty state says why there is nothing to show and what the user can do next.",
+      "dato": "the text of each empty state of the interface",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Nielsen Norman Group, «Designing Empty States in Complex Applications: 3 Guidelines» (nngroup.com/articles/empty-state-interface-design)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "palabras-del-usuario",
+      "regla": "Interface text uses the words its users use, not the internal names of the system.",
+      "dato": "the vocabulary of the interface text",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, «10 Usability Heuristics for User Interface Design» (nngroup.com/articles/ten-usability-heuristics), heurística 2: Match between the system and the real world",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "un-nombre-por-cosa",
+      "regla": "One thing has one name across the interface, and one name never means two things.",
+      "dato": "the names the interface gives to each thing",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, «10 Usability Heuristics for User Interface Design», heurística 4: Consistency and standards",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

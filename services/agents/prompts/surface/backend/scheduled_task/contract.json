@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "backend/scheduled_task",
+  "contratos": [
+    {
+      "id": "sin-solape",
+      "regla": "A run does not start while the previous run of the same task is still going, and only one instance executes each run, however many replicas there are.",
+      "dato": "the concurrent runs of each scheduled task",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "arrancar dos réplicas con una ejecución más larga que el intervalo y contar las ejecuciones simultáneas de la tarea",
+      "exigencia": "GRADUABLE",
+      "fuente": "Kubernetes documentation, CronJob: concurrencyPolicy Forbid (kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/); Google, Site Reliability Engineering, capítulo Distributed Periodic Scheduling with Cron",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "periodo-programado",
+      "regla": "Each run works on the period it is due for, computed from its scheduled time, not from the clock when it starts.",
+      "dato": "the period of data or work each run covers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Maxime Beauchemin, Functional Data Engineering: a modern paradigm for batch data processing; Apache Airflow documentation, DAG Runs (intervalo de datos de cada ejecución)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "perdidas-declaradas",
+      "regla": "The task declares what happens to runs missed while the system was down: they are caught up or skipped.",
+      "dato": "the declared handling of missed runs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la definición de la tarea y exigir una política declarada para las ejecuciones perdidas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Kubernetes documentation, CronJob: startingDeadlineSeconds; Apache Airflow documentation, Catchup; Google, Site Reliability Engineering, capítulo Distributed Periodic Scheduling with Cron (omitir frente a duplicar un lanzamiento)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "resultado-registrado",
+      "regla": "Each run records its start, its end and its outcome, and a failed or missed run is visible to the operator.",
+      "dato": "the record each run leaves",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "forzar una ejecución fallida y comprobar que queda registrada con inicio, fin y resultado",
+      "exigencia": "GRADUABLE",
+      "fuente": "Kubernetes documentation, CronJob: historial de ejecuciones terminadas y fallidas (successfulJobsHistoryLimit, failedJobsHistoryLimit); Google, Site Reliability Engineering, capítulo Distributed Periodic Scheduling with Cron",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "zona-horaria-declarada",
+      "regla": "The schedule declares its time zone, and the task never depends on the local time of the machine it runs on.",
+      "dato": "the time zone of each schedule",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la definición del horario y exigir una zona horaria explícita",
+      "exigencia": "GRADUABLE",
+      "fuente": "Kubernetes documentation, CronJob, zonas horarias: sin zona declarada, el horario se interpreta en la zona local del controlador",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

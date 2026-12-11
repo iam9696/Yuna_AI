@@ -1,0 +1,71 @@
+{
+  "eje": "state",
+  "pieza": "source/USER",
+  "contratos": [
+    {
+      "id": "la-respuesta-decide",
+      "regla": "The user's answer is the decision on the question it answers; it is applied as given, not reinterpreted or weighed against the producer's own preference.",
+      "dato": "the user's answer and the part of the work it decides",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "solo-lo-que-responde",
+      "regla": "The answer settles only the question it answers; what it does not answer keeps its previous state, held work included.",
+      "dato": "the parts of the work the user's answer does not mention",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "lo retenido sin contestar sigue retenido",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "anadido-no-cambia",
+      "regla": "A request that adds is met by adding; what already exists stays unchanged.",
+      "dato": "the existing content of the work, before and after an addition the user asked for",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "se añade sin cambiar lo que ya hay»",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "cambio-acotado",
+      "regla": "A request that changes is met by changing the part it names; what lies next to that part is not changed with it.",
+      "dato": "the parts of the work next to the one a change request names",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "diff de antes y después que separa la parte que nombra el cambio de lo demás",
+      "exigencia": "GRADUABLE",
+      "fuente": "se cambia una propiedad de lo que ya hay»",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "lo-no-decidido-se-pregunta",
+      "regla": "What the answer leaves undecided is asked back as a question in words the user can answer; it is not decided for the user.",
+      "dato": "each point the user's answer leaves open",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "la decisión de alcance viaja como hueco DEFERRED",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

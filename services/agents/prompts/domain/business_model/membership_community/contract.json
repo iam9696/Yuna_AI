@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "business_model/membership_community",
+  "contratos": [
+    {
+      "id": "cuota-y-renovacion-antes-de-unirse",
+      "regla": "Before joining, the member sees the fee per billing period, the duration, whether it renews automatically and how to end it.",
+      "dato": "the membership conditions and the moment the artifact shows them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del paso previo a unirse que busque cuota por período, duración, renovación y forma de terminar",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 6.1, letras e) y o), y art. 8.2; Real Decreto Legislativo 1/2007 (TRLGDCU), art. 98.2",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "baja-por-la-misma-via",
+      "regla": "A member can leave in the same way the membership was taken, with no penalty and no onerous or disproportionate burden.",
+      "dato": "the way to end the membership, against the way it was taken",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el canal y el número de pasos del alta con los de la baja",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "TRLGDCU, art. 62.3",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "normas-publicadas",
+      "regla": "The community rules state, in clear language, what content is restricted and how moderation works.",
+      "dato": "the community rules the artifact publishes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2022/2065 (Reglamento de Servicios Digitales), art. 14.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "aviso-de-contenido-ilicito",
+      "regla": "Anyone can report content they consider illegal through an easy-to-use electronic mechanism.",
+      "dato": "the reporting mechanism for content that members publish",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada contenido publicado por socios que busque el control de denuncia",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2022/2065, art. 16.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "perfil-privado-por-defecto",
+      "regla": "By default, a member's personal data is not made visible to an indefinite number of people; what others see, the member chooses.",
+      "dato": "the default visibility of each field of a member's profile",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la visibilidad inicial de cada campo del perfil en un alta nueva",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2016/679 (RGPD), art. 25.2",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Tiers, forums, events, member directories, messaging and badges exist only as the input declares them; being a membership community adds none of them.",
+      "dato": "the community features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

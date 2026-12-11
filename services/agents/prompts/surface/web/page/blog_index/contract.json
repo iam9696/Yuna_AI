@@ -1,0 +1,62 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/blog_index",
+  "contratos": [
+    {
+      "id": "enlace-por-titulo",
+      "regla": "Each entry links to its article through its title, and the link text is that title.",
+      "dato": "the link of each entry of the index",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: por cada entrada, un enlace a su artículo cuyo texto es el título del artículo",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.4.4 (Link Purpose (In Context))",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "paginas-con-direccion",
+      "regla": "A list split into pages gives each page its own address, and opening that address loads that page directly.",
+      "dato": "the address of each page of the index",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir directamente la dirección de una página intermedia del índice y comprobar que lista las mismas entradas que al llegar navegando",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, Pagination, incremental page loading, and their impact on Google Search: cada página con su propia URL",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "no-solo-por-fecha",
+      "regla": "The topics the input assigns to the articles are offered as a way to browse; the date is never the only way through the list.",
+      "dato": "the ways to browse the index, against the topics the input gives",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, Weblog Usability: The Top Ten Design Mistakes (Nielsen Norman Group): el calendario como única navegación",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "entradas-de-la-entrada",
+      "regla": "The index reads the articles and does not author them: each entry's title, date and summary come from its article in the input, and no summary says what the article does not.",
+      "dato": "the title, date and summary of each entry, against the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "it does not author it»",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

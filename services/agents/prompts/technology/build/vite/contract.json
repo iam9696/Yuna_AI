@@ -1,0 +1,90 @@
+{
+  "eje": "technology",
+  "pieza": "build/vite",
+  "contratos": [
+    {
+      "id": "sin-comprobacion-de-tipos",
+      "regla": "Vite transpiles TypeScript without checking types; type errors are caught by a separate tsc --noEmit step.",
+      "dato": "the scripts that build and check the TypeScript sources",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los scripts del package.json y comprobar que alguno ejecuta tsc --noEmit (o vue-tsc/svelte-check) además de vite build",
+      "exigencia": "GRADUABLE",
+      "fuente": "la comprobación va en un proceso aparte (tsc --noEmit)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "modulos-aislados",
+      "regla": "Vite compiles each file on its own: isolatedModules is on in tsconfig.json and type-only imports use import type.",
+      "dato": "the compiler options of tsconfig.json and the imports of each TypeScript file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "tsc --noEmit con isolatedModules activo marca cada construcción que no se compila fichero a fichero",
+      "exigencia": "GRADUABLE",
+      "fuente": "vite.dev/guide/features#isolatedmodules: isolatedModules debe estar a true porque la transpilación es fichero a fichero",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "variables-con-prefijo",
+      "regla": "Client code reads configuration only through import.meta.env, where only variables with the VITE_ prefix arrive; it reads nothing from process.env.",
+      "dato": "every read of an environment value in code that runs in the browser",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código de cliente en busca de process.env y de lecturas de import.meta.env cuyo nombre no empiece por VITE_ (salvo MODE, BASE_URL, PROD, DEV, SSR)",
+      "exigencia": "GRADUABLE",
+      "fuente": "vite.dev/guide/env-and-mode: import.meta.env expone solo las variables con el prefijo envPrefix (VITE_ por defecto) más las constantes integradas",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "prefijo-publico",
+      "regla": "A VITE_ variable ends up in the client bundle; no secret is given that prefix.",
+      "dato": "the names and contents of the VITE_ variables",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "vite.dev/guide/env-and-mode (Security Notes): las variables VITE_* acaban en el código de cliente y no deben contener información sensible",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "carpeta-publica",
+      "regla": "Files in the public directory are referenced by root-absolute URL and never imported from source; assets that source imports live outside it.",
+      "dato": "the references to static assets in source code and markup",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports del código fuente en busca de rutas dentro de la carpeta pública (publicDir)",
+      "exigencia": "GRADUABLE",
+      "fuente": "vite.dev/guide/assets#the-public-directory: los ficheros de public se sirven en la raíz tal cual y se referencian con ruta absoluta, no se importan desde el código",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-modulos-de-node",
+      "regla": "Browser code imports no Node built-in module; Vite does not polyfill them.",
+      "dato": "the imports of code that runs in the browser",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports del código de cliente en busca de módulos internos de Node (node:*, fs, path, crypto…); vite build solo avisa de «Module has been externalized for browser compatibility»",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "vite.dev/guide/troubleshooting#module-externalized-for-browser-compatibility: Vite no aplica polyfills de los módulos de Node en el navegador",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

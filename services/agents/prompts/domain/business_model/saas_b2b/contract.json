@@ -1,0 +1,104 @@
+{
+  "eje": "domain",
+  "pieza": "business_model/saas_b2b",
+  "contratos": [
+    {
+      "id": "contrato-de-encargo",
+      "regla": "The terms include a written processing agreement: the service processes the customer's personal data only on the customer's documented instructions, and the agreement states the subject, duration, nature and purpose of the processing, the types of data and the categories of data subjects.",
+      "dato": "the processing agreement the artifact offers its customers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2016/679 (RGPD), art. 28.3 y art. 28.9",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "subencargados-autorizados",
+      "regla": "Sub-processors are engaged only with the customer's prior written authorisation; under a general authorisation, the customer is told of every intended change and can object to it.",
+      "dato": "the list of sub-processors and the way the artifact informs of changes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RGPD, art. 28.2 y art. 28.4",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "devolver-o-suprimir",
+      "regla": "When the service ends, the customer chooses whether its personal data is deleted or returned, and the existing copies are deleted unless a law requires keeping them.",
+      "dato": "what happens to the customer's personal data when the service ends",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RGPD, art. 28.3, letra g)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cambio-de-proveedor",
+      "regla": "The customer can export its data and switch to another provider; the terms state the switching process, a notice period of at most two months and the data that can be exported.",
+      "dato": "the export and switching terms and the export function",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2023/2854 (Reglamento de Datos), arts. 23 y 25; aplicable desde el 12 de septiembre de 2025 (art. 50)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "brecha-avisada-al-cliente",
+      "regla": "A personal data breach is notified to the customer without undue delay after the service becomes aware of it.",
+      "dato": "the breach notification the terms promise to the customer",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RGPD, art. 33.2",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cliente-no-consumidor",
+      "regla": "Business customers are not offered the consumer withdrawal right or other consumer rights unless the input declares them.",
+      "dato": "the rights the artifact offers business customers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), art. 3.1 (concepto de consumidor)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Single sign-on, roles, audit logs, service levels and integrations exist only as the input declares them; selling software as a service to businesses adds none of them.",
+      "dato": "the business features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

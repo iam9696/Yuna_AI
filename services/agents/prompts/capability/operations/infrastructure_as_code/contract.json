@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "operations/infrastructure_as_code",
+  "contratos": [
+    {
+      "id": "aplicar-dos-veces",
+      "regla": "Applying the same definition twice makes no change the second time.",
+      "dato": "each infrastructure definition and the changes its application makes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "aplicar la definición y volver a calcular los cambios: el segundo cálculo debe salir vacío",
+      "exigencia": "GRADUABLE",
+      "fuente": "Kief Morris, Infrastructure as Code (O'Reilly): idempotencia de la aplicación de definiciones",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mismas-definiciones-por-entorno",
+      "regla": "Every environment is built from the same definitions, differing only in declared parameters.",
+      "dato": "the definitions each environment is built from",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada entorno instancia los mismos módulos y que lo que cambia entre ellos vive solo en sus parámetros declarados",
+      "exigencia": "GRADUABLE",
+      "fuente": "Kief Morris, Infrastructure as Code (O'Reilly): pilas reutilizables configuradas por parámetros; The Twelve-Factor App, X. Dev/prod parity (12factor.net/dev-prod-parity)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "versiones-fijadas",
+      "regla": "Every reused module and provider is pinned to an exact or bounded version.",
+      "dato": "the modules and providers each definition reuses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear las definiciones y exigir una restricción de versión en cada módulo y proveedor que reutilizan",
+      "exigencia": "GRADUABLE",
+      "fuente": "HashiCorp, Terraform documentation, Version Constraints (developer.hashicorp.com/terraform/language/expressions/version-constraints)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cambios-revisados-antes",
+      "regla": "Every change is previewed as the set of changes the tool will make, and that preview is reviewed before it is applied.",
+      "dato": "each application of an infrastructure change",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "exigir que cada aplicación lleve un plan guardado y aprobado y que lo aplicado coincida con ese plan",
+      "exigencia": "GRADUABLE",
+      "fuente": "HashiCorp, Terraform documentation, terraform plan (developer.hashicorp.com/terraform/cli/commands/plan); Kief Morris, Infrastructure as Code (O'Reilly): revisión de cambios en el pipeline",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "todo-en-codigo",
+      "regla": "Every piece of infrastructure is defined in version-controlled code, and no change is made by hand outside it.",
+      "dato": "the infrastructure that exists and where each part of it is defined",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar el inventario real de recursos con los declarados en el código versionado y listar los que no tienen definición",
+      "exigencia": "GRADUABLE",
+      "fuente": "Kief Morris, Infrastructure as Code (O'Reilly): definir todo como código y no hacer cambios fuera de él",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "deriva-corregida-en-codigo",
+      "regla": "The real infrastructure is compared with its definition, and every difference is corrected through the code.",
+      "dato": "the differences between the real infrastructure and its definition",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un cálculo periódico de cambios contra la infraestructura real que avise de toda diferencia con la definición",
+      "exigencia": "GRADUABLE",
+      "fuente": "Kief Morris, Infrastructure as Code (O'Reilly): deriva de configuración (configuration drift)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

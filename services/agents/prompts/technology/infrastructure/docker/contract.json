@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/docker",
+  "contratos": [
+    {
+      "id": "forma-exec",
+      "regla": "CMD and ENTRYPOINT use the exec form, a JSON array such as [\"node\", \"server.js\"]; the shell form is not used for them.",
+      "dato": "the CMD and ENTRYPOINT instructions of each Dockerfile",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el Dockerfile y exigir que CMD y ENTRYPOINT sean un array JSON; hadolint (DL3025) lo comprueba",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.docker.com/reference/dockerfile: shell and exec form; en la forma shell el proceso corre bajo /bin/sh -c y no recibe las señales",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "dependencias-antes-del-codigo",
+      "regla": "The dependency manifests and lockfile are copied and the dependencies installed before the rest of the source is copied.",
+      "dato": "the order of the COPY and RUN instructions of each build stage",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.docker.com/build/cache/optimize: ordenar las capas para que lo que cambia poco vaya antes; copiar primero los ficheros de dependencias",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "apt-en-un-run",
+      "regla": "apt-get update and apt-get install run in the same RUN instruction, with the packages listed explicitly and the package lists removed in that same instruction.",
+      "dato": "every RUN instruction that installs system packages",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el Dockerfile: apt-get update sin apt-get install en el mismo RUN, o un RUN de instalación que no borra /var/lib/apt/lists; hadolint (DL3009) lo señala",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.docker.com/build/building/best-practices: «apt-get»: combinar siempre update e install en el mismo RUN y limpiar las listas de paquetes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "copy-antes-que-add",
+      "regla": "Local files are copied with COPY; ADD is used only to fetch a remote source or to extract a local archive.",
+      "dato": "every ADD instruction of each Dockerfile",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el Dockerfile y señalar los ADD cuyo origen es un fichero o carpeta local que no es un archivo comprimido; hadolint (DL3020) lo comprueba",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.docker.com/build/building/best-practices: «ADD or COPY»: COPY para copiar ficheros locales",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "workdir-absoluto",
+      "regla": "WORKDIR sets an absolute path, and no RUN changes directory with cd.",
+      "dato": "the WORKDIR and RUN instructions of each Dockerfile",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el Dockerfile: WORKDIR con ruta relativa o RUN que empieza por cd; hadolint (DL3000 y DL3003) lo comprueba",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.docker.com/build/building/best-practices: «WORKDIR»: usar rutas absolutas y evitar RUN cd … && …",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

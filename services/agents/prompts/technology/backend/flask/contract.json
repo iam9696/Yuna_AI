@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "backend/flask",
+  "contratos": [
+    {
+      "id": "fabrica-y-blueprints",
+      "regla": "The app is built by a create_app() factory, and its routes are grouped in Blueprints that the factory registers.",
+      "dato": "how the application object is created and where its routes are registered",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "flask.palletsprojects.com/en/stable/patterns/appfactories/ (Application Factories) y flask.palletsprojects.com/en/stable/blueprints/",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-depurador",
+      "regla": "Debug mode and the interactive debugger are off in production.",
+      "dato": "the debug setting of the production configuration and of the start command",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear la configuración de producción y la orden de arranque en busca de debug=True, FLASK_DEBUG=1 o --debug",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "flask.palletsprojects.com/en/stable/debugging/: el depurador permite ejecutar código Python arbitrario desde el navegador y no se usa en producción",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "servidor-wsgi",
+      "regla": "Production serves the app through a WSGI server such as Gunicorn or Waitress, never through flask run or app.run().",
+      "dato": "the command that serves the app in production",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la orden de arranque de producción y fallar con flask run o con un script que llame a app.run()",
+      "exigencia": "GRADUABLE",
+      "fuente": "flask.palletsprojects.com/en/stable/deploying/: el servidor de desarrollo no se usa al desplegar en producción",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contexto-de-aplicacion",
+      "regla": "Code that uses current_app, g or app-bound extensions outside a request runs inside with app.app_context().",
+      "dato": "the code that runs outside a request: commands, jobs, scripts and tests",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar esos comandos y pruebas: fuera de contexto Flask lanza RuntimeError «Working outside of application context»",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "flask.palletsprojects.com/en/stable/appcontext/ (The Application Context)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-api-retirada",
+      "regla": "No API removed in Flask 2.3 is used: before_first_request, flask.json.JSONEncoder and JSONDecoder, app.json_encoder and app.json_decoder.",
+      "dato": "the Flask APIs the code calls",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de before_first_request, JSONEncoder, JSONDecoder, json_encoder y json_decoder",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "flask.palletsprojects.com/en/stable/changes/ (Version 2.3.0): se retiran before_first_request y las clases y atributos JSONEncoder y JSONDecoder; la personalización pasa a app.json",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

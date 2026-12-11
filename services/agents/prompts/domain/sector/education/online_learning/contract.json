@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/education/online_learning",
+  "contratos": [
+    {
+      "id": "modalidad-y-calendario-literales",
+      "regla": "Self-paced, live online, scheduled cohort and blended learning are identified by the supplied delivery mode and calendar; recorded content is not presented as live teaching, and a course with no live component is not given one.",
+      "dato": "the delivery mode, live sessions, schedule and recorded or live nature of each course component",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "International Council for Open and Distance Education, Quality Standards for Open, Distance and Online Learning; Online Learning Consortium, Quality Scorecard, diseño y modalidades de enseñanza en línea. Sin verificación del texto oficial en esta sesión; no se citan apartados",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "acceso-caducidad-y-disponibilidad-declarados",
+      "regla": "Course access duration, start and end dates, live-session availability, offline availability and future content releases reproduce the supplied terms; purchase or enrolment is not described as perpetual access unless declared.",
+      "dato": "the access period, availability dates, offline use and release schedule promised for each course",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las promesas de acceso, fechas y disponibilidad con las condiciones aportadas y señalar acceso perpetuo o contenido futuro no declarado",
+      "exigencia": "GRADUABLE",
+      "fuente": "Directiva 2011/83/UE, información precontractual y contenido digital; Real Decreto Legislativo 1/2007 (TRLGDCU), información veraz y contratos a distancia. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "progreso-no-es-logro-evaluado",
+      "regla": "Content viewed, completion marks and progress percentages are not described as assessed mastery or a passed examination; completion and achievement use only the supplied assessment and completion criteria.",
+      "dato": "the meaning of each progress indicator, completion mark, mastery claim and assessment result",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ADL Initiative, Experience API (xAPI), distinción entre enunciados de actividad y evidencia de evaluación; 1EdTech Consortium, Caliper Analytics, perfiles de actividad y evaluación. Sin verificación del texto oficial en esta sesión; no se citan apartados",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Video lessons, downloadable materials, discussion forums, live classes, progress tracking, mobile access and course completion badges appear only as the input declares them; online learning adds none of them.",
+      "dato": "the online-learning features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

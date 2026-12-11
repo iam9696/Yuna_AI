@@ -1,0 +1,66 @@
+{
+  "eje": "surface",
+  "pieza": "mobile/push_notification",
+  "contratos": [
+    {
+      "id": "abre-su-contenido",
+      "regla": "Tapping a notification opens the app on the screen of the content it announces.",
+      "dato": "the screen each kind of notification opens when tapped",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Android Developers, «Create a notification», fijar la acción del toque: abrir la pantalla que corresponde a la notificación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "por-categorias",
+      "regla": "Each kind of notification has its own category, which the user can turn off without turning off the others.",
+      "dato": "the kinds of notification the app sends and the category of each",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del código: cada tipo de notificación publicado con un canal o categoría propios, y ninguno con el canal por defecto",
+      "exigencia": "GRADUABLE",
+      "fuente": "Android Developers, «Create and manage notification channels»: cada tipo de notificación en su canal, que el usuario controla por separado",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-datos-sensibles",
+      "regla": "The text of a notification carries no sensitive personal or confidential information; that content is shown inside the app once it opens.",
+      "dato": "the title and text of each notification",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Apple App Store Review Guidelines, 4.5.4 (Push Notifications): no usarlas para enviar información personal sensible o confidencial; Android Developers, «Create a notification», visibilidad en la pantalla de bloqueo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "promocion-con-consentimiento",
+      "regla": "Promotional notifications go only to users who opted in through consent text in the app, and the app offers a way to opt out.",
+      "dato": "each promotional notification, the consent behind it and the opt-out control",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Apple App Store Review Guidelines, 4.5.4 (Push Notifications): promociones o marketing directo solo con aceptación explícita mediante un texto de consentimiento en la app, y con una forma de darse de baja en la app",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "token-al-dia",
+      "regla": "The device's push token is sent to the server each time the system issues a new one.",
+      "dato": "the handling of the device's push token",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Firebase documentation, «Best practices for FCM registration management»; Apple Developer Documentation, «Registering your app with APNs»: el token puede cambiar y se pide en cada arranque",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "app-sin-notificaciones",
+      "regla": "The app works fully with notifications turned off; a notification is never the only way to reach information or finish a task.",
+      "dato": "the app's features with notifications turned off",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple App Store Review Guidelines, 4.5.4 (Push Notifications): la app no debe necesitar las notificaciones para funcionar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

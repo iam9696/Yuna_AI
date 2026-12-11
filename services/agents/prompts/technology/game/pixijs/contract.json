@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "game/pixijs",
+  "contratos": [
+    {
+      "id": "aplicacion-pixi-inicializada",
+      "regla": "In PixiJS 8, await Application.init before accessing the application's renderer or canvas.",
+      "dato": "initialization of PixiJS 8 Application consumers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "pixijs.com, v8 guides: Application",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "recursos-pixi-resueltos",
+      "regla": "Await PixiJS Assets.load before using the assets it loads.",
+      "dato": "assets loaded by PixiJS Assets.load",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "pixijs.com, guides: Assets",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ticker-pixi-objeto",
+      "regla": "In PixiJS 8, read deltaTime or deltaMS from the Ticker object passed to a ticker callback instead of treating the callback argument as a number.",
+      "dato": "PixiJS 8 ticker callback arguments",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "pixijs.com, v8 migration guide: Ticker",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "textura-pixi-compartida",
+      "regla": "Keep a shared PixiJS texture alive while any remaining display object uses it; exclude that texture from an individual object's destroy operation.",
+      "dato": "shared textures affected by PixiJS display object destruction",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "pixijs.com, guides: Garbage Collection; Sprite.destroy API",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

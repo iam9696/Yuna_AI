@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/administrative_support/security_services",
+  "contratos": [
+    {
+      "id": "cartel-de-videovigilancia",
+      "regla": "Every area under video surveillance carries a sign, in a visible place, stating that it is monitored, who the controller is and how to exercise data protection rights.",
+      "dato": "the information sign of each video surveillance installation the artifact sets up, offers or manages",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 3/2018 (LOPDGDD), art. 22.4 (dispositivo informativo en lugar suficientemente visible); Reglamento (UE) 2016/679 (RGPD), art. 13",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "imagenes-un-mes",
+      "regla": "Recorded images are deleted within one month of capture, except those kept to prove an act against the integrity of people, property or premises, which are made available to the competent authority within 72 hours of learning of the recording.",
+      "dato": "the retention of recorded images and the handling of those kept as evidence",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar la retención configurada del sistema de grabación (borrado automático en un mes o menos) y que cada grabación conservada lleva su motivo y la fecha de entrega a la autoridad",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 3/2018 (LOPDGDD), art. 22.3",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "via-publica-lo-imprescindible",
+      "regla": "Cameras capture the public road only to the extent indispensable to protect the premises they watch.",
+      "dato": "the field of view of each camera the artifact sets up, offers or manages",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 3/2018 (LOPDGDD), art. 22.2",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "alarma-verificada-antes-de-avisar",
+      "regla": "An alarm signal is passed to the police only after the alarm receiving centre has verified it by the technical or human means set out for alarm verification.",
+      "dato": "the handling of each alarm signal between its reception and any notice to the police",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 5/2014, de Seguridad Privada (servicios de gestión de alarmas); Orden INT/316/2011, sobre funcionamiento de los sistemas de alarma en el ámbito de la seguridad privada (verificación de las alarmas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Video surveillance, alarm monitoring, guards, patrols, remote access to cameras and response services exist only as the input declares them; being a security business adds none of them.",
+      "dato": "the security services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

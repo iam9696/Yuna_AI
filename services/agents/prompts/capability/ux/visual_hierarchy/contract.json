@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "ux/visual_hierarchy",
+  "contratos": [
+    {
+      "id": "lo-importante-destaca",
+      "regla": "The more important an element is, the more prominent it is; the most prominent element of each view is the one the content declares most important.",
+      "dato": "the prominence of each element of a view, against the importance the content gives it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Steve Krug, Don't Make Me Think, apartado «Create effective visual hierarchies»: cuanto más importante es algo, más prominente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "diferencias-claras",
+      "regla": "Elements that differ in importance differ clearly in size, weight or color; a small difference between levels is not used.",
+      "dato": "the size, weight and color of the elements of each level of importance",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Robin Williams, The Non-Designer's Design Book, principio de contraste: si los elementos no son iguales, que sean muy distintos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "proximidad-agrupa",
+      "regla": "Elements that belong together sit closer to each other than to elements that do not.",
+      "dato": "the spacing between the elements of a view and the groups they belong to",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer en el DOM las cajas de cada grupo y comprobar que la separación dentro del grupo es menor que la separación con sus vecinos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Robin Williams, The Non-Designer's Design Book, principio de proximidad; Steve Krug, Don't Make Me Think: lo que está relacionado lógicamente se relaciona visualmente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "alineacion-compartida",
+      "regla": "Every element is aligned with an edge or axis it shares with another element; nothing is placed arbitrarily.",
+      "dato": "the position of each element of a view",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer en el DOM las cajas calculadas de los elementos y listar los que no comparten borde ni eje con ningún otro",
+      "exigencia": "GRADUABLE",
+      "fuente": "Robin Williams, The Non-Designer's Design Book, principio de alineación: nada se coloca en la página de forma arbitraria",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "encabezados-coherentes",
+      "regla": "The visual level of each heading matches its structural level: a lower-level heading never looks more prominent than a higher one.",
+      "dato": "the size and weight of each heading, against its structural level",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar en el DOM el tamaño y el peso calculados de cada encabezado con su nivel y listar los que destacan más que uno de nivel superior",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.3.1 (Información y relaciones)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "orden-visual-y-de-lectura",
+      "regla": "The order in which a view reads visually is the order in which assistive technology reads its content.",
+      "dato": "the visual reading order of a view and the order of its content",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el orden de los elementos en el DOM con el orden visual de sus cajas calculadas en el sentido de lectura",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.3.2 (Secuencia significativa)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

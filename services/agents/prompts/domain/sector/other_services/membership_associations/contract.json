@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/other_services/membership_associations",
+  "contratos": [
+    {
+      "id": "sin-reparto-de-beneficios",
+      "regla": "Any surplus of the association goes to its purposes; no profit, return or share of the surplus is offered or paid to members.",
+      "dato": "every statement or operation of the artifact on the association's surplus and on economic benefits to members",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 1/2002, reguladora del Derecho de Asociación (los beneficios obtenidos se destinan exclusivamente al cumplimiento de los fines de la asociación, sin reparto entre los asociados)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "inscripcion-registral-declarada",
+      "regla": "The association is presented as registered, with its register and registration number, only as the input declares them.",
+      "dato": "the registration data the artifact shows for the association",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el registro y el número de inscripción que muestra el artefacto con los que declara la entrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Ley Orgánica 1/2002, reguladora del Derecho de Asociación (inscripción en el registro correspondiente a los solos efectos de publicidad; Registro Nacional de Asociaciones y registros autonómicos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "informacion-al-asociado",
+      "regla": "Each member can learn the composition of the governing and representative bodies, the state of the accounts and the course of the association's activity.",
+      "dato": "the information on bodies, accounts and activity the artifact makes available to members",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 1/2002, reguladora del Derecho de Asociación, art. 21, letra b) (derecho a ser informado de la composición de los órganos de gobierno y representación, del estado de cuentas y del desarrollo de la actividad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "audiencia-antes-de-sancion",
+      "regla": "A member is heard before any disciplinary measure is adopted against them, and is told the facts that give rise to it.",
+      "dato": "each disciplinary measure or expulsion the artifact records, and the hearing that precedes it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada medida disciplinaria registrada lleva antes un trámite de audiencia del asociado con los hechos comunicados",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 1/2002, reguladora del Derecho de Asociación, art. 21, letra c) (derecho a ser oído con carácter previo a la adopción de medidas disciplinarias y a ser informado de los hechos que las motiven)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "decisiones-de-la-asamblea",
+      "regla": "Dissolution, amendment of the statutes, disposal or sale of assets and remuneration of the members of the board are presented as decisions of the general assembly, not of the board.",
+      "dato": "who the artifact presents as taking each of these decisions",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 1/2002, reguladora del Derecho de Asociación (la Asamblea General como órgano supremo; mayoría cualificada para la disolución, la modificación de los estatutos, la disposición o enajenación de bienes y la remuneración de los miembros del órgano de representación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Member areas, online fee payment, member directories, event calendars, online voting, newsletters and donation forms appear only as the input declares them; being an association adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

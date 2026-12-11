@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "engineering/embedded_engineer",
+  "contratos": [
+    {
+      "id": "memoria-fijada-al-arrancar",
+      "regla": "No memory is acquired after start-up: every buffer and structure is sized and allocated at initialization.",
+      "dato": "every memory allocation in the code and the moment it happens",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un análisis estático que marque las llamadas de reserva de memoria alcanzables fuera de la inicialización",
+      "exigencia": "GRADUABLE",
+      "fuente": "Gerard J. Holzmann, «The Power of Ten: Rules for Developing Safety-Critical Code» (IEEE Computer): sin reserva dinámica de memoria tras la inicialización",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "bucles-acotados",
+      "regla": "Every loop has a fixed upper bound, and no recursion is used.",
+      "dato": "the loops and the call graph of the code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un análisis estático que marque los ciclos del grafo de llamadas y los bucles cuyo límite no se pueda acotar",
+      "exigencia": "GRADUABLE",
+      "fuente": "Gerard J. Holzmann, «The Power of Ten: Rules for Developing Safety-Critical Code» (IEEE Computer): flujo de control simple sin recursión y límite superior fijo en los bucles",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "cada-resultado-comprobado",
+      "regla": "The result of every call that can fail is checked, and every parameter that comes from outside is validated.",
+      "dato": "the calls that can fail and the parameters each function receives",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un análisis estático que marque los valores de retorno descartados de las llamadas que pueden fallar",
+      "exigencia": "GRADUABLE",
+      "fuente": "Gerard J. Holzmann, «The Power of Ten: Rules for Developing Safety-Critical Code» (IEEE Computer): comprobar el valor de retorno y la validez de los parámetros",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "plazo-con-peor-caso-medido",
+      "regla": "Work that has a deadline has a measured worst-case execution time that fits within it.",
+      "dato": "each task with a deadline and its measured worst-case execution time",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Hermann Kopetz, Real-Time Systems: Design Principles for Distributed Embedded Applications (Springer): tiempo de ejecución en el peor caso",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "estado-seguro-y-vigilante",
+      "regla": "Every fault has a declared safe state the device falls into, and a watchdog recovers the device from a hang.",
+      "dato": "the faults the code detects, the state each leads to and the watchdog handling",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "IEC 61508 (seguridad funcional): estado seguro; Jack Ganssle, The Art of Designing Embedded Systems (Newnes): temporizadores de vigilancia",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/about",
+  "contratos": [
+    {
+      "id": "quien-y-que-primero",
+      "regla": "The page opens by saying who the operator is and what it does, in one or two sentences, before history, values or team.",
+      "dato": "the opening of the about page",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Nielsen Norman Group, investigación sobre páginas About Us (About Us Information on Websites): un resumen breve de quién es y qué hace la organización al principio",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "hechos-de-la-entrada",
+      "regla": "Every fact on the page (names, dates, figures, people, clients, awards) comes from the input; none is added.",
+      "dato": "the facts the about page states, against the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "fotos-con-alternativa",
+      "regla": "A photo of people or places has a text alternative saying who or what it shows; a decorative image is hidden from assistive technology.",
+      "dato": "every image of the about page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: toda imagen con texto alternativo, vacío solo en las marcadas como decorativas",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.1.1 (Non-text Content); W3C WAI Images Tutorial (w3.org/WAI/tutorials/images/)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "camino-al-contacto",
+      "regla": "The page leads to the contact details or to the contact page.",
+      "dato": "the links and contact details on the about page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: un enlace a la página de contacto o los datos de contacto de la entrada presentes en la página",
+      "exigencia": "GRADUABLE",
+      "fuente": "Nielsen Norman Group, investigación sobre páginas About Us (About Us Information on Websites): la información de contacto se alcanza desde la sección About Us",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "presenta-no-transacciona",
+      "regla": "The page presents the operator; purchase, booking and account actions belong to other surfaces.",
+      "dato": "the actions offered on the about page",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "it does not transact. Cart, checkout, account and session machinery belong to other surfaces»",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "payments/mollie",
+  "contratos": [
+    {
+      "id": "clave-live-y-test-en-servidor",
+      "regla": "API keys, live_ and test_, are used only on the server; Mollie Components in the browser receive only the profile ID.",
+      "dato": "every Mollie credential the code reads and the place where it runs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código de cliente y el paquete servido al navegador en busca de cadenas live_ o test_ con forma de clave de API y de lecturas de la variable de la clave",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.mollie.com/overview/authentication (las claves de API autentican desde el servidor); docs.mollie.com/components/overview (Mollie Components se inicializa con el identificador de perfil)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "webhook-url-al-crear",
+      "regla": "Each payment is created with its webhookUrl and its redirectUrl.",
+      "dato": "every payment creation request",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas de creación de pagos y fallar con las que no pasan webhookUrl o redirectUrl",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.mollie.com/reference/create-payment: redirectUrl y webhookUrl son parámetros de la creación del pago",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "pago-en-enlace-checkout",
+      "regla": "The customer is sent to the _links.checkout.href of the created payment to pay.",
+      "dato": "the page the customer is sent to after the payment is created",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.mollie.com/reference/create-payment: la respuesta lleva _links.checkout, la página de pago a la que se redirige al cliente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "webhook-consulta-el-pago",
+      "regla": "The webhook request carries only the id of the payment; the handler fetches that payment from the API and reads its status there, never from the request.",
+      "dato": "the handler that receives Mollie webhooks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que envíe al manejador un id con un estado inventado en el cuerpo y compruebe que el estado leído es el que devuelve la API",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.mollie.com/overview/webhooks: la llamada solo trae el id del objeto; el estado se obtiene consultándolo en la API",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "importe-como-texto-decimal",
+      "regla": "amount.value is a string with exactly the decimals of its currency, two for EUR, next to amount.currency, and is formatted from the stored amount when the request is built.",
+      "dato": "the amount object of every payment and refund request",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que construya peticiones con varios importes y compruebe que value es una cadena con los decimales de su moneda",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.mollie.com/reference/create-payment: amount lleva currency y value, una cadena con el número correcto de decimales",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "solo-paid-confirma",
+      "regla": "Only the status paid of the fetched payment confirms it; open, pending and authorized do not, and canceled, expired and failed end it without payment.",
+      "dato": "the payment statuses the code reads and what it does on each",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.mollie.com/payments/status-changes: estados open, pending, authorized, paid, canceled, expired y failed",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

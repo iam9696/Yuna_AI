@@ -1,0 +1,62 @@
+{
+  "eje": "capability",
+  "pieza": "quality/performance_testing",
+  "contratos": [
+    {
+      "id": "rendimiento-modelo-de-llegadas",
+      "regla": "Specify whether the workload controls independent arrivals or a fixed population of concurrent clients.",
+      "dato": "the arrival model of a performance workload",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Brendan Gregg, Systems Performance: Enterprise and the Cloud; Gil Tene, How NOT to Measure Latency",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "rendimiento-generador-validado",
+      "regla": "Verify that the load generator can deliver the offered workload without becoming the limiting resource.",
+      "dato": "load-generator capacity during performance testing",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Brendan Gregg, Systems Performance: Enterprise and the Cloud; Gil Tene, How NOT to Measure Latency",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "rendimiento-fallos-en-denominador",
+      "regla": "Account for failed and timed-out operations in performance results rather than reporting only successful completions.",
+      "dato": "the population of attempts represented in performance results",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Brendan Gregg, Systems Performance: Enterprise and the Cloud; Gil Tene, How NOT to Measure Latency",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "rendimiento-prueba-vacia-no-capacidad",
+      "regla": "A low-load functional success does not establish capacity at the target workload.",
+      "dato": "claims of capacity from functional success",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Brendan Gregg, Systems Performance: Enterprise and the Cloud; Gil Tene, How NOT to Measure Latency",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

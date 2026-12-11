@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "frontend/sveltekit",
+  "contratos": [
+    {
+      "id": "load-de-servidor-para-lo-privado",
+      "regla": "A load function that uses the database, secrets or another server-only resource lives in +page.server or +layout.server; a load in +page or +layout runs on the server and in the browser.",
+      "dato": "the load functions of each route and the resources they use",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "svelte.dev/docs/kit/load, Universal vs server: el load universal corre en servidor y navegador; el de +page.server solo en el servidor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "entorno-por-modulos-env",
+      "regla": "Server-only values are imported from $env/static/private or $env/dynamic/private, and values the browser reads from $env/static/public or $env/dynamic/public, with the PUBLIC_ prefix.",
+      "dato": "every read of an environment value and the module it comes from",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código escrito en busca de process.env e import.meta.env y de lecturas de $env/*/public sin el prefijo PUBLIC_",
+      "exigencia": "GRADUABLE",
+      "fuente": "svelte.dev/docs/kit/$env-static-private y svelte.dev/docs/kit/$env-static-public: los módulos privados no se pueden importar en código de cliente y los públicos solo exponen las variables con PUBLIC_",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "modulos-de-servidor",
+      "regla": "Server-only modules live under $lib/server or carry .server in their name, and no code that reaches the browser imports them.",
+      "dato": "the server-only modules and the places that import them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar vite build: SvelteKit falla cuando código de cliente importa un módulo de servidor; ningún runner lo ejecuta hoy",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "svelte.dev/docs/kit/server-only-modules: $lib/server y los ficheros .server no se pueden importar desde código público",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mutaciones-con-form-actions",
+      "regla": "Form submissions are handled by the actions exported from +page.server, and the form uses use:enhance.",
+      "dato": "the forms that write data and the server code that handles them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "svelte.dev/docs/kit/form-actions: las actions de +page.server reciben los POST de formularios, y use:enhance mejora el envío sin recargar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "error-y-redirect-sin-throw",
+      "regla": "error() and redirect() are called without throw, and never inside a try block that catches what they throw.",
+      "dato": "each call to error and redirect and the code around it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código escrito en busca de throw error(, throw redirect( y de llamadas a error o redirect dentro de un try",
+      "exigencia": "GRADUABLE",
+      "fuente": "svelte.dev/docs/kit/migrating-to-sveltekit-2: en SvelteKit 2 error y redirect lanzan por sí mismos; un try que los envuelve los captura",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cookies-con-path",
+      "regla": "Every cookies.set, cookies.delete and cookies.serialize call passes path.",
+      "dato": "the options of each cookie call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar tipos con svelte-check: en SvelteKit 2 path es obligatorio en las opciones y su ausencia es error de tipos; ningún runner lo ejecuta hoy",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "svelte.dev/docs/kit/migrating-to-sveltekit-2: path es obligatorio al fijar, borrar o serializar cookies",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

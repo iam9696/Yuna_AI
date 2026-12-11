@@ -1,0 +1,76 @@
+{
+  "eje": "technology",
+  "pieza": "quality/eslint",
+  "contratos": [
+    {
+      "id": "configuracion-plana",
+      "regla": "ESLint 9 is configured in eslint.config.js (or .mjs, .cjs), exporting an array of configuration objects; no .eslintrc file is written.",
+      "dato": "the ESLint configuration files the work writes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "eslint.org/docs/latest/use/configure/configuration-files; eslint.org/docs/latest/use/migrate-to-9.0.0: la configuración plana es la de por defecto y eslintrc queda obsoleto; eslint 9.39.5 en la sección dependencias de las mallas web",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "claves-de-la-configuracion-plana",
+      "regla": "Globals, parser and parser options go under languageOptions; the eslintrc keys env, root, overrides and a top-level parser, parserOptions or globals are not used.",
+      "dato": "the keys of each configuration object in eslint.config",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "eslint.org/docs/latest/use/configure/language-options; eslint.org/docs/latest/use/configure/migration-guide: env, globals y parser pasan a languageOptions",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "plugins-como-objetos",
+      "regla": "Plugins are imported as modules and registered in plugins as an object keyed by namespace, never as an array of names.",
+      "dato": "the plugins key of each configuration object",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear eslint.config en busca de plugins con forma de array; ESLint lo rechaza como error de configuración (código 2)",
+      "exigencia": "GRADUABLE",
+      "fuente": "eslint.org/docs/latest/use/configure/plugins: en la configuración plana, plugins es un objeto que asocia cada espacio de nombres a su objeto de plugin",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ignorados-en-la-configuracion",
+      "regla": "Ignored files are declared in an ignores key of eslint.config; no .eslintignore file is written.",
+      "dato": "the ignore declarations of the ESLint setup",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre .eslintignore; ESLint 9 no lo lee y solo emite un aviso",
+      "exigencia": "GRADUABLE",
+      "fuente": "eslint.org/docs/latest/use/configure/ignore: en la configuración plana los ignorados van en ignores; .eslintignore ya no se admite",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-errores-de-lint",
+      "regla": "The code passes the project's ESLint configuration with zero errors.",
+      "dato": "the sources ESLint lints with the project configuration",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "eslint.org/docs/latest/use/command-line-interface (exit codes): ESLint sale con 1 cuando hay errores de lint",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "business_model/ecommerce_d2c",
+  "contratos": [
+    {
+      "id": "plazo-de-entrega",
+      "regla": "The delivery time is stated before the order; with no agreed time, goods are delivered without undue delay and within 30 days of the contract.",
+      "dato": "the delivery time the artifact states and the moment it states it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del paso previo a confirmar que busque el plazo de entrega",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), art. 66 bis.1; Directiva 2011/83/UE, art. 6.1, letra g), y art. 18.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "restricciones-al-inicio",
+      "regla": "Delivery restrictions and the accepted payment methods are shown clearly at the latest when the ordering process starts.",
+      "dato": "the delivery restrictions and payment methods, and the step where the artifact shows them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del primer paso del pedido que busque las restricciones de entrega y los medios de pago",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 8.3; TRLGDCU, art. 98",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "precio-total-con-envio",
+      "regla": "The price shown includes taxes and the delivery costs are stated before the order; a cost not stated before the order is not charged.",
+      "dato": "the prices, taxes and delivery costs the artifact shows, and the amounts it charges",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el total mostrado antes de confirmar con el importe que se cobra",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 6.1, letra e), y art. 6.6; Ley 34/2002 (LSSI-CE), art. 10.1, letra f)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "excepciones-al-desistimiento",
+      "regla": "Every product carries the 14-day withdrawal right except those the law excludes, such as goods made to the buyer's specifications or clearly personalised, goods that perish quickly and hygiene-sealed goods once unsealed; the product states its exception.",
+      "dato": "the withdrawal information of each product",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "TRLGDCU, art. 102.1 y art. 103, letras c), d) y e); Directiva 2011/83/UE, art. 9.1 y art. 16, letras c), d) y e)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "coste-de-devolucion",
+      "regla": "The buyer bears the direct cost of returning goods only when told so before the order; without that information, the seller bears it.",
+      "dato": "the return-cost information and the moment the artifact shows it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "TRLGDCU, art. 108.1; Directiva 2011/83/UE, art. 6.1, letra i), y art. 14.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Products, customer accounts, wishlists, reviews, newsletters and free returns exist only as the input declares them; selling direct adds none of them.",
+      "dato": "the shop features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

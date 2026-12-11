@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/fly_io",
+  "contratos": [
+    {
+      "id": "escucha-en-todas-las-interfaces",
+      "regla": "The app listens on 0.0.0.0, or on :: for IPv6, never only on localhost or 127.0.0.1.",
+      "dato": "the address the server process binds to",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "arrancar la imagen y comprobar con ss o netstat que el puerto escucha en 0.0.0.0 o ::; fly deploy avisa cuando la app no escucha en la dirección esperada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "fly.io/docs/networking/app-services: el proxy de Fly llega a la app por su interfaz de red, no por localhost",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "puerto-interno",
+      "regla": "internal_port in fly.toml is the port the app listens on.",
+      "dato": "the internal_port of the http_service or services sections and the port the process binds",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar internal_port de fly.toml con el puerto en el que escucha el proceso al arrancar la imagen",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "fly.io/docs/reference/configuration: http_service.internal_port es el puerto en el que escucha la app",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "secretos-con-fly-secrets",
+      "regla": "Secrets are set with fly secrets set; the [env] section of fly.toml holds only non-sensitive values.",
+      "dato": "the [env] section of fly.toml and the values it holds",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escáner de secretos sobre la sección [env] de fly.toml",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "fly.io/docs/apps/secrets: los valores sensibles se guardan como secretos; fly.io/docs/reference/configuration: la sección env es para valores no sensibles",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "datos-en-volumen",
+      "regla": "Data that must survive a restart or a deploy is written to a Fly Volume mounted through [mounts]; the Machine's root file system is ephemeral.",
+      "dato": "the paths where the app writes data it reads back later, against the mounts of fly.toml",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "fly.io/docs/volumes/overview: el sistema de ficheros raíz de una Machine es efímero; los volúmenes dan almacenamiento persistente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "volumen-por-maquina",
+      "regla": "A volume is attached to one Machine and is not shared; an app with several Machines does not expect them to read the same volume data.",
+      "dato": "the number of Machines the app runs and what each expects to read from its volume",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "fly.io/docs/volumes/overview: un volumen se monta en una sola Machine y no se replica entre ellas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "mobile/kotlin_multiplatform",
+  "contratos": [
+    {
+      "id": "comun-sin-api-de-plataforma",
+      "regla": "Code in commonMain uses only the Kotlin common standard library and multiplatform libraries; it imports no platform API (java.*, android.*, platform.*).",
+      "dato": "the imports of every file in the common source set",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports de los ficheros de commonMain en busca de java., javax., android. y platform.; compilar el source set común",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "kotlinlang.org/docs, The basics of Kotlin Multiplatform project structure (Common code): el código común no puede usar APIs propias de una plataforma",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "actual-por-objetivo",
+      "regla": "Every expect declaration has a matching actual declaration, with the same package and name, in the source set of each target the module declares.",
+      "dato": "the expect declarations of commonMain and the actual declarations of each target source set",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar cada objetivo declarado (la tarea de Gradle de cada target); una expect sin actual es error de compilación",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "kotlinlang.org/docs, Expected and actual declarations: cada declaración expect necesita su actual en cada plataforma",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "dependencias-por-source-set",
+      "regla": "Each dependency is declared in the source set that uses it: commonMain declares only multiplatform libraries that publish every target of the module, and platform-only libraries go in the platform source sets.",
+      "dato": "the dependency blocks of each source set in the build script",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "resolver las dependencias de cada objetivo con Gradle; una biblioteca de una sola plataforma en commonMain no resuelve para las demás",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "kotlinlang.org/docs, Adding dependencies on multiplatform libraries: dependencias por source set",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "expect-de-funciones",
+      "regla": "Platform behavior reaches common code through expect functions and properties or through a commonMain interface implemented per platform; expect and actual classes, which are in Beta, are not used.",
+      "dato": "the expect declarations and the interfaces that bridge common and platform code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear commonMain en busca de expect class, expect object y expect interface; el compilador avisa de las clases expect/actual sin el flag -Xexpect-actual-classes",
+      "exigencia": "GRADUABLE",
+      "fuente": "kotlinlang.org/docs, Expected and actual declarations: las clases expect/actual están en Beta y se recomiendan funciones expect o interfaces",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

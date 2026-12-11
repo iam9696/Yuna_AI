@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "plugin/settings_panel",
+  "contratos": [
+    {
+      "id": "persisten",
+      "regla": "Options persist across restarts and updates of the plugin, in the storage the host provides for them.",
+      "dato": "where each option is saved and its value after a restart or an update",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cambiar una opción, reiniciar el anfitrión y actualizar el plugin, y comprobar que el valor sigue",
+      "exigencia": "GRADUABLE",
+      "fuente": "Chrome for Developers, «Give users options»: la página de opciones guarda en el almacenamiento de la extensión (chrome.storage); code.visualstudio.com/api/references/contribution-points, «contributes.configuration»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "validados-antes-de-guardar",
+      "regla": "Each value is validated before it is saved; an invalid one is not saved, the field says what is wrong and the previous value stays.",
+      "dato": "the validation of each option and what happens to an invalid value",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "introducir valores inválidos en cada campo y comprobar que no se guardan, que el valor anterior sigue y que el error se identifica junto al campo",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 3.3.1 (Error Identification) y 3.3.3 (Error Suggestion)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "etiquetados",
+      "regla": "Every control has a visible label, and its accessible name contains that label.",
+      "dato": "each control of the panel",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad del panel que compare el nombre accesible de cada control con su etiqueta visible",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 3.3.2 (Labels or Instructions), 2.5.3 (Label in Name) y 4.1.2 (Name, Role, Value)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "secretos-aparte",
+      "regla": "A secret option (a key or a token) is masked in the panel and never stored among the plain settings.",
+      "dato": "each secret option, its field and where it is stored",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el campo del secreto va enmascarado y buscar su valor en el almacén de ajustes en claro",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "MITRE CWE-312, Cleartext Storage of Sensitive Information; code.visualstudio.com/api/references/vscode-api, «SecretStorage»: almacén aparte para secretos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "eje": "state",
+  "pieza": "moment/ROLLBACK/GAP_CONTRACT_DEFECT",
+  "contratos": [
+    {
+      "id": "forma-del-item",
+      "regla": "Each declared open question takes exactly the item form the contract gives it, one per line, with its id, its class, the doubt named and what it affects.",
+      "dato": "each open question the answer declares",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "la-clase-decide-la-salida",
+      "regla": "The class of each question decides its way out; a resolution its class does not allow is not used, and a resolution that requires a minimum carries it.",
+      "dato": "the class and the resolution of each open question",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "cita-literal",
+      "regla": "A question settled by the input cites the input word for word; a paraphrase is not a citation.",
+      "dato": "the citation of each question resolved as anchored in the input",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "afecta-lo-declarado",
+      "regla": "What each question affects is a path the same answer already declares.",
+      "dato": "the paths each open question affects, against the paths the answer declares",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "no-se-borra-para-pasar",
+      "regla": "A question that failed the form is declared again in the form; it is never dropped to pass the check.",
+      "dato": "the open questions of the rejected answer, against those of the new one",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las dudas de los dos intentos: una duda que desaparece sin ancla nueva es una pérdida",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

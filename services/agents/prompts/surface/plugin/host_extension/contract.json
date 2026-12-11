@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "plugin/host_extension",
+  "contratos": [
+    {
+      "id": "libera-lo-registrado",
+      "regla": "Everything the extension registers with the host, such as commands, listeners, timers and views, is released when the extension is deactivated.",
+      "dato": "the registrations the extension makes with the host and their release",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "activar y desactivar la extensión en un anfitrión de prueba y contar las órdenes, escuchas y temporizadores que siguen vivos tras desactivarla",
+      "exigencia": "GRADUABLE",
+      "fuente": "code.visualstudio.com/api/references/vscode-api, ExtensionContext.subscriptions: lo que se añade a la lista se libera al desactivar la extensión",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fallo-acotado",
+      "regla": "An error inside a callback of the extension is caught there and reported through the host's notification or log channel; it does not stop the host or the other extensions.",
+      "dato": "the handling of errors inside the extension's callbacks",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael T. Nygard, Release It!, patrón de estabilidad Bulkheads",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nombres-con-prefijo",
+      "regla": "Every name the extension adds to a space shared with the host or with other extensions, such as commands, settings, storage keys and global names, carries the extension's own prefix.",
+      "dato": "the names the extension registers in shared spaces",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "listar las órdenes, ajustes, claves de almacenamiento y nombres globales que registra la extensión y comprobar que todos llevan su prefijo",
+      "exigencia": "GRADUABLE",
+      "fuente": "WordPress Plugin Handbook, Best Practices, «Avoid Naming Collisions» (developer.wordpress.org/plugins/plugin-basics/best-practices/): prefijar todo lo que se añade al espacio compartido",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "solo-interfaz-publica",
+      "regla": "The extension uses only the extension interface the host publishes; it does not reach into the host's internals, private objects or undocumented behaviour.",
+      "dato": "the host interfaces the extension calls",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del código de la extensión en busca de importaciones o accesos a módulos del anfitrión que no forman parte de su interfaz publicada",
+      "exigencia": "GRADUABLE",
+      "fuente": "code.visualstudio.com/api/extension-capabilities/overview, apartado Restrictions: las extensiones no acceden a la interfaz interna del anfitrión",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

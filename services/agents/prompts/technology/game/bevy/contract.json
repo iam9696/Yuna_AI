@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "game/bevy",
+  "contratos": [
+    {
+      "id": "consultas-bevy-no-solapadas",
+      "regla": "Keep conflicting mutable Bevy Query accesses disjoint or access them sequentially through ParamSet.",
+      "dato": "component access declared by Bevy system parameters",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.rs/bevy, ecs::system::ParamSet; ecs::system::Query",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "recurso-bevy-inicializado",
+      "regla": "Insert or initialize each required Bevy resource before a system reads it through Res or ResMut.",
+      "dato": "required resources consumed by Bevy systems",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.rs/bevy, ecs::system::Res; ecs::system::ResMut",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "comandos-bevy-diferidos",
+      "regla": "Treat Bevy Commands mutations as pending until the command queue has been applied.",
+      "dato": "visibility of Bevy Commands mutations",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.rs/bevy, ecs::system::Commands",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "orden-bevy-explicito",
+      "regla": "Declare Bevy schedule ordering between systems whose correctness depends on their execution order.",
+      "dato": "execution dependencies between Bevy systems",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.rs/bevy, ecs::schedule: system ordering",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

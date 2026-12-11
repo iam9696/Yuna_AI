@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "repository/readme",
+  "contratos": [
+    {
+      "id": "nombre-y-proposito",
+      "regla": "It opens with the project's name and one or two sentences that say what the project does.",
+      "dato": "the opening of the readme",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el documento abre con un encabezado de primer nivel seguido de un párrafo antes de la primera sección",
+      "exigencia": "GRADUABLE",
+      "fuente": "GitHub Docs, «About READMEs»: qué hace el proyecto y por qué es útil; Standard Readme (github.com/RichardLitt/standard-readme): título y descripción breve",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "instalar-y-usar",
+      "regla": "Installation and usage are given as commands that run as written, and they are the ones the repository declares.",
+      "dato": "the commands of the installation and usage sections, against the commands the repository declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "extraer los bloques de órdenes y compararlos con los scripts que declara el manifiesto, o ejecutarlos en un entorno limpio",
+      "exigencia": "GRADUABLE",
+      "fuente": "Standard Readme: secciones Install y Usage obligatorias; GitHub Docs, «About READMEs»: cómo empezar a usar el proyecto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "enlaces-que-resuelven",
+      "regla": "Every relative link points to a file that exists in the repository.",
+      "dato": "each relative link and image path of the readme",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "resolver cada enlace relativo y cada ruta de imagen contra el árbol del repositorio",
+      "exigencia": "GRADUABLE",
+      "fuente": "GitHub Docs, «About READMEs», enlaces relativos y rutas de imagen en los ficheros README",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "licencia-y-contribucion",
+      "regla": "It names the license and links the contributing guide, where the repository has them.",
+      "dato": "the license and contributing sections of the readme, against the files the repository has",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "con el fichero de licencia o la guía de contribución presentes, buscar en el documento el identificador de la licencia y el enlace a la guía",
+      "exigencia": "GRADUABLE",
+      "fuente": "Standard Readme: secciones Contributing y License; GitHub Docs, «About READMEs»: quién mantiene el proyecto y cómo contribuir",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "lo-largo-fuera",
+      "regla": "Reference documentation lives in the documentation; the readme links to it and does not copy it.",
+      "dato": "the content of the readme beyond getting started",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "GitHub Docs, «About READMEs»: el README lleva solo lo necesario para empezar a usar el proyecto y contribuir; la documentación larga va aparte",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "interface/pagination",
+  "contratos": [
+    {
+      "id": "navegacion-con-nombre",
+      "regla": "The pagination is a navigation region with an accessible name that says it moves between pages.",
+      "dato": "the region that holds the page links and its accessible name",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad: una región de navegación con nombre accesible no vacío que contiene los enlaces de página",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA 1.2, rol navigation; GOV.UK Design System, componente Pagination",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "pagina-actual",
+      "regla": "The current page is exposed as the current item and marked by more than colour.",
+      "dato": "the entry of the current page in the pagination",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: una sola entrada con estado de actual y una marca distinta del color (peso, borde, forma o texto)",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA 1.2, estado aria-current; WCAG 2.2, criterio 1.4.1 (Use of Color)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "enlaces-con-destino",
+      "regla": "Each page link, and the previous and next links, has a name that says, within the pagination, which page it leads to.",
+      "dato": "the accessible names of the page links",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad: cada enlace con nombre no vacío, distinto de los demás y que nombra la página de destino o la dirección (anterior, siguiente)",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.4.4 (Link Purpose (In Context))",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "direccion-por-pagina",
+      "regla": "Each page has its own address, and opening that address loads that page directly.",
+      "dato": "the address of each page of the collection",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir directamente la dirección de una página intermedia y comprobar que lista los mismos elementos que al llegar navegando",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, «Pagination best practices for Google» (developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading): cada página con su propia URL",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "no-filtra-ni-ordena",
+      "regla": "The pagination moves through the collection as the list holds it; it does not fetch, filter or reorder the items.",
+      "dato": "the logic inside the pagination control",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

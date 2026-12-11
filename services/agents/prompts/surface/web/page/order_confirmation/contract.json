@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/order_confirmation",
+  "contratos": [
+    {
+      "id": "recibido-con-referencia",
+      "regla": "As soon as the order is placed, the page confirms that it was received and shows its order reference.",
+      "dato": "the confirmation message and the order reference the page shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "hacer un pedido de prueba en un navegador sin interfaz y comprobar que la página siguiente confirma la recepción con la referencia del pedido registrado",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2000/31/CE (comercio electrónico), art. 11.1: acusar recibo del pedido sin demora y por vía electrónica; Ley 34/2002 (LSSI-CE), art. 28.1: confirmación de la aceptación recibida",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "resumen-de-lo-registrado",
+      "regla": "The page shows what was ordered (items, quantities, total charged, delivery or collection details) as the recorded order holds them.",
+      "dato": "the order summary the page shows, against the recorded order",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar cada valor del resumen renderizado con el pedido registrado del mismo pedido de prueba",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 34/2002 (LSSI-CE), art. 28.1: la confirmación es de la aceptación recibida, es decir, del pedido tal como quedó",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "conservable",
+      "regla": "The customer can keep the confirmation: printed or saved, its content stays complete as text.",
+      "dato": "the confirmation when printed or saved",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "renderizar la página en medio de impresión y comprobar que la referencia y el resumen siguen presentes como texto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 34/2002 (LSSI-CE), art. 28.1: la confirmación por medio equivalente vale siempre que pueda ser archivada por su destinatario",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "pago-enmascarado",
+      "regla": "The full card number and the card security code never appear on the page.",
+      "dato": "the payment details the page shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del texto renderizado en busca de secuencias de dígitos con longitud de número de tarjeta que pasen la comprobación de Luhn",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "PCI DSS: el número de tarjeta se enmascara al mostrarse y el código de seguridad no se conserva tras la autorización; RGPD, art. 5.1.c (minimización de datos)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "recarga-sin-efecto",
+      "regla": "Reloading or returning to the page never places or charges the order again.",
+      "dato": "the requests the page makes when it is loaded again",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un entorno de prueba, recargar la página y volver a ella con el historial, y contar los pedidos y cobros registrados: siguen siendo uno",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RFC 9110 (HTTP Semantics), §9.2.1 Safe Methods",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

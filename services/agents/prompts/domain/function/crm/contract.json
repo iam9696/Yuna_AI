@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "function/crm",
+  "contratos": [
+    {
+      "id": "oposicion-excluye-del-marketing",
+      "regla": "A contact who objects to direct marketing is marked so in the record, and the contact's data is no longer used for direct marketing, profiling for it included, in any channel.",
+      "dato": "the objection recorded for each contact and the marketing uses of that contact's data",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar la audiencia de cada campaña o segmento de marketing con los contactos marcados con oposición y fallar ante cualquiera que siga incluido",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2016/679 (RGPD), art. 21.2 y 21.3 (oposición a la mercadotecnia directa, elaboración de perfiles incluida)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "contacto-de-empresa-solo-para-la-empresa",
+      "regla": "The contact data of a person working for a company is used only to keep in touch with that company through the person in their professional capacity; using it to address the person individually needs another legal basis the input declares.",
+      "dato": "the uses the artifact makes of the contact data of people recorded as working for a company",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 3/2018 (LOPDGDD), art. 19.1 (tratamiento de datos de contacto de las personas que prestan servicios en una persona jurídica, con la única finalidad de mantener relaciones con esta)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "bloqueo-al-suprimir",
+      "regla": "When a contact's data is rectified or erased, the data concerned is blocked: kept apart only at the disposal of courts and authorities for possible liabilities during their limitation period, and used for nothing else.",
+      "dato": "what the artifact does with a contact's data when it is rectified or erased",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 3/2018 (LOPDGDD), art. 32 (bloqueo de los datos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Lead scoring, sales pipelines, email campaigns, contact enrichment from third-party sources, social profiles, call logging and segment builders exist only as the input declares them; managing customer relationships adds none of them.",
+      "dato": "the customer relationship features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

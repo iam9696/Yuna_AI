@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "runtime/jvm",
+  "contratos": [
+    {
+      "id": "release-objetivo",
+      "regla": "Sources compile with javac --release set to a Java version no newer than the JVM that runs them.",
+      "dato": "the release the build compiles for and the Java version of the runtime",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el release de la compilación con la versión de la JVM de ejecución; una clase compilada para una versión mayor cae al cargar con UnsupportedClassVersionError",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html (--release); docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html (versión del fichero de clase)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "juego-de-caracteres-explicito",
+      "regla": "Text is read and written with an explicit charset; the default charset is UTF-8 only from JDK 18.",
+      "dato": "every conversion between bytes and text in the code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de FileReader, FileWriter, InputStreamReader, getBytes() y new String(byte[]) sin charset",
+      "exigencia": "GRADUABLE",
+      "fuente": "openjdk.org/jeps/400: UTF-8 es el juego de caracteres por defecto desde JDK 18; antes dependía de la plataforma",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-security-manager",
+      "regla": "No code installs or relies on the Security Manager; it is permanently disabled from JDK 24.",
+      "dato": "every use of SecurityManager and System.setSecurityManager",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de SecurityManager, System.setSecurityManager y -Djava.security.manager",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "openjdk.org/jeps/411 (obsoleto para retirada en JDK 17); openjdk.org/jeps/486 (desactivado de forma permanente en JDK 24)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-finalize",
+      "regla": "Resources are released explicitly, with try-with-resources or java.lang.ref.Cleaner, never left to garbage collection; no class overrides finalize(), deprecated for removal since JDK 18.",
+      "dato": "the classes that hold resources and how they release them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar con -Xlint:removal, que avisa de cada finalize() sobrescrito, o escanear las clases en busca de finalize",
+      "exigencia": "GRADUABLE",
+      "fuente": "openjdk.org/jeps/421: la finalización queda obsoleta para retirada; try-with-resources y Cleaner son las alternativas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-apis-internas",
+      "regla": "Code uses no JDK internal API (sun.*, jdk.internal.*) and opens no module with --add-opens to reach one; JDK 17 encapsulates them strongly.",
+      "dato": "the imports of the code and the JVM options of the launch",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "jdeps --jdk-internals sobre los jar compilados y una lectura de las opciones de arranque en busca de --add-opens",
+      "exigencia": "GRADUABLE",
+      "fuente": "openjdk.org/jeps/403: encapsulación fuerte de los internos del JDK desde JDK 17",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

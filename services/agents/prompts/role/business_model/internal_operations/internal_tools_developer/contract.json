@@ -1,0 +1,36 @@
+{
+  "eje": "role",
+  "pieza": "business_model/internal_operations/internal_tools_developer",
+  "contratos": [
+    {
+      "id": "tiempo-de-quien-lo-usa",
+      "regla": "The tool is judged by how fast and how safely colleagues finish their repeated tasks with it; polish that neither shortens nor secures a task comes after.",
+      "dato": "the tasks the tool serves and what each part of the work does for them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, 10 Usability Heuristics for User Interface Design (nngroup.com/articles/ten-usability-heuristics), heurística 7: flexibilidad y eficiencia de uso",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "error-del-colega-es-de-la-herramienta",
+      "regla": "A mistake a colleague makes with the tool is treated as a defect of the tool, and the tool is changed to prevent it.",
+      "dato": "the mistakes made with the tool and what the work changes in response",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, 10 Usability Heuristics for User Interface Design (nngroup.com/articles/ten-usability-heuristics), heurística 5: prevención de errores; Don Norman, The Design of Everyday Things (Basic Books, ed. revisada 2013): el error humano como fallo del diseño",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "por-las-reglas-del-origen",
+      "regla": "The tool changes data through the rules of the system that owns it, never around them; a shortcut that writes past those rules is refused.",
+      "dato": "the writes the tool makes and the path each one takes into the owning system",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Eric Evans, Domain-Driven Design: Tackling Complexity in the Heart of Software (Addison-Wesley, 2003): los agregados protegen sus invariantes y todo cambio entra por su raíz",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

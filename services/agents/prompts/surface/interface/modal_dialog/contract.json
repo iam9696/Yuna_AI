@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "interface/modal_dialog",
+  "contratos": [
+    {
+      "id": "foco-entra-y-vuelve",
+      "regla": "Focus moves into the dialog when it opens and returns to the element that opened it when it closes.",
+      "dato": "the focused element when the dialog opens and when it closes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "abrir y cerrar el diálogo por teclado en un navegador sin interfaz y leer el elemento activo en cada paso",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA Authoring Practices Guide, Dialog (Modal) Pattern (w3.org/WAI/ARIA/apg/patterns/dialog-modal/)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fondo-inerte",
+      "regla": "While the dialog is open, Tab and Shift+Tab stay inside it, and the content behind cannot be reached by keyboard, pointer or assistive technology.",
+      "dato": "the reachability of the content behind the open dialog",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer con Tab y Shift+Tab el diálogo abierto y comprobar que el foco no sale; leer el árbol de accesibilidad y comprobar que el contenido de fondo no se expone",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA Authoring Practices Guide, Dialog (Modal) Pattern: el foco queda dentro del diálogo y el contenido de fondo es inerte",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "escape-y-cierre-visible",
+      "regla": "Escape closes the dialog, and a visible control inside it closes it too.",
+      "dato": "the ways the dialog can be closed",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pulsar Escape con el diálogo abierto y comprobar que se cierra; leer del DOM un control visible de cierre dentro del diálogo",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA Authoring Practices Guide, Dialog (Modal) Pattern: Escape cierra el diálogo y se recomienda un botón visible de cierre en su orden de tabulación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "rol-modal-y-nombre",
+      "regla": "The dialog is exposed as a modal dialog whose accessible name is its visible title.",
+      "dato": "the role, the modal state and the accessible name of the dialog",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad: rol de diálogo, estado modal y nombre accesible igual al título visible",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA Authoring Practices Guide, Dialog (Modal) Pattern; WCAG 2.2, criterio 4.1.2 (Name, Role, Value)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "una-tarea-acotada",
+      "regla": "A modal dialog holds one bounded task or one decision; a full page, a multi-step flow or content to compare with the page behind does not go in a modal.",
+      "dato": "the content placed inside the dialog",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Nielsen Norman Group, Modal & Nonmodal Dialogs: When (& When Not) to Use Them",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "business_model/lead_generation",
+  "contratos": [
+    {
+      "id": "informacion-en-el-formulario",
+      "regla": "Before submission, the form states who collects the data, for what purposes and who else receives it, and links to the full privacy information.",
+      "dato": "the information next to each form that collects contact details",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada formulario que busque responsable, finalidades, destinatarios y el enlace a la información completa",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2016/679 (RGPD), art. 13.1, letras a), c) y e); Ley Orgánica 3/2018 (LOPDGDD), art. 11 (información por capas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "consentimiento-por-finalidad",
+      "regla": "Each purpose that rests on consent, such as commercial messages or passing the data to another company, has its own unticked option, separate from accepting the terms.",
+      "dato": "the consent options of each form and their initial state",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM que cuente una casilla por finalidad, sin marcar de inicio y separada de la aceptación de condiciones",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RGPD, art. 4.11, art. 7.2 y considerando 32; LOPDGDD, art. 6.2",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "campos-minimos",
+      "regla": "The form asks only for the fields the declared purpose needs.",
+      "dato": "the fields of each form, against the purpose the input declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los campos de cada formulario con los que declara la entrada para su finalidad",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RGPD, art. 5.1, letra c) (minimización de datos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "contacto-comercial-consentido",
+      "regla": "Commercial emails, messages and phone calls to a lead need the lead's prior consent for that channel.",
+      "dato": "the commercial channels the artifact uses or offers to contact a lead, and the consent behind each",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 34/2002 (LSSI-CE), art. 21.1; Ley 11/2022, General de Telecomunicaciones, art. 66.1, letra b)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "baja-sencilla-y-gratuita",
+      "regla": "Each commercial message offers a simple and free way to stop receiving them.",
+      "dato": "the opt-out in each commercial message",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de cada plantilla de mensaje comercial que busque el enlace o la vía de baja",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "LSSI-CE, art. 21.2, segundo párrafo, y art. 22.1; RGPD, art. 21.2 y 21.3",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Forms, fields, partner companies, calls and follow-up sequences exist only as the input declares them; generating leads adds none of them.",
+      "dato": "the forms and follow-up features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

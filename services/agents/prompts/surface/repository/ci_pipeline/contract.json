@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "repository/ci_pipeline",
+  "contratos": [
+    {
+      "id": "instalacion-congelada",
+      "regla": "Dependencies are installed from the committed lockfile, with the install mode that fails when the lockfile and the manifest disagree.",
+      "dato": "the install step of the pipeline definition",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la definición del pipeline y comprobar que el paso de instalación usa la orden congelada del gestor (por ejemplo `npm ci`), no la que reescribe el lockfile",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.npmjs.com/cli/commands/npm-ci: instala desde el lockfile y falla si no concuerda con el manifiesto; Martin Fowler, «Continuous Integration» (martinfowler.com), «Automate the Build»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mismas-ordenes",
+      "regla": "The pipeline runs the same check, test and build commands the repository declares, not variants of its own.",
+      "dato": "the commands of each step, against the commands the repository declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las órdenes de cada paso con los scripts que declara el manifiesto del repositorio",
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, «Continuous Integration», «Automate the Build» y «Make Your Build Self-Testing»: la misma construcción automatizada para cualquiera y en cualquier máquina; The Twelve-Factor App, X. Dev/prod parity",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "paso-que-falla-tumba",
+      "regla": "A failing step fails the pipeline; no step ignores its own error.",
+      "dato": "the error handling of each step",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear la definición en busca de pasos que ignoran su error (`continue-on-error`, `|| true`, `set +e`, códigos de salida descartados)",
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, «Continuous Integration», «Make Your Build Self-Testing»: un test que falla hace fallar la construcción",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "secretos-del-almacen",
+      "regla": "Credentials come from the pipeline's secret store; none is written in the definition or printed in its logs.",
+      "dato": "the definition of the pipeline and the output of its steps",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escáner de secretos sobre la definición y sobre los registros de una ejecución",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Top 10 CI/CD Security Risks, CICD-SEC-6 Insufficient Credential Hygiene; MITRE CWE-798, Use of Hard-coded Credentials",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "terceros-fijados",
+      "regla": "Every third-party step is pinned to an immutable reference, a full commit hash or a digest, never a movable tag or branch.",
+      "dato": "each reference to a third-party step in the definition",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las referencias a pasos de terceros y exigir un hash de commit completo o un digest",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "GitHub Docs, «Security hardening for GitHub Actions»: fijar las acciones de terceros a un SHA de commit completo; OpenSSF Scorecard, comprobación «Pinned-Dependencies»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

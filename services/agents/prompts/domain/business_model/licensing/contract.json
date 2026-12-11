@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "business_model/licensing",
+  "contratos": [
+    {
+      "id": "alcance-declarado",
+      "regla": "Each licence states the rights it grants, the ways of use it covers, its term and its territory.",
+      "dato": "the terms of each licence the artifact offers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada licencia ofrecida que busque derechos, modalidades de uso, plazo y territorio",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/1996 (Texto Refundido de la Ley de Propiedad Intelectual), art. 43.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-no-dicho-no-se-cede",
+      "regla": "A term, territory or way of use the licence does not state is not presented as granted; without them the licence is limited to five years, to the country where it is granted and to the uses indispensable to its purpose.",
+      "dato": "how the artifact describes what each licence allows, against what the licence states",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Texto Refundido de la Ley de Propiedad Intelectual, art. 43.2",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "exclusiva-solo-expresa",
+      "regla": "A licence is exclusive only when it is expressly granted as exclusive; otherwise it is non-exclusive.",
+      "dato": "the exclusivity each licence claims",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Texto Refundido de la Ley de Propiedad Intelectual, art. 48 y art. 50.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "condiciones-antes-de-aceptar",
+      "regla": "The licence terms are available before acceptance, in writing and in a form the licensee can store and reproduce.",
+      "dato": "the licence terms and the moment and form in which the artifact makes them available",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del paso previo a aceptar que busque el texto o el enlace descargable de la licencia",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 34/2002 (LSSI-CE), art. 27.4; Texto Refundido de la Ley de Propiedad Intelectual, art. 45",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Licence types, tiers, seats, renewals and key management exist only as the input declares them; selling licences adds none of them.",
+      "dato": "the licences and licence features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

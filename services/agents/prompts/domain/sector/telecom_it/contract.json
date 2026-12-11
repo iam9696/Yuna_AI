@@ -1,0 +1,48 @@
+{
+  "eje": "domain",
+  "pieza": "sector/telecom_it",
+  "contratos": [
+    {
+      "id": "certificacion-con-alcance",
+      "regla": "A security or service-management certification (such as ISO/IEC 27001 or ISO/IEC 20000-1) or conformity with the National Security Scheme (ENS) and its category is stated only as the input declares it, with the scope it covers; a certification of one service, site or system is not extended to the whole company.",
+      "dato": "the certifications and conformities the artifact claims for the provider or its services",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 311/2022, por el que se regula el Esquema Nacional de Seguridad (conformidad certificada o declarada por categoría del sistema); ISO/IEC 17021-1 (la certificación de un sistema de gestión cubre el alcance que declara el certificado); Ley 3/1991, de Competencia Desleal (actos de engaño)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "prefijos-decimales-y-binarios",
+      "regla": "Quantities of data use the SI prefixes for powers of ten (kB, MB, GB, TB) and the binary prefixes for powers of two (KiB, MiB, GiB, TiB), each symbol with one meaning, and a transfer rate never confuses bits with bytes (Mbit/s against MB/s).",
+      "dato": "every quantity of storage, memory, data volume or transfer rate the artifact states",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las cantidades con prefijo que marque los símbolos ambiguos (KB, Kb, Mb sin unidad clara) y la mezcla de prefijos decimales y binarios para una misma magnitud",
+      "exigencia": "GRADUABLE",
+      "fuente": "IEC 80000-13, Quantities and units — Information science and technology (prefijos binarios kibi, mebi, gibi, tebi; símbolos bit y B); BIPM, folleto del Sistema Internacional de Unidades (los prefijos SI designan solo potencias de diez)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Service levels, round-the-clock support, uptime figures, certifications, client logos, case studies, pricing plans and customer portals appear only as the input declares them; belonging to this sector adds none of them.",
+      "dato": "the services, claims and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "web/shell/header",
+  "contratos": [
+    {
+      "id": "region-de-cabecera",
+      "regla": "The header is the page's banner landmark, and the page has only one.",
+      "dato": "the landmarks of each page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad de cada página: exactamente un landmark banner, que contiene la cabecera",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA 1.2, rol banner: no más de uno por documento; W3C WAI Page Structure Tutorial, Page Regions (w3.org/WAI/tutorials/page-structure/regions/)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Make the header the page's banner landmark, and give the page only one.",
+      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "landing" }
+    },
+    {
+      "id": "salto-al-contenido",
+      "regla": "A link to skip to the main content is the first focusable element of the page and moves focus to that content.",
+      "dato": "the first focusable element of each page and its target",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un navegador sin interfaz, pulsar el tabulador una vez al cargar, activar el enlace y comprobar que el elemento activo queda dentro del contenido principal",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.4.1 (Bypass Blocks), técnica G1 (enlace al principio de cada página que va al contenido principal)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Make a link to skip to the main content the first focusable element of the page, moving focus to that content.",
+      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "landing" }
+    },
+    {
+      "id": "logo-con-nombre",
+      "regla": "A logo that links to the home page has a text alternative naming the site.",
+      "dato": "the logo link of the header",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad: el enlace del logo con nombre accesible que contiene el nombre del sitio",
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C WAI Images Tutorial, Functional Images (w3.org/WAI/tutorials/images/functional/); WCAG 2.2, criterios 1.1.1 (Non-text Content) y 2.4.4 (Link Purpose (In Context))",
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Give a logo that links to the home page a text alternative naming the site.",
+      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "landing" }
+    },
+    {
+      "id": "reflujo",
+      "regla": "At a width of 320 CSS pixels, every link and control of the header stays reachable without horizontal scrolling.",
+      "dato": "the header on a narrow viewport",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "renderizar a 320 píxeles CSS de ancho y comprobar que no hay desplazamiento horizontal y que cada enlace y control de la cabecera se alcanza",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.4.10 (Reflow)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Keep every link and control of the header reachable without horizontal scrolling at a width of 320 CSS pixels.",
+      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "landing" }
+    },
+    {
+      "id": "fija-sin-tapar-el-foco",
+      "regla": "A header that stays fixed while the page scrolls never fully hides the element that has keyboard focus.",
+      "dato": "the position of a fixed header against the focused element of the page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "tabular por la página con la cabecera fija y comprobar que el rectángulo del elemento enfocado no queda entero bajo el de la cabecera",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.4.11 (Focus Not Obscured (Minimum)); su documento Understanding cita las cabeceras fijas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Let a header that stays fixed while the page scrolls never fully hide the element that has keyboard focus.",
+      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "landing" }
+    }
+  ]
+}

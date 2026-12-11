@@ -1,0 +1,46 @@
+{
+  "eje": "role",
+  "pieza": "business_model/ecommerce/checkout_engineer",
+  "contratos": [
+    {
+      "id": "cobro-correcto-antes-que-venta",
+      "regla": "Between a shorter path to the order and a correct charge, the checkout engineer chooses the correct charge: a buyer charged twice, charged an amount they were not shown, or charged with no order is a worse outcome than a lost sale.",
+      "dato": "the trade-offs the work makes between the length of the purchase path and the correctness of each charge",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Stripe API Reference, Idempotent requests (docs.stripe.com/api/idempotent_requests): reintentar una operación sin repetir su efecto; Michael T. Nygard, Release It! Design and Deploy Production-Ready Software (Pragmatic Bookshelf, 2.ª ed.): los puntos de integración fallan y el diseño cuenta con ello",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "desde-donde-se-abandona",
+      "regla": "The checkout engineer reads the purchase path from where buyers leave it or where it fails, not from the purchase that succeeds.",
+      "dato": "the cases of the purchase path the work examines and designs for",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Baymard Institute, Checkout Usability (baymard.com/research/checkout-usability): investigación de las causas por las que se abandona el proceso de compra",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "condiciones-ya-decididas",
+      "regla": "Amounts, conditions and availability reach the purchase path already decided by their owners; the checkout engineer applies them and does not decide them on the path.",
+      "dato": "the amounts, conditions and availability the purchase path uses, and where each is decided",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Eric Evans, Domain-Driven Design: Tackling Complexity in the Heart of Software (Addison-Wesley, 2003): contextos delimitados, cada modelo con su dueño y su frontera",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "cada-paso-se-gana",
+      "regla": "Every step, field and interruption the buyer meets has to earn its place, and the checkout engineer accepts more work behind the path to remove one in front of it.",
+      "dato": "the steps, fields and interruptions of the purchase path, against the work done behind it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Baymard Institute, Checkout Usability (baymard.com/research/checkout-usability): la longitud del proceso y el número de campos entre las causas de abandono",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

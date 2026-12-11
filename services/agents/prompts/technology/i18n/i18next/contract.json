@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "i18n/i18next",
+  "contratos": [
+    {
+      "id": "plural-por-count",
+      "regla": "A plural message is read with t('key', { count }), and its keys carry the plural category suffixes (key_one, key_other, and _zero, _two, _few, _many where the language has them); the _plural suffix of the format before i18next 21 is not used.",
+      "dato": "the plural messages of the resources and the t calls that read them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los ficheros de recursos escritos en busca de claves con el sufijo _plural o con un sufijo numérico de la forma anterior a la 21",
+      "exigencia": "GRADUABLE",
+      "fuente": "i18next.com/translation-function/plurals: el plural se elige con count y sufijos por categoría de Intl.PluralRules; i18next.com/misc/json-format: el formato v4 de JSON, desde i18next 21",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "interpolacion-con-llaves-dobles",
+      "regla": "Variable parts of a message are {{name}} placeholders filled from the options of t (t('key', { name })).",
+      "dato": "the placeholders of each message and the options of the t calls that fill them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los marcadores {{…}} de cada mensaje con las claves de las opciones de cada llamada a t que lo lee",
+      "exigencia": "GRADUABLE",
+      "fuente": "i18next.com/translation-function/interpolation: marcadores {{…}} rellenados con las opciones de t",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "escape-segun-render",
+      "regla": "interpolation.escapeValue is set to false only in an instance whose output React renders; any other instance keeps the default true.",
+      "dato": "the escapeValue option of each i18next instance and where its output is written",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "i18next.com/translation-function/interpolation: escapeValue es true por defecto; react.i18next.com/latest/using-with-hooks: escapeValue false con React, que ya escapa lo que pinta",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "marcado-con-trans",
+      "regla": "A message with markup or components inside is rendered with the Trans component (i18nKey and components), never with dangerouslySetInnerHTML.",
+      "dato": "the messages that contain markup and how each is rendered",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código escrito en busca de dangerouslySetInnerHTML cuyo valor sale de una llamada a t",
+      "exigencia": "GRADUABLE",
+      "fuente": "react.i18next.com/latest/trans-component: Trans con i18nKey y components para mensajes con marcado o componentes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "espacio-de-nombres",
+      "regla": "A key outside the default namespace is read through useTranslation('<namespace>') or written as '<namespace>:key'.",
+      "dato": "the namespace each t call reads its key from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "i18next.com/principles/namespaces; react.i18next.com/latest/usetranslation-hook: useTranslation carga el espacio de nombres que recibe",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

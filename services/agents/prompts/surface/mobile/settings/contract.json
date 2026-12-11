@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "mobile/settings",
+  "contratos": [
+    {
+      "id": "efecto-inmediato",
+      "regla": "A change takes effect when it is made and persists across launches; a switch has no separate save step.",
+      "dato": "the effect and the persistence of each change made in settings",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un emulador, cambiar cada ajuste, cerrar y reabrir la app y comprobar que el valor y su efecto siguen",
+      "exigencia": "GRADUABLE",
+      "fuente": "Material Design 3, Switch (m3.material.io/components/switch/guidelines): el interruptor aplica el cambio al momento; Apple Human Interface Guidelines, Toggles; Game Accessibility Guidelines (gameaccessibilityguidelines.com), «Ensure that all settings are saved/remembered» (la persistencia)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "valores-por-defecto-utiles",
+      "regla": "Every setting starts at a default that serves most users; the app is fully usable without opening settings.",
+      "dato": "the default value of each setting",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Settings: reducir los ajustes al mínimo y dar valores por defecto que sirvan a la mayoría",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estado-accesible",
+      "regla": "Each setting exposes its label and its current value or on/off state to the screen reader.",
+      "dato": "the accessible name and state of each setting",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad de la pantalla: cada ajuste con nombre accesible y con su valor o su estado expuesto",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 4.1.2 (Name, Role, Value)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "enlace-a-privacidad",
+      "regla": "Settings include a link to the app's privacy policy.",
+      "dato": "the links the settings screen offers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de la pantalla de ajustes en busca de un enlace a la política de privacidad",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Apple App Store Review Guidelines, 5.1.1(i) (Privacy Policies): un enlace a la política de privacidad dentro de la app, de fácil acceso; Google Play, política de Datos de usuario: la política de privacidad, también dentro de la app",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-duplicar-el-sistema",
+      "regla": "Text size, appearance and the notification permission follow the system settings; the app's settings do not duplicate them.",
+      "dato": "the settings the app offers, against the ones the system already holds",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Settings: respetar los ajustes del sistema y no incluir versiones redundantes; Apple Human Interface Guidelines, Dark Mode: evitar una opción de apariencia propia de la app",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

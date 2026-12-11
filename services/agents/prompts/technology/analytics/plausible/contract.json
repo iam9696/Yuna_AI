@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "analytics/plausible",
+  "contratos": [
+    {
+      "id": "funcion-antes-de-llamar",
+      "regla": "No call to plausible() runs before the function exists: the queue stub of Plausible's installation snippet is defined before the first call.",
+      "dato": "the calls to plausible() and their order against the script and its queue stub",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un navegador sin interfaz, cargar la página con la red de Plausible lenta y registrar los ReferenceError sobre plausible en la consola",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "plausible.io/docs/custom-event-goals: el fragmento que define la cola de plausible antes de que cargue el script",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "propiedades-en-props",
+      "regla": "A custom event is sent as plausible(name, { props: { … } }), with its custom properties inside props as key and value pairs.",
+      "dato": "the arguments of every plausible() call that sends a custom event",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a plausible(): primer argumento una cadena y, si hay segundo, un objeto cuyas propiedades personalizadas van bajo props",
+      "exigencia": "GRADUABLE",
+      "fuente": "plausible.io/docs/custom-props/for-custom-events",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "props-sin-datos-personales",
+      "regla": "No event name, custom property or page URL sent to Plausible carries an email address, phone number, name or other value that identifies a person.",
+      "dato": "the event names, custom properties and URLs the pages send to Plausible",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un navegador sin interfaz, capturar las peticiones a /api/event y buscar en ellas patrones de correo, teléfono y los valores de prueba introducidos en los formularios",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "plausible.io/docs/custom-props/introduction: las propiedades personalizadas no deben llevar información que identifique a una persona",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "vistas-por-historial",
+      "regla": "Page views of navigation through the History API are sent by the script itself; the code adds no manual page view call on those route changes.",
+      "dato": "the page view calls the code makes on client-side route changes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "plausible.io/docs (soporte de aplicaciones de una sola página): el script registra las vistas de pushState sin código adicional",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "rutas-por-hash",
+      "regla": "Pages that route through the URL hash load Plausible with hash-based routing enabled.",
+      "dato": "the routing of the pages and the Plausible script variant they load",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "plausible.io/docs/hash-based-routing",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

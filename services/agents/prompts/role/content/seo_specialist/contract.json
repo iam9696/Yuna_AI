@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "content/seo_specialist",
+  "contratos": [
+    {
+      "id": "intencion-de-busqueda",
+      "regla": "Each page serves a stated search intent of its readers; a page written to repeat a keyword serves none.",
+      "dato": "each page and the search intent it serves",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, «Creating helpful, reliable, people-first content» (developers.google.com/search/docs/fundamentals/creating-helpful-content)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "sin-trucos-de-spam",
+      "regla": "No keyword stuffing, hidden text, cloaking, doorway pages or bought links.",
+      "dato": "the text, markup and links of each page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del DOM renderizado que detecte texto oculto, repeticiones anómalas de un mismo término y contenido distinto según quién lo pide",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Essentials, políticas contra el spam (developers.google.com/search/docs/essentials/spam-policies): relleno de palabras clave, texto oculto, encubrimiento, páginas puerta y enlaces comprados",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "titulo-y-descripcion-propios",
+      "regla": "Each page has its own title and description, unique across the work, that state what that page contains.",
+      "dato": "the title and description of each page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un rastreo de las páginas que exija un título y una descripción no vacíos y sin repetir entre páginas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, «Influencing Title Links in Google Search» (developers.google.com/search/docs/appearance/title-link) y «How to Write Meta Descriptions» (developers.google.com/search/docs/appearance/snippet)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "una-direccion-por-contenido",
+      "regla": "The same content is reached through one canonical address; every duplicate points to it.",
+      "dato": "the addresses that serve the same content",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un rastreo que agrupe las páginas de contenido idéntico y exija que todas declaren la misma dirección canónica",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, documentación de canonicalización: consolidar las URL duplicadas",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "enlace-que-dice-adonde-va",
+      "regla": "Link text says where the link goes.",
+      "dato": "the text of each link",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los enlaces que detecte textos vacíos o genéricos («click here», «read more»)",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, «Link best practices for Google» (texto de anclaje descriptivo); WCAG 2.2, criterio 2.4.4 (Propósito de los enlaces, en contexto)",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

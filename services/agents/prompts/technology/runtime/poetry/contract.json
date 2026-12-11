@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "runtime/poetry",
+  "contratos": [
+    {
+      "id": "metadatos-en-project",
+      "regla": "Project metadata and runtime dependencies live in the [project] table of pyproject.toml.",
+      "dato": "the tables of pyproject.toml that declare metadata and runtime dependencies",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear pyproject.toml: exigir la tabla project con name y dependencies, y marcar como defecto las dependencias de ejecución declaradas en tool.poetry.dependencies",
+      "exigencia": "GRADUABLE",
+      "fuente": "python-poetry.org/docs/pyproject/#the-project-section: Poetry 2 lee los metadatos de la tabla [project] (PEP 621)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "lock-versionado",
+      "regla": "poetry.lock is committed and matches pyproject.toml: poetry check --lock passes.",
+      "dato": "poetry.lock and pyproject.toml as the work leaves them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar poetry check --lock y leer su código de salida; ningún runner del repositorio lo hace hoy",
+      "exigencia": "GRADUABLE",
+      "fuente": "python-poetry.org/docs/basic-usage/#committing-your-poetrylock-file-to-version-control; python-poetry.org/docs/cli/#check (--lock)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "grupos-de-dependencias",
+      "regla": "Tools used only for development and tests go in a dependency group, and production installs use --only main.",
+      "dato": "the dependency groups of pyproject.toml and the production install command",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "python-poetry.org/docs/managing-dependencies/#dependency-groups: tool.poetry.group.<nombre>.dependencies; poetry install --only main instala solo las de ejecución",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "poetry-run",
+      "regla": "Commands run in the project environment with poetry run; poetry shell is not a core command of Poetry 2.",
+      "dato": "the commands of scripts and CI that run inside the environment",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las órdenes de scripts y CI en busca de poetry shell",
+      "exigencia": "GRADUABLE",
+      "fuente": "python-poetry.org/docs/cli/#run; anuncio de Poetry 2.0.0: poetry shell sale del núcleo y pasa a un plugin",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "backend-poetry-core",
+      "regla": "The [build-system] table declares poetry-core as the build backend, with build-backend poetry.core.masonry.api.",
+      "dato": "the [build-system] table of pyproject.toml",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear pyproject.toml y exigir build-system.requires con poetry-core y build-system.build-backend igual a poetry.core.masonry.api",
+      "exigencia": "GRADUABLE",
+      "fuente": "python-poetry.org/docs/pyproject/#poetry-and-pep-517",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

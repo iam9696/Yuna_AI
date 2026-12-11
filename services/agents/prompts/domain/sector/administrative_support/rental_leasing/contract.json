@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/administrative_support/rental_leasing",
+  "contratos": [
+    {
+      "id": "vehiculo-con-fecha-sin-desistimiento",
+      "regla": "A vehicle rental for a specific date or period carries no withdrawal right, and the consumer is told so before the booking is confirmed.",
+      "dato": "the withdrawal information of each vehicle rental and the moment the artifact gives it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del paso previo a confirmar la reserva que busque la indicación de que no hay derecho de desistimiento",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 16, letra l) (alquiler de vehículos con fecha o periodo de ejecución específicos) y art. 6.1, letra k) (informar de que no hay desistimiento); Real Decreto Legislativo 1/2007 (TRLGDCU), art. 103, letra l)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "seguro-obligatorio-incluido",
+      "regla": "The compulsory motor liability insurance is part of every vehicle rental and of its price; only additional cover, such as a damage or excess waiver, is offered as an extra.",
+      "dato": "the insurance the artifact includes in each vehicle rental and the insurance it offers as extras",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 8/2004 (Ley sobre responsabilidad civil y seguro en la circulación de vehículos a motor), art. 2.1 (todo propietario de un vehículo a motor suscribe y mantiene el seguro obligatorio)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "alquiler-con-compra-es-credito",
+      "regla": "A rental under which the consumer must buy the goods at its end is a consumer credit, not a plain rental, and is not presented as one.",
+      "dato": "the rental offers the artifact presents and any purchase obligation at their end",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2008/48/CE (crédito al consumo), art. 2.2, letra d) (solo queda fuera el arrendamiento sin obligación de compra); Ley 16/2011, de contratos de crédito al consumo (exclusiones de su ámbito)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Fleet or catalogue listings, extras, insurance upgrades, deposits, delivery and collection, and long-term renting plans exist only as the input declares them; renting out goods adds none of them.",
+      "dato": "the rental options and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

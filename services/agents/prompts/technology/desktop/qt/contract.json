@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "desktop/qt",
+  "contratos": [
+    {
+      "id": "qt-widgets-hilo-gui",
+      "regla": "Create and use Qt QWidget objects in the GUI thread.",
+      "dato": "thread affinity of Qt widget operations",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Instrumentar operaciones QWidget y comparar el hilo actual con el de QApplication.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "doc.qt.io, Threads and QObjects: QObject Reentrancy",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "qt-padre-mismo-hilo",
+      "regla": "Assign a Qt QObject parent only when parent and child have the same thread affinity.",
+      "dato": "thread affinities of QObject parent-child pairs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comparar QObject.thread de padre e hijo al crear o cambiar la relación.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "doc.qt.io, QObject: Thread Affinity",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "qt-objeto-hilo-creador",
+      "regla": "Treat a QThread instance's queued slots as belonging to the thread that created the instance, not to the thread executing run().",
+      "dato": "execution thread of queued slots on QThread instances",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "doc.qt.io, QThread: Detailed Description",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "qt-borrado-diferido",
+      "regla": "Use QObject.deleteLater() instead of direct deletion for cross-thread deletion requests.",
+      "dato": "cross-thread requests to delete QObject instances",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Instrumentar las peticiones de borrado entre hilos y comprobar el uso de deleteLater en lugar de borrado directo.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "doc.qt.io, QObject: deleteLater; Threads and QObjects",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/education/sports_instruction",
+  "contratos": [
+    {
+      "id": "titulacion-deportiva-del-sistema-real",
+      "regla": "An official sports-coach or sports-technician qualification is attributed only to the qualification, specialty, level and issuing education or sports authority the input declares; a private instructor certificate is not called an official sports qualification.",
+      "dato": "each sports-coaching qualification, specialty, level and issuer",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 2/2006, de Educación, enseñanzas deportivas de régimen especial; Ley Orgánica 3/2022, de Ordenación e Integración de la Formación Profesional, enseñanzas deportivas; normativa autonómica de enseñanzas deportivas. Sin verificación del texto oficial en esta sesión; no se citan artículos, niveles ni especialidades",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "instruccion-no-es-licencia-federativa",
+      "regla": "Completing instruction or obtaining a coaching award does not itself issue an athlete's federation licence or establish eligibility for regulated competition; those effects are attributed only to the federation and process the input declares.",
+      "dato": "the distinction among sports instruction, coaching awards, athlete federation licensing and competition eligibility",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 39/2022, del Deporte, federaciones deportivas y licencias; estatutos y reglamentos de la federación competente. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "progresion-segun-nivel-declarado",
+      "regla": "Skill levels, learning objectives and progression criteria reproduce the supplied sports programme and its technical rules; a learner's level is not inferred from attendance or converted between different sports or grading systems.",
+      "dato": "each skill level, learning objective and progression criterion attributed to the sports programme",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), información veraz sobre las características del servicio; reglamentos técnicos y de progresión de la federación u organismo deportivo que la entrada identifique. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Skill levels, team selection, federation licensing, training plans, performance tracking, competitions and sports certifications appear only as the input declares them; sports instruction adds none of them.",
+      "dato": "the sports-instruction functions and claims the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

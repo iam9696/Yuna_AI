@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "mobile/ionic",
+  "contratos": [
+    {
+      "id": "salida-de-ionic",
+      "regla": "Routed pages are rendered through ion-router-outlet (IonRouterOutlet in React and Vue), not through the plain outlet of the framework's router.",
+      "dato": "the outlet that renders the routed pages",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar en el código de rutas que las páginas cuelgan de ion-router-outlet o IonRouterOutlet y no de router-outlet, RouterView ni Routes a secas",
+      "exigencia": "GRADUABLE",
+      "fuente": "ionicframework.com/docs/react/navigation, /docs/vue/navigation y /docs/angular/navigation: ion-router-outlet gestiona la pila de páginas y sus transiciones",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "raiz-ion-page",
+      "regla": "In Ionic React and Ionic Vue, the root element of every routed page is IonPage.",
+      "dato": "the root element of each routed page component",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer los componentes de página que declaran las rutas y comprobar que su raíz renderizada es IonPage",
+      "exigencia": "GRADUABLE",
+      "fuente": "ionicframework.com/docs/react/navigation y /docs/vue/navigation: IonPage envuelve cada página para que funcionen las transiciones y la navegación en pila",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "scroll-en-ion-content",
+      "regla": "The scrollable content of a page lives inside one ion-content, placed after ion-header and before ion-footer.",
+      "dato": "the structure of each page between its header, content and footer",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de cada página: un solo ion-content, entre ion-header e ion-footer cuando existen",
+      "exigencia": "GRADUABLE",
+      "fuente": "ionicframework.com/docs/api/content: ion-content es el área desplazable de la página",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ciclo-de-vida-de-pagina",
+      "regla": "Work that must run each time a page becomes visible uses the Ionic page lifecycle (ionViewWillEnter or ionViewDidEnter; useIonViewWillEnter in React, onIonViewWillEnter in Vue), not the component's mount.",
+      "dato": "the work each page runs when it is shown",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ionicframework.com/docs/react/lifecycle, /docs/vue/lifecycle y /docs/angular/lifecycle: las páginas que quedan en la pila siguen montadas y los eventos ionView* marcan cada entrada",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tema-por-variables-css",
+      "regla": "Ionic components are styled through their CSS custom properties (--background, --color) and their shadow parts (::part), never by selecting elements inside their shadow root.",
+      "dato": "the style rules that target Ionic components",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ionicframework.com/docs/theming/css-variables y ionicframework.com/docs/theming/css-shadow-parts",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

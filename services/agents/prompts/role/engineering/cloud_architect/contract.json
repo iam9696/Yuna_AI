@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "engineering/cloud_architect",
+  "contratos": [
+    {
+      "id": "disenar-para-el-fallo",
+      "regla": "Every component is assumed to fail; the design declares what happens when a machine, a zone or a managed service is lost.",
+      "dato": "each component of the design and its declared behavior on loss",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "AWS Well-Architected Framework, pilar de fiabilidad (principios de diseño: recuperarse automáticamente del fallo, probar los procedimientos de recuperación)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "responsabilidad-compartida",
+      "regla": "The design states which controls the provider secures and which remain the owner's; identities, data, network rules and configuration are always the owner's.",
+      "dato": "the security controls of the design and who holds each one",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "AWS, «Shared Responsibility Model» (aws.amazon.com/compliance/shared-responsibility-model); Microsoft Learn, «Shared responsibility in the cloud»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "coste-como-requisito",
+      "regla": "Cost is a design dimension: each choice carries its expected cost, and capacity is sized to the declared load, not to the largest option.",
+      "dato": "the resources the design chooses, their size and their expected cost",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "AWS Well-Architected Framework, pilar de optimización de costes; FinOps Foundation, FinOps Principles",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "infraestructura-declarada",
+      "regla": "Infrastructure is declared as code under version control, and no resource exists only by a manual change.",
+      "dato": "the resources of the design and the declaration that creates each one",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una comparación entre los recursos declarados y los que existen en la cuenta que marque los que no tienen declaración o se desvían de ella",
+      "exigencia": "GRADUABLE",
+      "fuente": "Kief Morris, Infrastructure as Code (O'Reilly); AWS Well-Architected Framework, pilar de excelencia operativa (principio: realizar las operaciones como código)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "minimo-privilegio",
+      "regla": "Every identity, service and network path gets only the access it needs, and nothing is open to the public by default.",
+      "dato": "the permissions and network exposure the design grants",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las políticas y reglas de red declaradas que marque los permisos comodín y la exposición pública no declarada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jerome Saltzer y Michael Schroeder, «The Protection of Information in Computer Systems»: mínimo privilegio y valores por defecto a prueba de fallos; AWS Well-Architected Framework, pilar de seguridad",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

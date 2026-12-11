@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "analytics/google_tag_manager",
+  "contratos": [
+    {
+      "id": "fragmento-en-su-sitio",
+      "regla": "The script of the container snippet goes as high in the head as possible, and its noscript iframe goes immediately after the opening body tag.",
+      "dato": "the position of the two parts of the container snippet in each page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del HTML servido: el script de gtm.js entre los primeros hijos de head y el iframe de ns.html como primer hijo de body",
+      "exigencia": "GRADUABLE",
+      "fuente": "developers.google.com/tag-platform/tag-manager/web: instalación del contenedor web (código en head lo más arriba posible y noscript tras la apertura de body)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "datalayer-inicializado-antes",
+      "regla": "window.dataLayer = window.dataLayer || [] runs before the container snippet and before any code that pushes to dataLayer.",
+      "dato": "the initialization of dataLayer and its order against the snippet and the first push",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del HTML y del JS servidos: la inicialización de dataLayer aparece antes del fragmento del contenedor y antes del primer dataLayer.push",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developers.google.com/tag-platform/tag-manager/datalayer: la capa de datos se declara antes del fragmento del contenedor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "datalayer-sin-reasignar",
+      "regla": "dataLayer is never reassigned after the container loads; values are added only with dataLayer.push.",
+      "dato": "every write to dataLayer in the code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el JS en busca de asignaciones a dataLayer distintas de la inicialización window.dataLayer = window.dataLayer || []",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developers.google.com/tag-platform/tag-manager/datalayer: añadir valores con push; sobrescribir la variable dataLayer rompe la escucha del contenedor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "eventos-con-clave-event",
+      "regla": "Each push meant to fire a trigger carries an event key with the event name; a push without an event key only sets values.",
+      "dato": "the objects the code pushes to dataLayer",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developers.google.com/tag-platform/tag-manager/datalayer: eventos personalizados con la clave event",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ecommerce-limpiado",
+      "regla": "Before each push that carries an ecommerce object, dataLayer.push({ ecommerce: null }) clears the previous one.",
+      "dato": "every push of an ecommerce object to dataLayer",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el JS: cada dataLayer.push con clave ecommerce va precedido de un push de ecommerce: null",
+      "exigencia": "GRADUABLE",
+      "fuente": "developers.google.com/analytics/devguides/collection/ga4/ecommerce (pestaña Tag Manager): limpiar el objeto ecommerce antes de enviar un evento nuevo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "eje": "domain",
+  "pieza": "regulation/invoicing_verifactu",
+  "contratos": [
+    {
+      "id": "registro-por-cada-factura",
+      "regla": "Every invoice issued generates its billing record at the moment of issue or immediately before, and every cancellation of an invoice generates a cancellation record.",
+      "dato": "the invoices the system issues or cancels and the billing records it generates for them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar las facturas emitidas y anuladas con los registros de alta y de anulación y marcar las que no tienen su registro",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1007/2023 (Reglamento de requisitos de los sistemas informáticos de facturación), registros de facturación de alta y de anulación; Ley 58/2003 General Tributaria, art. 29.2, letra j)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "registros-encadenados",
+      "regla": "Each record carries a fingerprint computed over its own content and the fingerprint of the previous record, forming a chain in which any change, gap or deletion is detectable.",
+      "dato": "the fingerprint of each billing record and its link to the previous one",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recalcular la huella de cada registro con la del anterior y comparar la cadena completa",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1007/2023, huella y encadenamiento de los registros; Orden HAC/1177/2024 (especificaciones técnicas, cálculo de la huella)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "registros-inalterables",
+      "regla": "No billing record is edited or deleted once generated; any change appears only as a new record.",
+      "dato": "every operation the system allows on billing records already generated",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 58/2003 General Tributaria, art. 29.2, letra j) (integridad, trazabilidad e inalterabilidad, sin alteraciones de las que no quede anotación); Real Decreto 1007/2023",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "qr-y-leyenda",
+      "regla": "Every invoice the system issues carries the QR code the tax administration specifies, and an invoice whose record is sent in verifiable mode also carries the legend «VERI*FACTU» or «Factura verificable en la sede electrónica de la AEAT».",
+      "dato": "the QR code and the legend printed on each invoice the system issues",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de cada factura emitida que decodifique el código QR y busque la leyenda en las de modalidad verificable",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1007/2023, código QR y leyenda de la factura verificable; Orden HAC/1177/2024 (contenido y formato del código QR)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "una-modalidad-completa",
+      "regla": "The system sends every record to the tax administration as it is generated (VERI*FACTU), or else signs every record electronically, keeps an event log and holds the records available to the administration on request.",
+      "dato": "the mode the system works in and what it does with each record in that mode",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1007/2023, modalidad VERI*FACTU (remisión de los registros) y modalidad sin remisión (firma de los registros y registro de eventos); Orden HAC/1177/2024",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "declaracion-responsable",
+      "regla": "The system carries its producer's responsible declaration that it meets these requirements, reachable from within the system.",
+      "dato": "the producer's responsible declaration and where the system shows it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el sistema incluye la declaración responsable y que se llega a ella desde su interfaz",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1007/2023, declaración responsable del productor del sistema; Orden HAC/1177/2024 (contenido de la declaración responsable)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "These rules apply to a billing system the input declares subject to them; the regulation sets from when and for whom they apply, and no billing system, submission to the tax administration or mode the input does not declare is added.",
+      "dato": "the billing functions the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1007/2023, ámbito de aplicación, y las fechas de aplicación en su redacción vigente tras los aplazamientos posteriores",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

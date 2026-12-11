@@ -1,0 +1,104 @@
+{
+  "eje": "domain",
+  "pieza": "regulation/electronic_commerce_lssi",
+  "contratos": [
+    {
+      "id": "datos-del-prestador",
+      "regla": "The provider's name or company name, address, email, tax identification number and registry entry are available permanently, easily, directly and free of charge, together with the authorization or professional association data when the activity requires them.",
+      "dato": "the provider identification the artifact publishes and where it is reachable from",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM que compruebe que desde todas las páginas se llega a los datos del prestador y que están todos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 34/2002 (LSSI-CE), art. 10.1, letras a) a e)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "precio-con-impuestos-y-envio",
+      "regla": "Every price shown says clearly whether it includes the applicable taxes and, where there is shipping, what it costs.",
+      "dato": "each price the artifact shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada precio que busque la indicación de impuestos y, donde hay envío, su coste",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 34/2002 (LSSI-CE), art. 10.1, letra f)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "publicidad-identificable",
+      "regla": "Every electronic commercial communication is clearly identifiable as such and names on whose behalf it is made; one sent by email or an equivalent means starts with the word «publicidad» or «publi».",
+      "dato": "each commercial communication the artifact sends or shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de las plantillas de mensajes comerciales que compruebe que empiezan por «publicidad» o «publi» y nombran al anunciante",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 34/2002 (LSSI-CE), art. 20.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "envio-autorizado-y-baja",
+      "regla": "No commercial message goes by email or an equivalent means without the recipient's prior request or express authorization, except to an existing customer about similar products of the same provider; the recipient can refuse simply and free of charge at collection and in every message, through a valid electronic address it carries.",
+      "dato": "the sending of commercial messages, the authorization behind each one and the refusal means each one carries",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 34/2002 (LSSI-CE), art. 21.1 y 21.2; art. 22.1 (revocación del consentimiento a las comunicaciones comerciales)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "pasos-antes-de-contratar",
+      "regla": "Before the contracting process starts, the artifact explains its steps, whether the contract document is filed and accessible, how to identify and correct input errors before confirming, and the languages offered.",
+      "dato": "the information the artifact gives before the contracting process starts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM previa al primer paso de la contratación que busque cada uno de los cuatro datos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 34/2002 (LSSI-CE), art. 27.1, letras a) a d)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "confirmacion-de-la-aceptacion",
+      "regla": "Receipt of the acceptance is confirmed by email within 24 hours, or by an equivalent means at the end of the process that the customer can store.",
+      "dato": "the confirmation the artifact sends after an acceptance and its timing",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido de contratación de prueba que compruebe la confirmación al final del proceso o el correo enviado en 24 horas",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 34/2002 (LSSI-CE), art. 28.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "These rules apply to the services the input declares; no shop, contracting process, newsletter or commercial email the input does not declare is added.",
+      "dato": "the services and communications the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

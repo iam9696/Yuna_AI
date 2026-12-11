@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/transport_storage",
+  "contratos": [
+    {
+      "id": "autorizacion-de-transporte",
+      "regla": "Transport of goods or passengers for others is offered only under the operating authorisation the input declares for its mode and class (road transport authorisation, railway undertaking licence, air operating licence), and transport intermediation only as the input declares the company authorised for it.",
+      "dato": "the transport services the artifact offers and the authorisations it attributes to the company",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 16/1987, de Ordenación de los Transportes Terrestres (autorización para el transporte público por carretera y para la actividad de operador de transporte); Reglamento (CE) n.º 1071/2009 (acceso a la profesión de transportista por carretera); Ley 38/2015, del sector ferroviario (licencia de empresa ferroviaria); Reglamento (CE) n.º 1008/2008 (licencia de explotación de las compañías aéreas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "mercancias-peligrosas-declaradas",
+      "regla": "A consignment of dangerous goods travels only identified by its UN number and class, packed, marked and labelled under the dangerous-goods rules of its mode (the ADR by road), and with its transport document.",
+      "dato": "each consignment of dangerous goods the artifact accepts, documents or shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una validación de cada envío marcado como mercancía peligrosa que exija número ONU, clase, grupo de embalaje y documento de transporte",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Acuerdo relativo al transporte internacional de mercancías peligrosas por carretera (ADR); Directiva 2008/68/CE, sobre el transporte terrestre de mercancías peligrosas; Real Decreto 97/2014 (operaciones de transporte de mercancías peligrosas por carretera en territorio español)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "limite-de-indemnizacion",
+      "regla": "Compensation for loss of or damage to goods is stated within the limit the applicable carriage regime sets, unless the sender declares a value or a special interest in delivery for a supplement; no compensation for the full value is promised without that declaration.",
+      "dato": "what the artifact says about compensation for lost or damaged goods",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 15/2009, del contrato de transporte terrestre de mercancías (límites de la indemnización; declaración de valor y de interés especial en la entrega); Convenio relativo al contrato de transporte internacional de mercancías por carretera (CMR), Ginebra (límite de la indemnización; declaración de valor e interés especial)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online quotes, shipment tracking, delivery time slots, route maps, fleet pages, customer accounts and insurance add-ons exist only as the input declares them; belonging to this sector adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "runtime/pnpm",
+  "contratos": [
+    {
+      "id": "lock-congelado",
+      "regla": "pnpm-lock.yaml is committed, and CI installs with --frozen-lockfile.",
+      "dato": "the committed lockfile and the pnpm install commands of CI",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre pnpm-lock.yaml y una lectura de las órdenes del CI; con --frozen-lockfile, pnpm falla si el lockfile no casa con package.json. El lector de instalación del repositorio da NO_VERIFICABLE ante pnpm-lock.yaml",
+      "exigencia": "GRADUABLE",
+      "fuente": "pnpm.io/cli/install#--frozen-lockfile: no actualiza el lockfile y falla si hay que hacerlo; en CI vale true por defecto cuando hay lockfile",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-dependencias-fantasma",
+      "regla": "A package imports only what its own package.json declares; a dependency of a dependency is not reachable from its code.",
+      "dato": "the imports of each package against its own package.json",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los imports de cada paquete con su package.json; con el node_modules estricto de pnpm, el build cae ante un paquete no declarado",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "pnpm.io/motivation y pnpm.io/symlinked-node-modules-structure: node_modules no plano; cada paquete solo resuelve sus dependencias declaradas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "scripts-de-instalacion-permitidos",
+      "regla": "pnpm 10 runs no dependency's install scripts by default; a dependency whose build must run is listed in onlyBuiltDependencies.",
+      "dato": "the dependencies that need an install script and the onlyBuiltDependencies setting",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los paquetes que pnpm informa como ignorados al instalar («Ignored build scripts») con onlyBuiltDependencies",
+      "exigencia": "GRADUABLE",
+      "fuente": "pnpm.io/settings#onlybuiltdependencies; notas de pnpm 10.0: los scripts de ciclo de vida de las dependencias no se ejecutan por defecto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "protocolo-workspace",
+      "regla": "pnpm-workspace.yaml lists the workspace packages, and packages of the same workspace depend on each other with the workspace: protocol.",
+      "dato": "pnpm-workspace.yaml and the internal dependencies of each package.json",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear pnpm-workspace.yaml y los package.json: una dependencia que nombra un paquete del workspace sin workspace: es defecto",
+      "exigencia": "GRADUABLE",
+      "fuente": "pnpm.io/workspaces: pnpm-workspace.yaml define el workspace y el protocolo workspace: obliga a resolver el paquete local",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

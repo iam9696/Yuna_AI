@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "desktop/electron",
+  "contratos": [
+    {
+      "id": "electron-ventana-tras-inicio",
+      "regla": "Create Electron BrowserWindow instances only after app.whenReady() resolves or the ready event fires.",
+      "dato": "timing of Electron BrowserWindow creation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Instrumentar las construcciones de BrowserWindow y comprobar app.isReady en ese momento.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "electronjs.org/docs/latest/api/browser-window, Class BrowserWindow",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "electron-contexto-aislado",
+      "regla": "Keep Electron context isolation enabled between the preload environment and renderer content.",
+      "dato": "isolation of Electron preload and renderer contexts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Inspeccionar las opciones efectivas de cada webContents y comprobar que contextIsolation está habilitado.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "electronjs.org/docs/latest/tutorial/context-isolation",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "electron-evento-ipc-privado",
+      "regla": "Strip the IpcRendererEvent argument before invoking a renderer callback exposed through an Electron preload bridge.",
+      "dato": "arguments forwarded from Electron IPC listeners to renderer callbacks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Ejercitar el puente con un evento IPC y comprobar que el callback no recibe el objeto de evento.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "electronjs.org/docs/latest/api/ipc-renderer, ipcRenderer.on security warning",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "electron-carga-ipc-clonable",
+      "regla": "Send only structured-clone-compatible payloads through Electron ipcRenderer.invoke, excluding functions and DOM objects.",
+      "dato": "arguments sent through Electron ipcRenderer.invoke",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Invocar los canales con sus argumentos reales y detectar errores de clonación.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "electronjs.org/docs/latest/api/ipc-renderer, ipcRenderer.invoke",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

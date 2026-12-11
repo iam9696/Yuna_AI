@@ -1,0 +1,76 @@
+{
+  "eje": "capability",
+  "pieza": "quality/test_design",
+  "contratos": [
+    {
+      "id": "particion-de-equivalencia",
+      "regla": "Inputs are divided into classes the requirement treats alike, and each class has at least one case.",
+      "dato": "the inputs each tested behavior accepts and the cases chosen for them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Glenford J. Myers, The Art of Software Testing: partición de equivalencia; ISTQB, Certified Tester Foundation Level Syllabus, técnicas de caja negra: partición de equivalencia",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "valores-limite",
+      "regla": "Each boundary of an ordered range of input or output is tested on the boundary and on the nearest value outside it.",
+      "dato": "the ordered ranges the requirement declares and the values the cases use",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Glenford J. Myers, The Art of Software Testing: análisis de valores límite; ISTQB, Certified Tester Foundation Level Syllabus, técnicas de caja negra: análisis de valores límite de dos valores",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "combinaciones-de-condiciones",
+      "regla": "Behavior that depends on a combination of conditions has a case for each combination that leads to a distinct outcome.",
+      "dato": "the conditions a tested behavior combines and the outcome of each combination",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISTQB, Certified Tester Foundation Level Syllabus, técnicas de caja negra: tablas de decisión; Lee Copeland, A Practitioner's Guide to Software Test Design: Decision Table Testing",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "transiciones-de-estado",
+      "regla": "Behavior that depends on state has a case for each valid transition and for each event that is not allowed in a state.",
+      "dato": "the states of a tested behavior, its transitions and the events each state rejects",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISTQB, Certified Tester Foundation Level Syllabus, técnicas de caja negra: pruebas de transición de estados; Lee Copeland, A Practitioner's Guide to Software Test Design: State-Transition Testing",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "criterio-cubierto",
+      "regla": "Each acceptance criterion the work received is exercised by at least one case.",
+      "dato": "the acceptance criteria the work received, against the cases designed",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISTQB, Certified Tester Foundation Level Syllabus: trazabilidad entre la base de prueba y los casos de prueba; ISO/IEC/IEEE 29119-3, especificación de casos de prueba",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "resultado-esperado-del-requisito",
+      "regla": "Each case states its expected result, taken from the requirement it checks and never from the current output of the code.",
+      "dato": "the expected result of each case and where it comes from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Glenford J. Myers, The Art of Software Testing, principios de las pruebas: una parte necesaria de un caso de prueba es la definición de la salida o el resultado esperado",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "entradas-invalidas",
+      "regla": "Invalid and unexpected inputs get cases as well as valid and expected ones.",
+      "dato": "the inputs the cases use",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Glenford J. Myers, The Art of Software Testing, principios de las pruebas: los casos de prueba se escriben para condiciones de entrada inválidas e inesperadas además de para las válidas y esperadas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "email/nodemailer",
+  "contratos": [
+    {
+      "id": "transporte-reutilizado",
+      "regla": "The transporter is created once with createTransport and reused for every message; no send or request creates its own.",
+      "dato": "where the transporter is created",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de createTransport dentro de funciones llamadas por envío o por petición",
+      "exigencia": "GRADUABLE",
+      "fuente": "nodemailer.com/usage/: el transporter se crea una vez y se usa para enviar todos los mensajes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "secure-segun-puerto",
+      "regla": "secure is true for a server that speaks TLS from the start, as on port 465, and false for one that upgrades with STARTTLS, as on ports 587 and 25.",
+      "dato": "the secure and port options of every SMTP transport",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las opciones de cada createTransport y comparar secure con el puerto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "nodemailer.com/smtp/, General options: secure a true para el puerto 465; para 587 o 25 se deja en false y se usa STARTTLS si el servidor lo admite",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "verificacion-al-arrancar",
+      "regla": "The SMTP configuration is checked with transporter.verify() when the service starts, and a failure is reported there.",
+      "dato": "the startup of the service that sends mail",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "nodemailer.com/smtp/, Verify SMTP connection configuration",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "envio-esperado",
+      "regla": "sendMail is called without a callback and its promise is awaited, with the rejection handled where the send is decided.",
+      "dato": "every sendMail call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a sendMail que no se esperan ni encadenan un manejo del rechazo",
+      "exigencia": "GRADUABLE",
+      "fuente": "nodemailer.com/usage/: sin callback, sendMail devuelve una promesa",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "direcciones-como-objeto",
+      "regla": "An address with a display name taken from data is passed as an object { name, address }; it is never assembled into a \"Name <address>\" string.",
+      "dato": "the from, to, cc, bcc and replyTo values built from data",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los campos de dirección del mensaje construidos con plantillas o concatenación",
+      "exigencia": "GRADUABLE",
+      "fuente": "nodemailer.com/message/addresses/: el objeto { name, address } deja que Nodemailer codifique el nombre",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

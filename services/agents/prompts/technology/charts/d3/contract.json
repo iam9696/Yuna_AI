@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "charts/d3",
+  "contratos": [
+    {
+      "id": "evento-como-argumento",
+      "regla": "An event listener added with selection.on receives the event as its first argument and the bound datum as its second; d3.event is not used.",
+      "dato": "the listeners registered with selection.on and what they read",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código escrito en busca de d3.event y de listeners de selection.on cuyo primer parámetro se use como dato",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "d3js.org/d3-selection/events, selection.on: el listener recibe (event, d); d3.event desaparece en D3 6 (observablehq.com/@d3/d3v6-migration-guide)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "union-con-join",
+      "regla": "Elements bound to data are created, updated and removed with selection.data(…).join(…).",
+      "dato": "the code that turns each dataset into elements",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "d3js.org/d3-selection/joining, selection.join: une enter, update y exit en una llamada",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-de-datos",
+      "regla": "A data join over items that keep an identity between updates passes a key function to selection.data.",
+      "dato": "the selection.data calls over data that is updated in place",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "d3js.org/d3-selection/joining, selection.data: sin función clave los datos se emparejan por índice; la clave empareja cada dato con su elemento",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "posiciones-por-escala",
+      "regla": "Positions and sizes come from d3 scales whose domain is taken from the data and whose range is the drawing area; no pixel value is computed by hand from a datum.",
+      "dato": "how each data value becomes a position, length, radius or colour",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "d3js.org/d3-scale: una escala traduce el dominio de los datos al rango visual",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "un-dueno-por-nodo",
+      "regla": "D3 and a component framework never both write the same DOM nodes: D3 computes while the framework renders, or D3 owns a node the framework leaves empty.",
+      "dato": "the DOM nodes that D3 selections modify inside components",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "d3js.org/getting-started, D3 in React: o React pinta con lo que D3 calcula, o D3 manipula un nodo que React no toca",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

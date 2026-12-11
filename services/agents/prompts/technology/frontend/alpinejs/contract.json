@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "frontend/alpinejs",
+  "contratos": [
+    {
+      "id": "arrancar-una-vez",
+      "regla": "Alpine imported as a module is started with Alpine.start() exactly once per page.",
+      "dato": "the Alpine.start() calls of the page's scripts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los scripts que importan alpinejs y contar sus llamadas a Alpine.start()",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "alpinejs.dev/essentials/installation, As a module: se importa Alpine, se expone en window y se llama a Alpine.start() una sola vez por página",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "registrar-antes-de-arrancar",
+      "regla": "Alpine.data, Alpine.store and Alpine.plugin are called before Alpine.start(), or inside an alpine:init listener.",
+      "dato": "where each Alpine.data, Alpine.store and Alpine.plugin call runs relative to Alpine.start()",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los scripts: cada registro va antes de Alpine.start() en el mismo módulo o dentro de un listener de alpine:init",
+      "exigencia": "GRADUABLE",
+      "fuente": "alpinejs.dev/globals/alpine-data y alpinejs.dev/globals/alpine-store: el registro va en alpine:init o antes de Alpine.start(); alpinejs.dev/essentials/extending",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estado-en-x-data",
+      "regla": "A directive reads only state declared by the x-data of its element or of an ancestor, or a global store through $store.",
+      "dato": "the names each Alpine expression reads against the x-data scopes around it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el marcado y cruzar los nombres de cada expresión de directiva con las claves de los x-data antecesores y los stores registrados",
+      "exigencia": "GRADUABLE",
+      "fuente": "alpinejs.dev/directives/data, Scope: los datos de x-data están disponibles para el elemento y sus descendientes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "template-para-for-e-if",
+      "regla": "x-for and x-if are placed on a template element with a single root element inside.",
+      "dato": "the elements that carry x-for or x-if",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el marcado y listar los x-for y x-if que no están en un template o cuyo template tiene más de un elemento raíz",
+      "exigencia": "GRADUABLE",
+      "fuente": "alpinejs.dev/directives/for y alpinejs.dev/directives/if: la directiva va en un <template> con un solo elemento raíz",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-en-x-for",
+      "regla": "An x-for over items that can be reordered, added or removed sets :key to a unique value of each item.",
+      "dato": "the :key of each x-for",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "alpinejs.dev/directives/for, Keys: :key identifica cada elemento cuando la lista cambia",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "x-cloak-con-regla-css",
+      "regla": "Elements that must stay hidden until Alpine initialises carry x-cloak, and the styles contain [x-cloak] { display: none !important; }.",
+      "dato": "the x-cloak attributes and the stylesheet rule that hides them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que, si el marcado usa x-cloak, alguna hoja de estilos cargada declara la regla [x-cloak] con display: none",
+      "exigencia": "GRADUABLE",
+      "fuente": "alpinejs.dev/directives/cloak: x-cloak se retira al inicializar Alpine y necesita la regla CSS [x-cloak] { display: none !important; }",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

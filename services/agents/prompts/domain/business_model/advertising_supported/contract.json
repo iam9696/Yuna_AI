@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "business_model/advertising_supported",
+  "contratos": [
+    {
+      "id": "anuncio-separado-del-contenido",
+      "regla": "Every ad, sponsored content included, is perceptibly separated from editorial content and unmistakably shown as advertising.",
+      "dato": "each ad or sponsored piece the artifact shows, and the editorial content around it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 34/1988, General de Publicidad, art. 9 (deslindar lo informativo de lo publicitario; desvelar el carácter publicitario); Ley 3/1991, de Competencia Desleal, art. 26 (prácticas comerciales encubiertas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "formatos-no-intrusivos",
+      "regla": "No ad uses a format the Better Ads Standards name as intrusive: pop-up ads, auto-playing video ads with sound and large sticky ads on any screen; prestitial ads with countdown on desktop; any prestitial ad, flashing animated ads, poststitial ads with countdown and full-screen scrollover ads on mobile.",
+      "dato": "the format of each ad the artifact shows, on desktop and on mobile",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM renderizado en dos anchos de pantalla que detecte capas sobre el contenido, vídeo con reproducción automática y sonido, anuncios fijos y cuentas atrás antes o después del contenido",
+      "exigencia": "GRADUABLE",
+      "fuente": "Coalition for Better Ads, Better Ads Standards (betterads.org/standards), experiencias de escritorio y de móvil",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "densidad-movil",
+      "regla": "On mobile, the ads inside the main content take no more than 30% of the height of the main content.",
+      "dato": "the sum of the heights of the ads against the height of the main content, on a mobile screen",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "medir en un ancho de pantalla móvil la suma de alturas de los anuncios del contenido principal y dividirla por la altura del contenido principal",
+      "exigencia": "GRADUABLE",
+      "fuente": "Coalition for Better Ads, Better Ads Standards (betterads.org/standards), experiencia móvil: Ad Density Higher Than 30%",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "impresion-visible",
+      "regla": "An impression counts as viewable only when at least 50% of the ad's pixels are in view for at least one continuous second, or two continuous seconds for video.",
+      "dato": "the impressions the artifact counts or reports as viewable",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los eventos de impresión visible que registra el artefacto con la superficie y el tiempo en pantalla medidos en un navegador sin interfaz",
+      "exigencia": "GRADUABLE",
+      "fuente": "Media Rating Council e IAB, MRC Viewable Ad Impression Measurement Guidelines",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Ad slots, ad partners, tracking and personalized ads exist only where the input declares them; being ad-supported adds none of them.",
+      "dato": "the ad slots, partners and tracking the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

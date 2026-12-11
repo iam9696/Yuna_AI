@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "desktop/installer",
+  "contratos": [
+    {
+      "id": "firmado",
+      "regla": "The installer and every executable it installs carry a valid code signature from the publisher.",
+      "dato": "the installer and the executables it installs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "verificar la firma del instalador y la de cada ejecutable instalado con la herramienta de verificación de firmas de la plataforma",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Apple Developer Documentation, Notarizing macOS software before distribution; Microsoft Learn, Introduction to Code Signing (Authenticode)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "privilegio-minimo",
+      "regla": "An installation for the current user runs without administrator rights; elevation is requested only to install for all users.",
+      "dato": "the privileges the installer requests",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft Learn, Windows Installer, Installation Context (instalación por usuario y por máquina); Jerome H. Saltzer y Michael D. Schroeder, The Protection of Information in Computer Systems, principio del mínimo privilegio",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "desinstala-lo-que-instala",
+      "regla": "Uninstalling removes everything the installer added: files, shortcuts, file associations and launch-at-login entries.",
+      "dato": "the state of the machine after uninstalling, against its state before installing",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "fotografiar ficheros, accesos directos, asociaciones y entradas de arranque de una máquina limpia antes de instalar y después de desinstalar, y comparar",
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft Learn, What is MSIX?: instalación fiable y desinstalación limpia",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nada-sin-consentimiento",
+      "regla": "The installer installs no other software and changes no system or browser setting unless the user opts in explicitly, with no option preselected.",
+      "dato": "everything the installer installs or changes besides the application",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft Learn, How Microsoft identifies malware and potentially unwanted applications: criterios de software no deseado (otro software empaquetado y cambios de configuración sin consentimiento)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

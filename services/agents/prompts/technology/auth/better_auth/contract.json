@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "auth/better_auth",
+  "contratos": [
+    {
+      "id": "handler-montado",
+      "regla": "The auth handler is mounted on a catch-all route under the configured basePath, /api/auth by default; in Next.js through toNextJsHandler(auth) from better-auth/next-js.",
+      "dato": "the route that serves the Better Auth handler",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la ruta comodín bajo basePath y comprobar que exporta los métodos de toNextJsHandler(auth), o del adaptador del framework; pedir /api/auth/ok y esperar respuesta",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "better-auth.com/docs/installation (Mount Handler): ruta comodín bajo /api/auth y toNextJsHandler para Next.js",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "esquema-por-cli",
+      "regla": "The tables Better Auth needs are created with its CLI, generate or migrate, and generated again after a plugin is added.",
+      "dato": "the database schema the auth instance uses and the plugins it declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar el generate de la CLI y comparar su salida con el esquema escrito; una diferencia es una tabla o columna que falta",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "better-auth.com/docs/concepts/cli (generate y migrate) y better-auth.com/docs/concepts/database: esquema núcleo user, session, account y verification, ampliado por los plugins",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "secreto-y-url",
+      "regla": "BETTER_AUTH_SECRET and BETTER_AUTH_URL are set in the environment the app runs in.",
+      "dato": "the environment variables the deployment declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la lista de variables declaradas del despliegue y exigir las dos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "better-auth.com/docs/installation (Set Environment Variables): BETTER_AUTH_SECRET y BETTER_AUTH_URL",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sesion-con-cabeceras",
+      "regla": "Server code reads the session with auth.api.getSession, passing the headers of the incoming request.",
+      "dato": "every read of the session on the server",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a auth.api.getSession y exigir el argumento headers con las cabeceras de la petición",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "better-auth.com/docs/concepts/session-management (Get Session) y better-auth.com/docs/integrations/next: auth.api.getSession({ headers })",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "plugin-en-ambos-lados",
+      "regla": "A plugin that has a client counterpart is added both to the plugins of betterAuth() and to the plugins of createAuthClient().",
+      "dato": "the plugins of the server instance and of the client",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las dos listas de plugins; un método del cliente de un plugin ausente en el cliente no existe y no compila",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "better-auth.com/docs/concepts/plugins: los plugins de servidor y de cliente se registran cada uno en su instancia",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cookies-en-server-actions",
+      "regla": "In Next.js, the nextCookies() plugin is in the server plugins, last in the list, for auth calls made from server actions.",
+      "dato": "the server plugins of a Next.js app that calls Better Auth from server actions",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la lista de plugins de betterAuth() y exigir nextCookies() como último elemento",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "better-auth.com/docs/integrations/next (Server Action Cookies): el plugin nextCookies fija las cookies desde server actions y va el último en la lista",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

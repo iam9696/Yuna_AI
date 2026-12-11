@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "design/motion_design",
+  "contratos": [
+    {
+      "id": "movimiento-que-explica",
+      "regla": "Each motion explains a change — where something came from, where it went or what caused it; motion that explains nothing is removed.",
+      "dato": "each animation and transition of the work and the change it accompanies",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Material Design, Motion (material.io): el movimiento es informativo, enfocado y expresivo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "aceleracion-natural",
+      "regla": "An element that moves across the screen speeds up and slows down; it does not travel at constant speed.",
+      "dato": "the easing of each animation that changes the position of an element",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la curva de aceleración de cada transición de posición declarada y listar las lineales",
+      "exigencia": "GRADUABLE",
+      "fuente": "Frank Thomas y Ollie Johnston, The Illusion of Life: Disney Animation: el principio «Slow in and slow out»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "duracion-breve",
+      "regla": "Interface transitions last between 100 and 500 milliseconds, longer for larger or more distant moves.",
+      "dato": "the duration of each interface transition and the size and distance of what it moves",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la duración de cada transición declarada en los estilos y listar las que quedan fuera del intervalo",
+      "exigencia": "GRADUABLE",
+      "fuente": "Nielsen Norman Group, «Executing UX Animations: Duration and Motion Characteristics» (nngroup.com/articles/animation-duration): entre 100 y 500 ms según el tamaño y la distancia del cambio",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reducir-movimiento",
+      "regla": "When the user's system asks for reduced motion, motion that is not essential is removed or replaced by a fade.",
+      "dato": "the animations that run while the user's system asks for reduced motion",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un navegador sin interfaz que emule la preferencia de movimiento reducido (prefers-reduced-motion: reduce) y liste las animaciones de desplazamiento, escala o giro que siguen activas",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.3.3 (Animación desde interacciones); W3C, Media Queries Level 5, característica prefers-reduced-motion",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "pausar-lo-que-dura",
+      "regla": "Motion that starts on its own and lasts more than five seconds can be paused, stopped or hidden.",
+      "dato": "each animation that starts without user action, its duration and its controls",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un navegador sin interfaz que liste las animaciones que arrancan solas y duran más de cinco segundos o son infinitas, y compruebe que hay un control que las detiene",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.2.2 (Poner en pausa, detener, ocultar)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-destellos",
+      "regla": "Nothing flashes more than three times in any one-second period.",
+      "dato": "the flashes of each animation and video of the work",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un analizador de fotosensibilidad que cuente los destellos por segundo de cada animación capturada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "WCAG 2.2, criterios 2.3.1 (Tres destellos o por debajo del umbral) y 2.3.2 (Tres destellos)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

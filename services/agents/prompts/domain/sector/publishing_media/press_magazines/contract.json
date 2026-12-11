@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/publishing_media/press_magazines",
+  "contratos": [
+    {
+      "id": "derecho-de-rectificacion",
+      "regla": "Any person may ask, within seven calendar days of the broadcast or publication, to rectify information that concerns them and that they consider inaccurate and harmful; the rectification is broadcast or published within three days of receipt, with relevance similar to the information it rectifies.",
+      "dato": "the way the artifact receives requests to rectify information and the time and placement of each rectification",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 2/1984, reguladora del derecho de rectificación, arts. 2 y 3 (solicitud en los siete días naturales siguientes; publicación en los tres días siguientes a su recepción, con relevancia semejante)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "menores-en-la-informacion",
+      "regla": "No news item shows the image or the name of a minor, or details that identify them, in a way that may harm their honour, reputation or interests, even with the consent of the minor or of their legal representatives.",
+      "dato": "each image, name or identifying detail of a minor the artifact publishes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 1/1996, de Protección Jurídica del Menor, art. 4 (intromisión ilegítima en el derecho al honor, a la intimidad y a la propia imagen del menor en los medios de comunicación, aun con su consentimiento o el de sus representantes legales); Ley Orgánica 1/1982, de protección civil del derecho al honor, a la intimidad personal y familiar y a la propia imagen",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "correccion-visible-de-errores",
+      "regla": "A published error of fact is corrected promptly in the item itself, and the item says that it was corrected and what changed.",
+      "dato": "the corrections the artifact makes to published items and the notice it shows",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "FAPE, Código Deontológico de la profesión periodística (rectificar con diligencia y con el tratamiento adecuado las informaciones que se demuestren falsas o erróneas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Paywalls, subscriptions, newsletters, comments, live coverage, archives, opinion columns and podcasts exist only as the input declares them; being a newspaper or a magazine adds none of them.",
+      "dato": "the sections, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

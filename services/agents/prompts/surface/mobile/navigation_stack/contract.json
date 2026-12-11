@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "mobile/navigation_stack",
+  "contratos": [
+    {
+      "id": "apilar-y-desapilar",
+      "regla": "Opening a screen pushes it onto the stack; back removes the top screen and shows the one under it.",
+      "dato": "the stack of screens after each navigation and each back",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Android Developers, «Principles of navigation»: «Navigation state is represented as a stack of destinations»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "atras-de-pantalla-y-de-sistema",
+      "regla": "The back control on the screen and the system back behave the same inside the app, and the on-screen back control never leaves the app.",
+      "dato": "the destination of the on-screen back control and of the system back on each screen",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un emulador, desde cada pantalla apilada, comparar la pantalla a la que lleva el control atrás de la pantalla con la del atrás del sistema, y comprobar que el control de la pantalla no sale de la app",
+      "exigencia": "GRADUABLE",
+      "fuente": "Android Developers, «Principles of navigation»: «Up and Back are identical within your app's task» y «The Up button never exits your app»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estado-conservado",
+      "regla": "A screen covered by another keeps its state, such as scroll position, entered text and selection, and shows it again on return.",
+      "dato": "the state of a screen when the user returns to it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Android Developers, «Save UI states»: el usuario espera que el estado de la interfaz se conserve al volver",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cambios-sin-guardar",
+      "regla": "Leaving a screen with unsaved input asks before discarding it.",
+      "dato": "the exit from each screen that holds unsaved input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Jakob Nielsen, «10 Usability Heuristics for User Interface Design» (Nielsen Norman Group), heurística 5 (Error prevention)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tarea-aparte-es-modal",
+      "regla": "A self-contained task, such as composing or creating an item, opens as a modal with explicit done and cancel controls; going deeper into the hierarchy pushes onto the stack.",
+      "dato": "how each screen is presented: pushed onto the stack or opened as a modal",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Modality (la modalidad para una tarea autocontenida y acotada, con una forma clara de terminarla o descartarla; una jerarquía de vistas dentro de una tarea modal hace perder el rastro al usuario)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

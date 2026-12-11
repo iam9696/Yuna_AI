@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "payments/lemon_squeezy",
+  "contratos": [
+    {
+      "id": "clave-bearer-en-servidor",
+      "regla": "The API key is sent as a Bearer token only from the server; browser code never receives it.",
+      "dato": "the Lemon Squeezy API key and the place where it is read",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código de cliente y el paquete servido al navegador en busca de la variable de la clave de API o de una cabecera Authorization hacia api.lemonsqueezy.com",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.lemonsqueezy.com/api (Authentication): la clave de API se envía como token Bearer en la cabecera Authorization",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cabeceras-json-api",
+      "regla": "Every API request sends Accept: application/vnd.api+json and Content-Type: application/vnd.api+json, and request bodies follow JSON:API, with data.type and data.attributes, and the linked objects in data.relationships.",
+      "dato": "the headers and body of every Lemon Squeezy API request",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que intercepte las peticiones al API y compruebe las dos cabeceras y la forma data.type del cuerpo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.lemonsqueezy.com/api (Requests): el API sigue la especificación JSON:API y exige las cabeceras Accept y Content-Type application/vnd.api+json",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "webhook-con-x-signature",
+      "regla": "A webhook request is verified before its event is processed: the hex HMAC-SHA256 of its raw body, keyed with the webhook's signing secret, equals its X-Signature header.",
+      "dato": "the handler that receives Lemon Squeezy webhooks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que envíe al manejador un cuerpo con X-Signature inválida y espere el rechazo sin efecto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.lemonsqueezy.com/help/webhooks (Signing requests): la cabecera X-Signature es el HMAC-SHA256 en hexadecimal del cuerpo con el secreto de firma",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "datos-propios-en-custom",
+      "regla": "The work's own identifiers travel in checkout_data.custom when the checkout is created, and are read back from meta.custom_data of the webhook event.",
+      "dato": "how each checkout and its webhook events are linked to the work's own records",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.lemonsqueezy.com/help/checkout/passing-custom-data: checkout_data.custom se devuelve en meta.custom_data de los webhooks",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "acceso-por-estado-de-suscripcion",
+      "regla": "Access to a subscription follows the status of its latest subscription event: on_trial and active grant it, cancelled grants it until ends_at, and expired does not.",
+      "dato": "the subscription status the code reads and the access it grants on each",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.lemonsqueezy.com/api/subscriptions (The subscription object, status y ends_at): cancelled sigue activa hasta ends_at; expired ha terminado",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

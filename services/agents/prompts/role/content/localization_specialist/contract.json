@@ -1,0 +1,66 @@
+{
+  "eje": "role",
+  "pieza": "content/localization_specialist",
+  "contratos": [
+    {
+      "id": "convenciones-del-destino",
+      "regla": "Dates, times, numbers, currencies and units follow the conventions of the target locale, not those of the source language.",
+      "dato": "the dates, times, numbers, currencies and units of the localized text",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una comparación de cada fecha, hora, número y moneda del texto localizado con los patrones del locale de destino en los datos de Unicode CLDR",
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C Internationalization, «Localization vs. Internationalization» (w3.org/International/questions/qa-i18n): la localización adapta formatos de número, fecha, hora y moneda al mercado de destino; Unicode CLDR (cldr.unicode.org), datos de formato por locale",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "todas-las-formas-plurales",
+      "regla": "Each message that depends on a count covers every plural category of the target language, not only singular and plural.",
+      "dato": "each message of the localized text that depends on a count",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de cada mensaje con recuento que exija una forma por cada categoría plural que CLDR declara para el idioma de destino",
+      "exigencia": "GRADUABLE",
+      "fuente": "Unicode CLDR, Language Plural Rules (categorías zero, one, two, few, many y other por idioma)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "frase-entera",
+      "regla": "Each sentence is translated whole; a sentence the source assembles from separately translated fragments is reported as a defect of the source.",
+      "dato": "each sentence of the source and how it is assembled",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las cadenas de origen que detecte frases montadas por concatenación de fragmentos traducibles",
+      "exigencia": "GRADUABLE",
+      "fuente": "Mozilla, «Localization best practices for developers» (mozilla-l10n.github.io/documentation): no concatenar cadenas y usar marcadores de posición",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "adaptar-no-calcar",
+      "regla": "Idioms, examples, images and references are adapted to the target culture; a literal rendering the target reader would not say is a defect.",
+      "dato": "the idioms, examples, images and references of the localized text",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C Internationalization, «Localization vs. Internationalization»: adaptación de textos, imágenes, símbolos y colores con significado cultural; Bert Esselink, A Practical Guide to Localization",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "glosario-y-contexto",
+      "regla": "Terms follow the glossary received; a string whose meaning cannot be told from its context is asked about, not guessed.",
+      "dato": "the terms of the localized text and the strings without enough context",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un cruce de los términos del glosario con el texto localizado que detecte traducciones distintas de la fijada",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 17100:2015, Translation services — Requirements for translation services: gestión de la terminología y consulta de dudas con el cliente; Mozilla, «Localization best practices for developers» (mozilla-l10n.github.io/documentation): comentarios de contexto para quien localiza",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "revisa-otra-persona",
+      "regla": "Each translation is revised by someone other than its translator before it is delivered.",
+      "dato": "the translator and the reviser of each translation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo del registro de entregas que exija en cada traducción un revisor distinto de su traductor",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 17100:2015: la revisión la hace una persona distinta del traductor",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

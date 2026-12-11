@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "api/apollo",
+  "contratos": [
+    {
+      "id": "identidad-en-la-cache",
+      "regla": "Every object type without an id or _id field declares its identity with keyFields in the typePolicies of InMemoryCache.",
+      "dato": "the object types the cache stores and the typePolicies of InMemoryCache",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los tipos de objeto del esquema que no tienen campo id ni _id con las typePolicies declaradas en la creación de InMemoryCache",
+      "exigencia": "GRADUABLE",
+      "fuente": "apollographql.com/docs/react/caching/cache-configuration, Customizing cache IDs: el identificador por defecto es __typename más id o _id, y keyFields lo redefine por tipo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "seleccion-con-clave",
+      "regla": "Every selection of an object type includes its key fields, id or the declared keyFields, also in the response of a mutation.",
+      "dato": "the selection sets of the queries and mutations the client sends",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear los documentos de operación contra el esquema y marcar cada selección de un tipo de objeto que no pide su campo clave",
+      "exigencia": "GRADUABLE",
+      "fuente": "apollographql.com/docs/react/caching/overview (normalización por identificador); apollographql.com/docs/react/data/mutations, Updating cached data: la respuesta de la mutación con el id y los campos cambiados actualiza el objeto en caché",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "listas-tras-la-mutacion",
+      "regla": "A mutation that adds or removes objects updates the cached lists that contain them, with an update function on the cache or with refetchQueries.",
+      "dato": "each mutation that creates or deletes objects and the cached queries that list them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "apollographql.com/docs/react/data/mutations, Updating local data y Refetching queries: la caché solo se actualiza sola para los campos de objetos existentes devueltos con su id; altas y bajas en listas exigen update (cache.modify, cache.writeQuery) o refetchQueries",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "un-cliente-por-sesion",
+      "regla": "One ApolloClient is created outside render for the browser session and provided with ApolloProvider; a server render creates a new client for each request.",
+      "dato": "where and how often the code creates ApolloClient instances",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "apollographql.com/docs/react/get-started (ApolloProvider); apollographql.com/docs/react/performance/server-side-rendering: una instancia nueva del cliente por cada petición en el servidor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "politica-de-lectura",
+      "regla": "A query whose data must reflect the server each time it mounts sets fetchPolicy to cache-and-network or network-only; the default cache-first answers from the cache without a request.",
+      "dato": "the fetchPolicy of each query against how current its data must be",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "apollographql.com/docs/react/data/queries, Setting a fetch policy: cache-first es la política por defecto; cache-and-network y network-only consultan al servidor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

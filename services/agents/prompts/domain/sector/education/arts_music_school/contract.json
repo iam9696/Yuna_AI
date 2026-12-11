@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/education/arts_music_school",
+  "contratos": [
+    {
+      "id": "grado-externo-no-ensenanza-reglada",
+      "regla": "A graded examination or certificate from an external music, dance or arts examining body is identified by its actual issuer and is not presented as a Spanish regulated arts qualification or as automatic admission to an official arts course.",
+      "dato": "the issuer and stated academic effect of every graded arts examination or certificate",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 2/2006, de Educación, enseñanzas artísticas y titulaciones de régimen especial; normativa autonómica de enseñanzas artísticas; ABRSM y Trinity College London, especificaciones de sus titulaciones y exámenes por grados. Sin verificación del texto oficial en esta sesión; no se citan artículos ni apartados",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "disciplina-nivel-y-repertorio-literales",
+      "regla": "Instrument, voice, dance or visual-art disciplines, course levels, repertoire and examination syllabuses are named exactly as supplied; a grade or repertoire in one discipline or syllabus is not converted into an equivalent level in another.",
+      "dato": "each arts discipline, level, repertoire item and examination syllabus description",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ABRSM, syllabuses y requisitos por instrumento y grado; Trinity College London, music and drama syllabuses; Real Decreto 1577/2006 y disposiciones autonómicas sobre currículo de enseñanzas artísticas elementales y profesionales. Sin verificación del texto oficial en esta sesión; no se citan artículos, grados ni equivalencias",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ensenanza-artistica-no-terapia",
+      "regla": "Arts, music or dance instruction is not described as music therapy, art therapy, psychotherapy, rehabilitation or treatment; those professional services appear only with the qualifications and authorisations the input declares.",
+      "dato": "the boundary between artistic education and any therapeutic or healthcare claim",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 44/2003, de ordenación de las profesiones sanitarias, titulación y ejercicio profesional; World Federation of Music Therapy, definición y formación profesional en musicoterapia; European Consortium for Arts Therapies Education, estándares de formación. Sin verificación del texto oficial en esta sesión; no se citan artículos ni apartados",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Instrument hire, ensembles, graded exams, recitals, auditions, repertoire libraries and practice rooms appear only as the input declares them; an arts or music school adds none of them.",
+      "dato": "the arts-school services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

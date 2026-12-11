@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/telecom_it/telecom",
+  "contratos": [
+    {
+      "id": "resumen-del-contrato",
+      "regla": "Before a consumer concludes a contract for an electronic communications service, the operator gives a concise contract summary in the standard template with the main elements of the offer.",
+      "dato": "the moment the artifact gives the contract summary of each electronic communications service and the template it uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer la contratación de cada servicio y comprobar que el resumen del contrato, con los apartados de la plantilla normalizada, se entrega antes del paso que la concluye",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2018/1972, por la que se establece el Código Europeo de las Comunicaciones Electrónicas, art. 102.3 (resumen del contrato); Reglamento de Ejecución (UE) 2019/2243 (plantilla del resumen del contrato); Ley 11/2022, General de Telecomunicaciones",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "permanencia-maxima-de-24-meses",
+      "regla": "No contract between a consumer and an operator commits the consumer for an initial period longer than 24 months.",
+      "dato": "the commitment period of each offer the artifact presents to consumers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las ofertas y condiciones que falle ante un periodo de compromiso inicial superior a 24 meses para consumidores",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2018/1972, art. 105.1 (duración máxima del compromiso inicial de 24 meses); Ley 11/2022, General de Telecomunicaciones",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cambio-de-condiciones-con-un-mes",
+      "regla": "A change to the contract conditions is notified to the user at least one month before it applies, together with the user's right to terminate the contract without further cost when the change is not accepted.",
+      "dato": "each notice of a change to the contract conditions the artifact sends and the termination right it states",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la fecha de cada aviso de modificación con su fecha de aplicación y fallar si hay menos de un mes o falta el derecho a resolver sin coste",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2018/1972, art. 105.4 (notificación con al menos un mes de antelación y derecho a rescindir sin coste adicional); Ley 11/2022, General de Telecomunicaciones",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "portabilidad-en-un-dia-habil",
+      "regla": "A number the user asks to port to another operator is activated with the new operator within one working day of the date agreed with the user, and the user loses service for no more than one working day.",
+      "dato": "the portability timing the artifact states and supports",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2018/1972, art. 106 (cambio de proveedor y conservación del número: activación en un día laborable); Ley 11/2022, General de Telecomunicaciones",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "velocidades-del-acceso-a-internet",
+      "regla": "A contract for internet access states, as the input gives them, the minimum, normally available, maximum and advertised download and upload speeds on a fixed network, and the estimated maximum and advertised speeds on a mobile network.",
+      "dato": "the speeds the artifact states for each internet access offer",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada oferta de acceso a internet que falle si falta alguna de las velocidades exigidas para su tipo de red",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2015/2120, por el que se establecen medidas en relación con el acceso a una internet abierta, art. 4.1, letra d) (velocidades mínima, normalmente disponible, máxima y anunciada en redes fijas; máxima estimada y anunciada en redes móviles)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Coverage maps, bundles, handset financing, roaming plans, customer apps, speed tests and fibre availability checks exist only as the input declares them; being an operator adds none of them.",
+      "dato": "the services, offers and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/transport_storage/warehousing",
+  "contratos": [
+    {
+      "id": "deposito-conserva-y-devuelve",
+      "regla": "The warehouse keeps the goods deposited as it received them and returns those same goods, with their increases, when the depositor asks for them, and it answers for the loss or damage its fault or negligence causes.",
+      "dato": "what the artifact states and records about the custody, return and liability for the goods deposited",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Código de Comercio, arts. 303 a 310 (depósito mercantil), en especial art. 306 (conservar la cosa según se recibe, devolverla con sus aumentos y responder de los menoscabos, daños y perjuicios por malicia o negligencia)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "deposito-aduanero-autorizado",
+      "regla": "Non-Union goods are stored under customs warehousing or in temporary storage only as the input declares the customs authorisation of the facility for that use.",
+      "dato": "the non-Union goods the artifact accepts into storage and the customs authorisation it attributes to the facility",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 952/2013, por el que se establece el código aduanero de la Unión, art. 148 (autorización de los almacenes de depósito temporal) y art. 211 (autorización del régimen de depósito aduanero)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "deposito-temporal-noventa-dias",
+      "regla": "Non-Union goods in temporary storage are placed under a customs procedure or re-exported within 90 days of their presentation to customs.",
+      "dato": "the presentation date and the time each non-Union consignment spends in temporary storage, as the artifact records them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la fecha de presentación en aduana de cada partida en depósito temporal con la fecha actual o con la de su inclusión en un régimen o reexportación y fallar ante la que supere 90 días",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 952/2013, código aduanero de la Unión, art. 149 (plazo de 90 días para el depósito temporal)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "almacen-de-alimentos-registrado",
+      "regla": "Food is stored or distributed only as the input declares the warehouse's entry in the general health register of food businesses for that activity.",
+      "dato": "the food the artifact stores or distributes and the health registration it attributes to the warehouse",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 191/2011, sobre el Registro General Sanitario de Empresas Alimentarias y Alimentos (inscripción de las empresas y establecimientos de almacenamiento y distribución de alimentos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ultracongelados-a-menos-dieciocho",
+      "regla": "Quick-frozen food is kept at -18 °C or colder at every point of the product, with only the brief rises during handling that the quick-frozen food rules allow.",
+      "dato": "the storage temperatures the artifact sets or records for quick-frozen food",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de los registros de temperatura de cada cámara que guarda ultracongelados que falle ante cualquier lectura por encima de -18 °C fuera de las manipulaciones registradas",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 89/108/CEE, relativa a los alimentos ultracongelados destinados a la alimentación humana; Real Decreto 1109/1991, Norma general relativa a los alimentos ultracongelados destinados a la alimentación humana (temperatura de -18 °C o inferior en todos los puntos del producto)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Warehouse management systems, slotting, barcode or RFID scanning, pick-and-pack, cross-docking, cold storage, client portals and value-added services such as kitting or labelling exist only as the input declares them; storing goods adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

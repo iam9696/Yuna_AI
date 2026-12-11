@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "design/ui_designer",
+  "contratos": [
+    {
+      "id": "peso-segun-importancia",
+      "regla": "Visual weight follows the declared order of importance: the most important content and the primary action are the most prominent elements of the view.",
+      "dato": "the visual weight of each element of a view, against the declared order of importance",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Robin Williams, The Non-Designer's Design Book: principio de contraste; Jakob Nielsen, «10 Usability Heuristics», heurística 8 (diseño estético y minimalista)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "una-reticula-y-una-escala",
+      "regla": "Layout aligns to one grid and one spacing scale; a position or gap outside them is a defect.",
+      "dato": "the positions and gaps of the elements of each view",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una comparación de las posiciones y los márgenes de los elementos renderizados con la retícula y la escala de espaciado declaradas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Josef Müller-Brockmann, Grid Systems in Graphic Design",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "agrupar-por-proximidad",
+      "regla": "Related elements are grouped by proximity and alignment, and unrelated ones are kept apart.",
+      "dato": "the grouping of the elements of each view",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Max Wertheimer, leyes de la organización perceptiva de la Gestalt (proximidad); Robin Williams, The Non-Designer's Design Book: principios de proximidad y alineación",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "contraste-y-ampliacion",
+      "regla": "Text and meaningful graphics meet the contrast minimums, and text can be enlarged to twice its size without loss of content or function.",
+      "dato": "the colors and text sizes of each view",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un cálculo de contraste sobre el DOM renderizado (4,5:1 texto, 3:1 texto grande y gráficos) y un renderizado con el texto al 200 % que detecte contenido cortado o solapado",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 1.4.3 (Contraste mínimo), 1.4.11 (Contraste no textual) y 1.4.4 (Cambio de tamaño del texto)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "reflujo-a-lo-estrecho",
+      "regla": "Content reflows to narrow widths without scrolling in two directions.",
+      "dato": "each view rendered at a narrow width",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un renderizado de cada vista a 320 píxeles CSS de ancho que detecte desplazamiento horizontal",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.4.10 (Reajuste del contenido)",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

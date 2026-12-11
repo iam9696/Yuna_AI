@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/real_estate",
+  "contratos": [
+    {
+      "id": "calificacion-energetica-en-la-oferta",
+      "regla": "Every offer or advertisement of a building or unit for sale or rent shows the energy rating of its energy performance certificate as the input gives it; no rating is estimated.",
+      "dato": "each offer or advertisement of a property for sale or rent",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada anuncio que busque la letra de la calificación energética y la compare con la que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 390/2021 (procedimiento básico para la certificación de la eficiencia energética de los edificios: la etiqueta se incluye en toda oferta, promoción y publicidad de venta o arrendamiento); Directiva 2010/31/UE, art. 12.4, y su refundición, Directiva (UE) 2024/1275 (indicador de eficiencia en los anuncios)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "superficie-util-y-construida",
+      "regla": "Every surface figure says whether it is usable or built area, and the information on a home for sale or rent gives both.",
+      "dato": "each surface figure the artifact gives for a property",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM que compruebe que cada cifra de superficie va calificada como útil o construida y que la ficha de cada vivienda da las dos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 12/2023, por el derecho a la vivienda (información mínima en las operaciones de compra y arrendamiento de vivienda: superficie útil y construida); Real Decreto 515/1989 (información a suministrar en la compraventa y arrendamiento de viviendas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "precio-total-y-lo-que-incluye",
+      "regla": "The price of a property for sale or rent is the total paid to the seller or landlord, and the offer states which items it includes and which taxes and costs are paid on top of it.",
+      "dato": "the price of each property the artifact offers and what the offer says it includes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 515/1989 (precio total y forma de pago); Ley 12/2023, por el derecho a la vivienda (información mínima: precio total y conceptos incluidos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "caracteristicas-reales",
+      "regla": "The offer of a home matches its real characteristics, states whether it is under construction or finished, and labels any image that is not of the home itself, such as a render or a show home.",
+      "dato": "the description, status and images of each home the artifact offers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 515/1989 (la oferta, promoción y publicidad se ajustan a las verdaderas características de la vivienda y expresan si está en construcción o terminada); Ley 3/1991, de Competencia Desleal, art. 5 (actos de engaño)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Listings, search filters, maps, virtual tours, valuations, mortgage calculators and owner or tenant areas exist only as the input declares them; being a real estate business adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

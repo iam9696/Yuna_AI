@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/manufacturing/pharmaceuticals",
+  "contratos": [
+    {
+      "id": "medicamento-solo-autorizado",
+      "regla": "A product is presented as a medicine, or as treating, curing or preventing a disease in people, only as the input declares its marketing authorisation, with the authorisation number as the input gives it.",
+      "dato": "each product the artifact presents as a medicine or as having therapeutic or preventive properties, and the authorisation it shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar cada medicamento que nombra el artefacto con el registro de medicamentos autorizados de la AEMPS (CIMA) o con las autorizaciones que da la entrada, y fallar ante el que no figure",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2001/83/CE, por la que se establece un código comunitario sobre medicamentos para uso humano, art. 6 (autorización de comercialización); Real Decreto Legislativo 1/2015, Ley de garantías y uso racional de los medicamentos y productos sanitarios (autorización de comercialización)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-medicamentos-con-receta",
+      "regla": "No ad addressed to the public promotes a prescription-only medicine.",
+      "dato": "each ad addressed to the public that mentions a medicine",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar cada medicamento que nombra un mensaje dirigido al público con su condición de prescripción en el registro de la AEMPS (CIMA)",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2001/83/CE, art. 88.1, letra a); Real Decreto Legislativo 1/2015 (Ley de garantías y uso racional de los medicamentos), art. 80 (publicidad destinada al público)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "publicidad-de-medicamento-sin-receta",
+      "regla": "Advertising of a non-prescription medicine to the public gives the medicine's name, the information needed for its correct use, and an express, legible invitation to read the instructions in the leaflet or on the packaging.",
+      "dato": "each ad addressed to the public for a non-prescription medicine",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada mensaje que busque el nombre del medicamento, la información de uso y la invitación a leer las instrucciones del prospecto o del envase",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2001/83/CE, art. 89.1, letra b) (contenido mínimo de la publicidad destinada al público); Real Decreto 1416/1994, por el que se regula la publicidad de los medicamentos de uso humano",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-venta-de-medicamentos-al-publico",
+      "regla": "No medicine is offered for sale to the public by the manufacturer; distance sale of medicines to the public belongs only to pharmacies, and only for non-prescription medicines.",
+      "dato": "each offer, cart or order path for medicines the artifact presents to the public",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM que busque carrito, precio de venta al público u opción de compra junto a un medicamento y falle ante cualquiera",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2001/83/CE, art. 85 quater (venta a distancia al público de medicamentos y logotipo común); Real Decreto 870/2013, por el que se regula la venta a distancia al público, a través de sitios web, de medicamentos de uso humano no sujetos a prescripción médica",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "laboratorio-autorizado",
+      "regla": "The business is presented as manufacturing or importing medicines only as the input declares its authorisation as a pharmaceutical laboratory for those activities.",
+      "dato": "the manufacturing and importing activities the artifact attributes to the business and the authorisation it shows",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2001/83/CE, art. 40 (autorización de fabricación e importación); Real Decreto 824/2010, por el que se regulan los laboratorios farmacéuticos, los fabricantes de principios activos de uso farmacéutico y el comercio exterior de medicamentos y medicamentos en investigación",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online shops, symptom checkers, patient portals, healthcare professional areas, pipeline pages, clinical trial recruitment and medicine finders exist only as the input declares them; making medicines adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

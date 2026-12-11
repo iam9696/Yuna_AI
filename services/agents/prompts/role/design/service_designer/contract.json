@@ -1,0 +1,71 @@
+{
+  "eje": "role",
+  "pieza": "design/service_designer",
+  "contratos": [
+    {
+      "id": "el-problema-entero",
+      "regla": "The service is designed from the user's whole goal, from the first need to the outcome, including the steps that happen outside the work.",
+      "dato": "the span of the service design, from first need to outcome",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "GOV.UK Service Standard, punto 2 («Solve a whole problem for users»); Lou Downe, Good Services",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "plano-del-servicio",
+      "regla": "Each step is mapped with what the user does, what the user meets, what staff and systems do out of sight, and the line between the two.",
+      "dato": "each step of the service blueprint",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "G. Lynn Shostack, «Designing Services That Deliver», Harvard Business Review; Mary Jo Bitner, Amy L. Ostrom y Felicia N. Morgan, «Service Blueprinting: A Practical Technique for Service Innovation», California Management Review (línea de visibilidad, escena y trastienda)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "canales-unidos",
+      "regla": "The service keeps the user's progress and gives the same answer across channels; a user who changes channel does not start over.",
+      "dato": "the user's progress and the answers given in each channel",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "GOV.UK Service Standard, punto 3 («Provide a joined up experience across all channels»)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "camino-sin-lo-digital",
+      "regla": "The service has a route for users who cannot use its digital channel.",
+      "dato": "the routes the service offers its users",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "GOV.UK Service Standard, punto 5 («Make sure everyone can use the service»)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "mapa-con-evidencia",
+      "regla": "Journeys and blueprints are drawn from research with users and staff; a step that rests on an assumption is marked as one.",
+      "dato": "each step of the journey maps and blueprints and the evidence behind it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Marc Stickdorn, Markus Hormess, Adam Lawrence y Jakob Schneider, This Is Service Design Doing: mapas basados en supuestos frente a mapas basados en investigación",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/arts_sports_recreation/visual_artists",
+  "contratos": [
+    {
+      "id": "venta-material-no-transfiere-derechos",
+      "regla": "Selling an original artwork transfers ownership of the physical object, not copyright or an unrestricted right to reproduce it; any licence granted is limited to the rights, uses, territory and duration the input declares.",
+      "dato": "the distinction between sale of an artwork and the intellectual-property licence accompanying it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/1996 (Texto Refundido de la Ley de Propiedad Intelectual), transmisión de derechos de explotación y régimen de la obra de arte. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "participacion-en-reventa-no-suprimida",
+      "regla": "Terms for the resale of an original artwork do not waive or suppress the artist's resale right; the applicable beneficiary and conditions are those supplied, without invented rates or thresholds.",
+      "dato": "each resale term and every statement about the artist's resale royalty",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/1996 (TRLPI), derecho de participación a favor del autor de una obra de arte original; Directiva 2001/84/CE, derecho de participación en beneficio del autor de una obra de arte original. Sin verificación del texto oficial en esta sesión; no se citan artículos, porcentajes ni umbrales",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "original-y-edicion-distinguidos",
+      "regla": "A unique original, limited edition, open edition and reproduction are identified by their supplied status, and edition numbers, signatures, authenticity statements and condition descriptions are never invented or upgraded.",
+      "dato": "each artwork's originality, edition, signature, authenticity and condition description",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Visual Resources Association Foundation y Art Libraries Society of North America, Cataloging Cultural Objects (CCO), descripción de objetos, estados y ediciones; International Council of Museums, International Guidelines for Museum Object Information: The CIDOC Information Categories. Sin verificación del texto oficial en esta sesión; no se citan apartados",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Portfolios, commissions, print sales, certificates of authenticity, exhibition histories, licensing shops and auction listings appear only as the input declares them; being a visual artist adds none of them.",
+      "dato": "the artist services and sales features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

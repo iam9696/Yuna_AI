@@ -1,0 +1,62 @@
+{
+  "eje": "capability",
+  "pieza": "product/product_strategy",
+  "contratos": [
+    {
+      "id": "estrategia-diagnostico-del-obstaculo",
+      "regla": "Identify the specific obstacle the product strategy is meant to overcome.",
+      "dato": "the challenge addressed by product strategy",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Richard P. Rumelt, Good Strategy/Bad Strategy",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "estrategia-elecciones-excluyentes",
+      "regla": "State the meaningful alternatives the product strategy chooses not to pursue.",
+      "dato": "tradeoffs embodied in a product strategy",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Richard P. Rumelt, Good Strategy/Bad Strategy",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "estrategia-acciones-coherentes",
+      "regla": "Connect proposed initiatives to the guiding policy and check that their effects reinforce rather than contradict it.",
+      "dato": "coherence between strategic policy and initiatives",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Richard P. Rumelt, Good Strategy/Bad Strategy",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "estrategia-meta-no-plan",
+      "regla": "A desired growth target or feature list is not evidence of a strategy for overcoming the diagnosed challenge.",
+      "dato": "claims that targets or feature lists constitute strategy",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Richard P. Rumelt, Good Strategy/Bad Strategy",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

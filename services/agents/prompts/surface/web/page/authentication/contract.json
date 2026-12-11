@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/authentication",
+  "contratos": [
+    {
+      "id": "proposito-y-gestor",
+      "regla": "The username or email field and the password field expose their input purpose and accept pasting and filling by a password manager.",
+      "dato": "the credential fields of the sign-in and sign-up pages",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: el propósito de entrada declarado en cada campo de credenciales y ningún manejador que bloquee pegar o autocompletar",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 1.3.5 (Identify Input Purpose) y 3.3.8 (Accessible Authentication (Minimum)); NIST SP 800-63B: los verificadores deberían permitir pegar en el campo del secreto memorizado",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "mostrar-la-contrasena",
+      "regla": "A control lets the user show the password they typed before sending it.",
+      "dato": "the password field and its show control",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: un control junto al campo de contraseña que, al activarse, muestra el texto escrito",
+      "exigencia": "GRADUABLE",
+      "fuente": "NIST SP 800-63B, verificadores de secretos memorizados: ofrecer mostrar el secreto en lugar de puntos o asteriscos; GOV.UK Design System, componente Password input",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "no-revela-la-cuenta",
+      "regla": "A failed sign-in and a recovery request answer the same way whether the account exists or not.",
+      "dato": "the responses of the sign-in and recovery flows for existing and non-existing accounts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el texto y el estado de la respuesta con una cuenta existente y con una inexistente, en el acceso fallido y en la recuperación",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Authentication Cheat Sheet, Authentication and Error Messages; OWASP Forgot Password Cheat Sheet: mensaje igual exista o no la cuenta",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-prueba-cognitiva",
+      "regla": "No step asks the user to transcribe characters or solve a puzzle, unless another way without that test is offered.",
+      "dato": "every step of signing in, signing up and recovering access",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.3.8 (Accessible Authentication (Minimum))",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "metodos-declarados",
+      "regla": "Only the access methods the input declares appear; no sign-up, third-party sign-in or recovery is added that the input does not declare.",
+      "dato": "the access methods the authentication pages offer, against the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

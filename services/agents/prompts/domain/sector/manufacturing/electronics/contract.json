@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/manufacturing/electronics",
+  "contratos": [
+    {
+      "id": "simbolo-del-contenedor-tachado",
+      "regla": "The label or documentation of an electrical or electronic product shows the crossed-out wheeled-bin symbol, and its user information says the product goes to separate collection, not to household waste.",
+      "dato": "the labels, documentation and user information the artifact produces for each electrical or electronic product",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada etiqueta, manual o ficha de aparato que busque el símbolo del contenedor tachado y la mención de la recogida separada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2012/19/UE, sobre residuos de aparatos eléctricos y electrónicos (RAEE), art. 14 (información a los usuarios) y anexo IX (símbolo del contenedor de basura tachado); Real Decreto 110/2015, sobre residuos de aparatos eléctricos y electrónicos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "numero-de-registro-de-productor",
+      "regla": "The producer's identification number in the Spanish register of producers of electrical and electronic equipment appears on its invoices as the input gives it; no number is invented.",
+      "dato": "the producer registration number each invoice the artifact issues for electrical or electronic equipment shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada factura de aparatos que busque el número de registro de productor y lo compare con el que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 110/2015, sobre residuos de aparatos eléctricos y electrónicos (Registro Integrado Industrial, sección de productores de aparatos eléctricos y electrónicos; número de identificación del productor en las facturas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cargador-comun-usb-c",
+      "regla": "A device of a category covered by the common charger rules (mobile phones, tablets, digital cameras, headphones, portable speakers, keyboards, mice, e-readers and laptops, among others) is offered only with a USB Type-C charging receptacle, as the input declares it.",
+      "dato": "the charging receptacle of each device of a covered category the artifact offers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2014/53/UE, relativa a los equipos radioeléctricos, en la redacción de la Directiva (UE) 2022/2380 (interfaz de carga común USB Tipo C; aplicable desde el 28 de diciembre de 2024, y a los ordenadores portátiles desde el 28 de abril de 2026)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "oferta-sin-cargador-con-pictograma",
+      "regla": "A device of a covered category is also offered without a charger, and its offer shows the pictogram that says whether a charger is included and the label with its minimum and maximum charging power in watts and whether it supports USB Power Delivery, as the input gives them.",
+      "dato": "the charger options, pictogram and charging label each offer of a device of a covered category shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada oferta de un dispositivo de las categorías cubiertas que busque la opción sin cargador, el pictograma y la etiqueta con la potencia mínima y máxima y la mención de USB Power Delivery",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2014/53/UE, en la redacción de la Directiva (UE) 2022/2380 (desagregación de la venta del cargador; pictograma y etiqueta de información sobre la capacidad de carga)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "etiqueta-energetica-en-la-oferta",
+      "regla": "A product of a group that has an energy label shows, at its offer, its energy efficiency class on the arrow of the label and gives access to the label and to the product information sheet, as the input gives them.",
+      "dato": "the energy class, label and product information sheet each offer of a labelled product shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada oferta de un producto que la entrada declara con etiqueta energética que busque la flecha con la clase, el enlace a la etiqueta y el enlace a la ficha de información del producto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2017/1369, por el que se establece un marco para el etiquetado energético; reglamentos delegados de etiquetado energético por grupo de productos (exhibición de la etiqueta y de la ficha en la venta a distancia)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online shops, product comparators, firmware downloads, warranty registration, repair booking, spare parts shops and product configurators exist only as the input declares them; making electronics adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

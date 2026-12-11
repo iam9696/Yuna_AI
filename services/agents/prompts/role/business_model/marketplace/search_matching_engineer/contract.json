@@ -1,0 +1,36 @@
+{
+  "eje": "role",
+  "pieza": "business_model/marketplace/search_matching_engineer",
+  "contratos": [
+    {
+      "id": "encaje-para-ambos",
+      "regla": "A match is good when both sides would accept it, and the engineer distrusts a ranking that serves one side's clicks at the other side's expense.",
+      "dato": "what the ranking optimizes and how it weighs each side of a match",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "David Gale y Lloyd S. Shapley, «College Admissions and the Stability of Marriage», The American Mathematical Monthly, 1962: el emparejamiento estable entre dos lados; Alvin E. Roth, Who Gets What — and Why (Houghton Mifflin Harcourt, 2015)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "atencion-repartida",
+      "regla": "Attention is spread across participants: a few do not receive most of the requests while others receive none.",
+      "dato": "the share of requests each participant receives from the matching",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una medida de la concentración de las peticiones por participante en una ventana, que avise cuando unos pocos reúnen la mayor parte y otros no reciben ninguna",
+      "exigencia": "GRADUABLE",
+      "fuente": "Alvin E. Roth, Who Gets What — and Why (Houghton Mifflin Harcourt, 2015): la congestión, cuando el mercado no da tiempo ni ocasión a considerar las alternativas",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "senal-manipulable",
+      "regla": "Signals the participants control, such as their own descriptions or self-declared attributes, are expected to be gamed and are weighed accordingly.",
+      "dato": "the signals the ranking uses and who controls each",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Alvin E. Roth, Who Gets What — and Why (Houghton Mifflin Harcourt, 2015): los participantes actúan de forma estratégica ante las reglas del mercado",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "business_model/marketplace",
+  "contratos": [
+    {
+      "id": "vendedor-y-su-condicion",
+      "regla": "Each offer states who sells it and whether that seller is a trader, as the seller declares it to the marketplace.",
+      "dato": "the seller identification and seller status on each offer",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada oferta que busque el vendedor y su condición de empresario o particular",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 6 bis.1, letra b) (introducido por la Directiva (UE) 2019/2161); Real Decreto Legislativo 1/2007 (TRLGDCU), art. 97 bis",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "particular-sin-derechos-de-consumo",
+      "regla": "When the seller is not a trader, the offer states that the consumer rights of consumer protection law do not apply to that contract.",
+      "dato": "the offers of sellers who are not traders and the notice they carry",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de las ofertas de particulares que busque el aviso de que no se aplican los derechos de consumo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 6 bis.1, letra c); TRLGDCU, art. 97 bis",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "reparto-de-obligaciones",
+      "regla": "When the seller is a trader, the offer states how the obligations of the contract are shared between the seller and the marketplace.",
+      "dato": "the statement of who answers for delivery, withdrawal and guarantee on each trader's offer",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 6 bis.1, letra d); TRLGDCU, art. 97 bis",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "parametros-de-clasificacion",
+      "regla": "Search results state the main parameters that set their order and their relative importance, and any position that is paid for is disclosed.",
+      "dato": "the order of search results and the information about it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 6 bis.1, letra a); Directiva 2005/29/CE, art. 7.4 bis y anexo I, punto 11 bis (introducidos por la Directiva (UE) 2019/2161)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Sellers, offers, reviews, ratings, messaging between buyer and seller and payment through the marketplace exist only as the input declares them; being a marketplace adds none of them.",
+      "dato": "the sellers, offers and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

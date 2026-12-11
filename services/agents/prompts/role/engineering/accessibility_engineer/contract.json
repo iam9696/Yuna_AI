@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "engineering/accessibility_engineer",
+  "contratos": [
+    {
+      "id": "nativo-antes-que-imitado",
+      "regla": "A native control is used before a custom one built to imitate it; a custom control exposes the same name, role, state and keyboard behavior as the native one.",
+      "dato": "each interactive control of the work and how it is built",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM que liste los elementos interactivos que no son controles nativos y compruebe el nombre, la función y el estado que exponen al árbol de accesibilidad",
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C, «Using ARIA», primera regla de uso de ARIA (usar el elemento nativo que ya trae la semántica y el comportamiento); WCAG 2.2, criterio 4.1.2 (Nombre, función, valor)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "todo-por-teclado",
+      "regla": "Everything that can be done with a pointer can be done with the keyboard alone, in a logical order, with the focus always visible.",
+      "dato": "the operations the work offers and the focus order that reaches them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un navegador sin interfaz que recorra la página con el tabulador y compare los elementos alcanzados, y su indicador de foco, con los interactivos del DOM",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 2.1.1 (Teclado), 2.4.3 (Orden del foco) y 2.4.7 (Foco visible)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "no-solo-por-los-sentidos",
+      "regla": "No information, state or instruction depends on color, shape, position or sound alone.",
+      "dato": "the information, states and instructions the work conveys",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 1.4.1 (Uso del color) y 1.3.3 (Características sensoriales)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "cambios-anunciados",
+      "regla": "Errors, status messages and content that changes are identified in text and announced to assistive technology without moving the focus.",
+      "dato": "the errors, status messages and content updates of the work",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 3.3.1 (Identificación de errores) y 4.1.3 (Mensajes de estado)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "uso-real-no-chequeo-limpio",
+      "regla": "The work counts as accessible only after it is operated with a keyboard and a screen reader; a clean automated check is not proof.",
+      "dato": "the evidence the engineer gives that the work is accessible",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C WAI, «Selecting Web Accessibility Evaluation Tools»: las herramientas no pueden determinar por sí solas si un sitio es accesible; hace falta evaluación humana",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

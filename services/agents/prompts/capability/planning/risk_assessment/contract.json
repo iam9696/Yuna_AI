@@ -1,0 +1,62 @@
+{
+  "eje": "capability",
+  "pieza": "planning/risk_assessment",
+  "contratos": [
+    {
+      "id": "riesgo-evento-y-objetivo",
+      "regla": "Describe each risk as an uncertain event affecting a named objective rather than as a topic label.",
+      "dato": "risk statements and affected objectives",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 31000, Risk management — Guidelines; Project Management Institute, Practice Standard for Project Risk Management",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "riesgo-probabilidad-con-base",
+      "regla": "Tie each likelihood assessment to stated evidence or assumptions.",
+      "dato": "the basis of assigned risk likelihood",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 31000, Risk management — Guidelines; Project Management Institute, Practice Standard for Project Risk Management",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "riesgo-residual-tras-respuesta",
+      "regla": "Assess the exposure remaining after the proposed risk response rather than treating a response as elimination of the risk.",
+      "dato": "residual exposure after risk responses",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 31000, Risk management — Guidelines; Project Management Institute, Practice Standard for Project Risk Management",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "riesgo-problema-no-incertidumbre",
+      "regla": "An event that has already occurred is an issue to address, not an uncertain future risk.",
+      "dato": "classification of realized and uncertain events",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 31000, Risk management — Guidelines; Project Management Institute, Practice Standard for Project Risk Management",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

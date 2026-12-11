@@ -1,0 +1,131 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/contact",
+  "contratos": [
+    {
+      "id": "canales-de-la-entrada",
+      "regla": "Only the channels the input gives appear (email, phone, address, opening hours), exactly as it gives them.",
+      "dato": "the contact details the page shows, against the input",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los datos de contacto visibles en el DOM con los de la entrada y listar los que sobran o difieren",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Show only the contact channels the input gives — email, phone, address, opening hours — exactly as it gives them.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "datos-como-texto",
+      "regla": "Contact details are text, never only an image of text.",
+      "dato": "how each contact detail is rendered",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada dato de contacto de la entrada aparece como texto en el DOM",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.4.5 (Images of Text)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Give the contact details as text, never only as an image of text.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "envio-con-resultado",
+      "regla": "Sending the form reports, as a status message, whether the message was sent or failed.",
+      "dato": "the feedback after the contact form is sent",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "enviar el formulario con éxito y con un fallo simulado y leer del árbol de accesibilidad un mensaje de estado con el resultado de cada envío",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 4.1.3 (Status Messages) y 3.3.1 (Error Identification)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Report as a status message, when the form is sent, whether the message was sent or failed.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "campos-minimos",
+      "regla": "The form asks only for what is needed to answer the message.",
+      "dato": "the fields of the contact form",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Nielsen Norman Group, Website Forms Usability: Top 10 Recommendations: formularios cortos, sin campos innecesarios",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Ask in the contact form only for what is needed to answer the message.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "sin-promesas-no-declaradas",
+      "regla": "Response times, live chat, booking and callbacks appear only when the input declares them.",
+      "dato": "the promises and extra channels of the contact page, against the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Let response times, live chat, booking and callbacks appear only when the input declares them.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    }
+  ]
+}

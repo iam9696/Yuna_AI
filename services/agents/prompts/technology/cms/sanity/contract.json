@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "cms/sanity",
+  "contratos": [
+    {
+      "id": "api-version-fechada",
+      "regla": "Every client created with createClient sets apiVersion to a dated version string in YYYY-MM-DD form.",
+      "dato": "the configuration of every Sanity client",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a createClient sin apiVersion o con un valor que no sea una fecha",
+      "exigencia": "GRADUABLE",
+      "fuente": "sanity.io/docs/api-versioning y github.com/sanity-io/client, README: apiVersion con fecha; sin ella el cliente avisa y usa la versión antigua",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "parametros-groq",
+      "regla": "Values reach a GROQ query as parameters, $name in the query and the params object of fetch, never interpolated into the query string.",
+      "dato": "every GROQ query that depends on a value from input or from the code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a fetch cuya consulta es una plantilla con interpolaciones o una concatenación",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "sanity.io/docs/groq-parameters: los parámetros se pasan aparte de la consulta y se referencian con $",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "perspectiva-publicada-en-publico",
+      "regla": "A read with a token that feeds public pages sets perspective to 'published'; draft documents, whose ids start with drafts., are read only in preview.",
+      "dato": "the perspective of every authenticated read",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "sanity.io/docs/perspectives: published excluye los borradores; los borradores llevan el prefijo drafts. en su _id",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "referencias-con-flecha",
+      "regla": "A reference field the code reads into is followed with the -> operator in the GROQ projection; unfollowed, it holds only _ref.",
+      "dato": "every reference field the code reads fields of",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "sanity.io/docs/groq-joins y Reference type: el operador -> desreferencia; la referencia sin seguir es un objeto con _ref",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "imagen-con-url-builder",
+      "regla": "Image URLs are built with @sanity/image-url from the image field, keeping its crop and hotspot, never assembled by hand from the asset id.",
+      "dato": "every image URL the code builds from Sanity content",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las URL de cdn.sanity.io montadas a mano con plantillas o concatenaciones",
+      "exigencia": "GRADUABLE",
+      "fuente": "sanity.io/docs/image-url y github.com/sanity-io/image-url: el constructor aplica crop y hotspot",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "portable-text-con-serializador",
+      "regla": "A block content field is Portable Text rendered with @portabletext/react or @portabletext/to-html and components for its custom types.",
+      "dato": "the rendering of every block content field",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "portabletext.org y github.com/portabletext/react-portabletext: renderizado de Portable Text con componentes por tipo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

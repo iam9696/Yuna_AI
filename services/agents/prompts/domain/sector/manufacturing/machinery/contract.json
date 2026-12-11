@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/manufacturing/machinery",
+  "contratos": [
+    {
+      "id": "instrucciones-en-castellano",
+      "regla": "Each machine comes with its instructions in Spanish (castellano), marked as original instructions or as a translation of the original instructions, as the input gives them.",
+      "dato": "the instructions each machine the artifact offers or documents comes with, their language and their marking",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada máquina enlaza unas instrucciones, una detección de idioma que falle si no hay versión en castellano y una lectura que busque la mención de manual original o de traducción",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2006/42/CE, relativa a las máquinas, anexo I, punto 1.7.4 (instrucciones en la lengua oficial del Estado miembro; «manual original» y «traducción del manual original»); Real Decreto 1644/2008, normas para la comercialización y puesta en servicio de las máquinas; Reglamento (UE) 2023/1230, relativo a las máquinas, aplicable desde el 20 de enero de 2027",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "literatura-comercial-coherente-con-instrucciones",
+      "regla": "Sales literature describing a machine, in text or in images, does not contradict its instructions on health and safety.",
+      "dato": "the sales texts and images the artifact uses to describe each machine, against its instructions",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2006/42/CE, anexo I, punto 1.7.4.3 (la documentación comercial que describe la máquina no contradice las instrucciones en lo que respecta a los aspectos de salud y seguridad); Reglamento (UE) 2023/1230, aplicable desde el 20 de enero de 2027",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "emisiones-en-la-literatura-comercial",
+      "regla": "Sales literature that describes the performance of a machine gives the same information on emissions (noise, and vibration where the instructions give it) as its instructions, as the input gives it.",
+      "dato": "the emission figures each sales description of a machine's performance shows, against its instructions",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "extraer las cifras de emisión de ruido y vibración de cada ficha comercial con prestaciones y compararlas con las de las instrucciones que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2006/42/CE, anexo I, punto 1.7.4.3 (la documentación comercial que describe las prestaciones contiene la misma información sobre emisiones que las instrucciones); Reglamento (UE) 2023/1230, aplicable desde el 20 de enero de 2027",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Machine configurators, quote requests, spare parts shops, maintenance contracts, training courses, used machinery sales and remote monitoring exist only as the input declares them; making machinery adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

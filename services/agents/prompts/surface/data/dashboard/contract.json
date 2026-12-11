@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "data/dashboard",
+  "contratos": [
+    {
+      "id": "una-pantalla",
+      "regla": "The dashboard fits on one screen; detail that does not fit is reached by opening a figure, not by scrolling.",
+      "dato": "the extent of the dashboard against the screen it is shown on",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "renderizar el panel en la ventana de referencia y comprobar que su contenido no supera la altura ni la anchura visibles",
+      "exigencia": "GRADUABLE",
+      "fuente": "Stephen Few, Information Dashboard Design, errores comunes del diseño de paneles: exceder los límites de una sola pantalla",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cifra-con-contexto",
+      "regla": "Each figure comes with the comparison that gives it meaning: a target, a previous period or a normal range.",
+      "dato": "each figure on the dashboard and what it is compared with",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Stephen Few, Information Dashboard Design, errores comunes: contexto insuficiente para los datos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "precision-justa",
+      "regla": "Figures are rounded to the precision the reader acts on.",
+      "dato": "the precision of each figure shown",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Stephen Few, Information Dashboard Design, errores comunes: exceso de detalle o de precisión",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "resaltar-lo-que-pide-atencion",
+      "regla": "Emphasis and strong colour mark only the figures that need attention, such as one outside its target or its range.",
+      "dato": "the figures the dashboard emphasises",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Stephen Few, Information Dashboard Design, errores comunes: resaltar mal o no resaltar lo importante; usar mal o en exceso el color",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-decoracion",
+      "regla": "Nothing on the dashboard is decoration that encodes no data.",
+      "dato": "the visual elements of the dashboard",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Stephen Few, Information Dashboard Design, errores comunes: decoración inútil; Edward R. Tufte, The Visual Display of Quantitative Information, tinta de datos y chartjunk",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

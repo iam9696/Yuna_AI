@@ -1,0 +1,104 @@
+{
+  "eje": "domain",
+  "pieza": "function/project_management",
+  "contratos": [
+    {
+      "id": "criterios-de-aceptacion",
+      "regla": "Each deliverable states its acceptance criteria before work on it starts, and it is accepted only against them.",
+      "dato": "the acceptance criteria of each deliverable and the acceptance it receives",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada entregable tiene criterios de aceptación con fecha anterior al inicio de su trabajo y que su aceptación los cita",
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, A Guide to the Project Management Body of Knowledge (PMBOK Guide), 6.ª ed., procesos «Define Scope» (criterios de aceptación en el enunciado del alcance) y «Validate Scope» (aceptación formal de los entregables)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "control-de-cambios",
+      "regla": "Every change to the agreed baseline is recorded, assessed and decided by whoever owns the baseline before work on it starts.",
+      "dato": "each change to the agreed baseline and the decision on it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, PMBOK Guide: proceso «Perform Integrated Change Control»; AXELOS, Managing Successful Projects with PRINCE2: tema «Change»",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "fechas-por-dependencias",
+      "regla": "Task dates are derived from each task's duration and its dependencies: moving a task moves the tasks that depend on it, and the critical path is the chain of tasks with no slack.",
+      "dato": "the dates, durations and dependencies of the tasks in the schedule",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recalcular las fechas del cronograma desde duraciones y dependencias y fallar ante la tarea cuya fecha no coincide, o ante una tarea que empieza antes de terminar aquella de la que depende",
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, PMBOK Guide, 6.ª ed., proceso «Develop Schedule» (método de la ruta crítica: holgura total y ruta crítica)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "avance-por-trabajo-terminado",
+      "regla": "Progress is reported from the work completed against the plan, never from the time or budget spent.",
+      "dato": "the progress the artifact reports for each task, deliverable or project",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, PMBOK Guide, 6.ª ed., gestión del valor ganado (el valor ganado mide el trabajo realizado frente al planificado, separado del coste real)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "riesgo-con-dueno",
+      "regla": "Each risk is recorded with its likelihood, its impact, an owner and the planned response.",
+      "dato": "each entry of the risk register",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo del registro de riesgos que exija en cada entrada probabilidad, impacto, dueño y respuesta no vacíos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, PMBOK Guide, área «Project Risk Management»: registro de riesgos; AXELOS, PRINCE2: tema «Risk», dueño del riesgo",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "un-solo-responsable",
+      "regla": "Each deliverable has exactly one accountable owner.",
+      "dato": "the accountable owner of each deliverable",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de la matriz de responsabilidades que cuente exactamente un responsable final (la A de RACI) por entregable",
+      "exigencia": "GRADUABLE",
+      "fuente": "Matriz de asignación de responsabilidades RACI: un único Accountable por actividad (PMI, PMBOK Guide, «Responsibility Assignment Matrix»); AXELOS, PRINCE2: principio «Defined roles and responsibilities»",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Gantt charts, kanban boards, time tracking, resource levelling, budgets, client portals and sprints exist only as the input declares them; managing projects adds none of them.",
+      "dato": "the project management features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

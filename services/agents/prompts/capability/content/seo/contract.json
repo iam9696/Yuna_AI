@@ -1,0 +1,90 @@
+{
+  "eje": "capability",
+  "pieza": "content/seo",
+  "contratos": [
+    {
+      "id": "titulo-propio",
+      "regla": "Each page has its own title, which describes that page's content; no two pages share a title.",
+      "dato": "the title of each page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el título de cada página construida y listar los vacíos y los repetidos entre páginas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, «Influencing your title links in search results» (developers.google.com/search/docs/appearance/title-link): un título único y descriptivo por página",
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Give each page its own title, describing that page's content; let no two pages share one.",
+      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "seo" }
+    },
+    {
+      "id": "enlace-con-destino-y-texto",
+      "regla": "Every link carries the address it leads to and anchor text that says where it leads.",
+      "dato": "each link of each page and its anchor text",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer el DOM de cada página y listar los enlaces sin dirección de destino resoluble o con texto de anclaje vacío o genérico",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, «Link best practices for Google» (developers.google.com/search/docs/crawling-indexing/links-crawlable): enlaces rastreables con su dirección y texto de anclaje descriptivo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Give every link the address it leads to and anchor text that says where it leads.",
+      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "seo" }
+    },
+    {
+      "id": "imagen-con-texto-alternativo",
+      "regla": "Every image that carries content has alternative text that describes it.",
+      "dato": "each image of each page and its alternative text",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer el DOM y listar las imágenes sin texto alternativo o con un texto alternativo que repite el nombre del fichero",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, «Google image SEO best practices» (developers.google.com/search/docs/appearance/google-images); WCAG 2.2, criterio 1.1.1 (Contenido no textual)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Give every image that carries content alternative text that describes it.",
+      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "seo" }
+    },
+    {
+      "id": "una-direccion-canonica",
+      "regla": "Each content has one canonical address, and every page that duplicates it declares that address.",
+      "dato": "the addresses at which each content is reachable and the canonical address each page declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "agrupar las páginas por contenido idéntico o casi idéntico y comprobar que todas las del grupo declaran la misma dirección canónica",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, «How to specify a canonical URL with rel=\"canonical\" and other methods» (developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Keep one canonical address per content, declared by every page that duplicates it.",
+      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "seo" }
+    },
+    {
+      "id": "datos-estructurados-visibles",
+      "regla": "Structured data describes only content the page shows to its readers.",
+      "dato": "the structured data of each page against its visible content",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los valores de los datos estructurados de cada página con el texto que la página muestra y listar los que no aparecen",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, «General structured data guidelines» (developers.google.com/search/docs/appearance/structured-data/sd-policies): no marcar contenido que no ven los usuarios",
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Let structured data describe only content the page shows to its readers.",
+      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION"],
+      "tipoDeDato": "EVI",
+      "aplicabilidad": { "padre": "web", "departamento": "seo" }
+    },
+    {
+      "id": "escrito-para-el-lector",
+      "regla": "Content answers the reader's question; no keyword is repeated or stuffed to rank.",
+      "dato": "the text of each page",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, «Creating helpful, reliable, people-first content» (developers.google.com/search/docs/fundamentals/creating-helpful-content); «Spam policies for Google web search», keyword stuffing (developers.google.com/search/docs/essentials/spam-policies)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Answer the reader's question with the content; repeat or stuff no keyword to rank.",
+      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "seo" }
+    }
+  ]
+}

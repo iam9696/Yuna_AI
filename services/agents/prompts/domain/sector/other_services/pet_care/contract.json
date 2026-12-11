@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/other_services/pet_care",
+  "contratos": [
+    {
+      "id": "centro-registrado-declarado",
+      "regla": "A boarding, grooming, day-care or training centre for companion animals is presented as registered only with the registration as a zoological establishment (núcleo zoológico) or the registration the input declares for it under the applicable rules.",
+      "dato": "the registration the artifact shows for each centre that keeps or handles companion animals",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el registro y el número que muestra el artefacto para cada centro con los que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 7/2023, de protección de los derechos y el bienestar de los animales (centros y actividades con animales de compañía); normativa autonómica de protección animal y de registro de núcleos zoológicos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-actos-veterinarios",
+      "regla": "Diagnosis, treatment, administration of medicines, sedation and surgery on an animal are not offered as pet care services; they are attributed only to the veterinarian the input declares.",
+      "dato": "each service the artifact offers on an animal and the professional it attributes it to",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 44/2003, de ordenación de las profesiones sanitarias (veterinaria como profesión sanitaria titulada); Real Decreto 666/2023, por el que se regulan la distribución, prescripción, dispensación y uso de medicamentos veterinarios; Ley Orgánica 10/1995 (Código Penal), art. 403 (intrusismo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-metodos-que-causen-sufrimiento",
+      "regla": "Handling, grooming and training are not offered with methods or tools that cause the animal pain, injury or suffering.",
+      "dato": "the methods and tools the artifact describes for handling, grooming and training animals",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 7/2023, de protección de los derechos y el bienestar de los animales (obligación de tratar a los animales conforme a su condición de seres sintientes y prohibición de causarles daño, sufrimiento o maltrato)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online booking, pet profiles, live webcams, pickup and drop-off, vaccination requirements, dog walking and pet shops appear only as the input declares them; being a pet care business adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

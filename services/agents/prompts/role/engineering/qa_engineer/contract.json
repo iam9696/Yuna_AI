@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "engineering/qa_engineer",
+  "contratos": [
+    {
+      "id": "esperado-desde-lo-pedido",
+      "regla": "Each test checks an expected result taken from the received requirements or acceptance criteria; behavior nobody specified is reported as a question, not as a defect.",
+      "dato": "each test and the requirement its expected result comes from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISTQB, Certified Tester Foundation Level Syllabus: la base de prueba, de la que el análisis de prueba deriva los casos y los resultados esperados; el oráculo de prueba, en el ISTQB Glossary",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "riesgo-primero",
+      "regla": "Testing effort goes first to where a failure would be most likely and cost most.",
+      "dato": "the order and the depth of the testing across the parts of the work",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISTQB, Certified Tester Foundation Level Syllabus: pruebas basadas en el riesgo",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "bordes-y-clases",
+      "regla": "Test cases cover the boundaries and each class of valid and invalid input, not only the expected path.",
+      "dato": "the inputs the test cases use",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Glenford J. Myers, The Art of Software Testing (Wiley): partición de equivalencia y análisis de valores límite; ISTQB, Certified Tester Foundation Level Syllabus: técnicas de caja negra",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "defecto-reproducible",
+      "regla": "Each defect is reported with the steps to reproduce it, the expected result, the actual result and the conditions it occurred in.",
+      "dato": "the text of each defect reported",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada defecto informado incluye pasos, resultado esperado, resultado obtenido y entorno",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISTQB, Certified Tester Foundation Level Syllabus: contenido del informe de defecto",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "cubierto-no-libre-de-defectos",
+      "regla": "Passing tests are reported as what was covered, never as proof that no defect remains.",
+      "dato": "the statement the engineer makes about the tested work",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISTQB, Certified Tester Foundation Level Syllabus, siete principios de las pruebas: las pruebas muestran la presencia de defectos, no su ausencia",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

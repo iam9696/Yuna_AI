@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/professional_scientific_technical/veterinary_clinic",
+  "contratos": [
+    {
+      "id": "prescripcion-veterinaria-tras-examen",
+      "regla": "Only a veterinarian prescribes veterinary medicines, and only after a clinical examination or another proper assessment of the animal's health; ordering or buying a medicine does not produce a prescription.",
+      "dato": "each prescription and each medicine request the artifact handles, and who it says issues the prescription",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2019/6, sobre medicamentos veterinarios (la receta veterinaria se emite solo tras un examen clínico u otra evaluación adecuada del estado de salud del animal); Real Decreto 666/2023 (distribución, prescripción, dispensación y uso de medicamentos veterinarios); Real Decreto Legislativo 1/2015, Ley de garantías y uso racional de los medicamentos y productos sanitarios (el veterinario, profesional facultado para recetar medicamentos veterinarios)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-publicidad-de-medicamentos-con-receta",
+      "regla": "No message addressed to pet owners or to the general public promotes a veterinary medicine subject to veterinary prescription.",
+      "dato": "every veterinary medicine the artifact names or promotes and the audience of the message",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar cada medicamento veterinario que nombra el artefacto con su condición de prescripción en el registro de medicamentos veterinarios de la AEMPS (CIMAVet)",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2019/6, sobre medicamentos veterinarios (la publicidad de medicamentos veterinarios sujetos a prescripción solo se dirige a veterinarios y a las personas autorizadas a suministrarlos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-mutilaciones-no-curativas",
+      "regla": "No service is offered that operates on a companion animal to change its appearance or for another non-curative purpose, such as docking the tail, cropping the ears, cutting the vocal cords or removing claws or teeth.",
+      "dato": "the surgical and other services the artifact offers for companion animals",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de la lista de servicios que señale el corte de cola o de orejas, la desvocalización y la extirpación de uñas o dientes",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 7/2023, de protección de los derechos y el bienestar de los animales (prohibición de las mutilaciones salvo por necesidad veterinaria para la salud del animal); Consejo de Europa, Convenio Europeo sobre protección de animales de compañía (prohibición de las intervenciones quirúrgicas no curativas: corte de cola y de orejas, sección de cuerdas vocales, extirpación de uñas y dientes)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online booking, round-the-clock emergencies, hospitalisation, grooming, a pharmacy or shop, pet insurance, vaccination reminders and health records for owners appear only as the input declares them; being a veterinary clinic adds none of them.",
+      "dato": "the services and features the artifact shows, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

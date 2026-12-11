@@ -1,0 +1,141 @@
+{
+  "eje": "domain",
+  "pieza": "business_model/appointment_based",
+  "contratos": [
+    {
+      "id": "condiciones-antes-de-reservar",
+      "regla": "Price, deposit, cancellation terms and any no-show charge are shown before the booking is confirmed, and an extra payment is never taken from a pre-selected option.",
+      "dato": "the economic conditions of a booking and the moment the artifact shows them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del paso previo a confirmar que busque precio, depósito y condiciones de cancelación, y que ninguna casilla de pago adicional esté marcada de inicio",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), art. 60.1 (información previa) y art. 60 bis (consentimiento expreso para pagos adicionales)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Show price, deposit, cancellation terms and any no-show charge before the booking is confirmed; never take an extra payment from a pre-selected option.",
+      "fases": [
+        "0_DISCOVERY",
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMPLIANCE"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "booking"
+      }
+    },
+    {
+      "id": "desistimiento-declarado",
+      "regla": "A booking made at a distance states whether the right of withdrawal applies; leisure services with a specific date carry none, and other services started inside the withdrawal period start only at the client's express request.",
+      "dato": "the withdrawal information of each bookable service",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "TRLGDCU, art. 97.1 (información sobre el desistimiento) y art. 103, letra l) (servicios de esparcimiento con fecha específica); Directiva 2011/83/UE, art. 8.8 y art. 16, letra l)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "State whether the right of withdrawal applies to each booking made at a distance; leisure services with a specific date carry none, and services started inside the withdrawal period start only at the client's express request.",
+      "fases": [
+        "0_DISCOVERY",
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMPLIANCE"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "booking"
+      }
+    },
+    {
+      "id": "motivo-minimo-en-salud",
+      "regla": "A booking for a health service asks about the reason for the visit only what the input declares.",
+      "dato": "the fields a booking for a health service collects",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los campos del formulario de reserva con los campos que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2016/679 (RGPD), art. 9.1 (categorías especiales: datos de salud) y art. 5.1, letra c) (minimización)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Ask about the reason for a health visit only what the input declares.",
+      "fases": [
+        "0_DISCOVERY",
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMPLIANCE"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "booking"
+      }
+    },
+    {
+      "id": "recordatorio-sin-promocion",
+      "regla": "An appointment reminder carries the appointment and nothing promotional.",
+      "dato": "the content of each reminder the artifact sends",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 34/2002 (LSSI-CE), anexo, letra f) (definición de comunicación comercial) y art. 21.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Carry the appointment and nothing promotional in every reminder.",
+      "fases": [
+        "0_DISCOVERY",
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMPLIANCE"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "booking"
+      }
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Deposits, no-show charges, reminders and online payment exist only where the input declares them; being appointment-based adds none of them.",
+      "dato": "the booking features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Include deposits, no-show charges, reminders and online payment only where the input declares them; being appointment-based adds none of them.",
+      "fases": [
+        "0_DISCOVERY",
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMPLIANCE"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "booking"
+      }
+    }
+  ]
+}

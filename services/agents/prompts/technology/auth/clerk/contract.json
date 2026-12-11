@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "auth/clerk",
+  "contratos": [
+    {
+      "id": "middleware-de-clerk",
+      "regla": "clerkMiddleware() runs in the Next.js middleware file, proxy.ts from Next.js 16, with a matcher that covers pages and API routes; authMiddleware is not used.",
+      "dato": "the middleware file of the app and its matcher",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el fichero de middleware o proxy y exigir el export de clerkMiddleware() y un matcher que incluya las rutas de API; escanear imports de authMiddleware",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "clerk.com/docs/references/nextjs/clerk-middleware; clerk.com/docs/upgrade-guides/nextjs/v6: authMiddleware se retira; nextjs.org/docs (Next.js 16): middleware pasa a llamarse proxy; next 16.3.0 en la sección dependencias de las mallas web",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "proteccion-declarada",
+      "regla": "clerkMiddleware() leaves every route public; each protected route is matched with createRouteMatcher and protected with auth.protect().",
+      "dato": "the routes the work protects and the middleware code that protects them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir sin sesión cada ruta declarada como protegida y esperar la redirección al inicio de sesión o un 404/401",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "clerk.com/docs/references/nextjs/clerk-middleware: por defecto clerkMiddleware no protege ninguna ruta; createRouteMatcher y auth.protect()",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "proveedor-en-el-layout",
+      "regla": "<ClerkProvider> wraps the application in the root layout.",
+      "dato": "the root layout of the app",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el layout raíz y exigir ClerkProvider envolviendo a children",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "clerk.com/docs/quickstarts/nextjs: ClerkProvider en el layout raíz; los componentes y hooks de Clerk lo necesitan",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "auth-esperado",
+      "regla": "auth() from @clerk/nextjs/server is awaited.",
+      "dato": "every call to auth() on the server",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar con los tipos de @clerk/nextjs instalados: leer userId de la promesa sin await es un error de tipos; o escanear las llamadas a auth() sin await",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "clerk.com/docs/upgrade-guides/nextjs/v6: auth() pasa a ser asíncrono",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "usuario-desde-auth",
+      "regla": "Checks that only need the identity read userId from auth(); currentUser() is called only where fields of the user object are needed.",
+      "dato": "every call to currentUser() and what the code reads from its result",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "clerk.com/docs/references/nextjs/current-user: currentUser() llama al Backend API y cuenta para su límite de peticiones",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

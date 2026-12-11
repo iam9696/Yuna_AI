@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "mobile/in_app_purchase",
+  "contratos": [
+    {
+      "id": "precio-de-la-tienda",
+      "regla": "The price shown is the localized price the store returns for the product, never a price written into the app.",
+      "dato": "each price shown on the purchase screens and where it comes from",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del código de las pantallas de compra en busca de importes o símbolos de moneda literales",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Apple Developer Documentation, StoreKit, Product.displayPrice (precio localizado que devuelve la tienda); Android Developers, Google Play Billing, ProductDetails (precio formateado que devuelve la tienda)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "condiciones-de-suscripcion",
+      "regla": "Before a subscription is bought, the screen states what it gives, its price, its billing period and that it renews until cancelled.",
+      "dato": "the screen shown before the user confirms a subscription",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Apple App Store Review Guidelines, 3.1.2 (Subscriptions): describir con claridad qué recibe el usuario por el precio; Google Play, política de pagos (Payments), apartado de suscripciones (informar con claridad y exactitud de los términos y los precios de toda suscripción ofrecida)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "restaurar-compras",
+      "regla": "Non-consumable purchases and subscriptions come back on a new install or a new device, and a visible control restores them on demand.",
+      "dato": "the purchases a user recovers after reinstalling or changing device, and the restore control",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Apple App Store Review Guidelines, 3.1.1 (In-App Purchase): un mecanismo de restauración para toda compra restaurable; Apple Developer Documentation, StoreKit, AppStore.sync()",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "transacciones-fuera-del-flujo",
+      "regla": "Transactions the store delivers outside the purchase flow, whether pending, interrupted, approved later or renewed, are processed from the moment the app starts.",
+      "dato": "the handling of the store's transactions at app start and while the app runs",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Apple Developer Documentation, StoreKit, Transaction.updates: escuchar las transacciones desde el arranque de la app; Android Developers, «Integrate the Google Play Billing Library into your app»: procesar las compras pendientes y consultar las compras al reanudar la app",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "derecho-verificado",
+      "regla": "Access is granted from the store's verified purchase record, never from the app's own claim, and the transaction is completed with the store only after the content is delivered.",
+      "dato": "the source of each entitlement and the moment each transaction is completed with the store",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Android Developers, «Integrate the Google Play Billing Library into your app», procesamiento de compras: verificar la compra antes de conceder el derecho y reconocerla en tres días o se reembolsa; Apple Developer Documentation, StoreKit, Transaction.finish(): llamarlo después de entregar el contenido",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

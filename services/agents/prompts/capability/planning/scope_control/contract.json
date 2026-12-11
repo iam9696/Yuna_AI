@@ -1,0 +1,76 @@
+{
+  "eje": "capability",
+  "pieza": "planning/scope_control",
+  "contratos": [
+    {
+      "id": "alcance-linea-base-identificada",
+      "regla": "Identify the agreed scope baseline against which proposed changes are assessed.",
+      "dato": "the baseline used in scope-change judgments",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, A Guide to the Project Management Body of Knowledge; Karl Wiegers and Joy Beatty, Software Requirements",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "alcance-impacto-en-plazos",
+      "regla": "Assess how each proposed scope change affects schedule commitments.",
+      "dato": "schedule effects of scope changes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, A Guide to the Project Management Body of Knowledge; Karl Wiegers and Joy Beatty, Software Requirements",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "alcance-impacto-en-costes",
+      "regla": "Assess how each proposed scope change affects cost commitments.",
+      "dato": "cost effects of scope changes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, A Guide to the Project Management Body of Knowledge; Karl Wiegers and Joy Beatty, Software Requirements",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "alcance-decision-con-rastro",
+      "regla": "Keep the disposition of each proposed scope change traceable to the decision that accepted, rejected or deferred it.",
+      "dato": "the disposition history of proposed scope changes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, A Guide to the Project Management Body of Knowledge; Karl Wiegers and Joy Beatty, Software Requirements",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "alcance-deseo-no-autorizacion",
+      "regla": "A requested addition is not part of the agreed scope merely by appearing in a work list.",
+      "dato": "claims that requested work belongs to the agreed scope",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Project Management Institute, A Guide to the Project Management Body of Knowledge; Karl Wiegers and Joy Beatty, Software Requirements",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

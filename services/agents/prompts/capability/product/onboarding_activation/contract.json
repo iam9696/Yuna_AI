@@ -1,0 +1,62 @@
+{
+  "eje": "capability",
+  "pieza": "product/onboarding_activation",
+  "contratos": [
+    {
+      "id": "activacion-valor-observable",
+      "regla": "Define activation as an observable experience of product value rather than account creation.",
+      "dato": "the criterion used to identify an activated user",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Samuel Hulick, The Elements of User Onboarding; Wes Bush, Product-Led Growth",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "activacion-prerrequisitos-del-valor",
+      "regla": "Separate actions necessary for first value from setup that can wait until after it.",
+      "dato": "dependencies on the path to first product value",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Samuel Hulick, The Elements of User Onboarding; Wes Bush, Product-Led Growth",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "activacion-cohortes-comparables",
+      "regla": "Compare activation rates for entry cohorts with the same elapsed opportunity to activate.",
+      "dato": "comparability of activation cohorts",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Samuel Hulick, The Elements of User Onboarding; Wes Bush, Product-Led Growth",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "activacion-tutorial-no-resultado",
+      "regla": "Completing a tutorial is not evidence of activation without the defined value experience.",
+      "dato": "claims of activation from onboarding activity",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Samuel Hulick, The Elements of User Onboarding; Wes Bush, Product-Led Growth",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

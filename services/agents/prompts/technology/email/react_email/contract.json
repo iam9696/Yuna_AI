@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "email/react_email",
+  "contratos": [
+    {
+      "id": "componentes-de-react-email",
+      "regla": "Templates are built from React Email components (Html, Head, Body, Container, Section, Row, Column, Heading, Text, Link, Button, Img, Hr); bare div, p and a elements do not stand in for them.",
+      "dato": "the elements each template renders",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el JSX de cada plantilla y listar los elementos HTML sueltos que tienen componente equivalente",
+      "exigencia": "GRADUABLE",
+      "fuente": "react.email/docs/components: componentes probados en los clientes de correo más usados",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-flex-ni-grid",
+      "regla": "Layout in columns uses Section, Row and Column; no style sets display: flex or display: grid.",
+      "dato": "the layout and the styles of each template",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los estilos de las plantillas en busca de display flex o grid",
+      "exigencia": "GRADUABLE",
+      "fuente": "react.email/docs/components/row y react.email/docs/components/column (columnas sobre tablas); caniemail.com, display:flex y display:grid (soporte irregular en clientes de correo)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "render-esperado",
+      "regla": "The HTML of a message is obtained by awaiting render(<Template {...props} />); its promise is never passed on as the HTML.",
+      "dato": "every call to render and the value handed to the sender",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "tsc --noEmit marca una Promise<string> pasada donde se espera string; un escaneo localiza render sin await",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "react.email/docs/utilities/render: render devuelve una promesa con el HTML",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "imagenes-absolutas",
+      "regla": "Every Img has an absolute https src and explicit width and height.",
+      "dato": "the src, width and height of every Img",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el JSX de cada plantilla y listar los Img con src relativo, sin https o sin width y height",
+      "exigencia": "GRADUABLE",
+      "fuente": "react.email/docs/components/image: el cliente de correo carga la imagen desde una URL alojada",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "texto-de-vista-previa",
+      "regla": "The preview text of a message is set with the Preview component, placed inside Html before Body.",
+      "dato": "the preview text of each template",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el JSX de cada plantilla y comprobar que lleva un Preview dentro de Html y antes de Body",
+      "exigencia": "GRADUABLE",
+      "fuente": "react.email/docs/components/preview",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

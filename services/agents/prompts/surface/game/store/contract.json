@@ -1,0 +1,90 @@
+{
+  "eje": "surface",
+  "pieza": "game/store",
+  "contratos": [
+    {
+      "id": "precio-del-proveedor",
+      "regla": "Every real-money price shown is the one the payment provider returns for the player's store; none is written into the game.",
+      "dato": "the real-money prices the store shows and where they come from",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "buscar en el código y en los datos de la tienda importes o símbolos de moneda escritos a mano junto a las ofertas de pago",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Google Play Billing Library, documentación: mostrar el precio formateado que devuelven los detalles del producto; Apple Developer Documentation, StoreKit, Product.displayPrice",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "confirmacion-con-precio",
+      "regla": "A purchase happens only after a confirmation that names the item and its price.",
+      "dato": "the steps between choosing an offer and paying for it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "WCAG 2.2, criterio 3.3.4 (Error Prevention (Legal, Financial, Data)): una transacción financiera se puede revertir, se comprueba o se confirma",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "probabilidades-antes",
+      "regla": "An offer of randomized items shows the odds of receiving each kind of item before purchase.",
+      "dato": "the offers whose content is random",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple, App Store Review Guidelines, apartado In-App Purchase: las probabilidades de cada tipo de objeto aleatorio se revelan antes de la compra; Google Play, política de pagos: probabilidades de los objetos aleatorios antes de la compra",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "entrega-tras-pago",
+      "regla": "Content is granted only once the payment provider confirms the payment, and a purchase left unfinished is completed or reported the next time the game starts.",
+      "dato": "the moment content is granted and the handling of unfinished purchases",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Google Play Billing Library, documentación: procesar y reconocer las compras, compras pendientes y consulta de compras al reanudar; Apple Developer Documentation, StoreKit: transacciones sin terminar al arrancar",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "restaurar-compras",
+      "regla": "Items the player owns permanently and active subscriptions can be restored on another installation.",
+      "dato": "the purchases that persist and the mechanism that restores them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Apple, App Store Review Guidelines, apartado In-App Purchase: mecanismo de restauración para las compras restaurables",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ofertas-de-la-entrada",
+      "regla": "The store offers only the items the input declares; none is invented.",
+      "dato": "the offers of the store, against the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "styling/chakra_ui",
+  "contratos": [
+    {
+      "id": "proveedor-en-la-raiz",
+      "regla": "The app is wrapped once, at its root, in ChakraProvider with a value prop: the system createSystem returns, or defaultSystem.",
+      "dato": "the root of the component tree and the ChakraProvider that wraps it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "localizar ChakraProvider en la raíz del árbol, una sola vez, con la prop value",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "chakra-ui.com/docs/get-started/installation: ChakraProvider recibe value={defaultSystem} o el sistema propio",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sistema-con-createsystem",
+      "regla": "In Chakra UI 3, theme customization goes through createSystem(defaultConfig, defineConfig({ ... })); extendTheme and the theme objects of Chakra UI 2 are not used.",
+      "dato": "the code that customizes the Chakra theme",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de extendTheme y de theme pasado a ChakraProvider",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "chakra-ui.com/docs/get-started/migration (Migration to v3): extendTheme se sustituye por createSystem con defineConfig",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "componentes-por-partes",
+      "regla": "Components with parts are composed from their namespaced parts of Chakra UI 3 (Dialog.Root, Dialog.Trigger, Dialog.Content; Menu.Root, Menu.Content, Menu.Item); the Chakra UI 2 exports (Modal, ModalOverlay, MenuList) are not used.",
+      "dato": "the imports and the JSX of the components with parts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports de Chakra en busca de los nombres de la v2 (Modal, ModalOverlay, ModalContent, MenuList, MenuButton…)",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "chakra-ui.com/docs/get-started/migration (Migration to v3): los componentes pasan a la composición por partes con espacio de nombres; Modal pasa a Dialog",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "props-de-la-v3",
+      "regla": "Props use their Chakra UI 3 names: colorPalette instead of colorScheme, and disabled, invalid, required and open instead of isDisabled, isInvalid, isRequired and isOpen.",
+      "dato": "the props passed to Chakra components",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el JSX en busca de colorScheme y de las props booleanas con prefijo is (isDisabled, isInvalid, isRequired, isOpen…)",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "chakra-ui.com/docs/get-started/migration (Migration to v3): colorScheme pasa a colorPalette y las props booleanas pierden el prefijo is",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

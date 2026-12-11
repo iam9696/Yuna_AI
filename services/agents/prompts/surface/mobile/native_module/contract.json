@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "mobile/native_module",
+  "contratos": [
+    {
+      "id": "fuera-del-hilo-principal",
+      "regla": "Work that blocks, such as disk, network or heavy computation, runs off the platform's main thread, and its result returns asynchronously.",
+      "dato": "the thread each operation of the module runs on and how its result returns",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Android Developers, «Keep your app responsive» (ANR: el hilo principal bloqueado deja la app sin responder); Apple Developer Documentation, «Improving app responsiveness» (no bloquear el hilo principal)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fallo-como-error",
+      "regla": "Every platform failure reaches the shared code as an error with a code and a message; the module neither crashes the app nor reports success on a failure.",
+      "dato": "the result of each operation of the module when the platform call fails",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Flutter, «Write platform-specific code with platform channels» (docs.flutter.dev): el error de plataforma con código, mensaje y detalles llega como PlatformException; React Native, documentación de Native Modules: la promesa se rechaza con código y mensaje",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "liberar-lo-iniciado",
+      "regla": "Listeners, sensors and subscriptions the module starts are stopped when the shared code unsubscribes or the screen that started them goes away.",
+      "dato": "every listener, sensor and subscription the module starts, and where each one stops",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Android Developers, «Handling lifecycles with lifecycle-aware components (Views)»: liberar los recursos cuando el componente se detiene; React Native, documentación de Native Modules, envío de eventos (NativeEventEmitter): la escucha arranca con el primer oyente y se detiene con el último (startObserving/stopObserving)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "una-interfaz-tipada",
+      "regla": "The shared code sees one typed interface, with the same names, arguments and results on every platform the module supports; no platform type crosses it.",
+      "dato": "the interface the module exposes and each platform implementation of it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las firmas de la interfaz declarada con las de cada implementación de plataforma y buscar tipos de plataforma en esas firmas",
+      "exigencia": "GRADUABLE",
+      "fuente": "React Native, documentación de Turbo Native Modules: una especificación tipada de la que Codegen genera la interfaz de cada plataforma; Flutter, «Write platform-specific code with platform channels»: Pigeon para enlaces con tipos entre el código común y la plataforma",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

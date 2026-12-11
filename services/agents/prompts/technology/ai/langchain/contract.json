@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "ai/langchain",
+  "contratos": [
+    {
+      "id": "integracion-de-su-paquete",
+      "regla": "A chat model or embedding class is imported from its provider's integration package (langchain_openai, @langchain/openai, langchain_anthropic, @langchain/anthropic and the like), not from langchain.llms, langchain.chat_models or langchain_community when its provider has its own package.",
+      "dato": "the imports of model and embedding classes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports de clases de modelo desde langchain.llms, langchain.chat_models o langchain_community para proveedores con paquete propio",
+      "exigencia": "GRADUABLE",
+      "fuente": "python.langchain.com y js.langchain.com, Integrations: cada proveedor con paquete propio; las rutas de langchain_community para esos proveedores están obsoletas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "runnables-con-invoke",
+      "regla": "Prompts, models and parsers are composed as Runnables, with | in Python or .pipe() in JavaScript, and run with invoke, stream or batch and their async forms; the legacy run, predict and __call__ entry points are not used.",
+      "dato": "the way each chain is composed and executed",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a .run(, .predict( o a una cadena como función, y las clases LLMChain",
+      "exigencia": "GRADUABLE",
+      "fuente": "python.langchain.com, LangChain Expression Language (LCEL) y Runnable interface; How to migrate from legacy LangChain agents and chains",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "llaves-literales-dobladas",
+      "regla": "In a prompt template with the default f-string format, a literal brace is written doubled, {{ or }}; a single brace opens an input variable.",
+      "dato": "the text of every prompt template",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "formatear cada plantilla con sus variables declaradas en una prueba; una llave sin doblar pide una variable que falta y la invocación falla",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "python.langchain.com, API reference, PromptTemplate: template_format f-string por defecto, con las reglas de formato de str.format de Python",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "salida-con-with-structured-output",
+      "regla": "A structured result is requested with with_structured_output in Python or withStructuredOutput in JavaScript, given a schema, not parsed out of free text.",
+      "dato": "every chain whose result the code reads as structured data",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "python.langchain.com, How to return structured data from a model (with_structured_output)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "herramientas-con-bind-tools",
+      "regla": "Tools are attached to a chat model with bind_tools in Python or bindTools in JavaScript, and the calls are read from the tool_calls of the returned message.",
+      "dato": "the way tools reach the model and the way its calls are read",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "python.langchain.com, How to use chat models to call tools (bind_tools, AIMessage.tool_calls)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tool-message-con-tool-call-id",
+      "regla": "The result of each tool call goes back to the model as a ToolMessage with the tool_call_id of that call.",
+      "dato": "the messages that answer each tool call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba con un mensaje simulado con tool_calls que compruebe un ToolMessage por id en la siguiente invocación; el proveedor rechaza la llamada sin respuesta",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "python.langchain.com, How to pass tool outputs to chat models (ToolMessage con tool_call_id)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

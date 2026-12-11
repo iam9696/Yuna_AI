@@ -1,0 +1,106 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/faq",
+  "contratos": [
+    {
+      "id": "pregunta-como-encabezado",
+      "regla": "Each question is a heading, and its answer is the content that follows it up to the next question.",
+      "dato": "the structure of each question and its answer",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: cada pregunta es un encabezado y su respuesta queda entre ese encabezado y el siguiente del mismo nivel",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 1.3.1 (Info and Relationships) y 1.3.2 (Meaningful Sequence)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Make each question a heading, with its answer as the content that follows it up to the next question.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "pregunta-descriptiva",
+      "regla": "Each question, read alone, states what its answer covers.",
+      "dato": "the text of each question",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.4.6 (Headings and Labels): los encabezados describen el tema o el propósito",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Word each question so that, read alone, it states what its answer covers.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "desplegable-accesible",
+      "regla": "A question that hides its answer is a button inside its heading, operable by keyboard, that exposes whether the answer is expanded.",
+      "dato": "the control of each collapsible question",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM y del árbol de accesibilidad: botón dentro del encabezado, con estado expandido o contraído que cambia al activarlo por teclado",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA Authoring Practices Guide, Accordion Pattern (w3.org/WAI/ARIA/apg/patterns/accordion/); WCAG 2.2, criterios 2.1.1 (Keyboard) y 4.1.2 (Name, Role, Value)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Make a question that hides its answer a button inside its heading, operable by keyboard, that exposes whether the answer is expanded.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "preguntas-de-la-entrada",
+      "regla": "Every question and answer comes from the input; none is written to fill the page, and questions typical of the sector are not added.",
+      "dato": "the questions and answers the page shows, against the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Take every question and answer from the input; write none to fill the page and add no question typical of the sector.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "api/trpc",
+  "contratos": [
+    {
+      "id": "una-instancia-de-trpc",
+      "regla": "initTRPC is called once per backend, and every router, procedure and middleware comes from that one instance.",
+      "dato": "the calls to initTRPC and where routers and procedures are built from",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "contar las llamadas a initTRPC en el código del servidor escrito y comprobar que routers y procedimientos se construyen a partir de la misma instancia",
+      "exigencia": "GRADUABLE",
+      "fuente": "trpc.io/docs/server/routers, Initialize tRPC: tRPC se inicializa una sola vez por backend",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "entrada-por-input",
+      "regla": "A procedure that takes input declares it with .input(validator) and reads it only from the input argument of its resolver.",
+      "dato": "the input of each procedure and where its resolver reads it from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "trpc.io/docs/server/validators: el validador de .input() parsea la entrada y el resolver la recibe tipada en input",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "consulta-o-mutacion",
+      "regla": "A procedure that only reads is a .query(); a procedure that changes state is a .mutation().",
+      "dato": "the procedure type of each procedure against the effects of its resolver",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "trpc.io/docs/server/procedures: query para leer y mutation para crear, cambiar o borrar; trpc.io/docs/rpc: las consultas viajan por GET y las mutaciones por POST",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "errores-con-trpcerror",
+      "regla": "An expected failure is thrown as a TRPCError with the code of its cause; a plain Error is not thrown for it.",
+      "dato": "the errors each procedure throws",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que llamen a cada procedimiento con una entrada que provoque cada fallo esperado y lean el código del error que recibe el cliente",
+      "exigencia": "GRADUABLE",
+      "fuente": "trpc.io/docs/server/error-handling: TRPCError con code (BAD_REQUEST, UNAUTHORIZED, FORBIDDEN, NOT_FOUND…); cualquier otro error lanzado llega como INTERNAL_SERVER_ERROR",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cliente-solo-tipo",
+      "regla": "The client imports the router only as a type (import type { AppRouter }); no server module is imported into client code.",
+      "dato": "the imports of the client code that refer to the server",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports del código de cliente escrito y marcar los que traen un módulo del servidor sin import type",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "trpc.io/docs/client/vanilla/setup: el cliente importa el tipo AppRouter con import type, nunca el código del servidor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

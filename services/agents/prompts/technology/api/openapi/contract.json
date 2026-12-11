@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "api/openapi",
+  "contratos": [
+    {
+      "id": "operation-id-unico",
+      "regla": "Every operation declares an operationId, unique among all the operations of the document.",
+      "dato": "the operationId of each operation of the OpenAPI document",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el documento y listar las operaciones sin operationId o con uno repetido (reglas operation-operationId y operation-operationId-unique del conjunto OpenAPI de Spectral); ningún runner del repositorio lo ejecuta hoy",
+      "exigencia": "GRADUABLE",
+      "fuente": "OpenAPI Specification 3.1 (spec.openapis.org/oas/v3.1.0), Operation Object: operationId DEBE ser único entre todas las operaciones; Stoplight Spectral, OpenAPI ruleset",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "parametro-de-ruta-declarado",
+      "regla": "Every {name} in a path template has a parameter with that name, in: path and required: true.",
+      "dato": "the path templates and the path parameters of each operation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el documento y cruzar cada expresión entre llaves de cada ruta con los parámetros in: path de sus operaciones",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OpenAPI Specification 3.1, Path Templating y Parameter Object: si la ubicación es path, required es obligatorio y su valor DEBE ser true",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "referencias-que-resuelven",
+      "regla": "Schemas, parameters and responses used in more than one place live under components and are referenced with $ref, and every $ref resolves.",
+      "dato": "the reusable definitions of the document and each $ref",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "resolver cada $ref del documento y listar las que no apuntan a una definición existente",
+      "exigencia": "GRADUABLE",
+      "fuente": "OpenAPI Specification 3.1, Components Object y Reference Object",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nulo-como-tipo",
+      "regla": "In OpenAPI 3.1 a value that can be null declares \"null\" among its types (type: [string, \"null\"]); the nullable keyword of 3.0 is not used.",
+      "dato": "the schemas of the document that admit null",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los esquemas del documento en busca de la clave nullable cuando el documento declara openapi 3.1",
+      "exigencia": "GRADUABLE",
+      "fuente": "OpenAPI Specification 3.1, Schema Object: superconjunto de JSON Schema 2020-12, donde null es un tipo; la palabra clave nullable de 3.0 desaparece en 3.1",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "esquemas-de-seguridad-declarados",
+      "regla": "Every name in a security requirement is a scheme declared in components.securitySchemes.",
+      "dato": "the security requirements of the document and of each operation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los nombres de cada requisito security con las claves de components.securitySchemes",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OpenAPI Specification 3.1, Security Requirement Object: cada nombre DEBE corresponder a un esquema declarado en securitySchemes de Components",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

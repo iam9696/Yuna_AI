@@ -1,0 +1,76 @@
+{
+  "eje": "technology",
+  "pieza": "search/meilisearch",
+  "contratos": [
+    {
+      "id": "clave-maestra-en-produccion",
+      "regla": "A production instance runs with MEILI_ENV=production and a master key of at least 16 bytes.",
+      "dato": "the environment and master key the Meilisearch instance starts with",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la definición del despliegue y exigir MEILI_ENV=production y MEILI_MASTER_KEY de 16 bytes o más; Meilisearch no arranca en producción sin ella",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "meilisearch.com/docs/learn/security/basic_security: en producción la clave maestra es obligatoria y tiene al menos 16 bytes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-de-busqueda-en-cliente",
+      "regla": "The master key serves only to manage API keys; server code indexes with an admin API key, and client code searches with a search API key or a tenant token.",
+      "dato": "the Meilisearch keys the client and server code use",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el paquete servido al navegador o distribuido en la app en busca de claves de Meilisearch y consultar sus actions con GET /keys: solo search",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "meilisearch.com/docs/learn/security/basic_security: clave maestra, Default Admin API Key y Default Search API Key",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "token-de-inquilino",
+      "regla": "Results restricted per user are enforced with a tenant token generated on the server, whose searchRules carry the restricting filter; a filter the client sends restricts nothing.",
+      "dato": "the way per-user visibility of documents is enforced",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "buscar con el token de un usuario y con filtros manipulados y comprobar que no aparecen documentos ajenos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "meilisearch.com/docs/learn/security/multitenancy_tenant_tokens: tenant tokens con searchRules firmados con una clave de API",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "atributos-filtrables",
+      "regla": "Every attribute a search filters on is declared in filterableAttributes before the search uses it.",
+      "dato": "the attributes the filter expressions use, against the filterableAttributes of the index",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los atributos de los filtros con GET /indexes/<índice>/settings/filterable-attributes; un filtro sobre un atributo no declarado devuelve invalid_search_filter",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "meilisearch.com/docs/learn/filtering_and_sorting/filter_search_results: el atributo se añade a filterableAttributes antes de filtrar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "atributos-ordenables",
+      "regla": "Every attribute a search sorts on is declared in sortableAttributes before the search uses it.",
+      "dato": "the attributes the sort parameters use, against the sortableAttributes of the index",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los atributos de sort con GET /indexes/<índice>/settings/sortable-attributes; ordenar por un atributo no declarado devuelve invalid_search_sort",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "meilisearch.com/docs/learn/filtering_and_sorting/sort_search_results: el atributo se añade a sortableAttributes antes de ordenar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tareas-esperadas",
+      "regla": "Document and settings writes are asynchronous tasks; code that depends on a write waits for its task and checks that its status is succeeded.",
+      "dato": "the writes whose effect the code relies on afterwards, and how it waits for them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "meilisearch.com/docs/learn/async/asynchronous_operations: las escrituras devuelven una tarea con estado enqueued, processing, succeeded, failed o canceled",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-primaria-explicita",
+      "regla": "The primary key of each index is set explicitly, when the index is created or with its first documents.",
+      "dato": "the creation of each index and its first document addition",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la creación de índices y la primera adición de documentos y exigir primaryKey",
+      "exigencia": "GRADUABLE",
+      "fuente": "meilisearch.com/docs/learn/getting_started/primary_key: la inferencia de la clave primaria falla cuando varios atributos o ninguno contienen id",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

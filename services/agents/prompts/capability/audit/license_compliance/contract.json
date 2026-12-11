@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "audit/license_compliance",
+  "contratos": [
+    {
+      "id": "licencia-identificada",
+      "regla": "Every dependency the work ships, direct and transitive, has its license identified as an SPDX license expression.",
+      "dato": "the license of each direct and transitive dependency the work ships",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer el árbol de dependencias instalado, leer la licencia declarada en los metadatos de cada paquete y validarla contra la lista SPDX",
+      "exigencia": "GRADUABLE",
+      "fuente": "SPDX License List (spdx.org/licenses); especificación SPDX (ISO/IEC 5962:2021), expresiones de licencia",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "avisos-conservados",
+      "regla": "The copyright and license notices a license requires are preserved in what the work distributes.",
+      "dato": "the notices included in what the work distributes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que lo distribuido incluye el texto de licencia y el copyright de cada dependencia cuya licencia lo exige",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "The MIT License (opensource.org/license/mit): el aviso de copyright y el de permiso se incluyen en todas las copias; Apache License 2.0, §4 Redistribution",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "copyleft-segun-distribucion",
+      "regla": "Copyleft obligations follow how the work reaches its users: distributing code or binaries triggers the source obligations of the GPL family, and offering the work over a network also triggers those of the AGPL.",
+      "dato": "the copyleft licenses among the dependencies and the way the work reaches its users",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "GNU General Public License v3, §6 Conveying Non-Source Forms; GNU Affero General Public License v3, §13 Remote Network Interaction",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "licencias-compatibles",
+      "regla": "The licenses combined in one distributed work are compatible with each other and with the license of the work.",
+      "dato": "the set of licenses combined in each distributed work",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Free Software Foundation, Various Licenses and Comments about Them (gnu.org/licenses/license-list.html): compatibilidad de cada licencia con la GPL",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "licencia-del-propio-texto",
+      "regla": "A license is read from the license text or the declared license metadata the component ships, never from a README mention, a summary or the name of the project.",
+      "dato": "the source from which each license is read",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "SPDX Specification 2.3 (spdx.github.io/spdx-spec/v2.3), campos PackageLicenseDeclared y PackageLicenseConcluded: la licencia declarada por el paquete y la concluida se distinguen",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-licencia-sin-permiso",
+      "regla": "A component with no license grants no permission to use, modify or distribute it.",
+      "dato": "each component of the work that declares no license",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "listar los paquetes sin licencia declarada en sus metadatos ni fichero de licencia",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Convenio de Berna para la Protección de las Obras Literarias y Artísticas, art. 5.2: el goce de los derechos no está subordinado a formalidad alguna; choosealicense.com/no-permission",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

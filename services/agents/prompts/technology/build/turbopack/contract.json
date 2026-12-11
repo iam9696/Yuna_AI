@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "build/turbopack",
+  "contratos": [
+    {
+      "id": "turbopack-por-defecto",
+      "regla": "Scripts run next dev and next build without --webpack, which keeps Turbopack as the bundler (Next.js 16).",
+      "dato": "the next dev and next build commands in the scripts of package.json",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los scripts del package.json y buscar --webpack en las órdenes de next",
+      "exigencia": "GRADUABLE",
+      "fuente": "nextjs.org/docs/app/guides/upgrading/version-16: Turbopack es el bundler por defecto de next dev y next build; --webpack vuelve a webpack",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-funcion-webpack",
+      "regla": "next.config declares no webpack function; under Next.js 16, next build fails when it finds one.",
+      "dato": "the keys of next.config",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "nextjs.org/docs/app/guides/upgrading/version-16: con una configuración webpack propia, next build falla para evitar una configuración equivocada",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "clave-turbopack",
+      "regla": "Turbopack options live in the top-level turbopack key of next.config; experimental.turbo is not used.",
+      "dato": "the keys of next.config that configure the bundler",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear next.config (AST) y buscar experimental.turbo",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cargadores-no-plugins",
+      "regla": "File transforms go through webpack loaders declared in turbopack.rules; webpack plugins have no Turbopack equivalent and are not used.",
+      "dato": "the file transforms the build applies and where they are declared",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "los plugins de webpack no se admiten)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

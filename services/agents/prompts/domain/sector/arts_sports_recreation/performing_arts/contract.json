@@ -1,0 +1,48 @@
+{
+  "eje": "domain",
+  "pieza": "sector/arts_sports_recreation/performing_arts",
+  "contratos": [
+    {
+      "id": "creditos-escenicos-por-funcion",
+      "regla": "Creators, directors, choreographers, composers, performers and production staff are credited with the supplied names and roles for each production or performance; a person's role in one production is not transferred to another.",
+      "dato": "the creative and performance credits attached to each production or performance",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/1996 (Texto Refundido de la Ley de Propiedad Intelectual), derechos de autor y de los artistas intérpretes o ejecutantes; sindicatos y convenios profesionales de artes escénicas, reglas de crédito. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "funcion-en-vivo-o-registrada",
+      "regla": "A live performance, a live relay and a previously recorded performance are identified by their actual supplied format and time; a recording is not presented as attending the live event.",
+      "dato": "the format and timing claimed for each performance or broadcast",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Real Decreto Legislativo 1/1996 (TRLPI), distinción entre ejecución en directo y fijaciones de interpretaciones; Real Decreto Legislativo 1/2007 (TRLGDCU), información veraz sobre las características del servicio. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Season programmes, seat selection, cast biographies, rehearsals, streaming, merchandise and educational workshops appear only as the input declares them; a performing-arts organisation adds none of them.",
+      "dato": "the performing-arts features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

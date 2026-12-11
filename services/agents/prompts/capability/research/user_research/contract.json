@@ -1,0 +1,90 @@
+{
+  "eje": "capability",
+  "pieza": "research/user_research",
+  "contratos": [
+    {
+      "id": "pasado-concreto",
+      "regla": "Questions ask about specific things the participant did in the past, not about opinions, general habits or what they would do.",
+      "dato": "each question the research asks or plans to ask participants",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Rob Fitzpatrick, The Mom Test: preguntar por hechos concretos del pasado, no por generalidades ni por opiniones sobre el futuro",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-pregunta-dirigida",
+      "regla": "A question does not suggest its answer or name the solution being considered.",
+      "dato": "each question the research asks or plans to ask participants",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Steve Portigal, Interviewing Users: preguntas abiertas que no sugieren la respuesta; Rob Fitzpatrick, The Mom Test: hablar de la vida del participante, no de la idea",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cuantos-de-cuantos",
+      "regla": "A finding from a handful of participants is reported as how many of how many showed it, never as a percentage of users.",
+      "dato": "the size each finding is reported with",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los hallazgos que expresan porcentajes, cruzado con el número de participantes que registra la investigación",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jeff Sauro y James R. Lewis, Quantifying the User Experience: con muestras pequeñas el intervalo de confianza de una proporción es muy ancho",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "observacion-e-interpretacion",
+      "regla": "Each finding keeps the observation (what a participant said or did, and which participant) apart from the interpretation drawn from it.",
+      "dato": "each finding and the observations behind it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "exigir en cada hallazgo una cita atribuida a un participante y comprobar que aparece literal en el registro de la investigación de la entrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Hugh Beyer y Karen Holtzblatt, Contextual Design: la sesión de interpretación registra lo observado de cada usuario aparte de las interpretaciones y las ideas de diseño",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "nada-sin-registro",
+      "regla": "A need, behavior or group of users is reported only when the research in the input records it; what is typical of the audience is not a finding.",
+      "dato": "each need, behavior or group of users the research reports",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Alan Cooper, Robert Reimann, David Cronin y Christopher Noessel, About Face (4.ª ed.): las personas se construyen sobre datos de investigación con usuarios",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "hacer-sobre-decir",
+      "regla": "What participants did outranks what they say they do or would do; a stated preference is not behavior.",
+      "dato": "the evidence behind each finding about behavior",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, First Rule of Usability? Don't Listen to Users (Nielsen Norman Group, nngroup.com): observar lo que hacen los usuarios en vez de creer lo que dicen que hacen",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

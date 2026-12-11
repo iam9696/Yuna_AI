@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/manufacturing/vehicles",
+  "contratos": [
+    {
+      "id": "homologacion-de-tipo",
+      "regla": "A motor vehicle is offered for road use only as the input declares its EU type-approval, and each new vehicle comes with its certificate of conformity.",
+      "dato": "each vehicle the artifact offers for road use, its type-approval and its certificate of conformity",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2018/858, sobre la homologación y la vigilancia del mercado de los vehículos de motor y sus remolques (homologación de tipo UE y certificado de conformidad); Reglamento (UE) n.º 168/2013, relativo a la homologación de los vehículos de dos o tres ruedas y los cuatriciclos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "consumo-y-co2-en-la-promocion",
+      "regla": "Promotional material for a new passenger car shows its official fuel or energy consumption and its official CO2 emissions, measured under the WLTP procedure, as the input gives them.",
+      "dato": "the consumption and CO2 figures each promotion of a new passenger car the artifact makes shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada pieza promocional de un turismo nuevo que busque el consumo oficial y las emisiones de CO2 y los compare con los valores WLTP que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 1999/94/CE, relativa a la información sobre el consumo de combustible y sobre las emisiones de CO2 facilitada al consumidor al comercializar turismos nuevos; Real Decreto 837/2002, que la incorpora; Reglamento (UE) 2017/1151 (procedimiento de ensayo WLTP)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "distintivo-ambiental-declarado",
+      "regla": "A vehicle is shown with an environmental badge of the traffic authority (0, ECO, C, B) only as the input gives it for that vehicle; no badge is derived from the fuel type alone.",
+      "dato": "the environmental badge the artifact attributes to each vehicle",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el distintivo que muestra cada ficha de vehículo con el que da la entrada y fallar ante el que falte en la entrada o difiera",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento General de Vehículos (Real Decreto 2822/1998) y clasificación de los vehículos en función de su potencial contaminante de la Dirección General de Tráfico; Directiva 2005/29/CE, art. 6.1, letra b) (características principales del producto)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "bicicleta-de-pedaleo-asistido",
+      "regla": "A bicycle is offered as an electrically power-assisted cycle only as the input declares assistance that cuts off at 25 km/h and a maximum continuous rated power of 250 W; a faster or more powerful one is a vehicle subject to type-approval and is never sold as a bicycle.",
+      "dato": "each electric bicycle the artifact offers, its assistance speed and its rated power",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "extraer de cada ficha de bicicleta eléctrica la velocidad de corte de la asistencia y la potencia nominal continua y fallar si superan 25 km/h o 250 W sin homologación declarada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 168/2013, art. 2 (exclusión de su ámbito de los ciclos de pedaleo asistido con asistencia hasta 25 km/h y potencia nominal continua máxima de 250 W); UNE-EN 15194, ciclos con asistencia eléctrica (EPAC)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Vehicle configurators, test drive booking, financing calculators, trade-in valuations, dealer locators, online reservations and service booking exist only as the input declares them; making vehicles adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

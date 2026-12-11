@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/telecom_it/hosting_cloud",
+  "contratos": [
+    {
+      "id": "jurisdiccion-de-la-infraestructura",
+      "regla": "The provider publishes, as the input declares them, the jurisdiction to which the infrastructure of each service is subject and the measures it takes against international governmental access to non-personal data; a data location or residency is claimed only as the input declares it.",
+      "dato": "the jurisdiction, data location and measures against governmental access the artifact states for each service",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la información pública de cada servicio que busque la jurisdicción de la infraestructura y las medidas frente al acceso gubernamental internacional, y compare las ubicaciones mostradas con las que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2023/2854 (Reglamento de Datos), obligaciones de transparencia de los proveedores de servicios de tratamiento de datos sobre la jurisdicción de la infraestructura y el acceso gubernamental internacional",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "disponibilidad-con-su-medida",
+      "regla": "An availability commitment states, as the input declares them, its measurement period, what counts as unavailability, what is excluded and the remedy when it is missed; a percentage alone is not a commitment.",
+      "dato": "each availability or service level commitment the artifact makes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO/IEC 19086-1, Cloud computing — Service level agreement (SLA) framework — Part 1: Overview and concepts (métricas de nivel de servicio: período de medida, definición de indisponibilidad, exclusiones y remedios)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "reparto-de-responsabilidades-por-modelo",
+      "regla": "For each service, the artifact states which security and operational responsibilities the provider takes and which stay with the customer, according to the service model (infrastructure, platform or software as a service) the input declares.",
+      "dato": "the split of security and operational responsibilities the artifact states for each service",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO/IEC 27017, código de prácticas para los controles de seguridad de la información en servicios en la nube (reparto de roles y responsabilidades entre el cliente y el proveedor del servicio en la nube)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Backups, redundancy across regions, managed databases, content delivery, control panels, free tiers and migration services exist only as the input declares them; being a hosting or cloud provider adds none of them.",
+      "dato": "the services, plans and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

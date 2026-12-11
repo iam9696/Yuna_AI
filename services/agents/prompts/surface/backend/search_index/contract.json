@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "backend/search_index",
+  "contratos": [
+    {
+      "id": "cambios-propagados",
+      "regla": "Every creation, update and deletion in the source reaches the index, deletions included.",
+      "dato": "the changes of the source and their arrival in the index",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "crear, cambiar y borrar un registro en la fuente y comprobar cada paso en los resultados de búsqueda",
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications, cap. 11 Stream Processing: mantener sistemas derivados sincronizados (captura de cambios frente a escrituras dobles)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mismo-analisis",
+      "regla": "Text is analysed the same way when it is indexed and when it is queried: the same tokenization, case folding and accent folding.",
+      "dato": "the text analysis applied at indexing time and at query time",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Christopher D. Manning, Prabhakar Raghavan y Hinrich Schütze, Introduction to Information Retrieval, cap. 2: la normalización de términos se aplica igual a documentos y consultas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "filtrado-por-acceso",
+      "regla": "Results contain only documents the requester may read, filtered inside the query, before paging and counting.",
+      "dato": "the results and totals each search returns to each requester",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "buscar con una identidad sin acceso a ciertos documentos y comprobar que no aparecen en ninguna página ni cuentan en el total",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP API Security Top 10 (2023), API1:2023 Broken Object Level Authorization",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "consulta-como-valor",
+      "regla": "User input enters the query as a term value, never as query syntax.",
+      "dato": "the way user input is placed into each search query",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "buscar con operadores y caracteres reservados de la sintaxis de consulta y comprobar que se tratan como texto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "MITRE CWE-943, Improper Neutralization of Special Elements in Data Query Logic",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "indice-derivado",
+      "regla": "The index is derived from the source of record and can be rebuilt entirely from it; it is never the only copy of a datum.",
+      "dato": "the data held in the index and its relation to the source",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "vaciar el índice, reconstruirlo desde la fuente y comparar los resultados de un conjunto fijo de consultas",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications, parte III, Derived Data: los índices de búsqueda son datos derivados del sistema de registro",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

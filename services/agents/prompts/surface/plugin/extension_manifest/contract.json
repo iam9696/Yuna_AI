@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "plugin/extension_manifest",
+  "contratos": [
+    {
+      "id": "identidad-y-version",
+      "regla": "The manifest declares the extension's identifier, its display name and its version, and the version changes with every published change.",
+      "dato": "the identity fields and the version of the manifest",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar el manifiesto contra el esquema publicado por el anfitrión y comparar su versión con la última publicada",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.chrome.com/docs/extensions/reference/manifest: manifest_version, name y version obligatorias; code.visualstudio.com/api/references/extension-manifest: name, publisher y version; semver.org, Semantic Versioning 2.0.0, punto 3",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "rango-del-anfitrion",
+      "regla": "The manifest declares the range of host versions the extension supports, and the extension uses only host interfaces available across that range.",
+      "dato": "the declared host range and the host interfaces the extension calls",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cargar la extensión en la versión más antigua del rango declarado, o comprobar sus tipos contra las declaraciones de esa versión del anfitrión",
+      "exigencia": "GRADUABLE",
+      "fuente": "code.visualstudio.com/api/references/extension-manifest, campo engines: obligatorio, con las versiones del anfitrión con las que la extensión es compatible; developer.chrome.com/docs/extensions/reference/manifest, clave minimum_chrome_version",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "carga-por-eventos",
+      "regla": "The manifest declares the narrowest events on which the host loads the extension; the extension is not loaded at every start of the host unless it must act then.",
+      "dato": "the loading events declared in the manifest",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "buscar en el manifiesto el evento comodín de arranque y comprobar que cada evento declarado corresponde a algo que la extensión atiende",
+      "exigencia": "GRADUABLE",
+      "fuente": "code.visualstudio.com/api/references/activation-events: el evento * activa la extensión en cada arranque y solo se usa cuando ninguna otra combinación sirve",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "declarado-existe",
+      "regla": "Every file, command and setting the manifest declares exists in the extension.",
+      "dato": "the files, commands and settings the manifest declares, against the extension's contents",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "resolver cada fichero declarado contra el paquete de la extensión y cada orden declarada contra las que registra su código",
+      "exigencia": "GRADUABLE",
+      "fuente": "code.visualstudio.com/api/references/contribution-points; developer.chrome.com/docs/extensions/reference/manifest (claves que apuntan a ficheros del paquete)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "permisos-minimos",
+      "regla": "The manifest requests only the permissions the extension uses.",
+      "dato": "the permissions the manifest requests, against the host interfaces the code calls",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar cada permiso declarado con las llamadas del código a las interfaces del anfitrión que lo exigen",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.chrome.com, documentación de Chrome Extensions, página «Declare permissions»; Jerome H. Saltzer y Michael D. Schroeder, «The Protection of Information in Computer Systems», Proceedings of the IEEE (principio del mínimo privilegio)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "styling/bootstrap",
+  "contratos": [
+    {
+      "id": "popper-incluido",
+      "regla": "Pages with dropdowns, popovers or tooltips load Popper: they use bootstrap.bundle, which includes it, or load Popper before bootstrap.js.",
+      "dato": "the Bootstrap scripts each page loads and the components it uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los componentes con data-bs-toggle=\"dropdown|popover|tooltip\" con los scripts cargados: bootstrap.bundle, o Popper antes de bootstrap.js",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "getbootstrap.com/docs/5.3/getting-started/introduction (JS): bootstrap.bundle incluye Popper; dropdowns, popovers y tooltips dependen de él",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tooltips-inicializados",
+      "regla": "Every tooltip and popover is initialized in JavaScript (new bootstrap.Tooltip(element), new bootstrap.Popover(element)); its data attributes alone do not create it.",
+      "dato": "the elements marked as tooltip or popover and the code that initializes them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los elementos con data-bs-toggle=\"tooltip\" o \"popover\" con las llamadas a bootstrap.Tooltip y bootstrap.Popover",
+      "exigencia": "GRADUABLE",
+      "fuente": "getbootstrap.com/docs/5.3/components/tooltips y /components/popovers: son opt-in y se inicializan a mano",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "atributos-data-bs",
+      "regla": "Data attributes of Bootstrap components carry the bs namespace (data-bs-toggle, data-bs-target, data-bs-dismiss), never the Bootstrap 4 names (data-toggle, data-target, data-dismiss).",
+      "dato": "the data attributes of the markup that drive Bootstrap components",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el marcado en busca de data-toggle, data-target, data-dismiss, data-ride y data-parent sin el prefijo bs",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "getbootstrap.com/docs/5.0/migration (Migrating to v5): los atributos data de los plugins pasan al espacio de nombres data-bs-*",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "utilidades-logicas-v5",
+      "regla": "Spacing, float and text alignment utilities use the start and end names of Bootstrap 5 (ms-*, me-*, ps-*, pe-*, float-start, text-end), never the left and right names of Bootstrap 4 (ml-*, mr-*, pl-*, pr-*, float-left, text-right).",
+      "dato": "the utility classes of the markup",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las clases del marcado en busca de ml-, mr-, pl-, pr-, float-left, float-right, text-left y text-right",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "getbootstrap.com/docs/5.0/migration (Migrating to v5): left y right pasan a start y end en las utilidades",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "rejilla-anidada",
+      "regla": "Grid columns (.col, .col-*) are direct children of a .row, and each .row sits inside a container (.container, .container-fluid or a responsive container) or inside a column.",
+      "dato": "the nesting of containers, rows and columns in the markup",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: cada .col* hijo directo de .row, cada .row dentro de un .container* o de un .col*",
+      "exigencia": "GRADUABLE",
+      "fuente": "getbootstrap.com/docs/5.3/layout/grid (Grid system, How it works)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "personalizar-por-variables-sass",
+      "regla": "Bootstrap is customized by overriding its Sass variables and maps before importing it, or its --bs-* CSS variables; Bootstrap's own source and distributed files are never edited.",
+      "dato": "where the work changes Bootstrap's defaults",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el trabajo no escribe dentro del paquete instalado de Bootstrap y que los overrides Sass van antes de su import",
+      "exigencia": "GRADUABLE",
+      "fuente": "getbootstrap.com/docs/5.3/customize/sass y getbootstrap.com/docs/5.3/customize/css-variables",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

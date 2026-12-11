@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/publishing_media/broadcasting",
+  "contratos": [
+    {
+      "id": "licencia-o-registro-del-prestador",
+      "regla": "The broadcaster is presented as holding a licence to broadcast over the radio spectrum, or as entered in the register of audiovisual service providers, only as the input declares it, with the licence or entry the input gives.",
+      "dato": "the licence or register entry the artifact attributes to the broadcaster",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la información del prestador que compare la licencia o la inscripción registral mostradas con las que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 13/2022, General de Comunicación Audiovisual (licencia para los servicios que usan el espectro radioeléctrico; comunicación previa e inscripción en el Registro Estatal de Prestadores de Servicios de Comunicación Audiovisual)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "contenido-perjudicial-de-22-a-6",
+      "regla": "Free-to-air content that may harm the physical, mental or moral development of minors is scheduled only between 22:00 and 06:00, preceded by an acoustic and visual warning.",
+      "dato": "the schedule slot and the warning the artifact gives each programme that the input rates as harmful to minors",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer la parrilla y fallar ante un programa que la entrada califica como perjudicial para menores fuera de la franja de 22:00 a 06:00 o sin aviso previo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 13/2022, General de Comunicación Audiovisual (protección de los menores en la emisión en abierto: contenidos perjudiciales solo entre las 22 y las 6 horas, con aviso acústico y visual)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "senal-de-calificacion-por-edades",
+      "regla": "Each programme carries the age rating the input gives it, shown with its visual signal and in the programme guide; no rating is invented or lowered.",
+      "dato": "the age rating the artifact shows for each programme, on screen and in the programme guide",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la calificación de cada programa en la guía y en su señal con la que da la entrada y fallar si falta o difiere",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 13/2022, General de Comunicación Audiovisual (calificación por edades de los contenidos y su señalización visual y en las guías electrónicas de programas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "derecho-de-rectificacion",
+      "regla": "Any person may ask, within seven calendar days of the broadcast or publication, to rectify information that concerns them and that they consider inaccurate and harmful; the rectification is broadcast or published within three days of receipt, with relevance similar to the information it rectifies.",
+      "dato": "the way the artifact receives requests to rectify information and the time and placement of each rectification",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 2/1984, reguladora del derecho de rectificación, arts. 2 y 3 (solicitud en los siete días naturales siguientes; difusión en los tres días siguientes a su recepción, con relevancia semejante)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Live streams, on-demand catalogues, programme guides, podcasts, presenter pages, audience figures and contests exist only as the input declares them; being a broadcaster adds none of them.",
+      "dato": "the programmes, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

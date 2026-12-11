@@ -1,0 +1,90 @@
+{
+  "eje": "technology",
+  "pieza": "client_state/tanstack_query",
+  "contratos": [
+    {
+      "id": "firma-de-objeto",
+      "regla": "With TanStack Query 5, hooks and client methods take a single options object (useQuery({ queryKey, queryFn })); the positional signatures of v4 are not used.",
+      "dato": "every call to the hooks and to the QueryClient methods",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5: una sola firma con objeto; las sobrecargas posicionales se retiran",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "clave-con-sus-variables",
+      "regla": "The queryKey is an array that includes every variable the queryFn uses.",
+      "dato": "the queryKey and the queryFn of each query",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "tanstack.com/query/latest/docs/framework/react/guides/query-keys: si la función de consulta depende de una variable, la variable va en la clave",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "funcion-que-lanza",
+      "regla": "The queryFn returns the data or throws; a response with an error status is thrown as an error, and undefined is never returned.",
+      "dato": "the return and the error paths of each queryFn",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "tanstack.com/query/latest/docs/framework/react/guides/query-functions: la función devuelve los datos o lanza un error, y fetch no lanza por un estado HTTP de error; guides/migrating-to-v5: los datos de una consulta no pueden ser undefined",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "invalidar-tras-mutar",
+      "regla": "A mutation invalidates the queries whose data it changes with queryClient.invalidateQueries({ queryKey }) in onSuccess or onSettled, or writes the returned data into them with setQueryData.",
+      "dato": "each mutation and the queries that read the data it changes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "tanstack.com/query/latest/docs/framework/react/guides/invalidations-from-mutations; guides/updates-from-mutation-responses",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cliente-estable",
+      "regla": "The QueryClient is never created during render: one instance for the browser session and one per request on the server, provided with QueryClientProvider.",
+      "dato": "where and how often the code creates QueryClient instances",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "tanstack.com/query/latest/docs/framework/react/guides/advanced-ssr: un QueryClient nuevo por petición en el servidor y uno solo en el navegador, nunca recreado en cada render",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "opciones-de-v5",
+      "regla": "With TanStack Query 5, gcTime replaces cacheTime, placeholderData: keepPreviousData replaces keepPreviousData: true, and useQuery takes no onSuccess, onError or onSettled.",
+      "dato": "the options passed to each query",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5: cacheTime pasa a gcTime, keepPreviousData pasa a placeholderData con la función keepPreviousData, y los callbacks de useQuery se retiran",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

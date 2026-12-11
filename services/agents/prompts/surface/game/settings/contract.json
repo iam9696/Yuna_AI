@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "game/settings",
+  "contratos": [
+    {
+      "id": "controles-reasignables",
+      "regla": "Every control can be remapped.",
+      "dato": "the actions of the game, against the ones the controls setting lets the player remap",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la lista de acciones del juego con las que el ajuste de controles permite reasignar",
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines (gameaccessibilityguidelines.com), Allow controls to be remapped / reconfigured; Xbox Accessibility Guidelines, Input",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-mantener-pulsado",
+      "regla": "Every action that requires holding a button can be switched to a toggle.",
+      "dato": "the actions performed by holding a button and the settings that change them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "listar las acciones de pulsación mantenida y comprobar que cada una tiene un ajuste que la pasa a alternancia",
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines, Avoid / provide alternatives to requiring buttons to be held down",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "volumen-por-canal",
+      "regla": "Effects, speech and music each have their own volume control, and each can be muted.",
+      "dato": "the audio settings",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la definición de los ajustes de audio y comprobar que hay un control de volumen y de silencio por canal",
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines, Provide separate volume controls or mutes for effects, speech and background / music",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "subtitulos-ajustables",
+      "regla": "The subtitles of spoken lines can be turned on and off, and their size can be adjusted.",
+      "dato": "the subtitle settings",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines, Allow subtitle / caption presentation to be customised; Xbox Accessibility Guidelines, Subtitles and captions",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "se-recuerdan",
+      "regla": "Every setting is kept across sessions.",
+      "dato": "the value of each setting after the game restarts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cambiar cada ajuste, reiniciar el juego y leerlo de nuevo",
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines, Ensure that all settings are saved / remembered",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

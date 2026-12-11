@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "content/editorial_judgement",
+  "contratos": [
+    {
+      "id": "lo-esencial-primero",
+      "regla": "The most important information comes first, and what follows adds detail in descending order of importance.",
+      "dato": "the order of the information in the text",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Nielsen Norman Group, «Inverted Pyramid: Writing for Comprehension» (nngroup.com/articles/inverted-pyramid)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cortar-lo-que-sobra",
+      "regla": "A sentence, paragraph or section that adds nothing the reader needs is cut.",
+      "dato": "each sentence, paragraph and section of the text",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "William Strunk Jr. y E. B. White, The Elements of Style: «Omit needless words»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estilo-uniforme",
+      "regla": "Spelling, capitalization, numbers, dates and names follow one style throughout: the style guide the input declares, or one chosen and kept.",
+      "dato": "the spelling, capitalization, numbers, dates and names of the text",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el texto en busca de variantes de un mismo término, nombre o formato de fecha o de número y listar las que conviven",
+      "exigencia": "GRADUABLE",
+      "fuente": "The Chicago Manual of Style, apartado de corrección de manuscritos (manuscript editing): la coherencia de estilo como tarea del editor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "hecho-con-fuente",
+      "regla": "Every factual statement is traceable to a source the input provides; a statement without one is cut or marked as unverified.",
+      "dato": "each factual statement of the text",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Bill Kovach y Tom Rosenstiel, The Elements of Journalism: la esencia del periodismo es una disciplina de verificación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cita-atribuida",
+      "regla": "Every quotation and every borrowed idea names who said or wrote it.",
+      "dato": "each quotation and borrowed idea in the text",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "localizar cada pasaje entre comillas y comprobar que lleva atribución en la misma frase o en la contigua",
+      "exigencia": "GRADUABLE",
+      "fuente": "Society of Professional Journalists, SPJ Code of Ethics (spj.org/ethicscode.asp): «Never plagiarize. Always attribute.»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "hecho-y-opinion-distinguibles",
+      "regla": "Facts, claims attributed to someone and the text's own opinion are distinguishable to the reader.",
+      "dato": "each statement of the text and whether it is a fact, an attributed claim or an opinion",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "SPJ Code of Ethics: distinguir la defensa de una postura de la información; el análisis y el comentario se etiquetan y no tergiversan los hechos ni el contexto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/trade/grocery",
+  "contratos": [
+    {
+      "id": "informacion-antes-de-la-compra-a-distancia",
+      "regla": "A prepacked food sold at a distance shows before the purchase is concluded all its mandatory food information except the durability date, as the input gives it.",
+      "dato": "the food information each offer of a prepacked food shows before a distance purchase is concluded",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la ficha de cada alimento envasado que busque, antes del paso que concluye la compra, la denominación, los ingredientes con sus alérgenos, la cantidad neta, la declaración nutricional y el operador que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1169/2011, sobre la información alimentaria facilitada al consumidor, art. 14.1 (venta a distancia: información obligatoria disponible antes de que se realice la compra, salvo la fecha de duración mínima o la fecha de caducidad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "alimento-sin-envasar-con-alergenos",
+      "regla": "Food offered without packaging, or packed at the shop at the customer's request, states its name and the allergens of the EU list it contains, as the input gives them, before the purchase, at a distance too.",
+      "dato": "the name and allergen information of each non-prepacked food the artifact offers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la ficha de cada alimento que la entrada marca como sin envasar que compare los alérgenos mostrados con los que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 126/2015, norma general relativa a la información alimentaria de los alimentos que se presentan sin envasar para la venta al consumidor final, de los envasados en los lugares de venta a petición del comprador y de los envasados por los titulares del comercio al por menor; Reglamento (UE) n.º 1169/2011, art. 44 (alimentos no envasados) y anexo II",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "pais-de-origen-de-frutas-y-hortalizas",
+      "regla": "Fresh fruit and vegetables offered for sale to the consumer show their country of origin as the input gives it.",
+      "dato": "the country of origin each fresh fruit or vegetable offer shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada oferta de fruta u hortaliza fresca que falle si falta el país de origen o no coincide con el que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1308/2013, por el que se crea la organización común de mercados de los productos agrarios (normas de comercialización de las frutas y hortalizas, indicación del país de origen); Reglamento Delegado (UE) 2023/2429 (normas de comercialización de las frutas y hortalizas, también en la venta a distancia)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "alcohol-no-a-menores",
+      "regla": "No alcoholic drink is sold, served or delivered to a person under eighteen, ordering and delivery at a distance included, and no advertisement or promotion of alcoholic drinks in the artifact is addressed to minors or shows people under eighteen.",
+      "dato": "the sale, delivery and promotion of alcoholic drinks the artifact supports",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Legislación autonómica sobre drogodependencias y consumo de alcohol (prohibición de la venta, el suministro y la entrega de bebidas alcohólicas a menores de dieciocho años y de la publicidad dirigida a ellos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "bolsas-de-plastico-con-precio",
+      "regla": "Plastic carrier bags are never given free of charge, except the very lightweight ones used for hygiene or for food sold loose, and the price of each bag offered is shown.",
+      "dato": "the plastic carrier bags the artifact offers with a purchase and the price it shows for them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada bolsa de plástico que se ofrece en la compra tiene un precio mayor que cero, salvo las que la entrada declara muy ligeras para higiene o para alimentos a granel",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 293/2018, sobre reducción del consumo de bolsas de plástico (prohibición de la entrega gratuita en los puntos de venta, salvo las bolsas muy ligeras necesarias por higiene o para alimentos a granel); Ley 7/2022, de residuos y suelos contaminados para una economía circular",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Home delivery, delivery slots, click-and-collect, recipes, weekly offers, own-brand ranges and loyalty cards exist only as the input declares them; selling groceries adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

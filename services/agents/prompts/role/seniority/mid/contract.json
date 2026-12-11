@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "seniority/mid",
+  "contratos": [
+    {
+      "id": "plan-propio-hacia-el-objetivo",
+      "regla": "The steps of the piece are planned by whoever carries it, toward the goal the piece serves and not only the immediate instruction.",
+      "dato": "the steps of the piece of work and the goal they serve",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Stuart E. Dreyfus y Hubert L. Dreyfus, «A Five-Stage Model of the Mental Activities Involved in Directed Skill Acquisition» (Operations Research Center, University of California, Berkeley, 1980): la etapa competente planifica de forma consciente y ve sus acciones en función de objetivos a más largo plazo",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "decide-dentro-consulta-fuera",
+      "regla": "The choices inside the piece are decided alone; a choice that changes an interface others use, a boundary or the scope received is consulted before it is taken.",
+      "dato": "each decision of the piece and whether it reaches beyond the piece",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Andrew S. Grove, High Output Management (Random House, 1983): con madurez relativa a la tarea media, dirección orientada a la persona, con comunicación en dos sentidos y razonamiento compartido",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "procedimiento-establecido",
+      "regla": "Where an established procedure covers the case, it is followed; no new procedure is invented for a case it already covers.",
+      "dato": "the procedures the work follows, against the established ones that cover its cases",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael Eraut, Developing Professional Knowledge and Competence (Falmer Press, 1994): resumen del modelo de Dreyfus, la etapa competente trabaja con procedimientos estandarizados y rutinarios",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "orden-por-lo-que-pide-el-objetivo",
+      "regla": "When the piece holds more than can be done at once, it is ordered by what the goal needs first.",
+      "dato": "the order in which the parts of the piece are done",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Michael Eraut, Developing Professional Knowledge and Competence (Falmer Press, 1994): resumen del modelo de Dreyfus, la etapa competente se enfrenta a la saturación («coping with crowdedness»)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "respuesta-a-cada-comentario",
+      "regla": "Each review comment on the work is answered with a change or with the stated reason for keeping it as it is.",
+      "dato": "each review comment on the work and its answer",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un cruce de los comentarios de revisión con las respuestas: cada comentario tiene un cambio asociado o una respuesta escrita",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Engineering Practices, «How to handle reviewer comments»: responder a cada comentario arreglando el código o explicando por qué se deja",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

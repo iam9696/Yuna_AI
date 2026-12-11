@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "mobile/onboarding",
+  "contratos": [
+    {
+      "id": "saltable",
+      "regla": "Every onboarding screen can be skipped, and skipping leaves the whole app usable.",
+      "dato": "the onboarding screens and the app after they are skipped",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un emulador, saltar el onboarding en su primera pantalla y recorrer las pantallas de primer nivel comprobando que ninguna lo exige",
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Onboarding (un onboarding breve que no se interpone entre la persona y la app)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "solo-lo-imprescindible",
+      "regla": "Onboarding asks only for information without which the app cannot start; any other setup waits for the feature that needs it.",
+      "dato": "each piece of information the onboarding asks for",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Onboarding: aplazar los flujos de configuración no esenciales",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-valoracion",
+      "regla": "Onboarding asks for no rating or review.",
+      "dato": "the requests the onboarding makes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del código de las pantallas de onboarding en busca de la petición de valoración del sistema o de un enlace a la ficha de la tienda",
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Ratings and reviews: no pedir valoración en el primer arranque ni durante el onboarding",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-permisos-ni-cuenta",
+      "regla": "Onboarding requests no system permission and no account; each is requested by the feature that needs it, when the user first uses that feature.",
+      "dato": "the permission and sign-in requests made during onboarding",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del código de las pantallas de onboarding en busca de peticiones de permiso del sistema o de pantallas de inicio de sesión",
+      "exigencia": "GRADUABLE",
+      "fuente": "Android Developers, «Request runtime permissions»: pedir el permiso en contexto, cuando el usuario empieza a usar la función; Apple Human Interface Guidelines, Privacy (pedir permiso solo cuando la app lo necesita); Apple Human Interface Guidelines, Managing accounts (retrasar el inicio de sesión)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

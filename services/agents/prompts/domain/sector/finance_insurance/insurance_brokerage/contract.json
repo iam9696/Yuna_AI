@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/finance_insurance/insurance_brokerage",
+  "contratos": [
+    {
+      "id": "condicion-de-agente-o-corredor",
+      "regla": "The intermediary states, as the input declares it, whether it acts as an agent on behalf of one or more insurers, naming them, or as a broker on behalf of the client; an agent is never presented as a broker or as independent of the insurers it represents.",
+      "dato": "the capacity in which the artifact presents the intermediary and the insurers it names",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2016/97, sobre la distribución de seguros, arts. 18 y 19 (información del intermediario antes de celebrar el contrato: si actúa en representación del cliente o en nombre y por cuenta de una o varias empresas de seguros); Real Decreto-ley 3/2020, libro segundo (agentes de seguros exclusivos y vinculados, corredores de seguros)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "naturaleza-de-la-remuneracion",
+      "regla": "Before an insurance contract is concluded, the intermediary states the nature of the remuneration it receives for it: a fee paid directly by the client, a commission included in the premium, another type of remuneration, or a combination of them.",
+      "dato": "the information on the intermediary's remuneration the artifact gives before the contract is concluded",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer la contratación y comprobar que, antes del paso que la concluye, aparece la naturaleza de la remuneración del intermediario (honorario, comisión, otra o combinación) que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2016/97, art. 19 (naturaleza de la remuneración recibida en relación con el contrato); Real Decreto-ley 3/2020, libro segundo",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "participaciones-de-al-menos-el-diez-por-ciento",
+      "regla": "The intermediary discloses, as the input gives them, any direct or indirect holding of 10% or more of the voting rights or capital it has in an insurer, and any such holding an insurer or its parent has in the intermediary.",
+      "dato": "the holdings between the intermediary and insurers the artifact discloses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la información previa que compare las participaciones mostradas con las que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2016/97, art. 19 (participaciones directas o indirectas iguales o superiores al 10 % de los derechos de voto o del capital); Real Decreto-ley 3/2020, libro segundo",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "analisis-objetivo-con-numero-suficiente",
+      "regla": "Advice described as based on a fair and personal analysis rests on an analysis of a sufficiently large number of insurance contracts available on the market; advice limited to the contracts of a few insurers is not described so.",
+      "dato": "the description of the advice the artifact offers and the range of insurers and contracts it compares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2016/97, art. 20 (asesoramiento basado en un análisis imparcial y personal de un número suficiente de contratos de seguro ofrecidos en el mercado); Real Decreto-ley 3/2020, libro segundo (análisis objetivo del corredor de seguros)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Quote comparators, online pricing, lists of partner insurers, claims handling, renewal reminders and client areas exist only as the input declares them; being an insurance intermediary adds none of them.",
+      "dato": "the services, insurers and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

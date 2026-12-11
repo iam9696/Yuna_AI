@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "design/design_systems_designer",
+  "contratos": [
+    {
+      "id": "decisiones-con-nombre",
+      "regla": "Each visual decision (color, spacing, type size, radius, motion) is a named value of the system, and the work uses the name, never the raw value.",
+      "dato": "the visual values the work uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de lo producido que detecte valores de color, espaciado, tamaño de letra o duración escritos a mano en lugar del valor con nombre del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C Design Tokens Community Group, Design Tokens Format Module (borrador del grupo comunitario): las decisiones de diseño como valores con nombre",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "un-componente-por-proposito",
+      "regla": "The system has one component per purpose; two components that serve the same purpose are merged or one is removed.",
+      "dato": "the components of the system and the purpose of each",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "GOV.UK Design System, criterios de contribución (un componente o patrón nuevo ha de ser único además de útil); Alla Kholmatova, Design Systems: patrones funcionales con un propósito definido",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "documentado-con-cuando-usarlo",
+      "regla": "Each component is documented with when to use it, when not to use it, and each of its states.",
+      "dato": "the documentation of each component",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de la documentación del sistema que exija por componente las secciones de cuándo usarlo, cuándo no y sus estados",
+      "exigencia": "GRADUABLE",
+      "fuente": "GOV.UK Design System: cada componente documenta «When to use this component» y «When not to use this component»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "accesible-en-el-componente",
+      "regla": "Each component is accessible on its own: its name, role, keyboard behavior, visible focus and contrast are part of the component, not left to whoever uses it.",
+      "dato": "each component of the system",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba por componente con un motor de reglas de accesibilidad sobre el componente renderizado, más un recorrido con teclado que compruebe el foco visible",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 4.1.2 (Nombre, función, valor), 2.1.1 (Teclado), 2.4.7 (Foco visible) y 1.4.3 (Contraste mínimo)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "cambio-que-rompe-anunciado",
+      "regla": "A change that breaks the current uses of a component is released as a breaking version and announced with how to migrate.",
+      "dato": "each change to a component and the version it is released in",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una comparación de la interfaz pública de cada componente entre dos versiones que exija subir el número mayor cuando se retira o se renombra una propiedad, y una nota de migración",
+      "exigencia": "GRADUABLE",
+      "fuente": "Semantic Versioning (semver.org): el número mayor se incrementa con los cambios incompatibles de la interfaz pública",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

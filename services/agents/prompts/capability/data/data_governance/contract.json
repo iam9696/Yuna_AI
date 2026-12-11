@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "data/data_governance",
+  "contratos": [
+    {
+      "id": "dueno-por-conjunto",
+      "regla": "Each dataset declares an accountable owner.",
+      "dato": "the owner declared for each dataset",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar en el catálogo de datos que cada conjunto declarado tiene un dueño no vacío",
+      "exigencia": "GRADUABLE",
+      "fuente": "DAMA International, DAMA-DMBOK: Data Management Body of Knowledge (2.ª ed.), Data Governance: responsabilidad y custodia de cada dato",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clasificacion-por-campo",
+      "regla": "Each field carries a sensitivity classification, and its storage, access and sharing follow the handling that classification requires.",
+      "dato": "the classification of each field and the way the field is stored, accessed and shared",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada campo del esquema lleva una etiqueta de clasificación de la lista declarada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ISO/IEC 27002:2022, controles 5.12 Classification of information y 5.13 Labelling of information",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "acceso-minimo",
+      "regla": "Access to each dataset is granted per role, limited to what that role needs.",
+      "dato": "the access granted to each dataset and the roles that hold it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "NIST SP 800-53 Rev. 5, control AC-6 Least Privilege",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "linaje-registrado",
+      "regla": "Each derived dataset records the datasets it is built from and the transformation that builds it.",
+      "dato": "the recorded origin of each derived dataset",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que los metadatos de cada conjunto derivado listan sus orígenes y la transformación que lo produce",
+      "exigencia": "GRADUABLE",
+      "fuente": "DAMA International, DAMA-DMBOK (2.ª ed.), Metadata Management: linaje de datos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "una-definicion-por-termino",
+      "regla": "Each business term used in datasets has one approved definition, and every dataset that uses the term follows it.",
+      "dato": "the business terms the datasets use and their definitions",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "DAMA International, DAMA-DMBOK (2.ª ed.), Metadata Management: glosario de negocio",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "conservacion-declarada",
+      "regla": "Each dataset declares how long its records are kept and what happens to them when that period ends.",
+      "dato": "the retention period of each dataset and the action taken when it ends",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada conjunto declara un plazo de conservación y una acción al vencer, y que existe el proceso que la ejecuta",
+      "exigencia": "GRADUABLE",
+      "fuente": "RGPD, art. 5.1.e (limitación del plazo de conservación); ISO/IEC 27002:2022, control 8.10 Information deletion",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

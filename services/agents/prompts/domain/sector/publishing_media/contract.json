@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/publishing_media",
+  "contratos": [
+    {
+      "id": "identificador-normalizado",
+      "regla": "Each publication carries the standard identifier of its type as the input gives it (ISBN for a book, ISSN for a serial, ISMN for printed music, ISRC for a sound recording, ISAN for an audiovisual work); none is invented, and two editions, formats or recordings never share one.",
+      "dato": "the standard identifiers the artifact gives each publication",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de cada identificador que valide su forma y su dígito de control cuando lo tiene (ISBN, ISSN, ISMN) y compruebe que no se repite entre ediciones, formatos o grabaciones distintos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ISO 2108 (ISBN); ISO 3297 (ISSN); ISO 10957 (ISMN); ISO 3901 (ISRC); ISO 15706 (ISAN); Ley 10/2007, de la lectura, del libro y de las bibliotecas (ISBN de los libros editados en España)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "deposito-legal",
+      "regla": "Each publication on a physical medium (print, disc or other tangible support) shows its legal deposit number (depósito legal) as the input gives it; no number is invented.",
+      "dato": "the legal deposit number the artifact shows for each publication on a physical medium",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM o de la página de créditos que busque el número de depósito legal y lo compare con el que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 23/2011, de depósito legal (obligación de solicitar el número de depósito legal y de hacerlo constar en la publicación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "rendicion-anual-a-autores",
+      "regla": "Authors and performers whose works or performances the business exploits receive, at least once a year, up-to-date information on how they are exploited, the revenues generated and the remuneration due.",
+      "dato": "the statements the artifact gives authors and performers about the exploitation of their works",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada autor o artista con obra explotada tiene al menos una liquidación por año con los modos de explotación, los ingresos y la remuneración debida",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2019/790, sobre los derechos de autor y derechos afines en el mercado único digital (obligación de transparencia hacia autores y artistas, al menos una vez al año); Real Decreto-ley 24/2021 (transposición en el texto refundido de la Ley de Propiedad Intelectual)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Catalogues, shops, subscriptions, previews, streaming, author pages, newsletters and comments exist only as the input declares them; belonging to this sector adds none of them.",
+      "dato": "the works, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

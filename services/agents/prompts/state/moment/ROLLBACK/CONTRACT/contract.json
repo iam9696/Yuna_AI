@@ -1,0 +1,58 @@
+{
+  "eje": "state",
+  "pieza": "moment/ROLLBACK/CONTRACT",
+  "contratos": [
+    {
+      "id": "faltantes-rellenos",
+      "regla": "Every part the finding names as missing is filled in this answer.",
+      "dato": "the parts the completeness finding names as missing, in the new answer",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "contenido-real",
+      "regla": "A filled part carries real content; a placeholder or an empty value does not count as filled.",
+      "dato": "the value of each part the answer fills",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los valores de las etiquetas del contrato en busca de vacíos y marcadores de relleno",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "orden-del-contrato",
+      "regla": "The parts follow the order the contract declares.",
+      "dato": "the order of the labelled parts in the answer",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el orden de las etiquetas de la respuesta con el orden exacto que deriva parseContract; boundedSlice devuelve null ante un campo fuera de orden en vez de leer el tramo equivocado",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-campo-inventado",
+      "regla": "A part the finding asks for that the contract does not declare is not added; the mismatch is stated instead.",
+      "dato": "the labelled parts of the answer, against those the contract declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

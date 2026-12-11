@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "regulation/cybersecurity_nis2",
+  "contratos": [
+    {
+      "id": "ambito-por-declaracion",
+      "regla": "These measures apply only to an entity the input declares essential or important; neither its sector nor its size makes it one by assumption.",
+      "dato": "the classification of the entity the artifact serves, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2022/2555 (NIS2), art. 2.1 (ámbito por tipo de entidad de los anexos I y II y tamaño de mediana empresa) y art. 3 (entidades esenciales e importantes)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "autenticacion-multifactor",
+      "regla": "Administrative access to the artifact uses multi-factor authentication.",
+      "dato": "the sign-in of every administrative account of the artifact",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido del inicio de sesión de cada cuenta administrativa que compruebe que pide un segundo factor antes de dar acceso",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2022/2555 (NIS2), art. 21.2, letra j) (uso de soluciones de autenticación multifactorial o de autenticación continua, cuando proceda)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cifrado-en-transito",
+      "regla": "Data the artifact exchanges over a network travels encrypted.",
+      "dato": "every network exchange the artifact performs or accepts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las direcciones que el artefacto sirve y consume que marque las que no van cifradas",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2022/2555 (NIS2), art. 21.2, letra h) (políticas y procedimientos sobre la utilización de criptografía y, cuando proceda, de cifrado); Reglamento de Ejecución (UE) 2024/2690, punto 9.2, letra a) (medidas criptográficas necesarias para proteger los activos, incluidos los datos en tránsito)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "registro-de-eventos-de-seguridad",
+      "regla": "The artifact records its security events (sign-ins, failed sign-ins, changes of permissions) with time, actor and outcome.",
+      "dato": "the record the artifact keeps of its security events",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2022/2555 (NIS2), art. 21.2, letra b) (gestión de incidentes); Reglamento de Ejecución (UE) 2024/2690, anexo, sección 3.2 (supervisión y registro)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "canal-de-vulnerabilidades",
+      "regla": "The artifact offers a published way for anyone to report a vulnerability in it.",
+      "dato": "the channel the artifact publishes for vulnerability reports",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de las páginas públicas que busque el contacto o el formulario para notificar vulnerabilidades",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2022/2555 (NIS2), art. 21.2, letra e) (seguridad en la adquisición, el desarrollo y el mantenimiento de los sistemas, incluida la gestión y divulgación de las vulnerabilidades); considerando 58 (procedimientos para recibir de terceros información sobre las vulnerabilidades)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "These rules apply to the functions the artifact has; no incident-reporting module, monitoring console or security feature the input does not declare is added.",
+      "dato": "the security functions the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

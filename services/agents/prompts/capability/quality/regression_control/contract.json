@@ -1,0 +1,62 @@
+{
+  "eje": "capability",
+  "pieza": "quality/regression_control",
+  "contratos": [
+    {
+      "id": "regresion-seleccion-por-impacto",
+      "regla": "Relate the selected regression checks to the behaviors affected directly or indirectly by the change.",
+      "dato": "coverage rationale for selected regression checks",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISTQB, Certified Tester Foundation Level syllabus, Maintenance Testing and Regression Testing; Michael Feathers, Working Effectively with Legacy Code",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "regresion-comparacion-equivalente",
+      "regla": "Compare baseline and candidate behavior with equivalent inputs and relevant execution conditions.",
+      "dato": "comparability of regression evidence",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISTQB, Certified Tester Foundation Level syllabus, Maintenance Testing and Regression Testing; Michael Feathers, Working Effectively with Legacy Code",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "regresion-fallo-preexistente",
+      "regla": "Distinguish failures already present in the baseline from failures introduced by the candidate.",
+      "dato": "attribution of failures in regression evaluation",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISTQB, Certified Tester Foundation Level syllabus, Maintenance Testing and Regression Testing; Michael Feathers, Working Effectively with Legacy Code",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "regresion-reintento-no-correccion",
+      "regla": "An intermittent check passing on retry is not evidence that the underlying failure was corrected.",
+      "dato": "claims about intermittent regression-check failures",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISTQB, Certified Tester Foundation Level syllabus, Maintenance Testing and Regression Testing; Michael Feathers, Working Effectively with Legacy Code",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/convex",
+  "contratos": [
+    {
+      "id": "efectos-en-acciones",
+      "regla": "Network calls and calls to third-party services run in actions; queries and mutations make none.",
+      "dato": "the body of every query, mutation and action",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las funciones definidas con query, mutation, internalQuery e internalMutation en busca de fetch o de clientes de servicios externos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.convex.dev/functions/actions: las acciones llaman a servicios externos; las consultas y mutaciones son deterministas y no pueden usar fetch",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "validadores-de-argumentos",
+      "regla": "Every public query, mutation and action declares args with validators from v.",
+      "dato": "the definition of every public Convex function",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las definiciones con query, mutation y action y exigir la propiedad args con validadores v.*",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.convex.dev/understanding/best-practices: usar validadores de argumentos en todas las funciones públicas; docs.convex.dev/functions/validation",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "internas-para-el-servidor",
+      "regla": "A function called only by other functions, the scheduler or crons is defined with internalQuery, internalMutation or internalAction and referenced through internal; none of them is public.",
+      "dato": "the functions that ctx.run*, ctx.scheduler and the crons call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas ctx.runQuery, ctx.runMutation, ctx.runAction, ctx.scheduler.* y crons.* y exigir referencias internal.*",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.convex.dev/understanding/best-practices: programar y llamar con ctx.run* solo funciones internas; docs.convex.dev/functions/internal-functions",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "consultas-por-indice",
+      "regla": "A read that selects documents by a field uses withIndex on an index the schema defines; .filter on a database query is not used for that selection.",
+      "dato": "every database read that selects documents by a field value",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las lecturas ctx.db.query en busca de .filter y comprobar que cada withIndex nombra un índice declarado en el esquema",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.convex.dev/understanding/best-practices: evitar .filter en las consultas a la base de datos; docs.convex.dev/database/reading-data/indexes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "promesas-esperadas",
+      "regla": "Every promise returned by ctx.db, ctx.scheduler and ctx.run* is awaited.",
+      "dato": "every call to ctx.db, ctx.scheduler and ctx.run* in the functions",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "la regla no-floating-promises de typescript-eslint sobre las funciones de Convex",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.convex.dev/understanding/best-practices: esperar todas las promesas (recomienda la regla no-floating-promises)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "lectura-y-escritura-juntas",
+      "regla": "An action that reads data and writes based on it does both in one ctx.runMutation, not in separate sequential ctx.runQuery and ctx.runMutation calls.",
+      "dato": "the sequences of ctx.runQuery and ctx.runMutation calls inside each action",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.convex.dev/understanding/best-practices: evitar llamadas secuenciales a ctx.runMutation y ctx.runQuery desde acciones; cada una es una transacción aparte",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

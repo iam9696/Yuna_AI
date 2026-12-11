@@ -1,0 +1,90 @@
+{
+  "eje": "surface",
+  "pieza": "documentation/changelog",
+  "contratos": [
+    {
+      "id": "seccion-por-version",
+      "regla": "Each released version has its own section headed by its version number and its release date, newest first.",
+      "dato": "the sections of the change log, against the released versions",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los encabezados de sección, compararlos con las versiones publicadas y comprobar que van de la más reciente a la más antigua, cada uno con su fecha",
+      "exigencia": "GRADUABLE",
+      "fuente": "keepachangelog.com (Keep a Changelog): una entrada por cada versión, la más reciente primero y la fecha de publicación de cada una visible",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "fecha-iso",
+      "regla": "Dates are written year-month-day, in the form YYYY-MM-DD.",
+      "dato": "the release date of each section",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una expresión regular sobre la fecha de cada encabezado de versión",
+      "exigencia": "GRADUABLE",
+      "fuente": "keepachangelog.com: fechas en ISO 8601, AAAA-MM-DD; ISO 8601, representación de fecha de calendario",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "agrupado-por-tipo",
+      "regla": "Within a version, changes are grouped under Added, Changed, Deprecated, Removed, Fixed and Security, and under no other heading.",
+      "dato": "the groups of changes inside each version section",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que los subencabezados de cada versión pertenecen a la lista de seis tipos",
+      "exigencia": "GRADUABLE",
+      "fuente": "keepachangelog.com: tipos de cambio Added, Changed, Deprecated, Removed, Fixed y Security",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-publicar-arriba",
+      "regla": "Changes not yet released go under an Unreleased section at the top.",
+      "dato": "the changes that no released version contains yet",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que la primera sección es Unreleased y que ningún cambio sin publicar figura bajo una versión publicada",
+      "exigencia": "GRADUABLE",
+      "fuente": "keepachangelog.com: mantener una sección Unreleased arriba para los cambios próximos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "para-personas",
+      "regla": "Each entry tells the people who use the software what changed for them; a list of commits is not a change log.",
+      "dato": "the wording of each entry",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "keepachangelog.com: los registros de cambios son para personas, no para máquinas; no volcar en ellos el log de commits",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "solo-cambios-hechos",
+      "regla": "Each entry describes a change the version contains; nothing is listed that the work did not change.",
+      "dato": "the entries of each version, against the changes the version actually contains",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

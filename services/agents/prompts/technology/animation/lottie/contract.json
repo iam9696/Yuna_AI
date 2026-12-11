@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "animation/lottie",
+  "contratos": [
+    {
+      "id": "una-fuente-de-animacion",
+      "regla": "lottie.loadAnimation receives a container and exactly one source: path, the URL of the animation JSON, or animationData, the parsed object.",
+      "dato": "the parameters of each lottie.loadAnimation call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a loadAnimation: container presente y una sola de path o animationData",
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/airbnb/lottie-web (README), loadAnimation: container, renderer, loop, autoplay y path o animationData, que son excluyentes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "formato-json-o-dotlottie",
+      "regla": "lottie-web plays Lottie JSON; a .lottie file is played only through a dotLottie player.",
+      "dato": "the format of each animation file and the player that loads it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar la extensión del fichero que recibe cada path o src con el paquete que lo carga",
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/airbnb/lottie-web (README): el reproductor carga el JSON exportado con Bodymovin; dotlottie.io: .lottie es un archivo comprimido que reproducen los reproductores dotLottie",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reproduccion-explicita",
+      "regla": "Each animation passes loop and autoplay explicitly.",
+      "dato": "the loop and autoplay options of each animation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a loadAnimation y los componentes de reproductor en busca de loop y autoplay ausentes",
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/airbnb/lottie-web (README), loadAnimation: loop (true, false o número) y autoplay",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "destruir-al-salir",
+      "regla": "Each animation is destroyed with destroy() when its container leaves the page.",
+      "dato": "the teardown of each animation instance",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/airbnb/lottie-web (README), métodos de la animación: destroy() libera la instancia",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

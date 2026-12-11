@@ -1,0 +1,90 @@
+{
+  "eje": "technology",
+  "pieza": "testing/playwright",
+  "contratos": [
+    {
+      "id": "localizadores-de-usuario",
+      "regla": "Elements are located with getByRole, getByLabel, getByText and the other getBy locators; page.locator with a CSS or XPath selector is not used.",
+      "dato": "every locator the tests build",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los tests en busca de page.locator y locator con una cadena CSS o XPath",
+      "exigencia": "GRADUABLE",
+      "fuente": "playwright.dev/docs/locators (localizadores recomendados; CSS y XPath no se recomiendan porque el DOM cambia); playwright.dev/docs/best-practices, Use locators",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "aserciones-web-first",
+      "regla": "Assertions on the page use web-first matchers on a locator; a value read with isVisible, textContent or innerText is not asserted directly.",
+      "dato": "the assertions of each test",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del AST en busca de expect(await locator.isVisible()), expect(await locator.textContent()) y lecturas similares pasadas a expect",
+      "exigencia": "GRADUABLE",
+      "fuente": "playwright.dev/docs/best-practices, Use web first assertions; playwright.dev/docs/test-assertions (aserciones que reintentan hasta cumplirse)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-esperas-fijas",
+      "regla": "No test waits a fixed time: page.waitForTimeout is not used.",
+      "dato": "every wait in the tests",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los tests en busca de waitForTimeout",
+      "exigencia": "GRADUABLE",
+      "fuente": "playwright.dev/docs/api/class-page#page-wait-for-timeout: no esperar por tiempo fuera de la depuración; los tests que esperan por tiempo son inestables",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "todo-esperado",
+      "regla": "Every Playwright action and assertion is awaited.",
+      "dato": "the calls to page, locator and expect in each test",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "playwright.dev/docs/best-practices, Lint your tests (no-floating-promises para detectar los await que faltan)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tests-aislados",
+      "regla": "Each test runs alone on its own page and browser context; shared setup goes in beforeEach or fixtures, and no test depends on another having run.",
+      "dato": "the setup of each test and the order dependence between tests",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "playwright.dev/docs/best-practices, Make tests as isolated as possible; playwright.dev/docs/browser-contexts",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "terceros-simulados",
+      "regla": "Tests reach only the application under test; requests to third-party services are fulfilled with page.route.",
+      "dato": "the outgoing requests of each test",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "registrar las peticiones de una ejecución (HAR o el evento request) y cruzar sus orígenes con baseURL",
+      "exigencia": "GRADUABLE",
+      "fuente": "playwright.dev/docs/best-practices, Avoid testing third-party dependencies; playwright.dev/docs/mock",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

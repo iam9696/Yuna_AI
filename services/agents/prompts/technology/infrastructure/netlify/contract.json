@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/netlify",
+  "contratos": [
+    {
+      "id": "construccion-en-netlify-toml",
+      "regla": "Build settings live in netlify.toml at the base directory, with command and publish declared under [build].",
+      "dato": "the netlify.toml file and its [build] section",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear netlify.toml y exigir build.command y build.publish",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.netlify.com/configure-builds/file-based-configuration: netlify.toml en el directorio base; [build] con command y publish",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "primera-regla-gana",
+      "regla": "Redirect and rewrite rules are read top to bottom and the first match wins, with the rules of _redirects before those of netlify.toml; specific rules go before general ones, and a catch-all such as /* /index.html 200 goes last.",
+      "dato": "the order of the redirect and rewrite rules",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las reglas en el orden de proceso y señalar toda regla que una anterior con comodín ya capture",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.netlify.com/routing/redirects: orden de proceso de las reglas (la primera coincidencia gana; _redirects antes que netlify.toml)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sombra-de-ficheros",
+      "regla": "A rule whose path matches an existing file takes effect only when forced, with force = true in netlify.toml or ! after the status in _redirects.",
+      "dato": "the rules whose path matches a file of the published directory",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar las rutas de origen de las reglas con los ficheros del directorio publicado y exigir force o ! en las que coinciden y deben aplicarse",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.netlify.com/routing/redirects/rewrites-proxies: shadowing; un fichero existente gana a la regla salvo que se fuerce",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "funciones-con-api-web",
+      "regla": "Netlify Functions export a default handler that receives a web Request and a Context and returns a web Response.",
+      "dato": "the handler of every Netlify Function",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar las funciones contra los tipos de @netlify/functions y escanear en busca de exports.handler o de manejadores que devuelven objetos { statusCode, body }",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.netlify.com/functions/get-started: la sintaxis actual de funciones usa Request y Response estándar con un export por defecto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "secretos-fuera-del-toml",
+      "regla": "Secrets are set as environment variables through the Netlify UI, CLI or API; netlify.toml holds no secret.",
+      "dato": "the environment sections of netlify.toml and the values they hold",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escáner de secretos sobre build.environment y context.*.environment de netlify.toml",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.netlify.com/environment-variables/overview: las variables declaradas en netlify.toml quedan en el repositorio; los valores sensibles se declaran en la interfaz, la CLI o la API",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

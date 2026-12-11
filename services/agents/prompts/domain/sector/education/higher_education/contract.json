@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/education/higher_education",
+  "contratos": [
+    {
+      "id": "titulo-universitario-y-centro-registrados",
+      "regla": "An official university qualification, institution and delivery arrangement are attributed only to the universities, registered titles and authorisations the input declares; a private course or university-specific certificate is not called an official degree.",
+      "dato": "each institution, qualification and delivery arrangement described as official or registered",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 2/2023, del Sistema Universitario, universidades, centros y enseñanzas oficiales; Real Decreto 822/2021, organización de las enseñanzas universitarias, y Registro de Universidades, Centros y Títulos (RUCT). Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "creditos-ects-y-plan-literales",
+      "regla": "Degree levels, ECTS credit values, module or subject names, course types and curriculum arrangements reproduce the supplied verified programme record; credits are not summed, converted or reassigned across programmes.",
+      "dato": "each programme level, ECTS value, subject, module and curriculum statement",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los créditos y componentes del plan publicado con el registro aportado, comprobar que las sumas parciales y totales coinciden y señalar equivalencias no declaradas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Real Decreto 822/2021, organización de las enseñanzas y créditos ECTS; Parlamento Europeo y Consejo, recomendación sobre la creación del Espacio Europeo de Educación Superior; European Commission, ECTS Users' Guide. Sin verificación del texto oficial en esta sesión; no se citan artículos ni apartados",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "admision-y-homologacion-externas",
+      "regla": "An application, pre-registration or provider assessment is not described as guaranteed university admission, official recognition of prior study or a regulated-profession qualification; each decision remains with the competent body the input identifies.",
+      "dato": "every claim about admission, recognition, credit transfer, professional effect and the body that decides it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 2/2023, del Sistema Universitario, acceso, admisión y reconocimiento de estudios; Real Decreto 822/2021, enseñanzas que habilitan para profesiones reguladas; normativa de acceso y admisión de la universidad y comunidad autónoma aplicables. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Programme finders, application portals, credit calculators, virtual campuses, research profiles, rankings and alumni services appear only as the input declares them; a higher-education provider adds none of them.",
+      "dato": "the higher-education functions and claims the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

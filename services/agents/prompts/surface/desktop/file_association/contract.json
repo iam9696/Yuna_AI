@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "desktop/file_association",
+  "contratos": [
+    {
+      "id": "tipos-declarados",
+      "regla": "The application declares, by their standard type identifiers, exactly the document types it opens: every type it opens and none it cannot.",
+      "dato": "the document types the packaged application declares, against the types it actually opens",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la declaración de tipos del paquete de la aplicación y compararla con los tipos que abre su código",
+      "exigencia": "GRADUABLE",
+      "fuente": "freedesktop.org, Desktop Entry Specification, clave MimeType: los tipos MIME que admite la aplicación; Apple Developer Documentation, Uniform Type Identifiers",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "abre-lo-entregado",
+      "regla": "A file the system hands to the application, at launch or while it is running, opens as if the user had opened it from within the application.",
+      "dato": "the handling of files the system passes to the application",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "lanzar la aplicación con un fichero de cada tipo declarado, entregarle otro con la aplicación ya abierta y comprobar que los dos se abren",
+      "exigencia": "GRADUABLE",
+      "fuente": "freedesktop.org, Desktop Entry Specification: códigos de campo de Exec (%f, %F, %u, %U) y activación por D-Bus (método Open de org.freedesktop.Application); Apple Developer Documentation, NSApplicationDelegate, application(_:open:)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ilegible-explicado",
+      "regla": "A file the application cannot read gets a message that names the file and the reason it cannot be opened.",
+      "dato": "the response to a handed-over file the application cannot read",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, 10 Usability Heuristics for User Interface Design, heurística 9 (Help users recognize, diagnose, and recover from errors)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-apropiarse-del-predeterminado",
+      "regla": "The application never makes itself the default handler of a type without the user choosing it.",
+      "dato": "every change the application makes to the system's default handlers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft Learn, Default Programs (Win32 shell): la aplicación por defecto la elige el usuario; freedesktop.org, Association between MIME types and applications: la aplicación por defecto la fija la configuración del usuario",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

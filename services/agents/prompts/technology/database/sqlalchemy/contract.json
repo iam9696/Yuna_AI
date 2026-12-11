@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "database/sqlalchemy",
+  "contratos": [
+    {
+      "id": "estilo-2-0",
+      "regla": "ORM queries are built with select() and run with session.execute() or session.scalars(); the legacy session.query() API is not used.",
+      "dato": "every ORM query",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de session.query( y de Query.get(",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.sqlalchemy.org/en/20/changelog/migration_20.html: session.query() pasa a ser API heredada; docs.sqlalchemy.org/en/20/orm/queryguide/select.html",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "texto-con-parametros-ligados",
+      "regla": "Textual SQL goes through text() with :name bound parameters whose values are passed separately; no plain string is passed to execute and no value is formatted into the SQL text.",
+      "dato": "every textual SQL statement and the values it carries",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a execute cuyo argumento es una cadena o un text() construido con f-strings, % o format",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.sqlalchemy.org/en/20/core/sqlelement.html, text() y sus parámetros ligados; migration_20.html: execute ya no acepta cadenas sueltas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "commit-explicito",
+      "regla": "Writes are committed explicitly, with session.commit() or inside a session.begin() block; nothing relies on autocommit.",
+      "dato": "every unit of work that writes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.sqlalchemy.org/en/20/changelog/migration_20.html: se retira el autocommit de la biblioteca; docs.sqlalchemy.org/en/20/orm/session_basics.html (begin, commit y rollback)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sesion-por-unidad-de-trabajo",
+      "regla": "A Session lives for one unit of work, opened as a context manager and closed at its end; no Session is shared between threads, tasks or requests.",
+      "dato": "where each Session is created, used and closed",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.sqlalchemy.org/en/20/orm/session_basics.html, When do I construct a Session, when do I commit it, and when do I close it? e Is the Session thread-safe?",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mapeo-tipado",
+      "regla": "Mapped classes derive from a DeclarativeBase subclass and declare their columns as Mapped[...] annotations with mapped_column().",
+      "dato": "the declaration of every mapped class",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las clases mapeadas en busca de declarative_base() y de Column( sin anotación Mapped",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.sqlalchemy.org/en/20/orm/declarative_tables.html, Declarative Table with mapped_column()",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "async-sin-carga-perezosa",
+      "regla": "With AsyncSession, relationships the code reads are loaded eagerly in the query (selectinload, joinedload) or through awaitable attributes; no lazy load is triggered by plain attribute access.",
+      "dato": "every relationship read through objects of an AsyncSession",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que lean las relaciones de los objetos devueltos: una carga perezosa en AsyncSession lanza MissingGreenlet",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html, Preventing Implicit IO when Using AsyncSession",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

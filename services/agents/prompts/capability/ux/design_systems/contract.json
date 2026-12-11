@@ -1,0 +1,56 @@
+{
+  "eje": "capability",
+  "pieza": "ux/design_systems",
+  "contratos": [
+    {
+      "id": "valores-desde-tokens",
+      "regla": "Colors, spacing, typography, radii and shadows in components come from named design tokens, never from raw values.",
+      "dato": "the style values each component uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las hojas de estilo y los componentes en busca de colores, medidas y tipografías literales fuera de la definición de los tokens",
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C Design Tokens Community Group, Design Tokens Format Module (designtokens.org)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tokens-por-proposito",
+      "regla": "Components use tokens named by purpose, such as text-primary or surface-danger; tokens named by value, such as blue-500, are referenced only by purpose-named tokens.",
+      "dato": "the tokens each component references and the names of those tokens",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear la definición de los tokens, separar los de propósito de los de valor y comprobar que los componentes solo referencian los de propósito",
+      "exigencia": "GRADUABLE",
+      "fuente": "Nathan Curtis, Naming Tokens in Design Systems (EightShapes); W3C Design Tokens Community Group, Design Tokens Format Module: alias entre tokens",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "todos-los-estados",
+      "regla": "Each interactive component defines every state it can take: default, hover, focus, pressed and disabled, plus loading or error when it can reach them.",
+      "dato": "the states each interactive component defines",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que los estilos de cada componente interactivo definen los selectores o variantes de esos estados",
+      "exigencia": "GRADUABLE",
+      "fuente": "Material Design 3, States (m3.material.io/foundations/interaction/states)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reutilizar-antes-de-crear",
+      "regla": "A need an existing component covers is met with that component, and a new component is added only for a need none covers.",
+      "dato": "each new component and the existing components that cover the same need",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Alla Kholmatova, Design Systems (Smashing Magazine); Brad Frost, Atomic Design (atomicdesign.bradfrost.com)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "accesible-en-el-componente",
+      "regla": "Each interactive component carries its keyboard behavior, focus handling and accessible name in the component itself.",
+      "dato": "the keyboard behavior, focus handling and accessible name of each interactive component",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas por componente que lo recorran con el teclado, sigan el foco y lean su nombre accesible",
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C WAI-ARIA Authoring Practices Guide (w3.org/WAI/ARIA/apg): patrones de interacción por componente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

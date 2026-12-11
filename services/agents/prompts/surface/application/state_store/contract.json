@@ -1,0 +1,66 @@
+{
+  "eje": "surface",
+  "pieza": "application/state_store",
+  "contratos": [
+    {
+      "id": "estado-minimo",
+      "regla": "Only what cannot be computed from other state is stored; derived values are computed when they are read.",
+      "dato": "each value the store holds",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Redux Style Guide (redux.js.org/style-guide), «Keep State Minimal and Derive Additional Values»; react.dev/learn/choosing-the-state-structure, «Avoid redundant state»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "un-solo-sitio-por-dato",
+      "regla": "Each piece of data lives in one place; it is not copied into a second state that can drift from the first.",
+      "dato": "the places where the same data is held",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "react.dev/learn/choosing-the-state-structure, «Avoid duplication in state»; documentación de Redux (redux.js.org), Three Principles, «Single source of truth»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cambio-por-acciones",
+      "regla": "State changes only through declared actions; no reader changes it in place.",
+      "dato": "every write to the shared state",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "congelar el estado en las pruebas y fallar ante cualquier mutación directa",
+      "exigencia": "GRADUABLE",
+      "fuente": "documentación de Redux, Three Principles, «State is read-only»; Redux Style Guide, «Do Not Mutate State»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "calculo-sin-efectos",
+      "regla": "The functions that compute the next state have no side effects: no requests, no timers, no random values.",
+      "dato": "the functions that compute the next state",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Redux Style Guide, «Reducers Must Not Have Side Effects»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "datos-serializables",
+      "regla": "Stored values are plain serializable data: no functions, class instances or pending promises.",
+      "dato": "the values the store holds",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "serializar y deserializar el estado en una prueba y comparar el resultado con el original",
+      "exigencia": "GRADUABLE",
+      "fuente": "Redux Style Guide, «Do Not Put Non-Serializable Values in State or Actions»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "solo-lo-compartido",
+      "regla": "State read by a single component stays in that component; only state shared across regions enters the store.",
+      "dato": "the location of each piece of state",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Redux Style Guide, «Evaluate Where Each Piece of State Should Live»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "desktop/dotnet_maui",
+  "contratos": [
+    {
+      "id": "maui-despacho-hilo-principal",
+      "regla": "Dispatch .NET MAUI UI access from background callbacks through MainThread or the target object's Dispatcher.",
+      "dato": "thread context of .NET MAUI UI operations",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Instrumentar los callbacks y verificar el hilo al ejecutar operaciones de UI.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "learn.microsoft.com/dotnet/maui/platform-integration/appmodel/main-thread",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "maui-tipo-datos-compilado",
+      "regla": "Set x:DataType to the actual binding-source type for each .NET MAUI compiled-binding scope.",
+      "dato": "x:DataType declarations and sources of compiled bindings",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Compilar las vistas XAML y contrastar los tipos declarados con los objetos usados como origen.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "learn.microsoft.com/dotnet/maui/fundamentals/data-binding/compiled-bindings",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "maui-limpieza-controlador",
+      "regla": "Detach native event handlers installed by a custom .NET MAUI handler when its DisconnectHandler runs.",
+      "dato": "native event subscriptions owned by custom .NET MAUI handlers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "learn.microsoft.com/dotnet/maui/user-interface/handlers/create, DisconnectHandler",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "maui-recurso-empaquetado",
+      "regla": "Open packaged .NET MAUI raw assets through FileSystem.OpenAppPackageFileAsync instead of assuming an ordinary writable file path.",
+      "dato": "access to raw assets bundled with a .NET MAUI application",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Empaquetar un recurso de prueba y abrirlo mediante el código en las plataformas objetivo.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "learn.microsoft.com/dotnet/maui/platform-integration/storage/file-system-helpers, Bundled files",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

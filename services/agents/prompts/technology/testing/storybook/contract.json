@@ -1,0 +1,76 @@
+{
+  "eje": "technology",
+  "pieza": "testing/storybook",
+  "contratos": [
+    {
+      "id": "nombre-de-story",
+      "regla": "Story files end in .stories.ts or .stories.tsx, or .stories.js or .stories.jsx without TypeScript, and fall under the stories globs of the Storybook main configuration.",
+      "dato": "the story files the work writes and the stories field of the main configuration",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre los ficheros de stories escritos, cruzado con los patrones del campo stories de la configuración principal; Storybook no avisa de una story que ningún patrón recoge",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "formato-csf3",
+      "regla": "Each story file has a default export, the meta, naming its component, and every named export is a story object whose props come from args; no story is a Template.bind({}) function.",
+      "dato": "the default export and the named exports of each story file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el módulo de stories: sin export por defecto el indexador de Storybook rechaza el fichero; un export con nombre que es una función o un Template.bind es defecto",
+      "exigencia": "GRADUABLE",
+      "fuente": "storybook.js.org/docs/api/csf (Component Story Format: export por defecto con los metadatos y exports con nombre como stories; CSF 3 con stories como objetos); storybook.js.org/docs/writing-stories/args",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "framework-declarado",
+      "regla": "The main configuration declares framework with the Storybook framework package the DATOS DE LA CORRIDA block lists.",
+      "dato": "the framework field of the main configuration, against the dependency list of the run",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "play-con-await",
+      "regla": "Interactions are written in the play function: elements are queried through the canvas, and every userEvent and expect call is awaited; both come from storybook/test from Storybook 9, and from @storybook/test in Storybook 8.",
+      "dato": "the play functions of the stories",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido del AST de las funciones play en busca de llamadas a userEvent y expect sin await, y de imports de prueba que no son los de la versión instalada",
+      "exigencia": "GRADUABLE",
+      "fuente": "storybook.js.org/docs/writing-stories/play-function; storybook.js.org/docs/writing-tests/interaction-testing; guía de migración a Storybook 9 (los paquetes de utilidades se consolidan en storybook, con @storybook/test como storybook/test)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "decoradores-para-contexto",
+      "regla": "The context a component needs (providers, wrappers, surrounding layout) is supplied with decorators at story, meta or preview level; the component itself is not changed for its stories.",
+      "dato": "the decorators of the stories and the components they render",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "storybook.js.org/docs/writing-stories/decorators",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

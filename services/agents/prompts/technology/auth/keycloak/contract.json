@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "auth/keycloak",
+  "contratos": [
+    {
+      "id": "url-del-reino",
+      "regla": "The issuer and the endpoints use the realm URL https://<host>/realms/<realm>, with no /auth prefix.",
+      "dato": "the issuer and endpoint URLs the code and its configuration use",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir <issuer>/.well-known/openid-configuration con el issuer configurado y esperar el documento; escanear la configuración en busca de /auth/realms/",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "keycloak.org/migration/migrating-to-quarkus: la distribución Quarkus (Keycloak 17 y posteriores) quita el contexto /auth por defecto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "libreria-oidc-estandar",
+      "regla": "Applications integrate through a standard OpenID Connect library configured from the realm's discovery document; keycloak-connect and the Keycloak Java adapters are not used.",
+      "dato": "the libraries the work uses to talk to Keycloak",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la lista de dependencias de la obra en busca de keycloak-connect o de los adaptadores Java de Keycloak",
+      "exigencia": "GRADUABLE",
+      "fuente": "Keycloak blog (keycloak.org), Deprecation of Keycloak adapters: se recomiendan librerías OpenID Connect estándar en lugar de los adaptadores propios",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "roles-del-token",
+      "regla": "Realm roles are read from realm_access.roles and client roles from resource_access.<client-id>.roles of the validated access token.",
+      "dato": "the claims each authorization decision reads its roles from",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas con tokens de un usuario con y sin el rol, en el reino y en el cliente, que esperen el acceso y el rechazo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Keycloak Server Administration Guide, client scope roles: los mapeadores por defecto escriben realm_access.roles y resource_access.<client-id>.roles",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "audiencia-por-mapper",
+      "regla": "A resource server accepts a token only when its client id is in aud, and the realm puts it there through an audience mapper or a client scope that carries one.",
+      "dato": "the audience check of each resource server and the realm configuration that fills aud",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir un token para otro cliente sin el mapeador y comprobar que el servidor de recursos lo rechaza",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Keycloak Server Administration Guide, Audience support: el mapeador de audiencia añade el cliente a aud",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "admin-con-cuenta-de-servicio",
+      "regla": "The Admin REST API under /admin/realms/<realm> is called only from server code, with a token from the client credentials grant of a client with a service account.",
+      "dato": "every call to the Keycloak Admin REST API and the token it uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código servido al navegador en busca de /admin/realms/ y comprobar que el token de administración sale de grant_type=client_credentials",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Keycloak Admin REST API (keycloak.org/docs-api); Keycloak Server Administration Guide, Using a service account",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reino-importado",
+      "regla": "The realm, its clients and its roles are declared in a realm export file imported at startup with --import-realm.",
+      "dato": "where the realm configuration the work needs is declared",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "arrancar Keycloak con --import-realm sobre el fichero escrito y comprobar que el reino, los clientes y los roles existen",
+      "exigencia": "GRADUABLE",
+      "fuente": "keycloak.org/server/importExport (Importing a realm during startup): opción --import-realm",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

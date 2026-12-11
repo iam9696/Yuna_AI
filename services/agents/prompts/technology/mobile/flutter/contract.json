@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "mobile/flutter",
+  "contratos": [
+    {
+      "id": "widgets-const",
+      "regla": "A widget constructor call whose arguments are all compile-time constants is written with const.",
+      "dato": "every widget constructor call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "flutter analyze con la regla de lint prefer_const_constructors activada",
+      "exigencia": "GRADUABLE",
+      "fuente": "dart.dev/tools/linter-rules/prefer_const_constructors",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "controladores-liberados",
+      "regla": "Every controller and focus node a State creates (TextEditingController, AnimationController, ScrollController, FocusNode) is disposed in that State's dispose method.",
+      "dato": "the controllers and focus nodes each State creates and its dispose method",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "api.flutter.dev/flutter/widgets/State/dispose.html: dispose libera los recursos que el State retiene",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contexto-tras-await",
+      "regla": "After an await, a BuildContext is used only behind a mounted check: context.mounted, or mounted inside a State.",
+      "dato": "every use of a BuildContext that follows an await in the same function",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "flutter analyze con la regla de lint use_build_context_synchronously activada",
+      "exigencia": "GRADUABLE",
+      "fuente": "dart.dev/tools/linter-rules/use_build_context_synchronously",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "build-sin-efectos",
+      "regla": "A build method only describes widgets: it starts no request, timer, subscription or navigation.",
+      "dato": "the body of every build method",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "api.flutter.dev/flutter/widgets/StatelessWidget/build.html: build puede llamarse en cada frame y no debe tener efectos más allá de construir el widget",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "assets-declarados",
+      "regla": "Every asset the code loads (Image.asset, AssetImage, rootBundle) is declared under flutter: assets: in pubspec.yaml, by its file or by its directory.",
+      "dato": "the asset paths the code loads against the assets section of pubspec.yaml",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar las rutas literales de Image.asset, AssetImage y rootBundle con las entradas de flutter.assets del pubspec.yaml",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.flutter.dev/ui/assets/assets-and-images: solo los assets declarados en la sección flutter del pubspec.yaml entran en el bundle",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "eje": "capability",
+  "pieza": "architecture/api_design/consumer_driven",
+  "enfoqueDe": "architecture/api_design",
+  "deLaPieza": [
+    "lectura-sin-efectos",
+    "repeticion-idempotente",
+    "estado-segun-resultado",
+    "error-con-una-forma",
+    "coleccion-paginada",
+    "campos-declarados",
+    "compatibilidad-del-contrato",
+    "reintento-sin-duplicar"
+  ],
+  "orden": [
+    "desde-quien-llama",
+    "expectativas-como-pruebas",
+    "campos-declarados",
+    "estado-segun-resultado",
+    "error-con-una-forma",
+    "coleccion-paginada",
+    "lectura-sin-efectos",
+    "repeticion-idempotente",
+    "reintento-sin-duplicar",
+    "compatibilidad-del-contrato"
+  ],
+  "contratos": [
+    {
+      "id": "desde-quien-llama",
+      "regla": "Each operation is shaped from what its callers need from it, written down caller by caller before the operation is designed.",
+      "dato": "the needs of each caller of the API and the operations designed for them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ian Robinson, «Consumer-Driven Contracts: A Service Evolution Pattern» (martinfowler.com/articles/consumerDrivenContracts.html, 2006)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "expectativas-como-pruebas",
+      "regla": "Each caller's expectations are kept as tests the provider runs on every change, and a change that fails one of them breaks that caller.",
+      "dato": "the expectations of each caller and the changes made to the API",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar en cada cambio del proveedor las pruebas de contrato de cada consumidor y listar las que fallan",
+      "exigencia": "GRADUABLE",
+      "fuente": "Ian Robinson, «Consumer-Driven Contracts: A Service Evolution Pattern» (martinfowler.com/articles/consumerDrivenContracts.html, 2006)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

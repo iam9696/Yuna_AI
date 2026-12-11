@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "integration/payment_integration",
+  "contratos": [
+    {
+      "id": "importe-en-unidad-menor",
+      "regla": "Amounts are integers in the minor unit of their currency, with the ISO 4217 currency code; floating-point numbers never hold money.",
+      "dato": "the type and unit of every amount the work stores, computes or sends",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los tipos de los importes en el código y en los esquemas y fallar con tipos de coma flotante o sin código de moneda",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ISO 4217 (códigos de moneda y decimales de la unidad menor); Stripe Docs, Currencies (docs.stripe.com/currencies): importes en la unidad más pequeña de la moneda; Martin Fowler, Patterns of Enterprise Application Architecture, Money",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "importe-del-servidor",
+      "regla": "The amount charged is computed on the server from the order, never taken from what the client sends.",
+      "dato": "the origin of the amount in each charge request",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Web Security Testing Guide, Business Logic Testing: manipulación de los datos que el cliente envía, precio incluido",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-de-idempotencia",
+      "regla": "Each request that creates a charge, a payment or a refund carries an idempotency key, and a retry of the same operation reuses that key.",
+      "dato": "the requests that create charges, payments or refunds, and their retries",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Stripe API Reference, Idempotent requests (docs.stripe.com/api/idempotent_requests)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "confirmacion-del-servidor",
+      "regla": "An order is fulfilled only on a payment confirmation the server receives from the provider, through a verified event or a server-side query, never on the client's return to a success page.",
+      "dato": "the signal that triggers fulfillment of each order",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Stripe Docs, Fulfill orders (docs.stripe.com/checkout/fulfillment): el cliente puede no llegar a la página de éxito; se cumple el pedido desde el evento del servidor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "todos-los-estados",
+      "regla": "Every payment state the provider declares is handled, including pending, requiring customer authentication, failed, canceled, refunded and disputed, not only success.",
+      "dato": "the handling of each payment state",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Stripe Docs, How PaymentIntents work (docs.stripe.com/payments/paymentintents/lifecycle); Directiva (UE) 2015/2366 (PSD2), art. 97: autenticación reforzada de cliente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "datos-de-tarjeta-fuera",
+      "regla": "Card data is entered only into the provider's hosted fields or page, and never passes through, is logged by or is stored on the work's own servers.",
+      "dato": "the path card data follows from entry to the provider",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código del servidor y los registros en busca de números que pasen la comprobación de Luhn y de campos propios de número, caducidad o código de seguridad de tarjeta",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "PCI DSS v4.0, requisito 3 (proteger los datos de cuenta almacenados); PCI SSC, Self-Assessment Questionnaire A, criterios de elegibilidad",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

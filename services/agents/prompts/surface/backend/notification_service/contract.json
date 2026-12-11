@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "backend/notification_service",
+  "contratos": [
+    {
+      "id": "baja-respetada",
+      "regla": "A recipient who has opted out of a kind of notification on a channel receives no more of that kind on that channel.",
+      "dato": "the sends of each kind of notification, against each recipient's opt-outs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "dar de baja a un destinatario de un tipo en un canal, disparar un evento de ese tipo y comprobar que no sale ningún envío a ese destinatario por ese canal",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RFC 8058, Signaling One-Click Functionality for List Email Headers; Google, Email sender guidelines (support.google.com/mail/answer/81126): baja en un clic para los envíos masivos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "una-vez-por-evento",
+      "regla": "Each event produces at most one notification per recipient and channel, even when its trigger is delivered or retried more than once.",
+      "dato": "the number of sends per event, recipient and channel",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "disparar dos veces el mismo evento y contar los envíos por destinatario y canal",
+      "exigencia": "GRADUABLE",
+      "fuente": "Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Idempotent Receiver; Malcolm Featonby, Making retries safe with idempotent APIs (Amazon Builders' Library)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "resultado-por-envio",
+      "regla": "Each send records its outcome per recipient and channel.",
+      "dato": "the record of each send",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "provocar un envío entregado y otro rechazado y comprobar que cada uno deja su resultado registrado por destinatario y canal",
+      "exigencia": "GRADUABLE",
+      "fuente": "Amazon SES Developer Guide, notificaciones de entrega, rebote y queja por destinatario",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "rebote-suprimido",
+      "regla": "An address that bounced permanently receives no further sends.",
+      "dato": "the sends addressed to destinations that bounced permanently",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "registrar un rebote permanente para una dirección, disparar un envío a ella y comprobar que no sale",
+      "exigencia": "GRADUABLE",
+      "fuente": "Amazon SES Developer Guide, lista de supresión de la cuenta (rebotes permanentes y quejas)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fallo-del-proveedor-aislado",
+      "regla": "Notifications are sent outside the action that triggers them, and a failure of the delivery provider never fails or undoes that action.",
+      "dato": "the action that triggers a notification, when the delivery provider fails",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "con el proveedor de envío caído, ejecutar la acción que dispara la notificación y comprobar que termina y persiste",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Michael T. Nygard, Release It!, Integration Points (antipatrón de estabilidad); Microsoft Azure Architecture Center, Queue-Based Load Leveling pattern",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

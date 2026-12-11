@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "database/typeorm",
+  "contratos": [
+    {
+      "id": "datasource-inicializado",
+      "regla": "The connection is a DataSource created once and started with initialize(), and repositories come from dataSource.getRepository; createConnection, getConnection and the global getRepository are not used.",
+      "dato": "the creation of the connection and how repositories are obtained",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports de typeorm en busca de createConnection, getConnection, getManager y getRepository globales",
+      "exigencia": "GRADUABLE",
+      "fuente": "typeorm.io/data-source (DataSource e initialize); notas de la versión 0.3.0 de TypeORM: Connection y sus funciones globales quedan obsoletas a favor de DataSource",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-synchronize",
+      "regla": "synchronize is false for any database that holds data to keep; its schema changes through migrations.",
+      "dato": "the synchronize option of every DataSource and the database it points at",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las opciones de cada DataSource y marcar synchronize: true fuera de la configuración de pruebas",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "typeorm.io/data-source-options, synchronize: no se usa en producción porque se pueden perder datos; typeorm.io/migrations",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "parametros-con-nombre",
+      "regla": "Query builder conditions take values as named parameters (where('user.name = :name', { name })); no value is interpolated into the condition string.",
+      "dato": "every where, andWhere, orWhere and having of the query builders",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a where, andWhere, orWhere y having cuyo primer argumento es una plantilla con interpolaciones o una concatenación",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "typeorm.io/select-query-builder, Using parameters to escape data",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "findone-con-where",
+      "regla": "A single record is found with findOneBy({ id }) or findOne({ where: { id } }); findOne(id) is not used.",
+      "dato": "every lookup of a single record by its key",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "tsc --noEmit marca findOne con un id suelto, que la firma de TypeORM 0.3 no acepta",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "notas de la versión 0.3.0 de TypeORM: findOne(id) se retira, findOne exige where, y llegan findOneBy y findBy; typeorm.io/find-options",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "manager-de-la-transaccion",
+      "regla": "A transaction runs as dataSource.transaction(async (manager) => ...), and every operation inside it goes through the manager it receives.",
+      "dato": "the operations inside each transaction callback",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "typeorm.io/transactions: todas las operaciones de la transacción se ejecutan con el entity manager que recibe el callback",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

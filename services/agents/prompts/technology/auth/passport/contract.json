@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "auth/passport",
+  "contratos": [
+    {
+      "id": "sesion-tras-express-session",
+      "regla": "passport.session(), or passport.authenticate('session'), is mounted after the session middleware and before the routes that read req.user.",
+      "dato": "the order of the middleware the app mounts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el orden de los app.use del fichero de arranque; una prueba que inicie sesión y pida una ruta que lea req.user",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "passportjs.org/concepts/authentication/sessions: passport.authenticate('session') tras el middleware de sesión; passport.session() es su alias",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "serializar-el-id",
+      "regla": "serializeUser stores only the user id in the session, and deserializeUser loads the user from that id.",
+      "dato": "the serializeUser and deserializeUser functions",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "passportjs.org/concepts/authentication/sessions: serializeUser decide qué se guarda en la sesión y deserializeUser recupera al usuario",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "verificacion-con-done",
+      "regla": "A strategy's verify function calls done(null, user) on success, done(null, false, info) on wrong credentials, and done(err) only for an error of the server.",
+      "dato": "every call to done in the verify functions",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas con credenciales erróneas que esperen el fallo de autenticación (401 o la redirección de fallo) y no un 500",
+      "exigencia": "GRADUABLE",
+      "fuente": "passportjs.org/concepts/authentication/password (verify function): false para credenciales inválidas y err para excepciones",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "logout-con-callback",
+      "regla": "req.logout and req.login are called with a callback that handles the error and then responds.",
+      "dato": "every call to req.logout and req.login",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a req.logout sin argumento función; en ejecución, passport 0.6 y posteriores lanzan «req#logout requires a callback function»",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/jaredhanson/passport, CHANGELOG 0.6.0: req.logout pasa a ser asíncrono y exige callback; passportjs.org/concepts/authentication/logout",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "api-sin-sesion",
+      "regla": "Routes authenticated by a bearer token call passport.authenticate with session: false.",
+      "dato": "the passport.authenticate calls of token-authenticated routes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas a passport.authenticate con estrategias de token (bearer, jwt) y exigir session: false",
+      "exigencia": "GRADUABLE",
+      "fuente": "passportjs.org/concepts/bearer-token: las rutas protegidas por bearer token llaman a passport.authenticate con session: false",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

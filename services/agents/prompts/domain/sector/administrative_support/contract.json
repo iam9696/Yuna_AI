@@ -1,0 +1,48 @@
+{
+  "eje": "domain",
+  "pieza": "sector/administrative_support",
+  "contratos": [
+    {
+      "id": "servicio-con-organizacion-propia",
+      "regla": "The provider offers a service it organises, directs and performs with its own means and staff; only an authorised temporary work agency offers to place its workers at a client's disposal.",
+      "dato": "how the artifact describes what the provider supplies to its clients",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 2/2015 (Estatuto de los Trabajadores), art. 43.1 (la cesión de trabajadores solo a través de empresas de trabajo temporal autorizadas) y art. 43.2 (cesión ilegal: mera puesta a disposición de trabajadores, empresa sin organización propia ni medios, o que no ejerce las funciones inherentes a su condición de empresario)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "actividad-reservada-autorizada",
+      "regla": "Temporary work, private security, pest control and disinfection with biocides for third parties, and travel agency services are offered only by a provider the input declares authorised or registered for them by the competent authority.",
+      "dato": "the reserved activities the artifact offers and the authorisation or registration the input declares for the provider",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 14/1994, de Empresas de Trabajo Temporal, art. 2 (autorización administrativa previa); Ley 5/2014, de Seguridad Privada (autorización e inscripción de las empresas de seguridad); Real Decreto 830/2010 (capacitación para tratamientos con biocidas) y Registro Oficial de Establecimientos y Servicios Biocidas; normativa autonómica de turismo (declaración responsable e inscripción de las agencias de viajes)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Service levels, round-the-clock coverage, certifications, client lists, online quotes and staff profiles appear only as the input declares them; belonging to this sector adds none of them.",
+      "dato": "the service features and claims the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

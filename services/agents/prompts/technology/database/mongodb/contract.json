@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "database/mongodb",
+  "contratos": [
+    {
+      "id": "objectid-en-filtros",
+      "regla": "A filter on an _id of type ObjectId converts the received string with new ObjectId(value); a string never stands in for an ObjectId.",
+      "dato": "every filter on _id or on a field that holds an ObjectId",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "mongodb.com/docs/manual/reference/method/ObjectId/; mongodb.com/docs/manual/reference/bson-type-comparison-order/: los valores de tipos BSON distintos no son iguales",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "filtro-sin-operadores-de-entrada",
+      "regla": "A value taken from a request is checked to be a scalar of the expected type before it goes into a filter; an object from input never becomes a filter or a query operator.",
+      "dato": "every filter built from request data",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que envíen un objeto con un operador ($ne, $gt, $regex) en lugar del valor esperado y esperen el rechazo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Web Security Testing Guide, Testing for NoSQL Injection: un objeto con operadores enviado donde se espera un valor cambia el sentido del filtro",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sesion-en-cada-operacion",
+      "regla": "Every operation inside a transaction receives the transaction's session in its options ({ session }); the transaction runs through session.withTransaction.",
+      "dato": "the operations inside each transaction",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "mongodb.com/docs/manual/core/transactions/ (la sesión se pasa a cada operación de la transacción; withTransaction reintenta los errores transitorios)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "un-mongoclient-por-proceso",
+      "regla": "One MongoClient is created per process and reused by every request; no request creates or closes its own client.",
+      "dato": "where MongoClient is constructed and closed",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de new MongoClient dentro de manejadores de petición o funciones llamadas por petición",
+      "exigencia": "GRADUABLE",
+      "fuente": "mongodb.com/docs/drivers/node/current/fundamentals/connection/connect/: el cliente mantiene su propio pool de conexiones y se reutiliza",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "update-con-operadores",
+      "regla": "updateOne and updateMany receive update operators ($set, $inc, $push...) or a pipeline; a whole replacement document goes through replaceOne.",
+      "dato": "the update argument of every updateOne, updateMany and replaceOne",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar las escrituras: el driver rechaza un updateOne cuyo documento no lleva operadores",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "mongodb.com/docs/manual/reference/method/db.collection.updateOne/ (el documento de actualización solo lleva expresiones de operador o es un pipeline); mongodb.com/docs/manual/reference/method/db.collection.replaceOne/",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "arrays-acotados",
+      "regla": "No array inside a document grows without bound; items that keep accumulating live as documents of their own collection, referencing their parent.",
+      "dato": "the arrays the documents hold and how they grow",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "mongodb.com/docs/manual, Schema Design Anti-Patterns: Avoid Unbounded Arrays;mongodb.com/docs/manual/reference/limits/ (un documento BSON no pasa de 16 MB)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

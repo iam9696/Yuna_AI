@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "backend/elysia",
+  "contratos": [
+    {
+      "id": "encadenado",
+      "regla": "Plugins, state, decorators and routes are chained on one Elysia instance, each call building on the instance the previous one returns.",
+      "dato": "how the server instance is assembled",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el montaje del servidor y marcar las llamadas sobre la instancia hechas en sentencias sueltas; compilar con los tipos de Elysia: lo registrado fuera de la cadena no aparece en el contexto tipado",
+      "exigencia": "GRADUABLE",
+      "fuente": "elysiajs.com/key-concept (Method Chaining): la inferencia de tipos depende de encadenar sobre la instancia",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "esquema-en-la-ruta",
+      "regla": "Body, query, params and headers are declared with t schemas in the route's options, and the handler reads the validated values from the context.",
+      "dato": "the options of each route and what its handler reads",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer cada ruta que recibe cuerpo o parámetros y exigir su esquema en las opciones; enviar una entrada inválida y esperar el error de validación sin que el handler se ejecute",
+      "exigencia": "GRADUABLE",
+      "fuente": "elysiajs.com/essential/validation: esquemas t (TypeBox) para body, query, params y headers",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ambito-de-hooks",
+      "regla": "A lifecycle hook or derive declared in a plugin applies only inside that plugin unless it declares as: 'scoped' or as: 'global'.",
+      "dato": "the hooks declared in plugins and the routes they are meant to cover",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pruebas que pidan las rutas de la instancia padre que el hook del plugin debe cubrir y comprueben que se ejecuta",
+      "exigencia": "GRADUABLE",
+      "fuente": "elysiajs.com/essential/plugin (Scope): desde Elysia 1.0 los hooks son locales por defecto; as: 'scoped' y as: 'global'",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "plugin-con-nombre",
+      "regla": "A plugin registered from more than one place declares a name, and Elysia applies it once.",
+      "dato": "the plugins the work registers and where it registers them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "contar las instancias de plugin usadas en más de un sitio que se construyen sin name",
+      "exigencia": "GRADUABLE",
+      "fuente": "elysiajs.com/essential/plugin (Plugin deduplication): un plugin con name se registra una sola vez",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tipo-para-eden",
+      "regla": "The server exports typeof app as a type, and the Eden client imports it with import type.",
+      "dato": "the type export of the server and the import of the Eden client",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el export de tipo del servidor y el import del cliente; un import de valor arrastra el servidor al paquete del cliente",
+      "exigencia": "GRADUABLE",
+      "fuente": "elysiajs.com/eden/overview: el cliente se tipa con el tipo exportado de la aplicación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

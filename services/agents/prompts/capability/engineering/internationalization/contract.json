@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "engineering/internationalization",
+  "contratos": [
+    {
+      "id": "texto-fuera-del-codigo",
+      "regla": "No text shown to people is written in the code; every such string comes from a message catalog by its key.",
+      "dato": "every string the work shows to people",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código de interfaz en busca de literales de texto visibles fuera del catálogo de mensajes",
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C Internationalization, Localization vs. Internationalization (w3.org/International/questions/qa-i18n): separar del código fuente los elementos localizables",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "plural-por-cldr",
+      "regla": "Plural forms are chosen by the plural categories of the locale, never by comparing a count with one.",
+      "dato": "each message that varies with a count",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de comparaciones de un contador con 1 que elijan texto",
+      "exigencia": "GRADUABLE",
+      "fuente": "Unicode CLDR, Language Plural Rules: categorías zero, one, two, few, many y other por idioma",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "formato-por-locale",
+      "regla": "Dates, times, numbers and currencies are formatted with the data of the locale, never with a fixed pattern.",
+      "dato": "every date, time, number and currency the work shows",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Unicode CLDR: datos de formato de fechas, horas, números y monedas por locale; ICU User Guide, Formatting Dates and Times y Formatting Numbers",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "locales-declarados",
+      "regla": "The locales are the ones the input declares, identified by BCP 47 tags, and each page declares its language with one; no locale the input does not declare is added.",
+      "dato": "the locales the work supports and the language each page declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el atributo de idioma de cada página y comparar los locales del catálogo con los que declara la entrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 5646 (BCP 47), Tags for Identifying Languages; WCAG 2.2, criterio 3.1.1 Language of Page",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "frase-entera",
+      "regla": "Each message is a whole sentence with named placeholders; sentences are never built by joining fragments.",
+      "dato": "the messages of the catalog and how the code assembles them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ICU User Guide, Formatting Messages (unicode-org.github.io/icu/userguide/format_parse/messages): mensajes completos con argumentos en lugar de concatenar fragmentos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "maquetacion-que-crece",
+      "regla": "The layout holds when translated text grows, and it reverses direction for a right-to-left locale the input declares.",
+      "dato": "the layout of each screen under longer text and under right-to-left direction",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C Internationalization, Text size in translation (w3.org/International/articles/article-text-size); W3C Internationalization, Structural markup and right-to-left text in HTML (w3.org/International/questions/qa-html-dir)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "language/dart",
+  "contratos": [
+    {
+      "id": "nulidad-sin-forzar",
+      "regla": "A value that can be absent has a nullable type (T?) and is handled with a null check, ?. or ??; the postfix ! operator is not used to silence the analyzer.",
+      "dato": "the nullable values of the code and every use of the postfix ! operator",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido del AST con el paquete analyzer que localice el operador postfijo ! sobre expresiones anulables",
+      "exigencia": "GRADUABLE",
+      "fuente": "dart.dev/null-safety/understanding-null-safety (Understanding null safety); Dart 3 solo admite código con null safety sólida",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "futuros-esperados",
+      "regla": "Every Future the code starts is awaited, returned, or wrapped in unawaited() from dart:async.",
+      "dato": "every expression that produces a Future",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "dart analyze con la regla de lint unawaited_futures activada",
+      "exigencia": "GRADUABLE",
+      "fuente": "dart.dev/tools/linter-rules/unawaited_futures",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "analizador-sin-errores",
+      "regla": "dart analyze reports no error on the code.",
+      "dato": "the analyzer diagnostics of the written files",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar dart analyze sobre el paquete y exigir cero errores",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "dart.dev/tools/dart-analyze",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "formato-dart",
+      "regla": "Every file is formatted as dart format leaves it, so dart format --output=none --set-exit-if-changed passes.",
+      "dato": "the formatting of the written Dart files",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar dart format --output=none --set-exit-if-changed sobre los ficheros escritos",
+      "exigencia": "GRADUABLE",
+      "fuente": "dart.dev/tools/dart-format",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nombres-effective-dart",
+      "regla": "Types, extensions and enums are UpperCamelCase; files, directories and packages are lowercase_with_underscores; members, variables, parameters and constants are lowerCamelCase.",
+      "dato": "the names declared in the code and the file names",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "dart analyze con las reglas camel_case_types, file_names, non_constant_identifier_names y constant_identifier_names",
+      "exigencia": "GRADUABLE",
+      "fuente": "dart.dev/effective-dart/style (Effective Dart: Style, Identifiers)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "suscripciones-canceladas",
+      "regla": "Every StreamSubscription is cancelled and every StreamController is closed when the object that owns it is disposed.",
+      "dato": "the stream subscriptions and controllers the code creates",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "dart analyze con las reglas de lint cancel_subscriptions y close_sinks activadas",
+      "exigencia": "GRADUABLE",
+      "fuente": "dart.dev/tools/linter-rules/cancel_subscriptions y dart.dev/tools/linter-rules/close_sinks",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

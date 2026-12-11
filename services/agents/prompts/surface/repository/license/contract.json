@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "repository/license",
+  "contratos": [
+    {
+      "id": "la-que-declara-la-entrada",
+      "regla": "The license is the one the input declares; with none declared, no license is chosen or written.",
+      "dato": "the license the work writes, against the license the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "GitHub Docs, «Licensing a repository»: sin licencia rigen las leyes de derechos de autor por defecto, y la licencia la elige quien tiene los derechos; choosealicense.com, «No License»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "texto-integro",
+      "regla": "The license file carries the full, unchanged text of that license, with its placeholders filled only from the input.",
+      "dato": "the text of the license file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el texto con la plantilla de la licencia en la lista SPDX aplicando sus pautas de coincidencia, y comprobar que el titular y el año salen de la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "SPDX License List (spdx.org/licenses), textos canónicos; SPDX License List Matching Guidelines",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "identificador-spdx",
+      "regla": "Every place that names the license uses the same SPDX identifier.",
+      "dato": "each place of the repository that names the license",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "extraer el identificador de cada sitio que nombra la licencia (fichero, manifiesto, cabeceras) y validarlo contra la lista SPDX y entre sí",
+      "exigencia": "GRADUABLE",
+      "fuente": "SPDX Specification, anexo de expresiones de licencia (spdx.dev); docs.npmjs.com/cli/configuring-npm/package-json, «license»: identificador SPDX",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "avisos-de-terceros",
+      "regla": "Third-party code or content copied into the repository keeps its own license and copyright notice; the repository's license does not replace them.",
+      "dato": "each third-party file or fragment copied into the repository and its notices",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Apache License 2.0, sección 4 (Redistribution): conservar los avisos de copyright y de licencia; licencia MIT: el aviso de copyright y de permiso se incluye en todas las copias",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "mobile/offline_state",
+  "contratos": [
+    {
+      "id": "aviso-con-reintento",
+      "regla": "A request that fails for lack of connection is reported on the screen in text, with a retry control; no endless spinner and no empty list stand in for it.",
+      "dato": "what each screen shows when its request fails for lack of connection",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cortar la red en un emulador, abrir cada pantalla y leer del árbol de accesibilidad el texto del aviso y el control de reintento",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jakob Nielsen, «10 Usability Heuristics for User Interface Design» (Nielsen Norman Group), heurísticas 1 (Visibility of system status) y 9 (Help users recognize, diagnose, and recover from errors)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "lo-cargado-sigue",
+      "regla": "Content already loaded stays readable offline; a failed refresh does not clear it.",
+      "dato": "the content of each screen after a refresh fails for lack of connection",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cargar una pantalla con red, cortarla, forzar el refresco y comprobar que el contenido sigue en el árbol de la pantalla",
+      "exigencia": "GRADUABLE",
+      "fuente": "Android Developers, «Build an offline-first app»: la fuente de datos local es la fuente de verdad que lee la interfaz",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "acciones-en-cola-o-desactivadas",
+      "regla": "An action that needs the network is either queued and shown as pending until it is sent, or disabled with its reason shown; no action is lost without the user being told.",
+      "dato": "each action the user can take that needs the network, while offline",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Android Developers, «Build an offline-first app», estrategias de escritura: solo en línea, en cola y lazy (escribir primero en el almacén local y sincronizar cuando haya red)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reintento-con-espera-creciente",
+      "regla": "Automatic retries wait longer after each failure, with a random jitter added to the wait.",
+      "dato": "the delays between the automatic retries of a failed request",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Marc Brooker, «Exponential Backoff And Jitter», AWS Architecture Blog; Google Cloud, documentación de estrategias de reintento (retroceso exponencial truncado con fluctuación)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-duplicar-al-volver",
+      "regla": "Each queued action carries an identifier that lets the receiving side apply it once; sending it again on reconnection never duplicates it.",
+      "dato": "the identifier each queued action carries and its effect when it is sent more than once",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications (idempotencia de las operaciones reintentadas); IETF, borrador del grupo httpapi «The Idempotency-Key HTTP Header Field»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

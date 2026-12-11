@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "game/babylonjs",
+  "contratos": [
+    {
+      "id": "escena-babylon-renderizada",
+      "regla": "Render continuously updated Babylon.js scenes through the engine's runRenderLoop callback.",
+      "dato": "the Babylon.js render callback",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "doc.babylonjs.com, Getting Started: first scene",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "motor-babylon-redimensionado",
+      "regla": "Call engine.resize() when the Babylon.js rendering canvas changes display size.",
+      "dato": "canvas size changes handled by the Babylon.js engine",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "doc.babylonjs.com, Getting Started: first scene",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "camara-babylon-asignada",
+      "regla": "Assign the camera used for rendering a Babylon.js scene through activeCamera or activeCameras before rendering it.",
+      "dato": "the active camera of each rendered Babylon.js scene",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "doc.babylonjs.com, Cameras; Scene.activeCamera API",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "observador-babylon-retirado",
+      "regla": "Remove a Babylon.js Observable subscription with the Observer returned by add when its subscriber is disposed.",
+      "dato": "Babylon.js Observable subscriptions and subscriber lifetime",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "doc.babylonjs.com, Observables",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

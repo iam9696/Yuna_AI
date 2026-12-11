@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "application/configuration",
+  "contratos": [
+    {
+      "id": "leida-del-entorno",
+      "regla": "Values that change between environments (endpoints, credentials, switches) are read from the environment and never written into the code.",
+      "dato": "every configuration value the application reads",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los ficheros escritos en busca de URL, hosts y claves literales fuera de la lectura de configuración",
+      "exigencia": "GRADUABLE",
+      "fuente": "The Twelve-Factor App, III. Config (12factor.net/config): separación estricta entre configuración y código",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-ramas-por-entorno",
+      "regla": "Each setting is an independent value; the code never branches on the name of an environment.",
+      "dato": "the conditions in the code that depend on the running environment",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de comparaciones contra nombres de entorno (production, staging, development) en el código escrito",
+      "exigencia": "GRADUABLE",
+      "fuente": "The Twelve-Factor App, III. Config (12factor.net/config): las variables de entorno son controles granulares, nunca agrupados en «entornos» con nombre",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "validada-al-arrancar",
+      "regla": "Every required setting is checked once at startup, and a missing or malformed one stops the start with the name of the setting.",
+      "dato": "the required settings and the startup of the application",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "arrancar la aplicación sin cada ajuste requerido y comprobar que no arranca y que el error nombra el ajuste",
+      "exigencia": "GRADUABLE",
+      "fuente": "James Shore, «Fail Fast», IEEE Software, septiembre-octubre de 2004",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-credenciales-en-el-codigo",
+      "regla": "No credential is written in the code, in a committed file or as a default value.",
+      "dato": "the files the work writes and the default values of each setting",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escáner de secretos sobre los ficheros escritos (patrones de claves y tokens, entropía)",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "MITRE CWE-798, Use of Hard-coded Credentials",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-secretos-en-el-cliente",
+      "regla": "Secrets are read only on the server; no value delivered to the client is a secret.",
+      "dato": "each configuration value and the side (server or client) that receives it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "buscar los valores de los ajustes secretos en los ficheros que se sirven al navegador tras construir",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "MITRE CWE-200, Exposure of Sensitive Information to an Unauthorized Actor; MITRE CWE-798, Use of Hard-coded Credentials",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

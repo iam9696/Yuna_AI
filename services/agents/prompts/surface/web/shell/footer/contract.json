@@ -1,0 +1,131 @@
+{
+  "eje": "surface",
+  "pieza": "web/shell/footer",
+  "contratos": [
+    {
+      "id": "region-de-cierre",
+      "regla": "The footer is the page's content-information landmark, and the page has only one.",
+      "dato": "the landmarks of each page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad de cada página: exactamente un landmark contentinfo, que contiene el pie",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA 1.2, rol contentinfo: no más de uno por documento; W3C WAI Page Structure Tutorial, Page Regions (w3.org/WAI/tutorials/page-structure/regions/)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Make the footer the page's content-information landmark, and give the page only one.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "mismos-enlaces",
+      "regla": "The footer holds the same links in the same order on every page.",
+      "dato": "the links of the footer across the pages of the site",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer las páginas del sitio y comparar la lista ordenada de enlaces del pie de cada una",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.2.3 (Consistent Navigation)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Hold in the footer the same links in the same order on every page.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "contacto-en-el-mismo-sitio",
+      "regla": "The contact details the input supplies sit in the same place within the footer on every page.",
+      "dato": "the position of the contact details in the footer across the pages of the site",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer las páginas del sitio y comparar la posición relativa de los datos de contacto dentro del pie",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.2.6 (Consistent Help)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Set the contact details the input supplies in the same place within the footer on every page.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "iconos-con-nombre",
+      "regla": "A link shown as an icon alone has an accessible name that names its destination.",
+      "dato": "every icon-only link of the footer",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad: todo enlace sin texto visible con nombre accesible no vacío",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 1.1.1 (Non-text Content) y 2.4.4 (Link Purpose (In Context)); W3C WAI Images Tutorial, Functional Images (w3.org/WAI/tutorials/images/functional/)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Give a link shown as an icon alone an accessible name that names its destination.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "datos-de-la-entrada",
+      "regla": "The operator's name, address, registration data, contact details and profiles come only from the input; none is invented, and what the input does not give is left out rather than filled with a placeholder.",
+      "dato": "the operator data of the footer, against the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Take the operator's name, address, registration data, contact details and profiles only from the input; leave out what it does not give rather than filling it with a placeholder.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    }
+  ]
+}

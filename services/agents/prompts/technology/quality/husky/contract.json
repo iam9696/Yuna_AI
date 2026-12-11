@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "quality/husky",
+  "contratos": [
+    {
+      "id": "instalacion-por-prepare",
+      "regla": "Husky 9 installs through the prepare script with the command husky; husky install is not used.",
+      "dato": "the prepare script of package.json",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el script prepare del package.json y exigir la orden husky sin el subcomando install",
+      "exigencia": "GRADUABLE",
+      "fuente": "typicode.github.io/husky/get-started.html: husky init escribe \"prepare\": \"husky\"; github.com/typicode/husky/releases/tag/v9.0.1: husky install queda obsoleto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "gancho-como-fichero-plano",
+      "regla": "Each hook is a file in .husky/ named after the Git hook it runs, holding only the commands, without the shebang and husky.sh lines of Husky 8.",
+      "dato": "the hook files under .husky/",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre .husky/* que cruce cada nombre con la lista de ganchos de Git y busque las líneas «#!/usr/bin/env sh» y «husky.sh»",
+      "exigencia": "GRADUABLE",
+      "fuente": "github.com/typicode/husky/releases/tag/v9.0.1: las dos líneas de cabecera de los ganchos quedan obsoletas y se retiran; git-scm.com/docs/githooks: nombres de los ganchos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fallo-que-detiene",
+      "regla": "A hook that checks the work exits non-zero when the check fails, and keeps the exit code of every command it runs.",
+      "dato": "the commands of each hook and their exit handling",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "git-scm.com/docs/githooks (pre-commit, pre-push): una salida distinta de cero aborta la operación de Git",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "instalacion-sin-ganchos",
+      "regla": "Installs with HUSKY=0, in CI or in a container, still succeed, and no build or CI step depends on a hook having run.",
+      "dato": "the install and build steps that run without Git hooks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar la instalación con HUSKY=0 y fuera de un repositorio Git y comprobar su código de salida",
+      "exigencia": "GRADUABLE",
+      "fuente": "typicode.github.io/husky/how-to.html (CI server and Docker): HUSKY=0 desactiva la instalación de los ganchos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/cloudflare",
+  "contratos": [
+    {
+      "id": "worker-como-modulo",
+      "regla": "A Worker uses the ES module format, export default { async fetch(request, env, ctx) { … } }; no addEventListener('fetch') handler is registered.",
+      "dato": "the entry module of each Worker",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el módulo de entrada: export default con un manejador fetch y ninguna llamada addEventListener('fetch'",
+      "exigencia": "GRADUABLE",
+      "fuente": "developers.cloudflare.com/workers/reference/migrate-to-module-workers",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "bindings-desde-env",
+      "regla": "Bindings, environment variables and secrets are read from the env argument the handler receives.",
+      "dato": "every read of a binding, variable or secret in the Worker code",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developers.cloudflare.com/workers/runtime-apis/bindings: en el formato de módulos los bindings llegan en el parámetro env",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "secretos-con-wrangler",
+      "regla": "Secrets are set with wrangler secret put; no secret goes in the vars of the Wrangler configuration.",
+      "dato": "the vars section of the Wrangler configuration and the values it holds",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escáner de secretos sobre la sección vars de wrangler.toml o wrangler.jsonc",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developers.cloudflare.com/workers/configuration/secrets: los secretos se crean con wrangler secret put; vars es para valores no sensibles",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fecha-de-compatibilidad",
+      "regla": "The Wrangler configuration sets compatibility_date.",
+      "dato": "the top-level keys of the Wrangler configuration",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear wrangler.toml o wrangler.jsonc y exigir compatibility_date con una fecha AAAA-MM-DD",
+      "exigencia": "GRADUABLE",
+      "fuente": "developers.cloudflare.com/workers/configuration/compatibility-dates",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "trabajo-tras-respuesta",
+      "regla": "Work that continues after the response is returned is passed to ctx.waitUntil().",
+      "dato": "the asynchronous work a handler starts and does not await before returning",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developers.cloudflare.com/workers/runtime-apis/context: waitUntil prolonga la vida del Worker hasta que la promesa termina",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-datos-de-peticion-globales",
+      "regla": "Module-level variables hold no data of a single request or user.",
+      "dato": "the module-level variables of the Worker and what is written to them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developers.cloudflare.com/workers/reference/how-workers-works: un mismo isolate atiende muchas peticiones",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

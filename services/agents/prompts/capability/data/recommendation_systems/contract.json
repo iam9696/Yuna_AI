@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "data/recommendation_systems",
+  "contratos": [
+    {
+      "id": "arranque-en-frio",
+      "regla": "A new user or a new item with no interaction history receives a declared fallback, such as popular or content-based items, instead of an empty or random list.",
+      "dato": "the recommendations served for users and items with no interaction history",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir recomendaciones para un usuario y un artículo sin historial y comprobar que la respuesta sigue la alternativa declarada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Andrew I. Schein, Alexandrin Popescul, Lyle H. Ungar y David M. Pennock, Methods and Metrics for Cold-Start Recommendations (SIGIR 2002)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cobertura-y-diversidad",
+      "regla": "Results report catalog coverage and the diversity of the lists besides accuracy.",
+      "dato": "the measures reported for the recommender",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "calcular la fracción del catálogo que aparece en alguna lista y la disimilitud media entre los artículos de cada lista",
+      "exigencia": "GRADUABLE",
+      "fuente": "Sean M. McNee, John Riedl y Joseph A. Konstan, Being Accurate Is Not Enough: How Accuracy Metrics Have Hurt Recommender Systems (CHI 2006, Extended Abstracts)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "metricas-de-ranking",
+      "regla": "A top-N list is evaluated with ranking metrics, such as precision, recall or NDCG at the length shown, not with rating prediction error.",
+      "dato": "the metrics used to evaluate each recommended list",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Paolo Cremonesi, Yehuda Koren y Roberto Turrin, Performance of Recommender Algorithms on Top-N Recommendation Tasks (RecSys 2010)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "corte-temporal",
+      "regla": "Offline evaluation trains on interactions before a cutoff date and tests on those after it.",
+      "dato": "the split of interactions used for offline evaluation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que la fecha máxima del conjunto de entrenamiento es anterior a la mínima del de prueba",
+      "exigencia": "GRADUABLE",
+      "fuente": "Pedro G. Campos, Fernando Díez e Iván Cantador, Time-aware recommender systems: a comprehensive survey and analysis of existing evaluation protocols (User Modeling and User-Adapted Interaction, 2014)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "frente-a-popularidad",
+      "regla": "Every recommender is compared with a most-popular baseline on the same evaluation.",
+      "dato": "the baselines reported next to the recommender",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "calcular las mismas métricas para la lista de artículos más populares sobre la misma partición",
+      "exigencia": "GRADUABLE",
+      "fuente": "Paolo Cremonesi, Yehuda Koren y Roberto Turrin, Performance of Recommender Algorithms on Top-N Recommendation Tasks (RecSys 2010)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "implicito-no-es-negativo",
+      "regla": "With implicit feedback, an item the user never interacted with is unknown, not disliked.",
+      "dato": "the treatment of items without interaction in training and evaluation",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Yifan Hu, Yehuda Koren y Chris Volinsky, Collaborative Filtering for Implicit Feedback Datasets (ICDM 2008)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

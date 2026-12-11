@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "engineering/test_automation_engineer",
+  "contratos": [
+    {
+      "id": "mismo-resultado-siempre",
+      "regla": "A test gives the same result every time on the same code; a test that fails intermittently is fixed or quarantined, never rerun until it passes.",
+      "dato": "the results of each test across repeated executions on the same code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar la suite varias veces sobre la misma revisión y marcar los tests cuyo resultado cambia",
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, «Eradicating Non-Determinism in Tests» (martinfowler.com/articles/nonDeterminism.html): cuarentena de los tests no deterministas",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "tests-independientes",
+      "regla": "Each test sets up what it needs and leaves nothing behind; no test depends on another or on the order tests execute in.",
+      "dato": "the setup, teardown and shared state of each test",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar la suite en orden aleatorio y cada test por separado, y comparar con la ejecución completa",
+      "exigencia": "GRADUABLE",
+      "fuente": "Gerard Meszaros, xUnit Test Patterns (Addison-Wesley): Fresh Fixture y el olor «Interacting Tests»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "por-la-interfaz-publica",
+      "regla": "Tests exercise behavior through the public interface, never through private implementation details.",
+      "dato": "what each test calls and asserts on",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Titus Winters, Tom Manshreck y Hyrum Wright, Software Engineering at Google (O'Reilly), cap. 12 «Unit Testing»: probar a través de las API públicas; probar comportamientos, no métodos",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "piramide",
+      "regla": "Most tests are small and fast; fewer cross components, and the fewest go through the whole system.",
+      "dato": "the distribution of the tests by size and scope",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "contar los tests por tipo y duración y comparar la distribución con la forma de pirámide",
+      "exigencia": "GRADUABLE",
+      "fuente": "Mike Cohn, Succeeding with Agile (Addison-Wesley): la pirámide de tests; Ham Vocke, «The Practical Test Pyramid» (martinfowler.com/articles/practical-test-pyramid.html)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "fallo-que-se-explica",
+      "regla": "A failing test states what was expected, what happened and which behavior broke, without anyone reading its code.",
+      "dato": "the failure message of each test",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Gerard Meszaros, xUnit Test Patterns (Addison-Wesley): patrón «Assertion Message»; Winters, Manshreck y Wright, Software Engineering at Google (O'Reilly), cap. 12 «Unit Testing»: mensajes de fallo claros",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

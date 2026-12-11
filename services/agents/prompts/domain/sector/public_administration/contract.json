@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/public_administration",
+  "contratos": [
+    {
+      "id": "conformidad-en-301-549",
+      "regla": "Every website and mobile application of the public body meets the harmonised standard EN 301 549, which for web content means WCAG 2.1 at level AA.",
+      "dato": "each page and application screen of the artifact",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un analizador automático de accesibilidad sobre cada página (axe-core o pa11y), que cubre una parte de los criterios; el resto pide revisión",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2016/2102 (accesibilidad de sitios web y aplicaciones móviles del sector público), arts. 4 y 6 (presunción de conformidad con la norma armonizada); Real Decreto 1112/2018; EN 301 549 V3.2.1, cláusula 9 (requisitos web = WCAG 2.1, nivel AA)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "declaracion-de-accesibilidad",
+      "regla": "Each website and mobile application publishes an accessibility statement that gives its compliance status, the content that is not accessible and why, the accessible alternatives, a way to report a failure or request inaccessible content, and a link to the complaint procedure.",
+      "dato": "the accessibility statement of the artifact and its contents",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que la declaración existe, que se llega a ella desde el sitio o la aplicación y que contiene cada uno de los apartados",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2016/2102, art. 7.1; Real Decreto 1112/2018 (declaración de accesibilidad, comunicaciones y reclamaciones)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "plazo-y-silencio-del-procedimiento",
+      "regla": "Each procedure the artifact lists states its maximum duration and the effect of administrative silence.",
+      "dato": "each procedure the artifact lists or describes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada ficha de procedimiento que busque el plazo máximo de resolución y el efecto del silencio",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 39/2015, del Procedimiento Administrativo Común de las Administraciones Públicas, art. 21.4",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "recibo-del-registro",
+      "regla": "Every submission to the electronic register returns at once a receipt with the date and time of submission and the entry number.",
+      "dato": "the receipt the artifact returns for each submission to the register",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un envío de prueba al registro que compruebe que el recibo sale en el acto con fecha, hora y número de entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 39/2015, art. 16 (registros: recibo automático con la fecha y hora de presentación y el número de entrada de registro)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-aportar-lo-que-ya-obra",
+      "regla": "A procedure asks the person for no document a public administration drew up or already holds, and for no data its rules do not require; the administration consults or obtains it, unless the person objects or a law requires the person's express consent.",
+      "dato": "the documents and data each procedure asks the person to provide",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 39/2015, art. 28.2 y art. 53.1, letra d)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Procedures, the electronic register, appointment booking, fee payment, a personal citizen area, news and transparency sections exist only as the input declares them; being a public administration adds none of them.",
+      "dato": "the services and sections the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

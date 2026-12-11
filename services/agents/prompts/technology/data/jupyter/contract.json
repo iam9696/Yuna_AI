@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "data/jupyter",
+  "contratos": [
+    {
+      "id": "jupyter-salida-tipificada",
+      "regla": "Encode notebook outputs according to their nbformat output_type rather than treating every output as plain text.",
+      "dato": "serialized outputs of notebook code cells",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Validar el notebook con nbformat.validate y comprobar cada salida contra su esquema.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "nbformat.readthedocs.io, The Notebook file format: Code cell outputs",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "jupyter-magias-ipython",
+      "regla": "Execute IPython line and cell magics in an IPython kernel, not as ordinary Python syntax in a Python script.",
+      "dato": "execution context of IPython magic commands",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Buscar sintaxis de magias en scripts Python y compilarlos con el intérprete objetivo.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ipython.readthedocs.io, Built-in magic commands",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "jupyter-varias-salidas",
+      "regla": "Use display() for intermediate rich objects that must appear in a code cell's output rather than relying on last-expression display.",
+      "dato": "rich objects emitted by a notebook code cell",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ipython.readthedocs.io, Integrating your objects with IPython: Rich display",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "jupyter-adjunto-local",
+      "regla": "Resolve an attachment: reference against the attachments of the same Markdown cell.",
+      "dato": "notebook Markdown attachment references",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Parsear cada celda Markdown y resolver sus enlaces attachment: en su propio mapa attachments.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "nbformat.readthedocs.io, The Notebook file format: Cell attachments",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

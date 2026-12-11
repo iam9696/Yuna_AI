@@ -1,0 +1,62 @@
+{
+  "eje": "capability",
+  "pieza": "product/growth_loops",
+  "contratos": [
+    {
+      "id": "bucle-retorno-del-resultado",
+      "regla": "Identify the concrete output that returns as input to the next growth cycle.",
+      "dato": "the feedback connection in a growth loop",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Reforge, Growth Loops; Sean Ellis and Morgan Brown, Hacking Growth",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "bucle-tiempo-de-vuelta",
+      "regla": "Include the time needed for one complete cycle in the growth-loop model.",
+      "dato": "cycle time in a growth model",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Reforge, Growth Loops; Sean Ellis and Morgan Brown, Hacking Growth",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "bucle-rendimiento-observado",
+      "regla": "Support a loop's projected reproduction with observed conversion between its successive stages.",
+      "dato": "evidence for the reproduction rate of a growth loop",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Reforge, Growth Loops; Sean Ellis and Morgan Brown, Hacking Growth",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "bucle-aporte-externo-separado",
+      "regla": "Growth funded by increasing external acquisition input is not evidence that a loop reproduces from its own output.",
+      "dato": "claims of self-reproducing growth",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Reforge, Growth Loops; Sean Ellis and Morgan Brown, Hacking Growth",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

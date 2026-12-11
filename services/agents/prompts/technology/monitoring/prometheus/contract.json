@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "monitoring/prometheus",
+  "contratos": [
+    {
+      "id": "nombres-con-unidad",
+      "regla": "Metric names are snake_case, end in their base unit, such as _seconds or _bytes, and a counter's name ends in _total.",
+      "dato": "the name of every metric the code exposes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la salida de /metrics y comprobar los nombres con promtool check metrics, que avisa de contadores sin _total y de unidades no base",
+      "exigencia": "GRADUABLE",
+      "fuente": "prometheus.io/docs/practices/naming: nombres en snake_case, unidad base como sufijo y _total en los contadores",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contador-o-indicador",
+      "regla": "A value that only goes up is exposed as a counter; a value that can go down is exposed as a gauge.",
+      "dato": "the type of every metric the code exposes and how its value changes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "prometheus.io/docs/concepts/metric_types: Counter (solo aumenta o se reinicia a cero) y Gauge (sube y baja)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "rate-sobre-contadores",
+      "regla": "A counter is queried with rate() or increase() over a range, never by its raw value; rate() and increase() are never applied to a gauge.",
+      "dato": "the PromQL expressions of rules and dashboards and the type of the metrics they read",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar cada expresión PromQL con el tipo de las métricas que lee (metadatos de /api/v1/metadata) y señalar contadores sin rate o increase y gauges dentro de ellas",
+      "exigencia": "GRADUABLE",
+      "fuente": "prometheus.io/docs/prometheus/latest/querying/functions: rate() e increase() se usan solo con contadores",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "etiquetas-de-cardinalidad-acotada",
+      "regla": "Label values come from a small bounded set; user ids, emails, request ids, raw paths and free text are never label values.",
+      "dato": "the labels of every metric the code exposes and where their values come from",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "contar los valores distintos de cada etiqueta en /metrics tras una carga de prueba y escanear el código en busca de etiquetas alimentadas con identificadores o con la ruta sin plantilla",
+      "exigencia": "GRADUABLE",
+      "fuente": "prometheus.io/docs/practices/naming (Labels) y prometheus.io/docs/practices/instrumentation (Do not overuse labels): cada combinación de etiquetas es una serie temporal nueva",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cuantiles-desde-histograma",
+      "regla": "A quantile across instances is computed with histogram_quantile over rate() of the _bucket series summed by le; quantiles of summaries are never averaged across instances.",
+      "dato": "the PromQL expressions that compute latency or size quantiles",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las expresiones en busca de histogram_quantile sin sum by (le) sobre rate de _bucket, y de avg sobre series con etiqueta quantile",
+      "exigencia": "GRADUABLE",
+      "fuente": "prometheus.io/docs/practices/histograms: histogram_quantile sobre buckets agregados; los cuantiles de un summary no se agregan",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ficheros-validados",
+      "regla": "The Prometheus configuration passes promtool check config and every rule file passes promtool check rules.",
+      "dato": "the Prometheus configuration file and the recording and alerting rule files",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar promtool check config y promtool check rules y exigir código de salida 0",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "prometheus.io/docs/prometheus/latest/configuration/recording_rules (Syntax-checking rules): promtool check rules; promtool check config",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

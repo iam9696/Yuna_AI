@@ -1,0 +1,66 @@
+{
+  "eje": "capability",
+  "pieza": "architecture/event_driven_design",
+  "contratos": [
+    {
+      "id": "evento-en-pasado",
+      "regla": "An event is named in the past tense as a fact that already happened; a request for something to happen is a command, not an event.",
+      "dato": "the name and meaning of each message the design publishes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Vaughn Vernon, Implementing Domain-Driven Design, cap. 8 Domain Events; Martin Fowler, What do you mean by \"Event-Driven\"? (martinfowler.com/articles/201701-event-driven.html)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "orden-por-clave",
+      "regla": "Consumers rely on order only among events of the same key or partition, never across them.",
+      "dato": "the ordering assumptions of each consumer",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications, cap. 11: un log particionado ordena los mensajes dentro de cada partición, no entre particiones",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "publicacion-atomica",
+      "regla": "A change of state and the publication of its event commit together, or neither does.",
+      "dato": "each state change that publishes an event",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Chris Richardson, Pattern: Transactional outbox (microservices.io/patterns/data/transactional-outbox.html)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "esquema-versionado",
+      "regla": "Each event has a declared schema; a change to it only adds optional fields, and removing or retyping a field makes a new version of the event.",
+      "dato": "the schema of each event and every change to it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el esquema declarado de cada evento con su versión anterior y listar campos quitados, con otro tipo o nuevos obligatorios",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications, cap. 4 (evolución de esquemas con compatibilidad hacia atrás y hacia delante); Greg Young, Versioning in an Event Sourced System",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "consumidor-idempotente",
+      "regla": "Every consumer tolerates receiving the same event more than once, and processing it twice leaves the same result as processing it once; the delivery setting of the broker is no proof of single delivery.",
+      "dato": "the handling of each event by each consumer",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Idempotent Receiver",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fallo-a-cola-muerta",
+      "regla": "A message that cannot be processed goes to a dead letter channel with the reason it failed; it is never dropped and never retried without end.",
+      "dato": "the path of a message whose processing fails",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Dead Letter Channel",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

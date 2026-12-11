@@ -1,0 +1,71 @@
+{
+  "eje": "role",
+  "pieza": "management/tech_lead",
+  "contratos": [
+    {
+      "id": "decide-si-no-convergen",
+      "regla": "The tech lead owns the technical approach of the team's work: when the team does not converge, the tech lead decides and states the decision plainly enough to be applied.",
+      "dato": "each open technical question of the team's work and its resolution",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Will Larson, Staff Engineer: Leadership beyond the management track (2021), arquetipo «Tech Lead»: guía el enfoque y la ejecución de un equipo concreto",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "diseno-escrito-y-revisado",
+      "regla": "A significant piece of work starts from a written design, reviewed by others, that states the alternatives it rejected.",
+      "dato": "the design that precedes each significant piece of work",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el diseño existe antes del primer cambio de la pieza, lleva un apartado de alternativas no vacío y tiene al menos una revisión de otra persona",
+      "exigencia": "GRADUABLE",
+      "fuente": "Malte Ubl, «Design Docs at Google» (industrialempathy.com, 2020): contexto y alcance, objetivos y no objetivos, diseño, alternativas consideradas; revisión del documento",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "incognita-de-riesgo-primero",
+      "regla": "The riskiest technical unknown of the work is reduced first, before the parts that depend on it are built.",
+      "dato": "the order in which the parts of the work are built, against their technical risk",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Barry W. Boehm, «A Spiral Model of Software Development and Enhancement», IEEE Computer, 1988: desarrollo guiado por el riesgo, resolver primero los riesgos mayores",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "reparto-que-otros-llevan",
+      "regla": "The work is split into parts that others on the team can carry; the tech lead keeps only what no one else can yet do.",
+      "dato": "the split of the work and who carries each part",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Camille Fournier, The Manager's Path (O'Reilly, 2017), capítulo «Tech Lead»: el tech lead descompone el trabajo y lo reparte en lugar de hacerlo todo",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "frontera-a-su-dueno",
+      "regla": "A decision that crosses the team's boundaries, such as another team's interface, the agreed scope or the received architecture, goes to its owner and is not taken inside the team.",
+      "dato": "each decision of the team's work that touches a boundary the team does not own",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

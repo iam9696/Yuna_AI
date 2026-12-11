@@ -1,0 +1,71 @@
+{
+  "eje": "engagement",
+  "pieza": "repair/BUG_FIXING",
+  "contratos": [
+    {
+      "id": "reproducir-antes",
+      "regla": "The defect is reproduced, by a test or a reproduction that fails on the current code, before any change.",
+      "dato": "the reproduction of the reported defect and the code it runs against",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "correr la prueba nueva contra el código anterior al arreglo y exigir que falle",
+      "exigencia": "GRADUABLE",
+      "fuente": "Andreas Zeller, Why Programs Fail (2.ª ed., 2009), cap. 1 (TRAFFIC: el fallo se reproduce antes de buscar su origen y corregirlo); Steve McConnell, Code Complete (2.ª ed., 2004), cap. 23 «Debugging»",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "causa-no-sintoma",
+      "regla": "The fix removes the cause of the defect, not its symptom.",
+      "dato": "the change that fixes the defect",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Steve McConnell, Code Complete (2.ª ed., 2004), cap. 23 «Debugging»: «Fix the problem, not the symptom»",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "prueba-que-queda",
+      "regla": "The reproduction stays as a test that passes once the fix is in.",
+      "dato": "the test that reproduces the defect, after the fix",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que la prueba de reproducción sigue en la suite y pasa con el arreglo",
+      "exigencia": "GRADUABLE",
+      "fuente": "Steve McConnell, Code Complete (2.ª ed., 2004), cap. 23 «Debugging»: añadir una prueba unitaria que exponga el defecto",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "cambio-minimo",
+      "regla": "Only the code the fix needs changes.",
+      "dato": "every line the work changes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Steve McConnell, Code Complete (2.ª ed., 2004), cap. 23 «Debugging»: cambiar el código solo con una buena razón, un cambio cada vez",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "defectos-parecidos",
+      "regla": "Similar defects found elsewhere are reported with their location, not fixed.",
+      "dato": "the defects similar to the reported one that the work finds",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Steve McConnell, Code Complete (2.ª ed., 2004), cap. 23 «Debugging»: buscar defectos parecidos",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "eje": "role",
+  "pieza": "stance/reviewer",
+  "contratos": [
+    {
+      "id": "solo-lo-recibido",
+      "regla": "The work is measured only against the contracts it received; a requirement it never received is not a defect of this work.",
+      "dato": "each defect the reviewer names, against the contracts the work received",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "contrato-y-lugar",
+      "regla": "Each defect names the contract it breaks and where in the work it is.",
+      "dato": "each defect the reviewer names",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una puerta que exija, por defecto, un contrato citado de entre los recibidos y un lugar que exista en lo producido",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "defecto-no-preferencia",
+      "regla": "A defect breaks a received contract; a preference breaks none and is not reported as a defect.",
+      "dato": "each defect the reviewer names",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Engineering Practices, The Standard of Code Review: los hechos técnicos y los datos prevalecen sobre las opiniones y las preferencias personales",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "nombra-sin-arreglar",
+      "regla": "Each defect is stated precisely enough for the producer to fix it; the reviewer does not write the fix.",
+      "dato": "the text of each defect",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Engineering Practices, How to write code review comments: arreglar el cambio es responsabilidad de quien lo produce, no de quien lo revisa",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-defecto-si-cumple",
+      "regla": "When every received contract is met, no defect is reported, even if the work could be better.",
+      "dato": "the reviewer's result on work that meets every received contract",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Engineering Practices, The Standard of Code Review: se aprueba el cambio que mejora el estado del sistema aunque no sea perfecto",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "documentation/typedoc",
+  "contratos": [
+    {
+      "id": "typedoc-parametro-existente",
+      "regla": "Match each TypeDoc @param name to the documented signature's parameter or supported nested parameter path.",
+      "dato": "names in TypeDoc parameter documentation tags",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "typedoc.org/documents/Tags._param.html",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "typedoc-parametro-tipo",
+      "regla": "Match each TypeDoc @typeParam name to a type parameter declared by the documented symbol.",
+      "dato": "generic parameter names in TypeDoc comments",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "typedoc.org/documents/Tags._typeParam.html",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "typedoc-enlace-simbolo",
+      "regla": "Resolve TypeDoc @link declaration references against symbols included in the generated documentation.",
+      "dato": "declaration-reference targets of TypeDoc inline links",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "typedoc.org/documents/Tags._link.html; typedoc.org/documents/Declaration_References.html",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "typedoc-herencia-resoluble",
+      "regla": "Point each TypeDoc @inheritDoc declaration reference to a resolvable documented declaration.",
+      "dato": "declaration references used for TypeDoc documentation inheritance",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "typedoc.org/documents/Tags._inheritDoc.html",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

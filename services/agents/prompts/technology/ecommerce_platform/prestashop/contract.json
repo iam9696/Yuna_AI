@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "ecommerce_platform/prestashop",
+  "contratos": [
+    {
+      "id": "ganchos-registrados-al-instalar",
+      "regla": "A module registers every hook it uses with registerHook in its install() method and implements it as a hook<HookName> method.",
+      "dato": "the install() method of every module and the hook methods it implements",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los métodos hook* de la clase del módulo con los nombres pasados a registerHook en install()",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "devdocs.prestashop-project.org, Modules, Hooks: registerHook en la instalación y método hook<NombreDelGancho>",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-overrides",
+      "regla": "Behaviour is changed through hooks, or through Symfony service decoration where the code is Symfony-based, never with class overrides.",
+      "dato": "every change to core behaviour the module makes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el módulo en busca de una carpeta override con clases",
+      "exigencia": "GRADUABLE",
+      "fuente": "devdocs.prestashop-project.org, Modules, Overrides: desaconsejados en favor de los ganchos y la decoración de servicios",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sql-con-psql-y-casts",
+      "regla": "Every value placed in SQL run through Db::getInstance() is escaped with pSQL() when it is a string and cast with (int) or (float) when it is a number.",
+      "dato": "every SQL query the module builds with a variable value",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las consultas de Db::getInstance() con variables interpoladas sin pSQL( ni conversión numérica",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "devdocs.prestashop-project.org, Development, Database, Db class y Security: pSQL y conversiones de tipo frente a la inyección SQL",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "smarty-escapado",
+      "regla": "Every dynamic value in a Smarty template is output with the escape modifier for its context, such as {$value|escape:'html':'UTF-8'}.",
+      "dato": "every output of a dynamic value in .tpl templates",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las plantillas .tpl en busca de variables impresas sin el modificador escape",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "devdocs.prestashop-project.org, Security: escapar la salida en Smarty; smarty.net, modificador escape",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "versiones-compatibles-declaradas",
+      "regla": "The module constructor sets ps_versions_compliancy with the min and max PrestaShop versions it supports.",
+      "dato": "the constructor of every module",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el constructor de la clase del módulo en busca de ps_versions_compliancy",
+      "exigencia": "GRADUABLE",
+      "fuente": "devdocs.prestashop-project.org, Modules, Creating a first module: ps_versions_compliancy",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "textos-con-trans",
+      "regla": "Module strings are translated with $this->trans() and a domain of the form Modules.Modulename.Context, not with the legacy $this->l().",
+      "dato": "every user-facing string of the module",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el módulo en busca de llamadas a $this->l(",
+      "exigencia": "GRADUABLE",
+      "fuente": "devdocs.prestashop-project.org, Modules, Translation: sistema de traducción con dominios (trans) frente al sistema clásico (l)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

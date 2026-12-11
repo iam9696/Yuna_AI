@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "desktop/main_window",
+  "contratos": [
+    {
+      "id": "titulo-identifica",
+      "regla": "The window title names the open document or the current view.",
+      "dato": "the title of the main window",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "abrir un documento en un banco de pruebas de interfaz y leer el título de la ventana",
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft, Windows User Experience Interaction Guidelines, Window Frames: el título de la ventana sirve para identificar su contenido; W3C, Guidance on Applying WCAG 2 to Non-Web ICT (WCAG2ICT), criterio 2.4.2 (Page Titled) aplicado al software",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "recuerda-tamano-y-posicion",
+      "regla": "The window reopens at the size and position it had when it closed, moved inside the visible screen area when that area has changed.",
+      "dato": "the size and position of the window when it reopens",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cerrar la ventana con un tamaño y una posición dados, reabrirla y leerlos; repetir con una pantalla menor y comprobar que queda dentro",
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft, Windows User Experience Interaction Guidelines, Window Management: restaurar el tamaño y la posición anteriores, dentro de la pantalla visible",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "se-adapta-al-tamano",
+      "regla": "The window can be resized, and down to its minimum size every control stays visible or reachable by scrolling.",
+      "dato": "the layout of the window at each size down to its minimum",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Windows: ventanas redimensionables con tamaño mínimo; WCAG 2.2, criterio 1.4.10 (Reflow)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "responde-durante-el-trabajo",
+      "regla": "Long work never freezes the window: it keeps responding to input and shows progress.",
+      "dato": "the window's behaviour while a long operation runs",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Microsoft Learn, Keep the UI thread responsive (UWP applications); Jakob Nielsen, 10 Usability Heuristics for User Interface Design, heurística 1 (Visibility of system status)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "no-pierde-cambios-al-cerrar",
+      "regla": "Closing a window with unsaved changes never discards them silently: the changes are saved, or the user is asked first.",
+      "dato": "what happens to unsaved changes when the window closes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Jakob Nielsen, 10 Usability Heuristics for User Interface Design, heurística 5 (Error prevention); Apple Human Interface Guidelines, File management: guardado automático y aviso de cambios sin guardar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

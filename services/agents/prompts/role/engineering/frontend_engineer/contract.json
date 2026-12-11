@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "engineering/frontend_engineer",
+  "contratos": [
+    {
+      "id": "todos-los-estados",
+      "regla": "Every view handles each state it can be in — loading, empty, partial, error and complete — not only the complete one.",
+      "dato": "the states each view of the work renders",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Scott Hurff, «Why your user interface is awkward: you're ignoring the UI stack» (scotthurff.com): estados ideal, vacío, de error, parcial y de carga",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "el-cliente-no-es-frontera",
+      "regla": "Checks in the client serve the user and never stand in for the server's validation; data the user is not allowed to view is never sent to the client.",
+      "dato": "the validation the client performs and the data it receives",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP, Input Validation Cheat Sheet: la validación en el cliente puede eludirse; OWASP API Security Top 10 (2019), API3: Excessive Data Exposure (confiar en que el cliente filtre los datos)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "lo-opcional-puede-faltar",
+      "regla": "The core content and actions work when an optional resource — a script, a font, an image, a third-party embed — fails to load.",
+      "dato": "the behavior of the work when an optional resource does not load",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un navegador sin interfaz que bloquee los recursos opcionales y de terceros y compruebe que el contenido y las acciones principales siguen disponibles",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jeremy Keith, Resilient Web Design (resilientwebdesign.com): mejora progresiva",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "condiciones-de-quien-usa",
+      "regla": "The work is judged on the devices and networks its users have, not on the developer's machine.",
+      "dato": "the conditions under which the work is measured and tried",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "web.dev, «Web Vitals» (web.dev/articles/vitals): medir en el percentil 75 de las cargas reales de los usuarios, segmentado por dispositivo",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "estado-con-un-dueno",
+      "regla": "Each piece of state has one owner and one source; what can be derived from it is derived, never copied.",
+      "dato": "the state the work keeps and where each piece lives",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Andrew Hunt y David Thomas, The Pragmatic Programmer: principio DRY (cada conocimiento con una representación única y autorizada); react.dev, «Choosing the State Structure»: evitar el estado redundante y duplicado",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

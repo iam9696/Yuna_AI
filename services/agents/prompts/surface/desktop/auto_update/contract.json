@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "desktop/auto_update",
+  "contratos": [
+    {
+      "id": "firma-verificada",
+      "regla": "An update is applied only after its signature verifies against the key the installed application trusts; an update that fails verification is discarded.",
+      "dato": "every update package the application downloads",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "servir en un banco de pruebas un paquete con la firma alterada y comprobar que la aplicación no lo instala",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Top 10 (2021), A08 Software and Data Integrity Failures: actualizaciones automáticas descargadas y aplicadas sin verificar su integridad; The Update Framework (theupdateframework.io), especificación: metadatos firmados",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nunca-hacia-atras",
+      "regla": "Only a version newer than the installed one is offered and installed.",
+      "dato": "the version of each update offered, against the installed version",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "publicar en el canal de un banco de pruebas una versión igual o anterior a la instalada y comprobar que no se ofrece ni se instala",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "The Update Framework (theupdateframework.io), especificación: protección frente a ataques de rollback",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fallo-conserva-la-instalada",
+      "regla": "A failed or interrupted update leaves the installed version working.",
+      "dato": "the installed application after a failed or interrupted update",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cortar la actualización a mitad en un banco de pruebas y arrancar la aplicación instalada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Android Open Source Project, A/B (seamless) system updates (source.android.com/docs/core/ota/ab): durante la actualización queda siempre un sistema que arranca",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-reinicio-impuesto",
+      "regla": "Applying an update never closes or restarts the application while the user works; it waits for the user's choice or for the next launch.",
+      "dato": "the moment the update is applied",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.2.5 (Change on Request); Jakob Nielsen, 10 Usability Heuristics for User Interface Design, heurística 3 (User control and freedom)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

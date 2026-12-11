@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "mobile/jetpack_compose",
+  "contratos": [
+    {
+      "id": "estado-recordado",
+      "regla": "State a composable creates is wrapped in remember (remember { mutableStateOf(...) }); no bare mutableStateOf is created in the composable body.",
+      "dato": "every mutableStateOf and derived state created inside a composable function",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Android lint con las comprobaciones del runtime de Compose, que marcan el estado mutable creado en una composición sin remember (UnrememberedMutableState)",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.android.com/develop/ui/compose/state (State and Jetpack Compose): remember conserva el valor entre recomposiciones",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estado-que-sobrevive",
+      "regla": "UI state that must survive configuration changes and process recreation is kept with rememberSaveable or in a ViewModel with SavedStateHandle, not with remember alone.",
+      "dato": "the UI state that the user would lose on rotation or when the system recreates the process",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.android.com/develop/ui/compose/state-saving (Save UI state in Compose): rememberSaveable y SavedStateHandle",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estado-elevado",
+      "regla": "A reusable composable receives the state it shows as parameters and reports changes through event lambdas (value and onValueChange); it does not hold state its caller must read or change.",
+      "dato": "the parameters and the internal state of each reusable composable",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.android.com/develop/ui/compose/state-hoisting (Where to hoist state)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "efectos-en-apis-de-efecto",
+      "regla": "Side effects run inside LaunchedEffect, DisposableEffect or SideEffect, or in event callbacks with a scope from rememberCoroutineScope; nothing is launched from the composable body itself.",
+      "dato": "the coroutines, listeners and other side effects composables start",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.android.com/develop/ui/compose/side-effects (Side-effects in Compose)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "parametro-modifier",
+      "regla": "A composable that emits UI takes a modifier: Modifier = Modifier parameter as its first optional parameter and applies it to its root element.",
+      "dato": "the signature of every composable that emits UI and the element its modifier reaches",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido de las funciones @Composable que emiten UI: parámetro modifier de tipo Modifier con valor por defecto Modifier, primero de los opcionales, aplicado a la raíz",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jetpack Compose API guidelines (compose-api-guidelines.md en androidx, sección Elements accept and respect a Modifier parameter)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "claves-en-listas-lazy",
+      "regla": "Items of LazyColumn, LazyRow and lazy grids built from data declare a stable, unique key.",
+      "dato": "every items call of a lazy list or grid",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas items e itemsIndexed dentro de listas y rejillas lazy en busca del parámetro key",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.android.com/develop/ui/compose/lists, Item keys",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

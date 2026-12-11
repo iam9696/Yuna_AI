@@ -1,0 +1,76 @@
+{
+  "eje": "technology",
+  "pieza": "runtime/npm",
+  "contratos": [
+    {
+      "id": "lock-sincronizado",
+      "regla": "package-lock.json is committed and stays in sync with package.json.",
+      "dato": "package.json and package-lock.json as the work leaves them",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.npmjs.com/cli/commands/npm-ci: npm ci sale con error si package.json y el lockfile no coinciden; docs.npmjs.com/cli/configuring-npm/package-lock-json: el fichero está pensado para versionarse",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "versiones-de-la-lista",
+      "regla": "Every package the code imports or package.json declares is one the DATOS DE LA CORRIDA block lists, at the exact version listed: no range, no tag, no other version.",
+      "dato": "the dependencies of package.json and the packages the code imports, against the dependency list of the run",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.npmjs.com/cli/configuring-npm/package-json#dependencies (versión exacta frente a rango); docs.npmjs.com/cli/using-npm/config#save-exact",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ci-en-instalaciones-automaticas",
+      "regla": "Automated installs (CI, containers, scripts) run npm ci, never npm install.",
+      "dato": "the install commands of CI, container files and scripts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las órdenes de instalación del CI, de los ficheros de contenedor y de los scripts en busca de npm install o npm i",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.npmjs.com/cli/commands/npm-ci: pensado para entornos automatizados; instala exactamente el lockfile y nunca escribe package.json ni el lockfile",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "binarios-locales",
+      "regla": "Scripts call the binaries of declared dependencies by name; nothing is installed globally or fetched on the fly with npx.",
+      "dato": "the scripts of package.json and the commands they run",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los scripts en busca de -g/--global y de npx con un paquete que package.json no declara",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.npmjs.com/cli/using-npm/scripts: npm añade node_modules/.bin al PATH de los scripts; docs.npmjs.com/cli/commands/npx: npx descarga el paquete que no encuentra instalado",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-forzar-pares",
+      "regla": "A peer dependency conflict is resolved with compatible versions, never with --force or --legacy-peer-deps.",
+      "dato": "the install commands, scripts and .npmrc settings",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.npmjs.com/cli/using-npm/config#legacy-peer-deps: ignora las peerDependencies y no se recomienda; docs.npmjs.com/cli/using-npm/config#force",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

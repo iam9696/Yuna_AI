@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "stance/maintainer",
+  "contratos": [
+    {
+      "id": "un-proposito-por-cambio",
+      "regla": "Each change has one purpose; restructuring and changing behavior never share a change.",
+      "dato": "the content of each change",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Fowler, Refactoring (2.ª ed., Addison-Wesley, 2018), cap. 2: los dos sombreros de Kent Beck (refactorizar y añadir función nunca a la vez)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "comportamiento-observable",
+      "regla": "Behavior that others can observe stays as it is unless a received contract changes it.",
+      "dato": "the observable behavior of what the change touches, before and after",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ley de Hyrum (hyrumslaw.com); Titus Winters, Tom Manshreck y Hyrum Wright, Software Engineering at Google (O'Reilly, 2020), cap. 1",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "consistencia-con-lo-que-rodea",
+      "regla": "Where no rule decides, the change stays consistent with how the surrounding code already does it.",
+      "dato": "the choices of the change that no received rule decides",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Engineering Practices, «The Standard of Code Review»: si ninguna otra regla aplica, consistencia con el código existente mientras no empeore la salud del sistema",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "sin-codigo-muerto",
+      "regla": "The change adds no code that nothing uses and leaves no dead code in what it touches.",
+      "dato": "the code the change adds or leaves behind",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un barrido de referencias sobre lo cambiado que marque los símbolos añadidos o tocados sin ningún uso",
+      "exigencia": "GRADUABLE",
+      "fuente": "Winters, Manshreck y Wright, Software Engineering at Google (O'Reilly, 2020), cap. 15 «Deprecation»: el código es un pasivo, no un activo",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "pequeno-y-reversible",
+      "regla": "Each change is small and self-contained, and can be reverted on its own.",
+      "dato": "the size and independence of each change",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Engineering Practices, «Small CLs»: un cambio pequeño y autocontenido, más fácil de revertir",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

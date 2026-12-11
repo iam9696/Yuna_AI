@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "styling/ant_design",
+  "contratos": [
+    {
+      "id": "tema-con-configprovider",
+      "regla": "Theme customization goes through the theme prop of ConfigProvider (token for global tokens, components for per-component tokens), not through overriding the .ant-* class names.",
+      "dato": "where the work changes the look of antd components",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las hojas de estilo escritas en busca de selectores .ant-*",
+      "exigencia": "GRADUABLE",
+      "fuente": "ant.design/docs/react/customize-theme (Customize Theme): ConfigProvider con theme.token y theme.components",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-variables-less",
+      "regla": "Since antd 5 there are no Less variables: nothing customizes antd through modifyVars or by importing antd's .less files.",
+      "dato": "the style imports and the build options that touch antd",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear imports de ficheros .less de antd y el uso de modifyVars en la configuración de la build",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/ant-design/ant-design, docs/react/migration-v5.en-US.md (etiqueta 5.21.0, «v4 to v5»): antd 5 retira Less y pasa a CSS-in-JS",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mensajes-con-app",
+      "regla": "message, notification and Modal are called through App.useApp() under the App component, or through the useMessage, useNotification and Modal.useModal hooks, not through their static methods (message.success, Modal.confirm).",
+      "dato": "every call that opens a message, a notification or a confirmation modal",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear llamadas estáticas message.*, notification.* y Modal.confirm/info/success/error/warning",
+      "exigencia": "GRADUABLE",
+      "fuente": "ant.design/components/app: los métodos estáticos no consumen el contexto de ConfigProvider; App.useApp() sí",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "campos-por-form-item",
+      "regla": "A control inside a Form.Item with a name gets its value from the form: its starting value comes from initialValues or form.setFieldsValue, and the control sets no value, defaultValue or state of its own.",
+      "dato": "the controls wrapped by a named Form.Item and how their values are set",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los hijos de Form.Item con name en busca de props value, defaultValue o un onChange que escriba en estado propio",
+      "exigencia": "GRADUABLE",
+      "fuente": "ant.design/components/form, Form.Item: con name, el Form.Item inyecta value y onChange en el control; el valor inicial va en initialValues",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "filas-con-clave",
+      "regla": "Table rows have a unique key: each record of dataSource carries key, or rowKey names a unique field of the record.",
+      "dato": "the dataSource and the rowKey of every Table",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar en cada Table la prop rowKey o la presencia de key en los registros de dataSource",
+      "exigencia": "GRADUABLE",
+      "fuente": "ant.design/components/table: rowKey y la clave única de cada registro de dataSource",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

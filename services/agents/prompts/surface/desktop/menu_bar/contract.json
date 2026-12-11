@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "desktop/menu_bar",
+  "contratos": [
+    {
+      "id": "menus-estandar",
+      "regla": "The application's commands go in the platform's standard menus that fit them, such as File, Edit, View, Window and Help, in the platform's standard order.",
+      "dato": "the menus of the menu bar and their order",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la definición de la barra de menús y comparar sus menús y su orden con la lista estándar de la plataforma",
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, The menu bar: menús estándar y su orden; Microsoft, Windows User Experience Interaction Guidelines, Menus: menús estándar y su orden",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "desactivado-no-oculto",
+      "regla": "A command that cannot run in the current state stays in its menu, disabled; it is not hidden.",
+      "dato": "the menu items of commands unavailable in the current state",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Menus: los elementos no disponibles se atenúan y no se quitan; Microsoft, Windows User Experience Interaction Guidelines, Menus",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "elipsis-si-pide-mas",
+      "regla": "A menu item that needs more input before it acts ends its label with an ellipsis; one that acts at once does not.",
+      "dato": "the labels of the menu items",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, Menus: elipsis cuando el elemento pide más información antes de actuar; Microsoft, Windows User Experience Interaction Guidelines, Menus: puntos suspensivos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "todo-comando-alcanzable",
+      "regla": "Every command of the application is reachable from the menu bar, including the ones that also have a toolbar button or a shortcut.",
+      "dato": "the commands of the application, against the items of the menu bar",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar el registro de comandos de la aplicación con los elementos de la barra de menús y marcar el comando que no aparece",
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple Human Interface Guidelines, The menu bar: la barra de menús da acceso a los comandos de la aplicación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

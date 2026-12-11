@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/manufacturing/ceramics_glass",
+  "contratos": [
+    {
+      "id": "apto-para-alimentos-declarado",
+      "regla": "A ceramic or glass article is presented as suitable for contact with food, in words or by showing it holding food or drink, only as the input declares it compliant with the food contact materials rules and covered by its declaration of compliance.",
+      "dato": "each article the artifact presents, describes or shows as suitable for food or drink",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 1935/2004, sobre los materiales y objetos destinados a entrar en contacto con alimentos, art. 3 (requisitos generales) y art. 16 (declaración de conformidad); Directiva 84/500/CEE, relativa a los objetos de cerámica destinados a entrar en contacto con productos alimenticios (declaración escrita de conformidad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "indicacion-de-contacto-alimentario",
+      "regla": "An article for food contact that is sold without food carries the words «for food contact» (para contacto con alimentos), a specific indication of its use or the glass-and-fork symbol, and any instruction for safe use (oven, microwave, dishwasher) the input gives.",
+      "dato": "the food contact indication and the use instructions each food contact article the artifact labels or offers shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada ficha de artículo que la entrada declara para contacto con alimentos que busque la mención, la indicación de uso o el símbolo de la copa y el tenedor, y las instrucciones de uso que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 1935/2004, art. 15 (etiquetado: mención «para contacto con alimentos», indicación específica de uso o símbolo; instrucciones para un uso seguro y adecuado) y anexo II (símbolo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "declaracion-de-prestaciones",
+      "regla": "A ceramic or glass construction product (tiles, bricks, flat or insulating glass) is shown with the essential characteristics and the values or classes of its declaration of performance as the input gives them; no characteristic, value or class it does not declare is shown.",
+      "dato": "the technical characteristics, values and classes the artifact shows for each construction product",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar cada característica, valor y clase de la ficha con los de la declaración de prestaciones que da la entrada y fallar ante la que no figure o difiera",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 305/2011, por el que se establecen condiciones armonizadas para la comercialización de productos de construcción (declaración de prestaciones); Reglamento (UE) 2024/3110, que establece normas armonizadas para la comercialización de productos de construcción y lo sustituye de forma progresiva; UNE-EN 14411, baldosas cerámicas",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Custom orders, pottery or glassblowing courses, showroom visits, tile visualisers, sample requests and installer finders exist only as the input declares them; making ceramics or glass adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

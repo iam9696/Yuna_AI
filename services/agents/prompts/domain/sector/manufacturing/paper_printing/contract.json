@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/manufacturing/paper_printing",
+  "contratos": [
+    {
+      "id": "etiqueta-forestal-de-cadena-de-custodia",
+      "regla": "Paper or a printed product carries an FSC or PEFC label only as the input declares the chain-of-custody certificate that covers it, with the label type (FSC 100 %, FSC Mix, FSC Recycled; PEFC Certified, PEFC Recycled) and the licence or certificate code as the input gives them.",
+      "dato": "each FSC or PEFC label the artifact prints or shows, its type and its code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los textos, logotipos y pies de imprenta que localice FSC y PEFC y falle ante el que la entrada no declara cubierto por un certificado de cadena de custodia, o sin tipo de etiqueta o sin código",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "FSC-STD-40-004, certificación de la cadena de custodia; FSC-STD-50-001, requisitos para el uso de las marcas registradas FSC por los titulares de certificados; PEFC ST 2002, cadena de custodia de productos forestales; PEFC ST 2001, PEFC Trademarks Rules; Directiva 2005/29/CE, anexo I, punto 2",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "papel-reciclado-con-porcentaje",
+      "regla": "Paper or a printed product is called recycled only with the percentage of recycled fibre the input declares, stated next to the claim.",
+      "dato": "each recycled claim the artifact makes for a paper or printed product and the percentage it states",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los textos que localice «reciclado» y falle si no va acompañado de un porcentaje o si este difiere del que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ISO 14021, etiquetas y declaraciones ambientales: autodeclaraciones ambientales (contenido reciclado expresado como porcentaje); Directiva 2005/29/CE, art. 6.1, letra b) (composición del producto)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "gramaje-y-formato",
+      "regla": "Paper weight is stated in grams per square metre (g/m²), and sizes by their ISO 216 name or as width × height in millimetres, as the input gives them.",
+      "dato": "each paper weight and size the artifact states in offers, quotes or job sheets",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de las especificaciones que compruebe que los gramajes van en g/m² y los formatos con nombre ISO 216 o en milímetros",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 216, papel de escritura y ciertos tipos de impresos: formatos acabados, series A y B; ISO 536, papel y cartón: determinación del gramaje",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online print shops, price calculators, file uploads, design services, online proofs, express delivery and design templates exist only as the input declares them; making paper or printing adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

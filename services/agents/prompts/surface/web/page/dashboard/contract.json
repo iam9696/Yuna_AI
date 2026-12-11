@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/dashboard",
+  "contratos": [
+    {
+      "id": "cifra-con-contexto",
+      "regla": "Each figure says what it measures, its unit and the period it covers.",
+      "dato": "the label, unit and period of each figure on the dashboard",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Stephen Few, Information Dashboard Design: entre los errores comunes, dar un contexto insuficiente a los datos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-decoracion",
+      "regla": "Nothing on the dashboard is decoration that carries no data.",
+      "dato": "every visual element of the dashboard",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Stephen Few, Information Dashboard Design: entre los errores comunes, recargar la pantalla con decoración inútil",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "al-detalle",
+      "regla": "Each figure leads to the view that holds its detail, among the views the input declares.",
+      "dato": "the link from each figure to its detail, against the views the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ben Shneiderman, The Eyes Have It: A Task by Data Type Taxonomy for Information Visualizations: «overview first, zoom and filter, then details-on-demand»",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "estado-no-solo-color",
+      "regla": "A good, bad or alert status is never conveyed by colour alone.",
+      "dato": "the status marks of the figures",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.4.1 (Use of Color); Stephen Few, Information Dashboard Design: entre los errores comunes, el uso indebido o excesivo del color",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cifras-calculadas-fuera",
+      "regla": "The dashboard shows figures computed elsewhere from the data the input declares; it neither decides business rules nor shows sample figures.",
+      "dato": "the origin of each figure on the dashboard",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

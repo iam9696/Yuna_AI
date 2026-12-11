@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "documentation/version_selector",
+  "contratos": [
+    {
+      "id": "version-actual-expuesta",
+      "regla": "The control shows which version is being read, and the option of that version is exposed as the current one.",
+      "dato": "the version shown by the control and the state of its options",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad de páginas de varias versiones: el control muestra la versión de la página y solo esa opción está expuesta como actual o seleccionada",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA 1.2, atributo aria-current; WCAG 2.2, criterio 4.1.2 (Name, Role, Value)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "control-accesible",
+      "regla": "The control is operable by keyboard, and its accessible name says that it chooses the version.",
+      "dato": "the version control and its accessible name",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un navegador sin interfaz, abrir el control y elegir una versión solo con el teclado, y leer su nombre accesible",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 2.1.1 (Keyboard) y 4.1.2 (Name, Role, Value)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-cambio-al-elegir",
+      "regla": "Choosing an option does not change the page by itself unless the control says beforehand that it does.",
+      "dato": "what happens when an option of the control is chosen",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cambiar la opción elegida con el teclado sin confirmar y comprobar si la dirección cambia; si cambia, buscar el aviso previo en el control",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.2.2 (On Input)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "direcciones-estables",
+      "regla": "Each page of a published version has its own address, and that address does not change over time.",
+      "dato": "the addresses of the pages of each published version",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las direcciones de las páginas de cada versión publicada con las de la publicación anterior; una que desaparece sin redirección es defecto",
+      "exigencia": "GRADUABLE",
+      "fuente": "Tim Berners-Lee, «Cool URIs don't change» (w3.org/Provider/Style/URI)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "solo-versiones-publicadas",
+      "regla": "The options are the versions whose documentation is published, and each one leads to a page that exists.",
+      "dato": "the options of the control, against the published versions of the documentation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "seguir el destino de cada opción y comprobar que responde sin error y que su versión figura entre las publicadas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

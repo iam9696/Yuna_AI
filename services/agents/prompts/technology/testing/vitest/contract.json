@@ -1,0 +1,90 @@
+{
+  "eje": "technology",
+  "pieza": "testing/vitest",
+  "contratos": [
+    {
+      "id": "nombre-de-fichero",
+      "regla": "Test file names end in .test.ts or .spec.ts, or .test.tsx or .spec.tsx when they contain JSX.",
+      "dato": "the test files the work writes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre los ficheros de test escritos; `vitest run` no falla por un fichero que no recoge, lo salta",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "api-importada",
+      "regla": "describe, it, expect and vi are imported from vitest; no global test API is assumed.",
+      "dato": "the imports of each test file",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "entorno-dom-declarado",
+      "regla": "Tests run in a Node environment; a test that needs document or window declares a DOM environment, and only one the DATOS DE LA CORRIDA block declares.",
+      "dato": "the environment each test file runs in, against the dependency list of the run",
+      "comprueba": "SISTEMA",
+      "como": "el runner de vitest: sin entorno DOM, `document` no existe y el test cae; un entorno no instalado tumba la carga de la suite",
+      "exigencia": "GRADUABLE",
+      "fuente": "jsdom y happy-dom son paquetes aparte",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "mock-elevado",
+      "regla": "vi.mock is hoisted above the imports; its factory uses only the mocked module and what vi.hoisted returns.",
+      "dato": "every vi.mock call and its factory",
+      "comprueba": "SISTEMA",
+      "como": "el runner de vitest: una variable del fichero leída dentro de la fábrica no está inicializada al elevarse y la suite cae",
+      "exigencia": "GRADUABLE",
+      "fuente": "vitest.dev/api/vi#vi-mock: vi.mock se eleva al principio del fichero; vi.hoisted es la vía para valores que la fábrica necesita",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-estado-entre-tests",
+      "regla": "Each test restores the mocks, spies, fake timers and stubbed globals it sets before the next test runs.",
+      "dato": "the setup and teardown of each test",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "vitest.dev/api/vi: vi.restoreAllMocks, vi.useRealTimers y vi.unstubAllGlobals deshacen lo que instalan sus pares",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "una-pasada",
+      "regla": "Tests finish in a single non-interactive run, with no watch mode, no input and no dependence on file execution order.",
+      "dato": "the test suite as the system executes it",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "vitest.dev/guide/cli: `vitest run` hace una pasada sin modo watch; los ficheros corren en paralelo por defecto",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

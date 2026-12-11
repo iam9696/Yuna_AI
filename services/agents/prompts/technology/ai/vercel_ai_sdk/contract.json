@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "ai/vercel_ai_sdk",
+  "contratos": [
+    {
+      "id": "herramienta-con-input-schema",
+      "regla": "A tool is declared with tool() and its input schema in inputSchema, with AI SDK 5, where parameters no longer exists.",
+      "dato": "every tool definition passed to generateText or streamText",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las definiciones de tool() con la clave parameters; con los tipos de AI SDK 5 no compilan",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ai-sdk.dev/docs/migration-guides/migration-guide-5-0: parameters pasa a inputSchema en las herramientas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "pasos-con-stop-when",
+      "regla": "A call that must answer after its tools run sets stopWhen with a bound such as stepCountIs(n); with AI SDK 5 the default stops after the first step and maxSteps no longer exists.",
+      "dato": "every generateText or streamText call that passes tools",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ai-sdk.dev/docs/migration-guides/migration-guide-5-0: maxSteps se sustituye por stopWhen; ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling, multi-step calls",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "max-output-tokens",
+      "regla": "The output limit is set with maxOutputTokens, with AI SDK 5, where maxTokens no longer exists.",
+      "dato": "the output limit of every generation call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas de generación con la clave maxTokens; con los tipos de AI SDK 5 no compilan",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ai-sdk.dev/docs/migration-guides/migration-guide-5-0: maxTokens pasa a maxOutputTokens",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "respuesta-de-ui-message-stream",
+      "regla": "A route that streams to useChat returns result.toUIMessageStreamResponse(), with AI SDK 5.",
+      "dato": "the response of every route handler that serves a chat built with useChat",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los manejadores de ruta que llaman a streamText y devuelven toDataStreamResponse o toTextStreamResponse a un cliente con useChat",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ai-sdk.dev/docs/migration-guides/migration-guide-5-0: toDataStreamResponse pasa a toUIMessageStreamResponse; ai-sdk.dev/docs/ai-sdk-ui/chatbot",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "hooks-desde-ai-sdk-react",
+      "regla": "useChat and the other React hooks are imported from @ai-sdk/react, with AI SDK 5, where ai/react no longer exists.",
+      "dato": "the imports of the React hooks of the SDK",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports desde 'ai/react'; con AI SDK 5 el módulo no resuelve",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ai-sdk.dev/docs/migration-guides/migration-guide-5-0: los hooks de React viven en @ai-sdk/react",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "errores-del-stream-con-on-error",
+      "regla": "Errors of a streamText call are handled through its onError callback or the error parts of the stream; a try/catch around the call does not catch them.",
+      "dato": "the error handling of every streamText call",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ai-sdk.dev/docs/reference/ai-sdk-core/stream-text: streamText no lanza los errores, los entrega en el stream y en onError",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

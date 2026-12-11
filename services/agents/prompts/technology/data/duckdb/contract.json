@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "data/duckdb",
+  "contratos": [
+    {
+      "id": "duckdb-conexion-en-memoria",
+      "regla": "Use the same DuckDB connection for operations intended to share an unnamed in-memory database.",
+      "dato": "DuckDB connections used for shared in-memory state",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobar que una tabla creada es visible desde las conexiones consumidoras.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "duckdb.org documentation, Python API: Connection",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "duckdb-insercion-por-nombre",
+      "regla": "Use INSERT INTO BY NAME when DuckDB insertion must match source columns to destination columns by name.",
+      "dato": "DuckDB inserts with name-based column mapping",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "duckdb.org documentation, SQL Statements: INSERT, Insert Into By Name",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "duckdb-marco-visible",
+      "regla": "Keep a Python data frame referenced through a DuckDB replacement scan available under the referenced variable name when the query resolves it.",
+      "dato": "Python variables resolved by DuckDB replacement scans",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Ejecutar la consulta en su ámbito Python y comprobar la resolución del nombre del marco.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "duckdb.org documentation, Python Guides: SQL on Pandas",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "duckdb-csv-tipos-explicitos",
+      "regla": "Supply read_csv column types explicitly for columns whose required type differs from DuckDB's sampled inference.",
+      "dato": "DuckDB CSV columns with known inference mismatches",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "duckdb.org documentation, Data Import: CSV Auto Detection, Type Detection",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

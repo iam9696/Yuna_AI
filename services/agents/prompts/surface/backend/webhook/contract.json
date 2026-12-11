@@ -1,0 +1,66 @@
+{
+  "eje": "surface",
+  "pieza": "backend/webhook",
+  "contratos": [
+    {
+      "id": "firma-verificada",
+      "regla": "The signature of each incoming delivery is verified over the raw body with the shared secret, using a constant-time comparison, before anything is processed.",
+      "dato": "the verification of each incoming delivery",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "enviar una entrega con la firma alterada y otra con el cuerpo alterado y comprobar que ambas se rechazan sin efecto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Standard Webhooks specification (standardwebhooks.com), verificación de firmas; Stripe Docs, Webhooks: verificar las firmas de los eventos (docs.stripe.com/webhooks); MITRE CWE-208, Observable Timing Discrepancy",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "marca-de-tiempo",
+      "regla": "An incoming delivery whose signed timestamp falls outside the tolerance window is rejected.",
+      "dato": "the signed timestamp of each incoming delivery",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "reenviar una entrega válida con una marca de tiempo antigua y comprobar el rechazo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Standard Webhooks specification: marca de tiempo firmada contra ataques de repetición; Stripe Docs, Webhooks: prevención de ataques de repetición",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "evento-una-vez",
+      "regla": "Each event identifier is processed once; a redelivered event is acknowledged without being applied again.",
+      "dato": "the effects of each incoming event identifier",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "entregar dos veces el mismo evento y comprobar un solo efecto y dos acuses",
+      "exigencia": "GRADUABLE",
+      "fuente": "Stripe Docs, Webhooks: gestionar eventos duplicados; Standard Webhooks specification: identificador de mensaje para la idempotencia",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "destino-validado",
+      "regla": "An outgoing delivery goes only to a destination address checked against internal and private networks.",
+      "dato": "the destination address of each outgoing delivery",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "registrar un destino que resuelve a una dirección interna o privada y comprobar que no se le entrega nada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Server-Side Request Forgery Prevention Cheat Sheet; OWASP API Security Top 10 (2023), API7:2023 Server Side Request Forgery",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reintentos-de-salida",
+      "regla": "A failed outgoing delivery is retried a bounded number of times with a growing delay, carrying the same event identifier.",
+      "dato": "the retries of each failed outgoing delivery",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "apuntar a un destino que siempre falla y comprobar el número de reintentos, los intervalos crecientes y que todos llevan el mismo identificador",
+      "exigencia": "GRADUABLE",
+      "fuente": "Standard Webhooks specification: reintentos con espera creciente y el mismo identificador de mensaje",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "acuse-rapido",
+      "regla": "The receiver acknowledges a delivery as soon as it is verified and recorded, and the work the event triggers runs after the response.",
+      "dato": "the response to each incoming delivery and the work the event triggers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "entregar un evento cuyo trabajo es lento y comprobar que la respuesta llega antes de que el trabajo termine",
+      "exigencia": "GRADUABLE",
+      "fuente": "Stripe Docs, Webhooks: devolver rápidamente una respuesta 2xx antes de la lógica compleja; GitHub Docs, Best practices for using webhooks",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

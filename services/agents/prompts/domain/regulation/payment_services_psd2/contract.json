@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "regulation/payment_services_psd2",
+  "contratos": [
+    {
+      "id": "autenticacion-reforzada-del-proveedor",
+      "regla": "Every electronic payment the payer initiates through the artifact goes through the strong customer authentication of the payment service provider, linked to the amount and the payee; the artifact does not skip, imitate or replace it, and any exemption is the providers' decision.",
+      "dato": "the payment flow the artifact runs and the authentication step within it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2015/2366 (PSD2), art. 4, punto 30 (autenticación reforzada de cliente), art. 97.1, letra b), y art. 97.2 (vinculación dinámica); Reglamento Delegado (UE) 2018/389, arts. 10 a 18 (exenciones a criterio del proveedor); Real Decreto-ley 19/2018 de servicios de pago",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "bloqueo-del-importe-exacto",
+      "regla": "When the final amount is unknown as the payer consents, the payer agrees to the exact amount to block, nothing above it is blocked, and the final amount is passed on as soon as it is known.",
+      "dato": "each pre-authorisation or block of funds the artifact requests and the amount the payer agreed to",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar en cada solicitud de bloqueo el importe pedido con el importe aceptado por el pagador",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2015/2366 (PSD2), art. 75.1 y 75.2",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-recargo-por-medio-de-pago",
+      "regla": "No surcharge is added for paying with a consumer card or with a euro credit transfer or direct debit, and any other charge or reduction tied to a payment method is shown to the payer before the payment starts.",
+      "dato": "the charges and reductions the artifact attaches to each payment method and when it shows them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del pago que compare el total por cada medio de pago y compruebe que cualquier diferencia se muestra antes de iniciarlo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2015/2366 (PSD2), art. 62.4 y art. 60.1; Reglamento (UE) 2015/751 (tasas de intercambio de las tarjetas); Reglamento (UE) 260/2012 (transferencias y adeudos domiciliados en euros)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cobro-por-proveedor-autorizado",
+      "regla": "The artifact collects payments as the payee through an authorised payment service provider; it does not hold funds for others or move money between its users.",
+      "dato": "the flow of funds the artifact handles and who holds them at each step",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2015/2366 (PSD2), art. 11.1 (autorización como entidad de pago), art. 37.1 (prohibición de prestar servicios de pago sin serlo) y art. 3, letra b) (exclusión del agente comercial)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "These rules apply to the payments the input declares; no payment method, stored payment credential, wallet or recurring charge the input does not declare is added.",
+      "dato": "the payment methods and charges the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

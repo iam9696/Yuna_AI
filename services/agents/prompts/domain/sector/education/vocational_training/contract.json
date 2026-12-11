@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/education/vocational_training",
+  "contratos": [
+    {
+      "id": "grado-de-la-oferta",
+      "regla": "Each official vocational training offer is named with its grade, A to E, and the accreditation, certificate or title it leads to, as the input gives them; no offer is moved to another grade.",
+      "dato": "each official vocational training offer the artifact shows, its grade and what it leads to",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada oferta que la entrada marca como oficial lleva un grado de la lista cerrada A, B, C, D y E y el mismo grado y la misma acreditación, certificado o título que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 3/2022, de Ordenación e Integración de la Formación Profesional (oferta organizada en grados A, acreditación parcial de competencia; B, certificado de competencia; C, certificado profesional; D, ciclo formativo; E, curso de especialización)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "regimen-de-la-formacion-en-empresa",
+      "regla": "The in-company part of an official offer is described with the regime the input declares for it, general or intensive, and an intensive regime is not described without the training contract the input declares.",
+      "dato": "the in-company training period of each official offer and the regime the artifact gives it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ley Orgánica 3/2022, de Ordenación e Integración de la Formación Profesional (carácter dual de toda la formación profesional; formación en empresa de régimen general y de régimen intensivo, este con contrato de formación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "acreditacion-de-competencias-por-la-administracion",
+      "regla": "The accreditation of professional competence acquired through work experience or non-formal training is attributed only to the procedure of the competent administration the input declares; a provider's course prepares for it and does not grant it.",
+      "dato": "every claim the artifact makes about accrediting professional competence acquired through experience or non-formal training",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley Orgánica 3/2022, de Ordenación e Integración de la Formación Profesional (procedimiento de reconocimiento, evaluación, acreditación y registro de las competencias profesionales adquiridas por experiencia laboral u otras vías no formales, convocado por las administraciones competentes)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "curso-bonificable-declarado",
+      "regla": "A course is presented as eligible for the company's training credit (bonificable through FUNDAE) only as the input declares it.",
+      "dato": "each course the artifact presents as subsidised or bonificable for companies",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los cursos que el artefacto marca como bonificables con los que la entrada declara así",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 30/2015, por la que se regula el Sistema de Formación Profesional para el empleo en el ámbito laboral (formación programada por las empresas financiada mediante bonificaciones en las cotizaciones; Fundación Estatal para la Formación en el Empleo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Internship placement, job boards, employment guarantees, FUNDAE paperwork, online campuses, entry tests and course calendars appear only as the input declares them; being a vocational training provider adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

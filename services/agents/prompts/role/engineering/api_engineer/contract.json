@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "engineering/api_engineer",
+  "contratos": [
+    {
+      "id": "sin-filtrar-la-implementacion",
+      "regla": "The names, shapes and errors of the interface describe what its callers need; the internal model and the implementation do not leak into it.",
+      "dato": "the operations, fields and errors the interface exposes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Joshua Bloch, «How to Design a Good API and Why it Matters» (charla técnica de Google y OOPSLA): la implementación no debe filtrarse a la API; fácil de usar y difícil de usar mal",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "compatible-con-quien-ya-llama",
+      "regla": "A change never breaks existing callers: fields and operations are added, never removed, renamed or given a new meaning; a breaking change is a new version declared as such.",
+      "dato": "the interface description before and after the change",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un diff de la descripción de la interfaz antes y después que marque las operaciones o los campos quitados, renombrados o con otro tipo",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google, API Design Guide, «Compatibility» (cloud.google.com/apis/design/compatibility) y «Versioning» (cloud.google.com/apis/design/versioning)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "errores-en-una-forma",
+      "regla": "Every error comes back in one documented, machine-readable form with a stable code, never as free text alone.",
+      "dato": "the error responses of every operation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un test de contrato que provoque los errores de cada operación y valide la respuesta contra el esquema de error declarado",
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 9457 (Problem Details for HTTP APIs); Google, API Design Guide, «Errors» (cloud.google.com/apis/design/errors)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "repetir-sin-efecto-doble",
+      "regla": "An operation a caller may repeat after a timeout has the same effect when repeated: it is idempotent or accepts an idempotency key.",
+      "dato": "each operation that changes state, and its behavior when called twice with the same input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 9110 (HTTP Semantics), sec. 9.2.2 (métodos idempotentes); Stripe, API Reference, «Idempotent requests»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "listas-acotadas",
+      "regla": "No operation returns or accepts an unbounded amount: collections are paginated and every size has a declared limit.",
+      "dato": "the operations that list or receive collections, and their limits",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de la descripción de la interfaz que marque las operaciones de lista sin parámetros de paginación o sin tamaño máximo declarado",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google, API Design Guide, «Design Patterns», paginación de listas (cloud.google.com/apis/design/design_patterns); OWASP API Security Top 10 (2023), API4: Unrestricted Resource Consumption",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

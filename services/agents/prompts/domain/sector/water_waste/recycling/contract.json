@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/water_waste/recycling",
+  "contratos": [
+    {
+      "id": "fin-de-condicion-de-residuo",
+      "regla": "A material recovered from waste is presented as a product or secondary raw material, and not as waste, only as the input declares it meets the end-of-waste criteria set for it at EU or national level or decided for that case by the competent authority.",
+      "dato": "each recovered material the artifact sells, delivers or records, and whether it presents it as waste or as a product",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2008/98/CE, sobre los residuos, art. 6 (fin de la condición de residuo); Ley 7/2022, de residuos y suelos contaminados para una economía circular (fin de la condición de residuo: criterios de la UE, orden ministerial o decisión caso por caso de la comunidad autónoma); Reglamento (UE) n.º 333/2011 (chatarra de hierro, acero y aluminio), Reglamento (UE) n.º 1179/2012 (vidrio recuperado) y Reglamento (UE) n.º 715/2013 (chatarra de cobre)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "reciclado-solo-reprocesado",
+      "regla": "An operation is called recycling only when the waste is reprocessed into products, materials or substances; energy recovery, reprocessing into fuels and backfilling are not called recycling.",
+      "dato": "each operation the artifact names as recycling",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Directiva 2008/98/CE, art. 3, punto 17 (definición de reciclado, que excluye la valorización energética, la transformación en combustibles y las operaciones de relleno); Ley 7/2022, art. 2 (definiciones)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "codigo-de-operacion-r",
+      "regla": "Each recovery operation the artifact offers, records or documents is identified by its R code, from R1 to R13.",
+      "dato": "the recovery operation code of each operation the artifact offers, records or documents",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar cada código de operación de valorización contra la lista cerrada R1 a R13 y fallar ante la operación sin código o con un código fuera de la lista",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2008/98/CE, anexo II (operaciones de valorización); Ley 7/2022, anexo de operaciones de valorización",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Scrap buying prices, pickup at home or on site, container rental, recycling certificates for customers, recycling calculators and sales of recovered material exist only as the input declares them; recycling adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

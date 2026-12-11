@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "mobile/authentication",
+  "contratos": [
+    {
+      "id": "campos-rellenables",
+      "regla": "Credential fields accept paste and declare their content type: username, current password, new password or one-time code.",
+      "dato": "each credential field of the sign-in, sign-up and recovery screens",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del código de las pantallas: cada campo de credencial con su tipo de contenido declarado y ningún bloqueo del pegado",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.3.8 (Accessible Authentication (Minimum)): pegar y el gestor de contraseñas son el mecanismo que exime de la prueba cognitiva; NIST SP 800-63B (revisión 3), sección 5.1.1.2: el verificador debería permitir pegar; Apple Developer Documentation, Password AutoFill; Android Developers, «Optimize your app for autofill»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mostrar-contrasena",
+      "regla": "A password field offers a control that shows the password as it is typed.",
+      "dato": "each password field and the controls next to it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad de la pantalla: junto a cada campo de contraseña, un control con nombre accesible que alterna su visibilidad",
+      "exigencia": "GRADUABLE",
+      "fuente": "NIST SP 800-63B (revisión 3), sección 5.1.1.2: el verificador debería ofrecer mostrar el secreto, y no una serie de puntos, mientras se teclea",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "error-sin-revelar-cuenta",
+      "regla": "A failed sign-in, account creation or recovery request gives the same message whether the account exists or not.",
+      "dato": "the messages shown after a failed sign-in, account creation or recovery request",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "enviar cada petición con un identificador existente y con otro inexistente y comparar el mensaje y la respuesta",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Authentication Cheat Sheet (cheatsheetseries.owasp.org), «Authentication and Error Messages»; OWASP Forgot Password Cheat Sheet: la misma respuesta exista o no la cuenta",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "credenciales-en-almacen-seguro",
+      "regla": "Session tokens and credentials are kept only in the platform's secure credential storage, never in plain preferences, files or logs.",
+      "dato": "every place the app writes a session token or a credential",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del código en busca de tokens o credenciales escritos en preferencias, ficheros o registros, fuera del almacén seguro de la plataforma",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP MASVS, controles MASVS-STORAGE-1 (The app securely stores sensitive data) y MASVS-STORAGE-2 (The app prevents leakage of sensitive data)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cuenta-solo-cuando-hace-falta",
+      "regla": "Sign-in is asked for only when the user reaches a feature that needs an account; what needs none works without signing in.",
+      "dato": "the point of the app where sign-in is first required, against the features that need an account",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Apple App Store Review Guidelines, 5.1.1(v) (Account Sign-In): lo que no depende de la cuenta se usa sin iniciar sesión; Apple Human Interface Guidelines, Managing accounts: retrasar el inicio de sesión todo lo posible",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

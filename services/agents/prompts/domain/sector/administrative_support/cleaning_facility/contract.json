@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/administrative_support/cleaning_facility",
+  "contratos": [
+    {
+      "id": "biocida-sin-reclamo-de-inocuidad",
+      "regla": "Text that promotes a disinfection or pest-control service never describes the biocidal products used as low-risk, non-toxic, harmless, natural, environmentally friendly, animal friendly or similar.",
+      "dato": "the promotional text of each disinfection or pest-control service",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del texto promocional que busque esos calificativos («no tóxico», «inocuo», «natural», «ecológico», «respetuoso con los animales»…) junto a la desinfección o el control de plagas",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 528/2012 (biocidas), art. 72.3 (publicidad de biocidas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "eficacia-como-autorizada",
+      "regla": "A disinfecting effect, such as bactericidal, virucidal or fungicidal, is claimed only for products the input declares authorised for that effect, used as their authorisation and label state.",
+      "dato": "each efficacy claim the artifact makes for a disinfection service",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 528/2012, art. 17.5 (uso conforme a las condiciones de la autorización y al etiquetado); UNE-EN 1276 (actividad bactericida) y UNE-EN 14476 (actividad virucida), ensayos en los que se apoya la eficacia autorizada",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "plazo-de-reentrada",
+      "regla": "After a biocide treatment, the client is told how long people and animals stay out of the treated area and the ventilation needed, as the product label states.",
+      "dato": "the information the artifact gives the client after each biocide treatment",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 528/2012, art. 69.2 (la etiqueta indica el plazo hasta el siguiente acceso de personas o animales a la zona tratada y la ventilación necesaria)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Disinfection, pest control, gardening, maintenance, cleaning frequencies, eco-labelled products and certifications appear only as the input declares them; being a cleaning or facility services business adds none of them.",
+      "dato": "the services and claims the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

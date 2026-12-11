@@ -1,0 +1,62 @@
+{
+  "eje": "capability",
+  "pieza": "product/pricing_strategy",
+  "contratos": [
+    {
+      "id": "precio-referencia-del-comprador",
+      "regla": "Identify the buyer's next-best alternative when assessing the value supporting a price.",
+      "dato": "the reference alternative used in pricing",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Thomas T. Nagle and Georg Müller, The Strategy and Tactics of Pricing",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "precio-segmentos-por-valor",
+      "regla": "Distinguish buyer segments by their valuation of the offer rather than assuming one willingness to pay.",
+      "dato": "buyer segmentation in pricing analysis",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Thomas T. Nagle and Georg Müller, The Strategy and Tactics of Pricing",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "precio-respuesta-observada",
+      "regla": "Support a proposed price with evidence of buyer response at the price being evaluated.",
+      "dato": "evidence supporting a proposed price level",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Thomas T. Nagle and Georg Müller, The Strategy and Tactics of Pricing",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "precio-coste-no-valor",
+      "regla": "A markup on cost alone does not establish the value a buyer assigns to an offer.",
+      "dato": "claims of value-based pricing",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Thomas T. Nagle and Georg Müller, The Strategy and Tactics of Pricing",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

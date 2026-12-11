@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "payments/adyen",
+  "contratos": [
+    {
+      "id": "clave-api-en-servidor",
+      "regla": "The API key sent in the X-API-Key header is used only on the server; Drop-in and Components in the browser use the client key, limited to the allowed origins.",
+      "dato": "every Adyen credential the code reads and the place where it runs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código de cliente y el paquete servido al navegador en busca de la cabecera X-API-Key o de lecturas de la variable de la clave de API",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.adyen.com/development-resources/client-side-authentication: la clave de cliente con sus orígenes permitidos va en el navegador; la clave de API se queda en el servidor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "webhook-con-hmac",
+      "regla": "Each NotificationRequestItem is verified against its additionalData.hmacSignature with the webhook's HMAC key, through the HMAC validator of the Adyen library, before it is processed.",
+      "dato": "the handler that receives Adyen webhooks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba que envíe al manejador un elemento con hmacSignature alterada y espere que no se procese",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.adyen.com/development-resources/webhooks/verify-hmac-signatures: la firma viaja en additionalData.hmacSignature de cada elemento y se valida con la clave HMAC",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "autorizacion-por-webhook",
+      "regla": "A payment is authorised when its AUTHORISATION webhook arrives with success \"true\", a string; a resultCode of Pending or Received in the payment response is not a final result.",
+      "dato": "the signal the code takes as the authorisation of a payment",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.adyen.com/online-payments/payment-result-codes (Pending y Received no son definitivos; el resultado llega por webhook); docs.adyen.com/development-resources/webhooks/webhook-types (AUTHORISATION y su campo success)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "modificacion-por-webhook",
+      "regla": "A capture, refund or cancellation is requested on the pspReference of the original payment; its response with status received is not its outcome, which arrives in the CAPTURE, REFUND or CANCELLATION webhook.",
+      "dato": "every capture, refund or cancellation request and the signal its outcome is read from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.adyen.com, Modify a payment (captures, refunds, cancels): la respuesta síncrona es received y el resultado llega por webhook",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "endpoint-live-con-prefijo",
+      "regla": "Live requests go to the live endpoints with the account's live URL prefix; test credentials work only against the test endpoints, and live credentials only against the live ones.",
+      "dato": "the endpoint and credentials each environment uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer la construcción del cliente de Adyen y comprobar que el entorno LIVE lleva prefijo de URL y que entorno y credencial salen de la misma configuración",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.adyen.com/development-resources/live-endpoints: los endpoints live llevan el prefijo propio de la cuenta",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

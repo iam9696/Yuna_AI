@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "frontend/qwik",
+  "contratos": [
+    {
+      "id": "componentes-con-component-dolar",
+      "regla": "Components are declared with component$ and hold state with useSignal or useStore; React hooks such as useState or useEffect are not used.",
+      "dato": "the declaration and the state of each component",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los ficheros escritos en busca de componentes sin component$ y de imports de hooks de react",
+      "exigencia": "GRADUABLE",
+      "fuente": "qwik.dev/docs/components/overview/ y qwik.dev/docs/components/state/: component$ declara el componente; useSignal y useStore guardan su estado",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "capturas-serializables",
+      "regla": "A $ closure (component$, an on…$ handler, a task) captures only serializable values; a function it uses is itself wrapped in $ or declared at module level.",
+      "dato": "the variables captured by each $ closure",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar el optimizador de Qwik con la build: una captura de una función local no envuelta en $ o de un valor no serializable es error; ningún runner lo ejecuta hoy",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "qwik.dev/docs/advanced/dollar/ y qwik.dev/docs/guides/serialization/: lo que captura un cierre $ se serializa, y solo se admiten valores serializables",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "navegador-en-usevisibletask",
+      "regla": "Code that touches window, document or another browser API runs in useVisibleTask$ or an event handler; the component body and useTask$ also run on the server.",
+      "dato": "the reads of browser APIs in components and tasks",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el cuerpo de los component$ y de los useTask$ escritos en busca de window, document, localStorage o navigator",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "qwik.dev/docs/components/tasks/: useTask$ corre en el servidor y en el cliente; useVisibleTask$ solo en el navegador",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "preventdefault-declarado",
+      "regla": "preventDefault and stopPropagation are declared with the preventdefault:<event> and stoppropagation:<event> attributes, not called inside the handler.",
+      "dato": "the event handlers that cancel the default action or stop propagation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los manejadores on…$ escritos en busca de llamadas a event.preventDefault() o event.stopPropagation()",
+      "exigencia": "GRADUABLE",
+      "fuente": "qwik.dev/docs/components/events/: el manejador se ejecuta de forma asíncrona y preventDefault se declara con el atributo preventdefault:<evento>",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "datos-con-routeloader",
+      "regla": "Server data a route needs is loaded with a routeLoader$ exported from the route module and read through the hook it returns.",
+      "dato": "the server data each route reads and how it reaches the component",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "qwik.dev/docs/route-loader/: routeLoader$ se exporta desde el módulo de la ruta y devuelve un hook que da una señal de solo lectura",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

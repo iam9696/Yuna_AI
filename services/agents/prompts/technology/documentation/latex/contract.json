@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "documentation/latex",
+  "contratos": [
+    {
+      "id": "latex-motor-fontspec",
+      "regla": "Compile LaTeX documents using fontspec with XeLaTeX or LuaLaTeX rather than pdfLaTeX.",
+      "dato": "LaTeX engine selected for fontspec documents",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comparar el motor de compilación con la presencia de fontspec y ejecutar una compilación.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ctan.org/pkg/fontspec, fontspec package documentation",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "latex-etiqueta-tras-caption",
+      "regla": "Place a figure or table's LaTeX label after its caption has advanced the relevant counter.",
+      "dato": "placement of labels for captioned LaTeX floats",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "LaTeX2e unofficial reference manual, latexref.xyz: caption and label",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "latex-reservados-en-texto",
+      "regla": "Escape LaTeX reserved characters used as literal text outside verbatim-like contexts.",
+      "dato": "literal reserved characters in LaTeX text",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Compilar casos con caracteres reservados y contrastar su presencia literal en el texto extraído.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "LaTeX2e unofficial reference manual, latexref.xyz: Reserved characters",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "latex-referencias-estables",
+      "regla": "Rerun LaTeX after cross-reference data changes until the generated references stabilize.",
+      "dato": "auxiliary cross-reference data and rendered LaTeX references",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "LaTeX2e unofficial reference manual, latexref.xyz: Cross references",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "interface/data_table",
+  "contratos": [
+    {
+      "id": "cabeceras-asociadas",
+      "regla": "The table has column headers, and row headers where rows have one, programmatically associated with their cells.",
+      "dato": "the header cells of the table and their association with the data cells",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: celdas de cabecera presentes y cada celda de datos asociada a su cabecera en el árbol de accesibilidad",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.3.1 (Info and Relationships); W3C WAI Tables Tutorial (w3.org/WAI/tutorials/tables/)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nombre-de-la-tabla",
+      "regla": "The table has a caption or accessible name stating what it lists.",
+      "dato": "the caption or accessible name of the table",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad: la tabla con nombre accesible no vacío",
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C WAI Tables Tutorial, Caption & Summary (w3.org/WAI/tutorials/tables/caption-summary/)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "orden-anunciado",
+      "regla": "A sortable column is sorted with a control operable by keyboard, and the sorted column and its direction are exposed as state.",
+      "dato": "the sort controls and the sort state of each column",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM tras activar el control por teclado: estado de orden en la cabecera ordenada y en ninguna otra",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA Authoring Practices Guide, Sortable Table Example (w3.org/WAI/ARIA/apg/); WCAG 2.2, criterio 2.1.1 (Keyboard)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "desplazamiento-propio",
+      "regla": "A table wider than the viewport scrolls inside its own region, reachable by keyboard, while the rest of the page reflows.",
+      "dato": "the table's behaviour on a narrow viewport",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "renderizar a 320 píxeles CSS de ancho y comprobar que solo la región de la tabla desborda y que esa región recibe foco",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.4.10 (Reflow), excepción de las tablas de datos; criterio 2.1.1 (Keyboard)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "solo-datos-tabulares",
+      "regla": "A table carries tabular data only; layout is never built with a table.",
+      "dato": "every table in the interface",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WHATWG HTML Living Standard, §4.9.1 The table element: las tablas no deben usarse como ayuda de maquetación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

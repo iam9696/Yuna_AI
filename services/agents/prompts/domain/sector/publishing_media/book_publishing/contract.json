@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/publishing_media/book_publishing",
+  "contratos": [
+    {
+      "id": "precio-fijo-del-titulo",
+      "regla": "Each title published for sale in Spain carries the fixed retail price its publisher sets, shown as the input gives it, and that price is the reference for every sale to the final consumer.",
+      "dato": "the fixed price the artifact shows for each title and the price it uses for sales to consumers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la ficha de cada título que compare el precio fijo mostrado con el que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 10/2007, de la lectura, del libro y de las bibliotecas, capítulo sobre el precio fijo (el editor fija el precio de venta al público de los libros que edita o importa)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "descuento-maximo-del-cinco-por-ciento",
+      "regla": "A title is sold to the final consumer at between 95% and 100% of its fixed price; a larger discount is offered only in an exception of the law the input declares.",
+      "dato": "the sale price and any discount the artifact applies to each title sold to consumers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el precio de venta de cada título con su precio fijo y fallar ante un descuento superior al 5 % que la entrada no declare como excepción legal",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 10/2007, de la lectura, del libro y de las bibliotecas, capítulo sobre el precio fijo (precio de venta al consumidor final entre el 95 % y el 100 % del precio fijo, y excepciones tasadas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "contrato-de-edicion-por-escrito",
+      "regla": "A publishing contract offered to an author is in writing and states whether the assignment is exclusive, its territory, the number of copies or its minimum, the author's remuneration and the term to publish the work, never longer than two years.",
+      "dato": "the publishing contract or terms the artifact offers to authors",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/1996, texto refundido de la Ley de Propiedad Intelectual, contrato de edición (forma escrita, contenido mínimo y plazo de puesta en circulación de la obra no superior a dos años)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "traductor-acreditado",
+      "regla": "Each translated title names its translator, as the input gives it, as author of the translation.",
+      "dato": "the credits the artifact gives each translated title",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la ficha y de la página de créditos de cada título que la entrada marca como traducido y falle si falta el nombre del traductor",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/1996, texto refundido de la Ley de Propiedad Intelectual, art. 11 (las traducciones son objeto de propiedad intelectual) y art. 14.3 (derecho a exigir el reconocimiento de la condición de autor)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Excerpts, digital and audio editions, pre-orders, signed copies, manuscript submissions, reading guides and author tours exist only as the input declares them; being a publisher adds none of them.",
+      "dato": "the titles, editions and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

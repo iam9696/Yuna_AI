@@ -1,0 +1,90 @@
+{
+  "eje": "capability",
+  "pieza": "architecture/scalability_planning",
+  "contratos": [
+    {
+      "id": "objetivo-en-percentil",
+      "regla": "Response targets are stated as latency percentiles at a given load, never as averages.",
+      "dato": "the performance targets of the plan",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear los objetivos del plan y exigir percentil, valor y carga en cada uno",
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications, cap. 1 Describing Performance: percentiles frente a media; Google, Site Reliability Engineering, cap. 4 Service Level Objectives",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cuello-de-botella-primero",
+      "regla": "Scaling starts at the resource that saturates first under the declared load, identified by its utilization, saturation and errors.",
+      "dato": "the resource each scaling decision targets",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Brendan Gregg, The USE Method (brendangregg.com/usemethod.html)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "proceso-sin-estado",
+      "regla": "Processes that scale out keep no state between requests; state lives in a named store.",
+      "dato": "the state each scaled process holds between requests",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "The Twelve-Factor App, VI. Processes (12factor.net/processes)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "carga-con-cifras",
+      "regla": "Load is described with load parameters and the numbers the input declares; a number the input does not give is marked as an assumption.",
+      "dato": "the load figures the plan uses and where each comes from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications, cap. 1 Describing Load (parámetros de carga)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "capacidad-con-margen",
+      "regla": "Capacity is planned for the declared peak with room to lose an instance during it, never for the average load.",
+      "dato": "the capacity the plan provisions against the declared peak",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google, Site Reliability Engineering, cap. 1 Introduction, Demand Forecasting and Capacity Planning (capacidad N+2 para el pico)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sobrecarga-declarada",
+      "regla": "Beyond capacity, the system rejects or queues the excess load within a declared limit instead of slowing down every request.",
+      "dato": "the behavior of the system when load exceeds capacity",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google, Site Reliability Engineering, cap. 21 Handling Overload y cap. 22 Addressing Cascading Failures",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/manufacturing/leather_footwear",
+  "contratos": [
+    {
+      "id": "materiales-del-calzado",
+      "regla": "Footwear states the material that makes up at least 80 % of its upper, of its lining and sock, and of its outer sole, with the words or pictograms of the footwear labelling rules (leather, coated leather, textile, other materials), as the input gives them.",
+      "dato": "the material of each main component each item of footwear the artifact labels or offers states",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada ficha de calzado que busque las tres partes (empeine, forro y plantilla, suela) con un material de la lista cerrada de cuatro y lo compare con el que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 94/11/CE, relativa al etiquetado de los materiales utilizados en los principales componentes de los artículos de calzado (componentes, materiales y pictogramas; material que constituye al menos el 80 % de la superficie)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cuero-solo-si-es-piel",
+      "regla": "A material is called leather (cuero, piel) only as the input declares it animal hide or skin that keeps its natural fibrous structure; a synthetic, plastic or plant-based material is never called leather or presented as a kind of leather.",
+      "dato": "each use of the word leather, or its equivalents, the artifact makes for a material",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "UNE-EN 15987, cuero: terminología, definiciones clave para el comercio del cuero; Directiva 94/11/CE, anexo I (definición de cuero); Directiva 2005/29/CE, relativa a las prácticas comerciales desleales, art. 6.1, letra b) (composición del producto)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "especie-protegida-con-permiso",
+      "regla": "A product made from the skin of a species covered by the EU wildlife trade rules is offered only with the permit or certificate the input declares for it, and is named by its species as the input gives it.",
+      "dato": "each product of exotic or protected-species skin the artifact offers, its species and the permit or certificate it records",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 338/97, relativo a la protección de especies de la fauna y flora silvestres mediante el control de su comercio (aplicación de CITES en la Unión; certificados para la actividad comercial)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online shops, made-to-measure shoes, repairs, size guides, personalisation, leather care guides and outlet sales exist only as the input declares them; making leather goods or footwear adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

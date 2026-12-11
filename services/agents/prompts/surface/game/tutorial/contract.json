@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "game/tutorial",
+  "contratos": [
+    {
+      "id": "texto-a-su-ritmo",
+      "regla": "A tutorial prompt stays on screen until the player dismisses it or performs the step; no prompt advances on a timer.",
+      "dato": "each tutorial prompt and what makes it advance",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del código del tutorial que busque avances de texto disparados por un temporizador en lugar de por una entrada del jugador",
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines (gameaccessibilityguidelines.com), «Allow players to progress through text prompts at their own pace»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "instrucciones-repetibles",
+      "regla": "Every instruction the tutorial gives can be shown again from inside the game, during the tutorial and after it ends.",
+      "dato": "the instructions the tutorial gives and the way back to each one",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines, «Allow all narrative and instructions to be replayed»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "objetivo-recordable",
+      "regla": "The objective of the current tutorial step can be recalled at any moment of that step.",
+      "dato": "the objective of each tutorial step and the way to recall it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines, «Indicate / allow reminder of current objectives during gameplay»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "practica-sin-penalizacion",
+      "regla": "Failing a step while it is being taught costs the player no progress, lives or resources, and the player retries it until it is done.",
+      "dato": "the consequence of failing each tutorial step",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines, Include a means of practicing without failure, such as a practice level or sandbox mode",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ensenar-haciendo",
+      "regla": "Each mechanic is taught when the player first needs it, by having the player perform it; text shown before play does not teach a mechanic.",
+      "dato": "the moment and the form in which each mechanic is taught",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Celia Hodent, The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design, sobre el onboarding: aprender haciendo y enseñar en contexto, cuando hace falta; Game Accessibility Guidelines, «Include interactive tutorials»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

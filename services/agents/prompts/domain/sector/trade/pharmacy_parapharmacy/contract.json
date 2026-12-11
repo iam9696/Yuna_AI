@@ -1,0 +1,104 @@
+{
+  "eje": "domain",
+  "pieza": "sector/trade/pharmacy_parapharmacy",
+  "contratos": [
+    {
+      "id": "medicamentos-solo-en-farmacia",
+      "regla": "Medicines for human use are offered for sale only by a pharmacy open to the public; a parapharmacy offers none, non-prescription medicines included.",
+      "dato": "each medicine the artifact offers for sale and the establishment it attributes the sale to",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar cada producto en venta con el registro de medicamentos autorizados de la AEMPS (CIMA) y fallar si el vendedor que declara la entrada no es una oficina de farmacia",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2015, Ley de garantías y uso racional de los medicamentos y productos sanitarios (dispensación de medicamentos al público reservada a las oficinas de farmacia abiertas al público); Ley 14/1986, General de Sanidad",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "venta-a-distancia-solo-sin-receta",
+      "regla": "Only non-prescription medicines for human use are sold at a distance; no prescription-only medicine is offered, reserved or sent through the artifact.",
+      "dato": "each medicine the artifact offers, reserves or ships at a distance, and its prescription status",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar cada medicamento con opción de compra, reserva o envío con su condición de prescripción en el registro de la AEMPS (CIMA) y fallar ante el sujeto a prescripción médica",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2015, Ley de garantías y uso racional de los medicamentos y productos sanitarios (prohibición de la venta a distancia de medicamentos sujetos a prescripción); Real Decreto 870/2013, por el que se regula la venta a distancia al público, a través de sitios web, de medicamentos de uso humano no sujetos a prescripción médica",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "venta-a-distancia-desde-farmacia-notificada",
+      "regla": "Medicines are sold at a distance only as the input declares a pharmacy with its physical premises open to the public that has notified the distance sale to its competent health authority, and the sale is made from that pharmacy with its pharmacist's involvement.",
+      "dato": "the pharmacy the artifact presents as selling medicines at a distance, its premises and its notification to the health authority",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 870/2013, por el que se regula la venta a distancia al público, a través de sitios web, de medicamentos de uso humano no sujetos a prescripción médica (venta realizada por oficinas de farmacia abiertas al público, con intervención del farmacéutico, y comunicación previa a la autoridad competente de la comunidad autónoma); Directiva 2001/83/CE, art. 85 quater",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "logotipo-comun-de-venta-a-distancia",
+      "regla": "Every page that offers medicines at a distance shows the EU common logo for online sale of medicines, linked to the pharmacy's entry in the list of authorised online sellers of its competent authority, as the input gives that link.",
+      "dato": "each page of the artifact that offers medicines at a distance",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada página con oferta de medicamentos que busque el logotipo común y compruebe que enlaza con la dirección del listado de la autoridad competente que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2001/83/CE, art. 85 quater (logotipo común en cada página del sitio web relacionada con la oferta de medicamentos al público); Reglamento de Ejecución (UE) n.º 699/2014 de la Comisión, relativo al diseño del logotipo común; Real Decreto 870/2013",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "complemento-alimenticio-etiquetado",
+      "regla": "Each food supplement is offered under the name «food supplement» (complemento alimenticio) and shows, as the input gives them, the categories of nutrients or substances that characterise it, the recommended daily dose, the warning not to exceed it, the statement that it does not replace a varied diet and the warning to keep it out of the reach of young children.",
+      "dato": "the offer and labelling information of each food supplement the artifact sells",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la ficha de cada complemento alimenticio que busque la denominación, las categorías de nutrientes, la dosis diaria recomendada y las tres advertencias",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2002/46/CE, relativa a la aproximación de las legislaciones de los Estados miembros en materia de complementos alimenticios, art. 6.1 y 6.3; Real Decreto 1487/2009, relativo a los complementos alimenticios",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "complemento-sin-propiedades-curativas",
+      "regla": "No food supplement is presented as preventing, treating or curing a human disease.",
+      "dato": "the claims the artifact makes about each food supplement",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2002/46/CE, art. 6.2 (prohibición de atribuir a los complementos alimenticios la propiedad de prevenir, tratar o curar una enfermedad humana); Reglamento (UE) n.º 1169/2011, art. 7.3",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online medicine sales, prescription upload, medicine reservation, pharmacist chat, health checks, appointment booking, duty-pharmacy listings and loyalty cards exist only as the input declares them; running a pharmacy or a parapharmacy adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

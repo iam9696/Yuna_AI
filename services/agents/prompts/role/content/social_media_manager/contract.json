@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "content/social_media_manager",
+  "contratos": [
+    {
+      "id": "lo-comercial-se-identifica",
+      "regla": "Paid, sponsored or incentivized content is labeled as such in the post itself.",
+      "dato": "each post with a commercial relationship behind it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un cruce del plan de publicaciones con las marcadas como patrocinadas que exija la etiqueta de publicidad en el texto de cada una",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 34/2002 (LSSI-CE), art. 20.1 (las comunicaciones comerciales por vía electrónica son claramente identificables como tales); Directiva 2005/29/CE, anexo I (contenido editorial pagado sin indicarlo); FTC, 16 CFR Part 255, revelación de vínculos materiales",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "afirmacion-con-respaldo",
+      "regla": "Every claim a post makes about the product traces to the input; no invented figure, testimonial or benefit.",
+      "dato": "each claim about the product made in a post",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Directiva 2005/29/CE (prácticas comerciales desleales), art. 6 (acciones engañosas)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "derechos-de-lo-publicado",
+      "regla": "Every image, clip, track or quotation published has a license or permission that covers this use.",
+      "dato": "each third-party asset in a post",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un cruce de cada recurso del plan de publicaciones con un registro de licencias que exija una licencia que cubra el canal y el uso",
+      "exigencia": "GRADUABLE",
+      "fuente": "Real Decreto Legislativo 1/1996 (Texto Refundido de la Ley de Propiedad Intelectual), art. 17 (derechos exclusivos de explotación); Directiva 2001/29/CE, arts. 2 (reproducción) y 3 (comunicación al público)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "alternativa-y-subtitulos",
+      "regla": "Each image that carries information has a text alternative, and each video with speech has captions.",
+      "dato": "the images and videos of each post",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de cada publicación del plan que exija texto alternativo por imagen y subtítulos por vídeo",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 1.1.1 (Contenido no textual) y 1.2.2 (Subtítulos, grabado)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "una-sola-voz-en-un-incidente",
+      "regla": "During an incident, every post follows the one statement agreed by its owner; no post contradicts it or gets ahead of it.",
+      "dato": "the posts published while an incident is open",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "W. Timothy Coombs, Ongoing Crisis Communication: Planning, Managing, and Responding: respuesta rápida, exacta y coherente; hablar con una sola voz",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/professional_scientific_technical/research_lab",
+  "contratos": [
+    {
+      "id": "financiacion-publica-reconocida",
+      "regla": "Each project, result or publication the input declares as publicly funded acknowledges its funder with the reference, wording and emblem the funding terms require, as the input gives them.",
+      "dato": "the funding acknowledgement shown with each publicly funded project, result or publication",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada ficha de proyecto, resultado o publicación financiados que busque el financiador, la referencia y el emblema que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 38/2003, General de Subvenciones (obligación del beneficiario de dar publicidad al carácter público de la financiación); Reglamento (UE) 2021/1060, de disposiciones comunes de los fondos (visibilidad de la ayuda de la Unión y uso del emblema); Comisión Europea, Horizon Europe Model Grant Agreement (visibilidad de la financiación: emblema de la Unión y mención «Funded by the European Union»)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "autoria-declarada",
+      "regla": "Each publication, dataset or patent is credited to the authors or inventors the input declares, in the order it declares, and no contribution is attributed to someone the input does not name.",
+      "dato": "the authors and inventors the artifact lists for each publication, dataset or patent",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los autores listados de cada publicación con los que da la entrada o con los metadatos de su identificador persistente",
+      "exigencia": "GRADUABLE",
+      "fuente": "ALLEA, The European Code of Conduct for Research Integrity, edición revisada de 2023 (autoría: los autores responden del contenido y acuerdan el orden; reconocimiento de las contribuciones de otros)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "resultados-con-su-alcance",
+      "regla": "Each result carries the status the input gives it, such as preliminary, under review, published or replicated, and no claim goes beyond what the input declares the research shows.",
+      "dato": "the results the artifact reports and the claims it makes about them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ALLEA, The European Code of Conduct for Research Integrity, edición revisada de 2023 (fiabilidad y honestidad: comunicar los resultados de forma completa, transparente y sin exagerar su alcance)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "participacion-voluntaria-y-revocable",
+      "regla": "Every call for research participants states that taking part is voluntary and that consent can be withdrawn at any moment without any detriment.",
+      "dato": "the text of each call for research participants the artifact publishes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del texto de cada convocatoria de participantes que busque la voluntariedad de la participación y la posibilidad de retirar el consentimiento",
+      "exigencia": "GRADUABLE",
+      "fuente": "Ley 14/2007, de Investigación biomédica (consentimiento libre y revocable en cualquier momento sin perjuicio para la persona); Asociación Médica Mundial, Declaración de Helsinki (derecho a negarse a participar y a retirar el consentimiento en cualquier momento sin represalias)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Publication lists, project pages, team profiles, open datasets, equipment and service catalogues, job offers and calls for participants appear only as the input declares them; being a research lab adds none of them.",
+      "dato": "the sections and content the artifact shows, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

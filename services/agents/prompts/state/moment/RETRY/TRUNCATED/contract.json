@@ -1,0 +1,58 @@
+{
+  "eje": "state",
+  "pieza": "moment/RETRY/TRUNCATED",
+  "contratos": [
+    {
+      "id": "respuesta-entera-de-nuevo",
+      "regla": "The answer is emitted again whole, from its first line, in a single response; it never continues the cut text and is never split across responses.",
+      "dato": "the new response as a whole",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "recorte-por-forma",
+      "regla": "The length comes off the form: shorter values, no visible reasoning, no restating of the input.",
+      "dato": "the parts of the response that are not required content",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "medir el texto que precede al marcador estructural y los tramos de la respuesta copiados literalmente de la entrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "contenido-requerido-intacto",
+      "regla": "Every part the contract requires stays in; nothing required is left out to make the answer fit.",
+      "dato": "the parts the contract requires, in the new response",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "si-no-cabe-se-dice",
+      "regla": "When the complete answer cannot fit, the answer says so; it never stops partway through.",
+      "dato": "a response that cannot hold its complete content",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

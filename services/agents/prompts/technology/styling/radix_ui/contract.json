@@ -1,0 +1,46 @@
+{
+  "eje": "technology",
+  "pieza": "styling/radix_ui",
+  "contratos": [
+    {
+      "id": "partes-dentro-de-root",
+      "regla": "Every part of a Radix primitive (Trigger, Portal, Overlay, Content, Item) is rendered inside that primitive's Root.",
+      "dato": "the nesting of the parts of each primitive",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido del JSX que compruebe que cada parte X.* cuelga de su X.Root; fuera de él, la parte lanza un error de contexto al renderizar",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "radix-ui.com/primitives/docs/overview/introduction y la sección Anatomy de cada componente: las partes se componen dentro de Root",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "aschild-con-ref",
+      "regla": "A component placed under a part with asChild forwards the ref it receives and spreads every received prop onto one DOM element.",
+      "dato": "the components rendered as the child of a part with asChild",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "radix-ui.com/primitives/docs/guides/composition (Composition, Your component must spread props y Your component must forward ref)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estado-por-atributos-data",
+      "regla": "Styles for the state of a part target its data attributes (data-state, data-disabled, data-highlighted, data-side), not state copied by component code into class names.",
+      "dato": "the style rules that depend on the state of a part",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "radix-ui.com/primitives/docs/guides/styling (Styling with data attributes)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "controlado-con-callback",
+      "regla": "A controlled part receives its value prop together with its change handler (open with onOpenChange, value with onValueChange, checked with onCheckedChange); an uncontrolled one uses defaultOpen, defaultValue or defaultChecked.",
+      "dato": "the state props passed to each primitive",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el JSX de las primitivas en busca de open, value o checked sin su onOpenChange, onValueChange u onCheckedChange",
+      "exigencia": "GRADUABLE",
+      "fuente": "radix-ui.com/primitives/docs, API Reference de cada componente: open/onOpenChange, value/onValueChange, checked/onCheckedChange y sus default*",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

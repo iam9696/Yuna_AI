@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "interface/file_upload",
+  "contratos": [
+    {
+      "id": "etiqueta-y-limites",
+      "regla": "The control has a visible label and states, before a file is picked, the limits on type, size and number of files that it enforces.",
+      "dato": "the label and the instructions of the upload control, against the limits it enforces",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.3.2 (Labels or Instructions)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "alternativa-al-arrastre",
+      "regla": "A drop zone always comes with an equivalent control that opens the file picker by pointer click and by keyboard.",
+      "dato": "the ways the upload control lets the user pick files",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: junto a la zona de arrastre, un control enfocable con teclado cuya activación abre el selector de ficheros",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 2.1.1 (Keyboard) y 2.5.7 (Dragging Movements)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "rechazo-con-motivo",
+      "regla": "A file rejected for its type, size or count is named next to the control, with the reason and what would be accepted.",
+      "dato": "the message shown for each rejected file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "seleccionar un fichero fuera de los límites y comprobar en el DOM un texto de error asociado al control que nombra el fichero y el motivo",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 3.3.1 (Error Identification) y 3.3.3 (Error Suggestion)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "progreso-y-resultado",
+      "regla": "While a file uploads its progress is shown, and its completion or failure is exposed as a status message for that file.",
+      "dato": "the feedback of each file during and after its upload",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "simular una subida lenta y una fallida y leer del árbol de accesibilidad el progreso y el mensaje de estado de cada fichero",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 4.1.3 (Status Messages); Jakob Nielsen, 10 Usability Heuristics for User Interface Design, heurística 1 (Visibility of system status)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "validacion-donde-se-recibe",
+      "regla": "Storing, scanning and processing the files belong where they are received, and the checks the control makes on type and size do not replace the checks made there.",
+      "dato": "the checks on uploaded files and where each one runs",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP File Upload Cheat Sheet: la validación del lado del cliente se puede eludir; tipo, tamaño y contenido se validan en el servidor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

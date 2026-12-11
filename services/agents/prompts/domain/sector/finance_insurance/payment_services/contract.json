@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/finance_insurance/payment_services",
+  "contratos": [
+    {
+      "id": "salvaguarda-de-fondos-de-usuarios",
+      "regla": "Funds received from payment service users, or through another provider for executing their payment transactions, are kept separate from the provider's own funds and safeguarded, and are never used for the provider's own business.",
+      "dato": "how the artifact holds, records and uses the funds of payment service users",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2015/2366 (PSD2), art. 10 (requisitos de salvaguarda de los fondos de los usuarios); Real Decreto-ley 19/2018, de servicios de pago y otras medidas urgentes en materia financiera (salvaguarda de fondos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "cambio-del-contrato-marco-con-dos-meses",
+      "regla": "A change to the framework contract is proposed to the user on paper or another durable medium at least two months before the date it would apply, and the user can terminate the contract free of charge before that date.",
+      "dato": "the notice of each change to the framework contract the artifact sends and the termination option it offers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la fecha de envío de cada propuesta de modificación del contrato marco con su fecha de aplicación y fallar si hay menos de dos meses o falta la opción de resolver sin coste",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2015/2366 (PSD2), art. 54 (modificación de las condiciones del contrato marco con una antelación mínima de dos meses); Real Decreto-ley 19/2018",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "devolucion-de-operaciones-no-autorizadas",
+      "regla": "When the payer reports an unauthorised payment transaction, the payer's provider refunds its amount immediately, and at the latest by the end of the following business day, restoring the account to the state it would have had, unless it has reasonable grounds to suspect fraud and communicates them to the competent authority.",
+      "dato": "the handling of reports of unauthorised payment transactions the artifact supports and the time it takes to refund",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2015/2366 (PSD2), art. 73 (responsabilidad del proveedor del ordenante por operaciones de pago no autorizadas; devolución a más tardar al final del día hábil siguiente); Real Decreto-ley 19/2018",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "responsabilidad-del-ordenante-hasta-50-euros",
+      "regla": "The payer bears at most 50 euros of the losses from unauthorised transactions with a lost, stolen or misappropriated payment instrument, nothing for transactions after notifying the loss, and more only where the payer acted fraudulently or with gross negligence.",
+      "dato": "the payer liability the artifact states or applies for unauthorised transactions",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las condiciones y de la lógica de cargo que falle ante una responsabilidad del ordenante superior a 50 euros sin fraude ni negligencia grave, o ante cargos posteriores a la notificación",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2015/2366 (PSD2), art. 74 (responsabilidad del ordenante hasta un máximo de 50 euros por operaciones no autorizadas); Real Decreto-ley 19/2018",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "verificacion-del-beneficiario",
+      "regla": "Before the payer authorises a credit transfer in euros, the provider checks the payee's name against the account identifier the payer gives and tells the payer whether they match, nearly match, with the name that matches, or do not match.",
+      "dato": "the check of the payee the artifact performs and shows before a credit transfer in euros is authorised",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer la orden de una transferencia en euros y comprobar que, antes del paso que la autoriza, se muestra el resultado de la verificación del nombre del beneficiario frente al identificador de cuenta",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2024/886, por el que se modifican los Reglamentos (UE) n.º 260/2012 y (UE) 2021/1230 y otras normas en lo que respecta a las transferencias inmediatas en euros (servicio de verificación del beneficiario)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Wallets, cards, instant transfers, currency exchange, payment links, merchant dashboards and account aggregation exist only as the input declares them; being a payment provider adds none of them.",
+      "dato": "the payment services, instruments and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

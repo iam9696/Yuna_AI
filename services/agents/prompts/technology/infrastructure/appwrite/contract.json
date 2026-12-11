@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/appwrite",
+  "contratos": [
+    {
+      "id": "sdk-segun-el-lado",
+      "regla": "Browser and app code uses the client SDK with the user's session; the server SDK and API keys are used only on the server.",
+      "dato": "the Appwrite SDK each part of the code imports and the credentials it passes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código servido al navegador o distribuido en la app en busca de imports de node-appwrite, de setKey o de cadenas con forma de clave de API",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "appwrite.io/docs/sdks: SDK de cliente para navegador y apps, SDK de servidor con clave de API para entornos de confianza",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "permisos-por-rol",
+      "regla": "Write, update and delete permissions are granted to Role.user, Role.team or Role.users; Role.any is granted only to reads of public data.",
+      "dato": "every Permission the code or the configuration grants and the Role it grants it to",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas Permission.write, Permission.update, Permission.delete y Permission.create en busca de Role.any() y Role.guests()",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "appwrite.io/docs/advanced/platform/permissions: Permission y Role (any, guests, users, user, team)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "seguridad-por-documento",
+      "regla": "Permissions set on a single document take effect only when document security is enabled on its collection; with it off, only the collection's permissions apply.",
+      "dato": "the per-document permissions the code sets and the document security setting of their collection",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "appwrite.io/docs/products/databases/permissions: permisos de colección y seguridad por documento (documentSecurity)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ids-generados",
+      "regla": "New documents and files are created with ID.unique() unless the work declares a fixed ID for them.",
+      "dato": "the ID argument of every create call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas de creación y exigir ID.unique() o un identificador fijo que figure en la entrada del trabajo",
+      "exigencia": "GRADUABLE",
+      "fuente": "appwrite.io/docs/products/databases/documents: ID.unique() genera el identificador en el servidor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "consultas-con-query",
+      "regla": "Filters, ordering and limits are built with the Query helpers (Query.equal, Query.orderDesc, Query.limit and the rest); no query string is written by hand.",
+      "dato": "the queries every list call passes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los argumentos de consulta de las llamadas de listado en busca de literales de cadena que no salgan de un ayudante Query",
+      "exigencia": "GRADUABLE",
+      "fuente": "appwrite.io/docs/products/databases/queries: la clase Query",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

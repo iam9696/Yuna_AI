@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/water_waste/water_supply",
+  "contratos": [
+    {
+      "id": "apta-segun-control",
+      "regla": "Water is presented as fit for human consumption (apta para el consumo) only as the input declares it from the latest quality control of that supply zone.",
+      "dato": "each statement the artifact makes about whether the water of a supply zone is fit for human consumption",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 3/2023, por el que se establecen los criterios técnico-sanitarios de la calidad del agua de consumo, su control y suministro (calificación del agua como apta o no apta según el control de calidad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "incumplimiento-informado",
+      "regla": "A non-compliance or a restriction of use the input declares for a supply zone is shown to its users with the zone affected, the restriction and the recommendations the input gives.",
+      "dato": "each non-compliance or restriction of use the input declares, and what the artifact tells the users of the zone affected",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar cada incumplimiento o restricción declarado en la entrada con los avisos del artefacto y fallar ante el que no tenga aviso o le falte la zona, la restricción o las recomendaciones",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 3/2023 (información a la población en caso de incumplimiento de los valores paramétricos o de restricción del uso del agua, con las recomendaciones sanitarias); Directiva (UE) 2020/2184, relativa a la calidad de las aguas destinadas al consumo humano",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "datos-de-calidad-con-fecha",
+      "regla": "Quality data shown to users give each parameter with its value, its unit, the sampling date and the supply zone, as the input gives them.",
+      "dato": "each water quality value the artifact shows to users",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer los valores de calidad mostrados y fallar ante el que no tenga parámetro, valor, unidad, fecha de muestreo o zona de abastecimiento, o difiera del que da la entrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Real Decreto 3/2023 (información al usuario sobre la calidad del agua de consumo de su zona de abastecimiento); Directiva (UE) 2020/2184, art. 17 y anexo IV (información al público)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tarifa-aprobada-por-la-entidad",
+      "regla": "Water rates are shown as approved by the municipality or the public body the input declares; the operator is never presented as setting them.",
+      "dato": "each water rate the artifact shows, and who it presents as approving it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Real Decreto Legislativo 2/2004, texto refundido de la Ley Reguladora de las Haciendas Locales (tasas y prestaciones patrimoniales de carácter público no tributario por el suministro de agua, aprobadas por la entidad local)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online contracting of supply, smart meter readings, consumption charts, leak alerts, direct debit, water-saving tips and service-cut maps exist only as the input declares them; supplying water adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

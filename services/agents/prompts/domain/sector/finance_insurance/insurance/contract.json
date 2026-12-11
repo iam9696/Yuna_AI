@@ -1,0 +1,104 @@
+{
+  "eje": "domain",
+  "pieza": "sector/finance_insurance/insurance",
+  "contratos": [
+    {
+      "id": "exigencias-y-necesidades",
+      "regla": "Before an insurance contract is concluded, the client's demands and needs are specified from the information the client gives, and any contract proposed is consistent with them.",
+      "dato": "the questions the artifact asks before proposing an insurance contract and the match between the answers and the contract it proposes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2016/97, sobre la distribución de seguros, art. 20.1 (exigencias y necesidades del cliente; contrato propuesto coherente con ellas); Real Decreto-ley 3/2020, libro segundo (distribución de seguros y reaseguros privados)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "documento-de-informacion-del-producto-no-vida",
+      "regla": "Before a non-life insurance contract is concluded, the client receives the standardised insurance product information document of that product.",
+      "dato": "the moment the artifact gives the insurance product information document of each non-life product",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer la contratación de cada producto de no vida y comprobar que el documento de información previa normalizado se entrega antes del paso que la concluye",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2016/97, art. 20 (documento de información sobre el producto de seguro para los productos de seguro distintos del seguro de vida); Reglamento de Ejecución (UE) 2017/1469 (formato de presentación normalizado de ese documento); Real Decreto-ley 3/2020, libro segundo",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "documento-de-datos-fundamentales-en-seguros-de-inversion",
+      "regla": "Before a life insurance product with an investment component is contracted by a retail client, the client receives its key information document.",
+      "dato": "the moment the artifact gives the key information document of each insurance-based investment product",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer la contratación de cada seguro con componente de inversión y comprobar que el documento de datos fundamentales se entrega antes del paso que la concluye",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1286/2014, sobre los documentos de datos fundamentales relativos a los productos de inversión minorista vinculados y los productos de inversión basados en seguros (PRIIPs)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "clausulas-limitativas-destacadas",
+      "regla": "The clauses that limit the rights of the insured stand out in a special way in the policy and are specifically accepted in writing by the policyholder.",
+      "dato": "the presentation of the limiting clauses of each policy and the acceptance the artifact records for them",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la póliza que compruebe que las cláusulas que la entrada marca como limitativas van destacadas y que la contratación pide su aceptación específica, aparte de la aceptación general",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 50/1980, de Contrato de Seguro, art. 3 (las cláusulas limitativas de los derechos de los asegurados se destacan de modo especial y se aceptan específicamente por escrito)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "oposicion-a-la-prorroga",
+      "regla": "A policy that renews tacitly states its duration and that the policyholder can stop the renewal by written notice at least one month before the current period ends; no longer notice is asked of the policyholder.",
+      "dato": "the duration, renewal and notice period the artifact states for each policy",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de las condiciones de cada póliza que busque la duración y el plazo de oposición a la prórroga del tomador y falle si falta o si supera un mes",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 50/1980, de Contrato de Seguro, art. 22 (duración del contrato; oposición a la prórroga por notificación escrita con al menos un mes de antelación si se opone el tomador y dos meses si se opone el asegurador)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "resolucion-del-seguro-de-vida-en-30-dias",
+      "regla": "The policyholder of an individual life insurance contract lasting more than six months can terminate it, without giving reasons or paying a penalty, within 30 days of receiving the policy or the provisional cover document, and the artifact says so.",
+      "dato": "the termination right the artifact states and allows for each individual life policy",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 50/1980, de Contrato de Seguro, art. 83 a) (facultad del tomador de resolver el contrato individual de vida de duración superior a seis meses dentro de los 30 días siguientes a la entrega de la póliza o del documento de cobertura provisional)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online quote calculators, claims portals, 24-hour assistance, agent networks, multi-policy discounts, usage-based policies and customer apps exist only as the input declares them; being an insurer adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

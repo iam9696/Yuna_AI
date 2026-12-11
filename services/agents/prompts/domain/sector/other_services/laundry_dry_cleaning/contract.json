@@ -1,0 +1,48 @@
+{
+  "eje": "domain",
+  "pieza": "sector/other_services/laundry_dry_cleaning",
+  "contratos": [
+    {
+      "id": "proceso-segun-la-etiqueta-de-cuidado",
+      "regla": "Each garment is processed according to its care label symbols; a process the label excludes, or the processing of a garment without a care label, is applied only with the customer's recorded acceptance of the risk.",
+      "dato": "the process the artifact assigns to each garment, its care label and the acceptance it records",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el proceso asignado a cada prenda con los símbolos de su etiqueta de cuidado registrados y exigir la aceptación del riesgo cuando el proceso está excluido o la prenda no tiene etiqueta",
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 3758, Textiles — Care labelling code using symbols (lavado, blanqueo, secado, planchado y limpieza profesional); GINETEX, sistema internacional de etiquetado de cuidado",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-exclusion-de-responsabilidad",
+      "regla": "The service's terms do not exclude the business's liability for a garment lost or damaged by its own fault.",
+      "dato": "the terms and conditions the artifact shows for the service, and their clauses on loss and damage",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), cláusulas abusivas por limitar los derechos básicos del consumidor (exclusión o limitación de la responsabilidad del empresario por los daños o la pérdida causados por su culpa); Código Civil, art. 1766 (responsabilidad del depositario)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Pickup and delivery, order tracking, subscriptions, express service, self-service machines, garment repairs and online payment appear only as the input declares them; being a laundry or dry cleaner adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

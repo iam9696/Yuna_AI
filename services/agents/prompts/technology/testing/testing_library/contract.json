@@ -1,0 +1,90 @@
+{
+  "eje": "technology",
+  "pieza": "testing/testing_library",
+  "contratos": [
+    {
+      "id": "prioridad-de-consultas",
+      "regla": "Queries follow the Testing Library priority: getByRole with its accessible name first, then label, placeholder, text and display value queries, then alt text and title, and getByTestId last; container.querySelector is not used.",
+      "dato": "every query the tests make against the rendered output",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "testing-library.com/docs/queries/about#priority",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "consultas-por-screen",
+      "regla": "Queries go through screen, not through the object render returns.",
+      "dato": "the queries of each test and where they are called from",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido del AST en busca de consultas getBy, queryBy o findBy tomadas del valor que devuelve render",
+      "exigencia": "GRADUABLE",
+      "fuente": "testing-library.com/docs/queries/about#screen; Kent C. Dodds, «Common mistakes with React Testing Library» (Not using screen)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "variante-de-consulta",
+      "regla": "getBy queries what must be present, queryBy only asserts absence, and findBy is awaited for what appears later; a waitFor callback holds assertions only, never side effects.",
+      "dato": "the query variants and the waitFor callbacks of each test",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido del AST en busca de queryBy con una aserción que no es de ausencia, de findBy sin await y de fireEvent, userEvent o render dentro de un callback de waitFor",
+      "exigencia": "GRADUABLE",
+      "fuente": "testing-library.com/docs/queries/about#types-of-queries; testing-library.com/docs/dom-testing-library/api-async#waitfor; Kent C. Dodds, «Common mistakes with React Testing Library» (query* solo para la no existencia; efectos laterales en waitFor)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "user-event-con-setup",
+      "regla": "User interactions go through user-event 14: userEvent.setup() is called before rendering and every action is awaited; fireEvent covers only events user-event cannot produce.",
+      "dato": "the user interactions of each test",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido del AST en busca de acciones de user-event sin await, de llamadas directas a userEvent.click y similares sin setup, y de fireEvent para eventos que user-event cubre",
+      "exigencia": "GRADUABLE",
+      "fuente": "testing-library.com/docs/user-event/intro (user-event 14: API asíncrona y userEvent.setup()); testing-library.com/docs/user-event/setup (llamar a setup antes de renderizar); Kent C. Dodds, «Common mistakes with React Testing Library» (Not using @testing-library/user-event)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "limpieza-entre-tests",
+      "regla": "Each test starts with an empty document: with a test runner that injects no global afterEach, the test setup calls cleanup in afterEach.",
+      "dato": "the test setup and the global API of the test runner",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar en el setup de los tests que cleanup se llama en afterEach cuando el runner no expone afterEach global (vitest con globals en false, su valor por defecto)",
+      "exigencia": "GRADUABLE",
+      "fuente": "testing-library.com/docs/react-testing-library/api#cleanup (cleanup se llama sola si el framework de test inyecta un afterEach global; si no, hay que llamarla tras cada test)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-act-adicional",
+      "regla": "render, fireEvent, user-event actions and the async utilities are never wrapped in an extra act call.",
+      "dato": "the act calls of each test",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido del AST en busca de act() cuyo callback solo contiene render, fireEvent, acciones de user-event, waitFor o findBy",
+      "exigencia": "GRADUABLE",
+      "fuente": "Kent C. Dodds, «Common mistakes with React Testing Library» (Wrapping things in act unnecessarily); testing-library.com/docs/react-testing-library/api (render y fireEvent ya van envueltos en act)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

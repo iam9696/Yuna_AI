@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "regulation/digital_services_act",
+  "contratos": [
+    {
+      "id": "intermediario-solo-si-aloja",
+      "regla": "The artifact is an intermediary service only when it stores or transmits content its users provide; a site that publishes only its owner's content is not one.",
+      "dato": "the content the artifact stores or publishes and who provides it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2022/2065 (Reglamento de Servicios Digitales), art. 3, letra g) (servicio intermediario: mera transmisión, memoria caché y alojamiento de datos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "punto-de-contacto-para-usuarios",
+      "regla": "A single point of contact lets users communicate directly and quickly by electronic means, and it does not rely only on automated tools.",
+      "dato": "the point of contact the artifact offers its users",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de las páginas públicas que busque el punto de contacto y compruebe que ofrece un medio que no es solo un asistente automático",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2022/2065, art. 12.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "condiciones-claras-de-moderacion",
+      "regla": "The terms state, in plain language and in an easily accessible place, which content and uses are restricted and how moderation works, including any automated decision and any human review.",
+      "dato": "the terms and conditions the artifact publishes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2022/2065, art. 14.1",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "notificacion-de-contenido-ilicito",
+      "regla": "Anyone can report content they consider illegal through an easy electronic mechanism that takes the reasons, the exact location of the content, the reporter's name and email, and a statement of good faith.",
+      "dato": "the mechanism for reporting illegal content and the information it takes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del formulario de notificación que busque los campos de motivo, ubicación exacta, nombre, correo y declaración de buena fe",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2022/2065, art. 16.1 y 16.2",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "motivacion-de-cada-restriccion",
+      "regla": "Every restriction placed on a user's content or account comes with a clear and specific statement of reasons naming the restriction, the facts, whether automated means were used, the legal or contractual ground, and the redress available.",
+      "dato": "the notice the artifact sends to a user whose content or account is restricted",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2022/2065, art. 17.1 y 17.3",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "These rules apply to the user content the input declares; no reviews, comments, uploads, profiles or marketplace the input does not declare are added.",
+      "dato": "the user content features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

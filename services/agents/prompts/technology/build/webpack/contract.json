@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "build/webpack",
+  "contratos": [
+    {
+      "id": "modo-explicito",
+      "regla": "Every webpack build sets mode to production or development; none relies on the default.",
+      "dato": "the mode of each webpack configuration or command",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear la configuración de webpack y las órdenes de los scripts en busca de mode o --mode; webpack solo avisa cuando falta",
+      "exigencia": "GRADUABLE",
+      "fuente": "webpack.js.org/configuration/mode: sin mode, webpack usa production y emite un aviso",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-polyfills-de-node",
+      "regla": "Browser code imports no Node built-in module; webpack 5 does not polyfill them, and resolve.fallback only maps to a polyfill package the DATOS DE LA CORRIDA block lists.",
+      "dato": "the imports of code bundled for the browser and the resolve.fallback entries",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar el build: con target web, el import de un módulo interno de Node sin fallback falla con «Module not found» y el aviso BREAKING CHANGE de webpack 5",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "webpack.js.org/configuration/resolve/#resolvefallback; webpack.js.org/blog/2020-10-10-webpack-5-release/ (se retiran los polyfills automáticos de Node.js)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "modulos-de-recurso",
+      "regla": "Images, fonts and other static files are handled by asset modules (asset/resource, asset/inline, asset/source or asset), not by file-loader, url-loader or raw-loader.",
+      "dato": "the module.rules that handle static files",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear module.rules en busca de file-loader, url-loader o raw-loader",
+      "exigencia": "GRADUABLE",
+      "fuente": "webpack.js.org/guides/asset-modules: los asset modules de webpack 5 sustituyen a raw-loader, url-loader y file-loader",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "orden-de-loaders",
+      "regla": "The loaders of a rule are listed in reverse order of application: the last loader in use runs first.",
+      "dato": "the use array of each rule in module.rules",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "webpack.js.org/concepts/loaders: los loaders se evalúan de derecha a izquierda (de abajo arriba)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "valores-de-compilacion",
+      "regla": "Browser code reads build-time values only through identifiers that DefinePlugin replaces; it reads no process.env value other than NODE_ENV.",
+      "dato": "the build-time values that browser code reads",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "webpack.js.org/plugins/define-plugin; webpack.js.org/configuration/optimization/#optimizationnodeenv: mode fija process.env.NODE_ENV",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "hash-de-contenido",
+      "regla": "Production output file names carry [contenthash].",
+      "dato": "output.filename and the asset file names of the production build",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear output.filename y output.assetModuleFilename de la configuración de producción en busca de [contenthash]",
+      "exigencia": "GRADUABLE",
+      "fuente": "webpack.js.org/guides/caching: [contenthash] cambia solo cuando cambia el contenido del fichero",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

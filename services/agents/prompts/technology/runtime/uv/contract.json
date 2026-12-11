@@ -1,0 +1,76 @@
+{
+  "eje": "technology",
+  "pieza": "runtime/uv",
+  "contratos": [
+    {
+      "id": "lock-versionado",
+      "regla": "uv.lock is committed, and automated installs run uv sync --locked.",
+      "dato": "uv.lock and the uv sync commands of CI, container files and scripts",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un glob sobre uv.lock y una lectura de las órdenes de CI, ficheros de contenedor y scripts; con --locked, uv sync falla si el lockfile no casa con pyproject.toml. Ningún runner del repositorio ejecuta uv hoy",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.astral.sh/uv/concepts/projects/layout/ (uv.lock se versiona); docs.astral.sh/uv/concepts/projects/sync/ (--locked falla si el lockfile no está al día; --frozen lo usa sin comprobarlo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "dependencias-y-grupo-dev",
+      "regla": "Runtime dependencies are declared in the dependencies of the [project] table; development and test tools go in the dev group of [dependency-groups], and production installs run uv sync --no-dev.",
+      "dato": "the dependency tables of pyproject.toml and the production install command",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.astral.sh/uv/concepts/projects/dependencies/ (project.dependencies; las dependencias de desarrollo van en [dependency-groups], PEP 735, y uv add --dev escribe en el grupo dev); docs.astral.sh/uv/reference/cli/ (uv sync --no-dev)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "uv-add-sin-pip",
+      "regla": "Dependencies change only through uv add and uv remove; pip install and uv pip install never install into the project environment.",
+      "dato": "the commands of scripts, CI and container files that install packages",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las órdenes de scripts, CI y ficheros de contenedor en busca de pip install y uv pip install en un proyecto con uv.lock",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.astral.sh/uv/concepts/projects/dependencies/ (uv add y uv remove actualizan pyproject.toml y uv.lock); docs.astral.sh/uv/pip/ (la interfaz pip trabaja sobre el entorno sin pasar por el lockfile del proyecto)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "requires-python",
+      "regla": "pyproject.toml declares requires-python, and the interpreter pinned in .python-version satisfies it.",
+      "dato": "requires-python in pyproject.toml and the .python-version file",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear pyproject.toml y .python-version y comprobar la versión fijada contra el especificador de requires-python",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.astral.sh/uv/concepts/python-versions/ (.python-version y uv python pin)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "miembros-del-workspace",
+      "regla": "Workspace members are listed in members of [tool.uv.workspace], and a member that depends on another declares it in [tool.uv.sources] with workspace = true.",
+      "dato": "the [tool.uv.workspace] table and the internal dependencies of each member",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el pyproject.toml raíz y el de cada miembro: una dependencia que nombra a otro miembro sin su entrada workspace = true en tool.uv.sources es defecto",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.astral.sh/uv/concepts/projects/workspaces/",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

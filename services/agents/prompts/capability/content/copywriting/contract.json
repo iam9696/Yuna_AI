@@ -1,0 +1,131 @@
+{
+  "eje": "capability",
+  "pieza": "content/copywriting",
+  "contratos": [
+    {
+      "id": "titular-con-beneficio",
+      "regla": "The headline states what the reader gets, and the text that follows delivers what it promises.",
+      "dato": "the headline of each piece and the text that follows it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "David Ogilvy, Ogilvy on Advertising: los titulares que prometen un beneficio al lector",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "State in the headline what the reader gets, and deliver in the text that follows what the headline promises.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "rasgo-con-beneficio",
+      "regla": "Each feature the text names comes with what it does for the reader.",
+      "dato": "each feature of the offer the text names",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Robert W. Bly, The Copywriter's Handbook: rasgos frente a beneficios",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Bring with each feature the text names what it does for the reader.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "palabras-de-la-audiencia",
+      "regla": "The text uses the words and the register of the declared audience, not trade or internal terms that audience does not use.",
+      "dato": "the vocabulary and register of the text, against the audience the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 24495-1 (Plain language, Part 1: Governing principles and guidelines): el texto se escribe para sus lectores previstos, con palabras que conocen",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Write with the words and the register of the declared audience, not trade or internal terms that audience does not use.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "afirmacion-con-respaldo",
+      "regla": "Every claim about the offer — a figure, a result, a comparison, a testimonial — is backed by something the input states.",
+      "dato": "each claim the text makes about the offer",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "extraer las cifras, los porcentajes y las citas entre comillas del texto y comprobar que cada una figura en la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2005/29/CE (prácticas comerciales desleales), art. 6 (acciones engañosas); Ley 3/1991 de Competencia Desleal, art. 5 (actos de engaño)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Back every claim about the offer — a figure, a result, a comparison, a testimonial — with something the input states.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "EVI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "sin-urgencia-falsa",
+      "regla": "No urgency, scarcity or deadline is stated that the input does not declare as true.",
+      "dato": "each statement of urgency, scarcity or deadline in the text",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2005/29/CE, anexo I, punto 7: afirmar falsamente que un producto solo estará disponible durante un período muy limitado para provocar una decisión inmediata",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "State no urgency, scarcity or deadline that the input does not declare as true.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    }
+  ]
+}

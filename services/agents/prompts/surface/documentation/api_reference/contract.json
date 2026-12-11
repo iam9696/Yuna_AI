@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "documentation/api_reference",
+  "contratos": [
+    {
+      "id": "entrada-por-elemento",
+      "regla": "Each element of the public interface has its own entry, and no entry documents an element that is not public.",
+      "dato": "the entries of the reference, against the elements of the public interface",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la lista de nombres que exporta el punto de entrada público con la lista de entradas de la referencia, en los dos sentidos",
+      "exigencia": "GRADUABLE",
+      "fuente": "semver.org, Semantic Versioning 2.0.0, punto 1: la API pública declarada ha de ser precisa y completa; diataxis.fr/reference/ (Daniele Procida, Diátaxis): la referencia describe la maquinaria de forma completa y exacta",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contenido-de-la-entrada",
+      "regla": "Each entry gives the signature, every parameter with its type, whether it is optional and its default, the result, and the failures it can report.",
+      "dato": "the content of each entry of the reference",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar en cada entrada la presencia de firma, parámetros con tipo, opcionalidad y valor por defecto, resultado y fallos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Joshua Bloch, Effective Java (3.ª ed.), «Write doc comments for all exposed API elements»: el comentario de cada elemento expuesto describe su contrato, parámetros, resultado y excepciones",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "firma-igual-al-codigo",
+      "regla": "The signatures shown match the code of the release the page documents.",
+      "dato": "the signatures in the reference, against the code of the documented release",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "generar las firmas desde el código de la versión documentada y compararlas con las que muestra cada entrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "Andrew Hunt y David Thomas, The Pragmatic Programmer, principio DRY: la documentación de la interfaz se genera del código en vez de mantener dos copias",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "obsoleto-marcado",
+      "regla": "A deprecated element is marked as deprecated in its entry, with the release that deprecated it and its replacement.",
+      "dato": "the entries of deprecated elements",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar las marcas de obsoleto del código con las entradas de la referencia y comprobar en cada una la versión y el sustituto",
+      "exigencia": "GRADUABLE",
+      "fuente": "semver.org, Semantic Versioning 2.0.0, FAQ «How should I handle deprecating functionality?»: al marcar algo obsoleto se actualiza la documentación para avisar del cambio",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "describe-sin-ensenar",
+      "regla": "Entries describe and do not instruct: procedures and walkthroughs stay out, and an entry may carry a short example of use.",
+      "dato": "the text of each entry of the reference",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "diataxis.fr/reference/ (Daniele Procida, Diátaxis): la referencia describe y solo describe; los ejemplos breves de uso ilustran sin desviar a la instrucción",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

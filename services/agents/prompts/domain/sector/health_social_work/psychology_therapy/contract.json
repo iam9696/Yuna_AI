@@ -1,0 +1,48 @@
+{
+  "eje": "domain",
+  "pieza": "sector/health_social_work/psychology_therapy",
+  "contratos": [
+    {
+      "id": "psicologia-sanitaria-con-habilitacion",
+      "regla": "Psychological assessment and intervention on health is attributed only to a General Health Psychologist or a specialist in Clinical Psychology the input declares; a psychology graduate without either, a coach or a therapist is not presented as providing health psychology.",
+      "dato": "each psychological service on health the artifact offers and the professional and qualification it attributes it to",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 33/2011, General de Salud Pública, disposición adicional séptima (Psicólogo General Sanitario como profesión sanitaria titulada); Real Decreto 183/2008, por el que se determinan y clasifican las especialidades en Ciencias de la Salud (Psicología Clínica)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "menor-con-consentimiento-de-ambos-progenitores",
+      "regla": "Psychological care of a minor under 16 is recorded with the consent of both holders of parental authority, as the input gives it; the consent of one alone is recorded only in the case of the legal exception for gender or domestic violence the input declares.",
+      "dato": "the consent the artifact records for the psychological care of each minor",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada alta de un paciente menor de dieciséis años lleva el consentimiento de los dos titulares de la patria potestad o la marca de la excepción legal que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Código Civil, art. 156 (ejercicio conjunto de la patria potestad; atención psicológica de los hijos menores con el consentimiento de un solo progenitor en los supuestos de violencia de género o doméstica, en la redacción de la Ley Orgánica 8/2021); Ley 41/2002, básica reguladora de la autonomía del paciente, art. 9 (consentimiento por representación; el menor de dieciséis años o más consiente por sí mismo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online therapy, self-assessment tests, crisis lines, group workshops, blog articles, couples therapy and session packs appear only as the input declares them; being a psychology practice adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

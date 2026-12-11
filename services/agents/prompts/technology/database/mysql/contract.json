@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "database/mysql",
+  "contratos": [
+    {
+      "id": "texto-en-utf8mb4",
+      "regla": "Tables and text columns use the utf8mb4 character set; utf8 and utf8mb3 are not declared.",
+      "dato": "the character set of every table, text column and connection",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el DDL escrito y la configuración de la conexión y listar las declaraciones utf8 o utf8mb3",
+      "exigencia": "GRADUABLE",
+      "fuente": "dev.mysql.com/doc/refman/8.4/en/charset-unicode-utf8mb3.html: utf8mb3 está obsoleto, utf8 es su alias y solo guarda caracteres de hasta tres bytes; dev.mysql.com/doc/refman/8.4/en/charset-unicode-utf8mb4.html",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "motor-innodb",
+      "regla": "Every table uses the InnoDB storage engine; no table declares MyISAM or another engine without transactions.",
+      "dato": "the ENGINE clause of every CREATE TABLE and ALTER TABLE",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el DDL escrito y listar las cláusulas ENGINE distintas de InnoDB",
+      "exigencia": "GRADUABLE",
+      "fuente": "dev.mysql.com/doc/refman/8.4/en/innodb-introduction.html (InnoDB, motor por defecto, transaccional); dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html (las claves foráneas las aplica InnoDB)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "modo-estricto",
+      "regla": "No code or configuration removes STRICT_TRANS_TABLES from sql_mode.",
+      "dato": "every statement or setting that changes sql_mode",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código y la configuración en busca de asignaciones a sql_mode sin STRICT_TRANS_TABLES",
+      "exigencia": "GRADUABLE",
+      "fuente": "dev.mysql.com/doc/refman/8.4/en/sql-mode.html, Strict SQL Mode: sin modo estricto, un valor inválido o fuera de rango se ajusta con un aviso en vez de rechazarse",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "upsert-con-alias-de-fila",
+      "regla": "INSERT ... ON DUPLICATE KEY UPDATE refers to the new values through a row alias (INSERT ... AS new ... UPDATE col = new.col), not through the VALUES() function.",
+      "dato": "every INSERT ... ON DUPLICATE KEY UPDATE",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las sentencias escritas en busca de VALUES( dentro de la cláusula ON DUPLICATE KEY UPDATE",
+      "exigencia": "GRADUABLE",
+      "fuente": "dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html: desde MySQL 8.0.20 el uso de VALUES() en ON DUPLICATE KEY UPDATE está obsoleto y se usa un alias de fila",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "timestamp-hasta-2038",
+      "regla": "A date and time that can fall after 2038-01-19 03:14:07 UTC is stored as DATETIME, not TIMESTAMP.",
+      "dato": "every column of type TIMESTAMP and the values it may hold",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "dev.mysql.com/doc/refman/8.4/en/datetime.html: TIMESTAMP cubre de '1970-01-01 00:00:01' UTC a '2038-01-19 03:14:07' UTC; DATETIME llega a '9999-12-31 23:59:59'",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "identificador-entre-acentos-graves",
+      "regla": "An identifier that needs quoting is quoted with backticks; double quotes are not used around identifiers.",
+      "dato": "every quoted identifier in the statements",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear las sentencias escritas y listar los nombres de tabla o columna entre comillas dobles; sin ANSI_QUOTES, MySQL los toma por cadenas",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "dev.mysql.com/doc/refman/8.4/en/identifiers.html: el carácter de cita de identificadores es el acento grave; las comillas dobles solo citan identificadores con ANSI_QUOTES",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

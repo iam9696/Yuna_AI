@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "api/graphql",
+  "contratos": [
+    {
+      "id": "valores-por-variables",
+      "regla": "Every value that changes between calls enters the operation as a variable declared with its type and sent in variables; the operation document is a constant string.",
+      "dato": "the operation documents the code sends and the values they carry",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los documentos de operación escritos y marcar los que se arman con interpolación o concatenación dentro del texto de la operación",
+      "exigencia": "GRADUABLE",
+      "fuente": "graphql.org/learn/queries, Variables: los valores dinámicos se pasan como variables declaradas en la operación y no interpolados en la cadena; GraphQL Specification (spec.graphql.org), Variables",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "no-nulo-solo-si-nunca-nulo",
+      "regla": "A field is declared non-null (!) only when its resolver never returns null for it.",
+      "dato": "the nullability of each schema field against what its resolver can return",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "graphql.org/learn/schema, Lists and Non-Null; GraphQL Specification (spec.graphql.org), Execution, Handling Field Errors: un null en un campo no nulo se propaga al padre anulable más cercano",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "errores-junto-a-datos",
+      "regla": "The client reads the errors list of every response, also when data is present, and does not treat a response that carries errors as a full success.",
+      "dato": "the client code that consumes each GraphQL response",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "GraphQL Specification (spec.graphql.org), Response, Response Format: una respuesta puede llevar a la vez data y errors",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "obsoleto-con-motivo",
+      "regla": "A field or enum value that is being replaced is marked @deprecated with a reason that names its replacement.",
+      "dato": "the schema fields and enum values that have a replacement",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el esquema por introspección y comprobar que cada campo o valor marcado obsoleto lleva reason, y que ninguno desaparece del esquema sin haber estado marcado",
+      "exigencia": "GRADUABLE",
+      "fuente": "GraphQL Specification (spec.graphql.org), Type System, directiva @deprecated con su argumento reason; graphql.org/learn/best-practices, Versioning: el esquema evoluciona marcando lo obsoleto en lugar de versionar",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cargador-por-peticion",
+      "regla": "A resolver for a field of list items loads through a batching loader created per request, never with one query per parent item.",
+      "dato": "the data loading of each resolver that runs once per item of a list",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar una operación sobre una lista de N elementos y contar las consultas que llegan al almacén: deben ser constantes, no N",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/graphql/dataloader (README): agrupación de cargas por tick y caché por petición; crear un cargador nuevo en cada petición",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

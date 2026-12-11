@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "language/css",
+  "contratos": [
+    {
+      "id": "sin-important",
+      "regla": "!important is not used to win a conflict between rules; the conflict is settled by selector specificity or source order.",
+      "dato": "every declaration of the stylesheets",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las hojas escritas en busca de !important; la regla declaration-no-important de Stylelint",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.mozilla.org/docs/Web/CSS/Specificity, The !important exception: usarlo para ganar a la especificidad se desaconseja",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "selectores-de-clase",
+      "regla": "Styles target classes: no ID selector is used for styling, and no class selector is qualified by an element type (div.card).",
+      "dato": "the selectors of the stylesheets",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "las reglas selector-max-id con valor 0 y selector-no-qualifying-type de Stylelint sobre las hojas escritas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Harry Roberts, CSS Guidelines (cssguidelin.es), Specificity: IDs in CSS y Qualifying Selectors",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "tamano-de-texto-relativo",
+      "regla": "font-size is set in rem or em, never in px.",
+      "dato": "every font-size declaration",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las declaraciones font-size con unidad px; la regla declaration-property-unit-disallowed-list de Stylelint",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.mozilla.org/docs/Web/CSS/font-size, Accessibility concerns: un tamaño en px no sigue el tamaño de letra que elige el usuario",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "propiedades-logicas",
+      "regla": "Spacing, borders, alignment and offsets that follow the writing direction use logical properties and values (margin-inline-start, padding-block, inset-inline-end, text-align: start) instead of left and right.",
+      "dato": "the direction-dependent declarations of the stylesheets",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las declaraciones con left o right en el nombre o el valor (margin-left, padding-right, text-align: left, float: left)",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.mozilla.org/docs/Web/CSS/CSS_logical_properties_and_values (CSS logical properties and values)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "maquetacion-flex-grid",
+      "regla": "Layout is built with flexbox or grid; float is used only to wrap text around an element.",
+      "dato": "the layout declarations of the stylesheets",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.mozilla.org/docs/Learn/CSS/CSS_layout/Floats: con flexbox y grid, float vuelve a su uso original de hacer fluir el texto alrededor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

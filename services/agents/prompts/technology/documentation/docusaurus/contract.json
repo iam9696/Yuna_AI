@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "documentation/docusaurus",
+  "contratos": [
+    {
+      "id": "docusaurus-identificador-documento",
+      "regla": "Give each Docusaurus document a distinct effective document ID within its documentation plugin instance and version.",
+      "dato": "effective IDs of Docusaurus documents",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Resolver los identificadores de documentos por instancia y versión y detectar duplicados.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docusaurus.io/docs/docs-introduction, Document ID",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "docusaurus-navegador-en-cliente",
+      "regla": "Access browser-only APIs in Docusaurus client effects or BrowserOnly content rather than during server rendering.",
+      "dato": "execution context of browser-only Docusaurus code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Construir el sitio mediante el build de Docusaurus y detectar accesos a APIs de navegador durante SSR.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docusaurus.io/docs/advanced/ssg; docusaurus.io/docs/docusaurus-core, BrowserOnly",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "docusaurus-mdx-texto-literal",
+      "regla": "Escape literal braces and angle brackets in Docusaurus MDX prose when they would otherwise be parsed as expressions or JSX.",
+      "dato": "literal syntax characters in Docusaurus MDX prose",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Compilar los documentos MDX y comprobar los fragmentos de texto literal en la salida.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docusaurus.io/docs/markdown-features/react, MDX and JSX syntax",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "docusaurus-recurso-url-base",
+      "regla": "Resolve Docusaurus static asset URLs through useBaseUrl or an equivalent base-URL-aware mechanism for JavaScript-rendered asset references.",
+      "dato": "static asset URLs produced by Docusaurus JavaScript components",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docusaurus.io/docs/static-assets, Referencing your static asset",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "eje": "technology",
+  "pieza": "desktop/tauri",
+  "contratos": [
+    {
+      "id": "tauri-comando-registrado",
+      "regla": "Register Rust functions exposed with #[tauri::command] in the application's invoke handler.",
+      "dato": "registration of Rust commands called by the Tauri frontend",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Extraer los comandos invocados y contrastarlos con los registrados en generate_handler!.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "v2.tauri.app/develop/calling-rust, Registering commands",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tauri-permisos-plugin",
+      "regla": "In Tauri 2, give each window or webview the capability permissions required for the plugin commands it invokes.",
+      "dato": "Tauri 2 capabilities governing plugin calls from windows and webviews",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Enumerar llamadas de plugins por ventana y resolver sus permisos en las capacidades efectivas.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "v2.tauri.app/security/capabilities; v2.tauri.app/security/permissions",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tauri-liberar-escucha",
+      "regla": "Call the unlisten function returned by Tauri listen() when the owning frontend instance is disposed.",
+      "dato": "lifetimes of frontend Tauri event subscriptions",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "v2.tauri.app/develop/calling-frontend, Listening to events",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tauri-nombres-argumentos",
+      "regla": "Match JavaScript invoke argument keys to Tauri's command argument naming convention, including any rename_all override.",
+      "dato": "JavaScript argument keys and Rust command parameter names",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comparar claves de invoke con parámetros Rust tras aplicar la convención de nombres y rename_all.",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "v2.tauri.app/develop/calling-rust, Passing arguments",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

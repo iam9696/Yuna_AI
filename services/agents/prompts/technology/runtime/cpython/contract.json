@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "runtime/cpython",
+  "contratos": [
+    {
+      "id": "entorno-virtual",
+      "regla": "The program runs in a virtual environment created with python -m venv; nothing is installed into the system interpreter.",
+      "dato": "the commands that create the environment and install into it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer las órdenes de los scripts y del CI: exigir python -m venv antes de instalar y rechazar instalaciones sobre el intérprete del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.python.org/3/library/venv.html; peps.python.org/pep-0668 (entornos gestionados externamente: el intérprete del sistema rechaza instalaciones)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "guarda-main",
+      "regla": "A module meant to be run puts its top-level work under if __name__ == \"__main__\":; importing it starts nothing.",
+      "dato": "the top-level statements of each executable module",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido del AST que busque llamadas de nivel superior fuera de la guarda en los módulos con punto de entrada",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.python.org/3/library/__main__.html; docs.python.org/3/library/multiprocessing.html (Safe importing of main module)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "codificacion-explicita",
+      "regla": "Every text-mode open, and every other text API that takes an encoding, passes the encoding explicitly.",
+      "dato": "every call that reads or writes text files",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar con -X warn_default_encoding y -W error::EncodingWarning: cada lectura o escritura sin encoding cae",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.python.org/3/library/functions.html#open: la codificación por defecto depende de la plataforma; peps.python.org/pep-0597 (EncodingWarning)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "fechas-con-zona",
+      "regla": "Timestamps are timezone-aware: datetime.now(timezone.utc) instead of datetime.utcnow() or datetime.utcfromtimestamp(), deprecated since Python 3.12.",
+      "dato": "every creation of a datetime value",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar con -W error::DeprecationWarning, o escanear las llamadas a utcnow y utcfromtimestamp",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.python.org/3/library/datetime.html#datetime.datetime.utcnow: obsoleta desde 3.12; usar datetime.now(timezone.utc)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "subprocess-sin-shell",
+      "regla": "subprocess receives the command as a list of arguments; shell=True is never used with a value the program does not control.",
+      "dato": "every subprocess call and the values in its command",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido del AST que busque shell=True en las llamadas de subprocess y siga de dónde viene la orden",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.python.org/3/library/subprocess.html#security-considerations: con shell=True la aplicación debe escapar todo; sin él no hay inyección de shell",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

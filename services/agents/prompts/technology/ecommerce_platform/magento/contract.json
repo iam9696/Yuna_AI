@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "ecommerce_platform/magento",
+  "contratos": [
+    {
+      "id": "extension-por-plugins-y-observadores",
+      "regla": "Core and third-party behaviour is changed from a module through plugins, observers or di.xml preferences, preferring plugins, and never by editing files under vendor.",
+      "dato": "every change to behaviour the module does not own",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar vendor con lo que instala composer.lock y fallar ante cualquier fichero modificado",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.adobe.com/commerce/php/development/components/plugins/ y components/events-and-observers/: plugins (interceptores), observadores y preferencias",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "dependencias-por-constructor",
+      "regla": "Dependencies are received through constructor injection; the ObjectManager is not called directly in module code.",
+      "dato": "the way every class of the module obtains its dependencies",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Magento Coding Standard para PHP_CodeSniffer, que señala el uso directo de ObjectManager; ningún runner del repositorio lo ejecuta hoy",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.adobe.com/commerce/php/development/components/dependency-injection/ y github.com/magento/magento-coding-standard",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "esquema-declarativo",
+      "regla": "Tables, columns and indexes are declared in etc/db_schema.xml with its db_schema_whitelist.json; InstallSchema and UpgradeSchema scripts are not written.",
+      "dato": "every database structure the module creates or changes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el módulo en busca de clases Setup/InstallSchema o Setup/UpgradeSchema, y de db_schema.xml sin su lista blanca",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.adobe.com/commerce/php/development/components/declarative-schema/ (desde Magento 2.3)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "datos-por-parches",
+      "regla": "Data the module installs or changes is applied by classes implementing DataPatchInterface; InstallData and UpgradeData scripts are not written.",
+      "dato": "every data change the module ships",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el módulo en busca de clases Setup/InstallData o Setup/UpgradeData",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.adobe.com/commerce/php/development/components/declarative-schema/patches/: parches de datos y de esquema",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "plantillas-escapadas-con-escaper",
+      "regla": "Every dynamic value in a .phtml template is output through $escaper with the method for its context: escapeHtml, escapeHtmlAttr, escapeUrl, escapeJs or escapeCss.",
+      "dato": "every output of a dynamic value in templates",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Magento Coding Standard, regla de salida sin escapar en plantillas; ningún runner del repositorio lo ejecuta hoy",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "developer.adobe.com/commerce/php/development/security/cross-site-scripting/: $escaper en plantillas desde 2.4",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "repositorios-de-contratos-de-servicio",
+      "regla": "Entities are loaded and saved through their service contract repositories, such as ProductRepositoryInterface, never through the deprecated load() and save() of the model.",
+      "dato": "every load and save of an entity",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las llamadas ->load( y ->save( sobre modelos de entidad",
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.adobe.com/commerce/php/development/components/service-contracts/ ; AbstractModel::load y save marcados como obsoletos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

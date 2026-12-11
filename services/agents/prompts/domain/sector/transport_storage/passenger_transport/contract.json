@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/transport_storage/passenger_transport",
+  "contratos": [
+    {
+      "id": "compensacion-por-vuelo",
+      "regla": "Denied boarding, cancellation without the notice the regulation sets, or arrival three hours or more late entitles the air passenger to compensation of 250, 400 or 600 euros according to the distance of the flight, unless extraordinary circumstances the input declares apply.",
+      "dato": "the compensation the artifact states or calculates for each denied boarding, cancelled flight or long delay",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "calcular la compensación de cada incidencia a partir de la distancia del vuelo, el tipo de incidencia y el retraso en la llegada, y compararla con la que muestra el artefacto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 261/2004, por el que se establecen normas comunes sobre compensación y asistencia a los pasajeros aéreos en caso de denegación de embarque y de cancelación o gran retraso de los vuelos, art. 7 (importes de la compensación) y art. 5.3 (circunstancias extraordinarias); TJUE, asuntos acumulados C-402/07 y C-432/07 (Sturgeon), 2009 (retraso de tres horas o más en la llegada)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "compensacion-por-retraso-ferroviario",
+      "regla": "A rail passenger who arrives late keeps the ticket and receives at least 25% of the ticket price for a delay of 60 to 119 minutes and at least 50% for a delay of 120 minutes or more, unless an exemption of the rail passenger rights regulation applies as the input declares.",
+      "dato": "the delay compensation the artifact states or calculates for each rail journey",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "calcular el porcentaje del precio del billete que corresponde al retraso de llegada de cada viaje y compararlo con la compensación que muestra el artefacto",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2021/782, sobre los derechos y las obligaciones de los viajeros de ferrocarril (indemnización mínima del 25 % por retraso de 60 a 119 minutos y del 50 % por retraso de 120 minutos o más)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "autobus-retraso-de-mas-de-120-minutos",
+      "regla": "On a regular bus or coach service of 250 km or more, a cancellation, a departure delay of more than 120 minutes or an overbooking gives the passenger the choice between continuation or re-routing and reimbursement of the ticket; when that choice is not offered, the passenger is also owed 50% of the ticket price.",
+      "dato": "what the artifact offers the passenger of a long-distance regular bus or coach service after a cancellation, a long delay or an overbooking",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 181/2011, sobre los derechos de los viajeros de autobús y autocar (servicios regulares de 250 km o más: opción entre continuación o transporte alternativo y reembolso; indemnización del 50 % del precio del billete si no se ofrece)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "movilidad-reducida-sin-rechazo",
+      "regla": "No booking or boarding is refused, and no extra charge is made for booking or ticket, on grounds of a passenger's disability or reduced mobility, except for the safety reasons the passenger rights rules of the mode allow, given to the passenger in writing when asked.",
+      "dato": "the booking, ticketing and boarding conditions the artifact applies to passengers with disabilities or reduced mobility",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 1107/2006, sobre los derechos de las personas con discapacidad o movilidad reducida en el transporte aéreo; Reglamento (UE) n.º 181/2011 (autobús y autocar); Reglamento (UE) 2021/782 (ferrocarril); Reglamento (UE) n.º 1177/2010 (transporte por mar y por vías navegables)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "vtc-solo-precontratado",
+      "regla": "A hire vehicle with driver (VTC) is offered only by advance booking, never hailed in the street, picked up at a taxi rank or presented as cruising for passengers, and it is never presented as a taxi.",
+      "dato": "the way the artifact lets passengers get a hire vehicle with driver",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1211/1990, Reglamento de la Ley de Ordenación de los Transportes Terrestres, en la redacción del Real Decreto 1076/2017 (precontratación de los servicios de arrendamiento de vehículos con conductor; prohibición de circular por la vía pública en busca de clientes); Real Decreto-ley 13/2018",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online ticketing, seat selection, timetables, live departure boards, route maps, journey planners, passes and loyalty schemes exist only as the input declares them; carrying passengers adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

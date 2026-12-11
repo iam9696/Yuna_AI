@@ -1,0 +1,104 @@
+{
+  "eje": "domain",
+  "pieza": "sector/manufacturing/beverages",
+  "contratos": [
+    {
+      "id": "graduacion-alcoholica-en-volumen",
+      "regla": "A drink with more than 1.2 % alcohol by volume shows its actual alcoholic strength as a figure followed by «% vol», as the input gives it.",
+      "dato": "the alcoholic strength each drink the artifact labels or offers shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de cada ficha y etiqueta de bebida con más de 1,2 % vol según la entrada que busque una cifra seguida de «% vol» y la compare con la graduación que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1169/2011, sobre la información alimentaria facilitada al consumidor, art. 9.1, letra k), art. 28 y anexo XII (grado alcohólico volumétrico adquirido de las bebidas con más de un 1,2 % en volumen)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ingredientes-y-nutricion-del-vino",
+      "regla": "A wine shows its energy value on the label, and its list of ingredients and its full nutrition declaration on the label or through an electronic label the label points to, as the input gives them.",
+      "dato": "the energy value, ingredient list and nutrition declaration each wine the artifact labels or offers shows, and where",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada etiqueta de vino que busque el valor energético y, en ella o en la etiqueta electrónica a la que remite, la lista de ingredientes y la declaración nutricional",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1308/2013, art. 119 (indicaciones obligatorias en el sector vitivinícola), en la redacción del Reglamento (UE) 2021/2117 (declaración nutricional y lista de ingredientes; valor energético en el envase y el resto por medios electrónicos)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "etiqueta-electronica-sin-marketing",
+      "regla": "The electronic label of a wine shows only its mandatory information, carries no sales or marketing content and collects or tracks no data about the people who open it.",
+      "dato": "the content of the electronic label page of each wine and what it records about its visitors",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la página de la etiqueta electrónica que falle ante contenido comercial, y un registro de sus peticiones de red y de lo que almacena que falle ante cualquier rastreo o recogida de datos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1308/2013, art. 119, en la redacción del Reglamento (UE) 2021/2117 (la información por medios electrónicos no se acompaña de información comercial y no recoge ni rastrea datos de los usuarios)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "denominacion-legal-de-bebida-espirituosa",
+      "regla": "A spirit drink is named with the legal name of a category (brandy, gin, whisky, liqueur, among others) only as the input declares it meets that category's requirements; one that meets none is named «spirit drink» (bebida espirituosa), and no category name is evoked for it.",
+      "dato": "the legal name each spirit drink the artifact labels or offers carries",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2019/787, sobre la definición, designación, presentación y etiquetado de las bebidas espirituosas (denominaciones legales de las categorías del anexo I y denominación «bebida espirituosa»)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-alcohol-dentro-de-su-limite",
+      "regla": "A drink is called alcohol-free (sin alcohol), dealcoholised or low-alcohol only as the input declares its alcoholic strength within the limit the rules of its category set for that term.",
+      "dato": "each alcohol-free, dealcoholised or low-alcohol term the artifact uses, and the strength of the drink it goes with",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 678/2016, por el que se aprueba la norma de calidad de la cerveza y de las bebidas de malta (cerveza sin alcohol y cerveza de bajo contenido en alcohol); Reglamento (UE) n.º 1308/2013, en la redacción del Reglamento (UE) 2021/2117 (vinos desalcoholizados y parcialmente desalcoholizados)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "mensaje-del-alcohol-acotado",
+      "regla": "A message promoting an alcoholic drink is not aimed at minors and shows no minor drinking, does not link drinking to better physical performance, to driving or to social or sexual success, claims no therapeutic, stimulant or sedative quality, and does not present high alcoholic strength as a merit.",
+      "dato": "each message, image or claim the artifact uses to promote an alcoholic drink",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Directiva 2010/13/UE, de servicios de comunicación audiovisual, art. 22 (comunicaciones comerciales audiovisuales de bebidas alcohólicas); Ley 34/1988, General de Publicidad, art. 5 (publicidad de bebidas alcohólicas); Ley 13/2022, General de Comunicación Audiovisual",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Online shops, age gates, tasting notes, food pairings, winery or brewery visits, tasting clubs and cocktail recipes exist only as the input declares them; making drinks adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

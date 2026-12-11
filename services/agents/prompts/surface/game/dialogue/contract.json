@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "game/dialogue",
+  "contratos": [
+    {
+      "id": "subtitulo-por-linea",
+      "regla": "Every spoken line has a subtitle with the same words as the line spoken.",
+      "dato": "the spoken lines and their subtitles",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar el guion de líneas habladas con la tabla de subtítulos y marcar la línea sin subtítulo o con otro texto",
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines (gameaccessibilityguidelines.com), Provide subtitles for all important speech; Xbox Accessibility Guidelines, Subtitles and captions",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "nombra-al-hablante",
+      "regla": "Each subtitle identifies who is speaking.",
+      "dato": "the speaker shown with each subtitle",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada entrada de la tabla de subtítulos lleva su hablante y que se muestra",
+      "exigencia": "GRADUABLE",
+      "fuente": "Xbox Accessibility Guidelines, Subtitles and captions: identificación del hablante; BBC Subtitle Guidelines (bbc.co.uk/accessibility/forproducts/guides/subtitles), identificación del hablante",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ritmo-del-jugador",
+      "regla": "A dialogue text box stays on screen until the player advances it, or its speed can be adjusted.",
+      "dato": "the time each dialogue text box stays on screen",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.2.1 (Timing Adjustable)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "legible-sobre-la-escena",
+      "regla": "Subtitles show at most two lines at a time, on a background that keeps them legible over any scene.",
+      "dato": "the layout of each subtitle and its contrast against the scene behind",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "contar las líneas que ocupa cada subtítulo a la resolución mínima y medir en capturas el contraste del texto con su fondo",
+      "exigencia": "GRADUABLE",
+      "fuente": "BBC Subtitle Guidelines (bbc.co.uk/accessibility/forproducts/guides/subtitles): dos líneas como máximo; Xbox Accessibility Guidelines, Subtitles and captions: fondo tras el texto para el contraste; Game Accessibility Guidelines, If any subtitles / captions are used, present them in a clear, easy to read way",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lineas-de-la-entrada",
+      "regla": "Dialogue lines and their speakers are the ones the input supplies; none is invented.",
+      "dato": "the lines and speakers the dialogue shows, against the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

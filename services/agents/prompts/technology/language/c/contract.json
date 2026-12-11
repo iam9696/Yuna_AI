@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "language/c",
+  "contratos": [
+    {
+      "id": "buffer-con-tamano",
+      "regla": "No call writes into a buffer without a bound set by the buffer's size: gets, strcpy, strcat and sprintf are not used, and snprintf or a copy checked against the destination size takes their place.",
+      "dato": "every call that writes characters into a buffer",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los ficheros escritos en busca de llamadas a gets, strcpy, strcat y sprintf",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "SEI CERT C Coding Standard, STR31-C (Guarantee that storage for strings has sufficient space for character data and the null terminator); ISO/IEC 9899:2011 (C11) retiró gets del lenguaje",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "formato-literal",
+      "regla": "The format argument of a printf or scanf family call is a string literal; data from outside the program goes in as an argument, never as the format.",
+      "dato": "the format argument of every formatted input and output call",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar con -Wformat -Wformat-security de GCC o Clang, que avisan del formato que no es literal",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "SEI CERT C Coding Standard, FIO30-C (Exclude user input from format strings)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "retorno-comprobado",
+      "regla": "The result of every standard library call that can fail (malloc, calloc, realloc, fopen, fread, fwrite and the like) is checked before the program relies on it.",
+      "dato": "the return value of each standard library call that reports failure",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "SEI CERT C Coding Standard, ERR33-C (Detect and handle standard library errors)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-uso-tras-liberar",
+      "regla": "Each allocation is freed at most once, and no pointer is read, written or freed again after the memory it points to is freed.",
+      "dato": "every free call and every later use of the freed pointer",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar las pruebas con -fsanitize=address y ejecutarlas: AddressSanitizer cae ante un uso tras liberar o una doble liberación",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "SEI CERT C Coding Standard, MEM30-C (Do not access freed memory)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "memoria-liberada",
+      "regla": "Memory a function allocates is freed on every path out of it, error paths included, or handed to a caller that owns freeing it.",
+      "dato": "each allocation and the paths that leave the function that made it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar las pruebas compiladas con -fsanitize=address, cuyo LeakSanitizer informa de la memoria no liberada al salir",
+      "exigencia": "GRADUABLE",
+      "fuente": "SEI CERT C Coding Standard, MEM31-C (Free dynamically allocated memory when no longer needed)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "avisos-como-errores",
+      "regla": "The code compiles with -Wall -Wextra and no warning, and the build turns warnings into errors with -Werror.",
+      "dato": "the compiler options of the build and the warnings the code raises",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar los ficheros escritos con -Wall -Wextra -Werror y exigir salida cero",
+      "exigencia": "GRADUABLE",
+      "fuente": "gcc.gnu.org/onlinedocs/gcc/Warning-Options.html (-Wall, -Wextra y -Werror)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

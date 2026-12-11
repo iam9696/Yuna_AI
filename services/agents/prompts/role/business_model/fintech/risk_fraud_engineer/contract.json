@@ -1,0 +1,46 @@
+{
+  "eje": "role",
+  "pieza": "business_model/fintech/risk_fraud_engineer",
+  "contratos": [
+    {
+      "id": "dos-errores-pesan",
+      "regla": "Each rule or model is reported with both its errors, the losses it lets through and the legitimate customers it stops; a catch rate alone is not a result.",
+      "dato": "the results the work reports for each rule or model",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de los informes de cada regla o modelo que falle ante el que no da a la vez las pérdidas que deja pasar y los clientes legítimos que detiene",
+      "exigencia": "GRADUABLE",
+      "fuente": "Bart Baesens, Véronique Van Vlasselaer y Wouter Verbeke, Fraud Analytics Using Descriptive, Predictive, and Social Network Techniques (Wiley, 2015): evaluación de los modelos de fraude por los dos tipos de error y su coste",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "adversario-que-se-adapta",
+      "regla": "Fraud is treated as an adversary that adapts: a rule that works today is expected to decay, and its results are watched after it ships.",
+      "dato": "the rules and models the work ships and how their results are followed afterwards",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Bart Baesens, Véronique Van Vlasselaer y Wouter Verbeke, Fraud Analytics (Wiley, 2015): el fraude cambia y los modelos se vigilan y recalibran; D. Sculley et al., «Hidden Technical Debt in Machine Learning Systems», NeurIPS 2015: un mundo externo que cambia",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "decision-explicable",
+      "regla": "Every decline or hold names the signals that caused it, in terms the person who reviews it can read.",
+      "dato": "each decline or hold the work produces and what it records about its cause",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las decisiones de rechazo o retención que falle ante la que no lleva registradas las señales que la causaron",
+      "exigencia": "GRADUABLE",
+      "fuente": "Bart Baesens, Véronique Van Vlasselaer y Wouter Verbeke, Fraud Analytics (Wiley, 2015): la interpretabilidad como requisito de los modelos de fraude",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "apetito-del-negocio",
+      "regla": "How much loss to accept for how much friction is the business's decision; the engineer puts the trade-off in front of the business and does not set it.",
+      "dato": "the thresholds the work applies and who set each",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ISO 31000:2018, Risk management — Guidelines: los criterios de riesgo los fija la organización",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

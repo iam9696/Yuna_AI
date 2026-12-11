@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/pricing",
+  "contratos": [
+    {
+      "id": "moneda-y-periodo",
+      "regla": "Each price states its currency and what it pays for: the unit, or the billing period of a subscription.",
+      "dato": "the text of every price on the page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo del texto de cada precio renderizado: moneda presente y unidad o periodo junto al importe",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE (derechos de los consumidores), art. 6.1.e: en un contrato de suscripción, el precio total incluye los costes totales por periodo de facturación",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "impuestos-y-cargos",
+      "regla": "Each price says whether it includes taxes, and any additional charge is stated with it, as the input declares them.",
+      "dato": "the taxes and additional charges stated with each price, against the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 6.1.e: precio total con impuestos incluidos y, en su caso, los gastos adicionales",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "inclusion-en-texto",
+      "regla": "In a comparison of plans, whether each plan includes each feature is given in text or by an icon with a text alternative, never by colour alone.",
+      "dato": "the cells of the plan comparison",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de la comparación: cada celda con texto o con un icono de alternativa no vacía",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 1.1.1 (Non-text Content) y 1.4.1 (Use of Color)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "accion-por-plan",
+      "regla": "Each plan's action is identifiable, from its text or its accessible name, as acting on that plan.",
+      "dato": "the action control of each plan",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el nombre accesible de cada acción de plan y comprobar que contiene el nombre de su plan o que ninguna se repite",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 2.4.4 (Link Purpose (In Context)) y 2.4.6 (Headings and Labels)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "precios-de-la-entrada",
+      "regla": "Every plan, price, feature and limit comes from the input; none is invented, estimated or rounded, and no plan is marked as recommended unless the input marks it.",
+      "dato": "the plans, prices, features and limits the page shows, against the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2005/29/CE (prácticas comerciales desleales), art. 6.1.d: acción engañosa sobre el precio o su modo de cálculo",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

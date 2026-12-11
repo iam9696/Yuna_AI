@@ -1,0 +1,46 @@
+{
+  "eje": "surface",
+  "pieza": "application/permissions",
+  "contratos": [
+    {
+      "id": "denegado-por-defecto",
+      "regla": "Access is denied unless a rule grants it, and a check that fails or lacks data denies.",
+      "dato": "the default outcome of each permission check",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Authorization Cheat Sheet (cheatsheetseries.owasp.org), «Deny by Default»; Jerome Saltzer y Michael Schroeder, «The Protection of Information in Computer Systems» (1975), principio fail-safe defaults",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "minimo-privilegio",
+      "regla": "Each role holds only the permissions its tasks need.",
+      "dato": "the permissions granted to each role",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Authorization Cheat Sheet, «Enforce Least Privileges»; Saltzer y Schroeder (1975), principio least privilege",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "por-registro",
+      "regla": "Access to a record is checked against that record's owner or scope, not only against the user's role.",
+      "dato": "each read or change of a single record",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "pedir con una sesión válida un registro de otro usuario cambiando su identificador, y esperar el rechazo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP API Security Top 10, API1:2023 Broken Object Level Authorization; OWASP Authorization Cheat Sheet (referencias directas inseguras a objetos)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "autorizado-en-servidor",
+      "regla": "Every protected read and action is authorized on the server for each request; hiding a control in the interface is not authorization.",
+      "dato": "each protected read and action and the place where its permission is checked",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "llamar a cada operación protegida sin sesión y con una sesión sin el permiso, y esperar el rechazo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Authorization Cheat Sheet: validar los permisos en cada petición; MITRE CWE-602, Client-Side Enforcement of Server-Side Security",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

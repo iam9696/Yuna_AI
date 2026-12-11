@@ -1,0 +1,90 @@
+{
+  "eje": "capability",
+  "pieza": "diagnosis/debugging",
+  "contratos": [
+    {
+      "id": "caso-minimo",
+      "regla": "The reproduction is reduced to the smallest input and code path that still fail.",
+      "dato": "the input and code path of the reproduction",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Andreas Zeller y Ralf Hildebrandt, Simplifying and Isolating Failure-Inducing Input (IEEE Transactions on Software Engineering, 2002)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "dividir-para-aislar",
+      "regla": "The fault is isolated by halving the search space, across inputs, code or change history, until one difference separates failing from passing.",
+      "dato": "the search that locates the fault",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "`git bisect run` con la reproducción como prueba, entre una versión que pasa y otra que falla",
+      "exigencia": "GRADUABLE",
+      "fuente": "David J. Agans, Debugging: The 9 Indispensable Rules for Finding Even the Most Elusive Software and Hardware Problems (2002), regla Divide and Conquer; git-scm.com/docs/git-bisect",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "un-cambio-cada-vez",
+      "regla": "One thing is changed at a time, and a change that did not help is reverted before the next.",
+      "dato": "the sequence of changes made while debugging",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "David J. Agans, Debugging: The 9 Indispensable Rules (2002), regla Change One Thing at a Time",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "test-de-regresion",
+      "regla": "The fix comes with a test that fails without the fix and passes with it.",
+      "dato": "the test that accompanies the fix",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "David J. Agans, Debugging: The 9 Indispensable Rules (2002), regla If You Didn't Fix It, It Ain't Fixed; Andreas Zeller, Why Programs Fail (2.ª ed., 2009), corrección del defecto",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "observar-antes-de-concluir",
+      "regla": "A hypothesis about the cause is confirmed by observed state, such as a log, a debugger or an assertion, before a fix is written.",
+      "dato": "the evidence that confirms each hypothesis about the cause",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "David J. Agans, Debugging: The 9 Indispensable Rules (2002), regla Quit Thinking and Look; Andreas Zeller, Why Programs Fail (2.ª ed., 2009), el método científico en la depuración",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "reproducir-primero",
+      "regla": "The failure is reproduced with a recorded procedure, inputs and environment before any code is changed.",
+      "dato": "the reproduction of the failure and the moment it is obtained",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "David J. Agans, Debugging: The 9 Indispensable Rules (2002), regla Make It Fail; Andreas Zeller, Why Programs Fail (2.ª ed., 2009), reproducción de problemas",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

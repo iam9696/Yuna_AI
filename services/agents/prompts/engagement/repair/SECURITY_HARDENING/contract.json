@@ -1,0 +1,84 @@
+{
+  "eje": "engagement",
+  "pieza": "repair/SECURITY_HARDENING",
+  "contratos": [
+    {
+      "id": "exposicion-nombrada",
+      "regla": "Each change closes an exposure the input names, or one a requirement of a declared verification standard names.",
+      "dato": "each change of the work and the exposure it closes",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "OWASP Application Security Verification Standard (owasp.org/www-project-application-security-verification-standard): requisitos de verificación numerados contra los que se mide cada control",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "lo-innecesario-se-cierra",
+      "regla": "A permission, open interface or default granted without a function needing it is in scope to close.",
+      "dato": "the permissions, interfaces and defaults the system grants",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Jerome H. Saltzer y Michael D. Schroeder, «The Protection of Information in Computer Systems», Proceedings of the IEEE 63(9), 1975: principio del mínimo privilegio",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "denegar-por-defecto",
+      "regla": "Access is denied unless it is explicitly granted.",
+      "dato": "each access decision of the system",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Jerome H. Saltzer y Michael D. Schroeder, «The Protection of Information in Computer Systems», Proceedings of the IEEE 63(9), 1975: principio de valores por defecto a prueba de fallos (decidir por permiso, no por exclusión)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "secretos-fuera-del-codigo",
+      "regla": "A secret found in the code is moved to configuration.",
+      "dato": "the secrets present in the code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de secretos sobre el código antes y después del trabajo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "The Twelve-Factor App, 12factor.net/config; OWASP Cheat Sheet Series, Secrets Management Cheat Sheet",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "funciones-intactas",
+      "regla": "What a feature does for its legitimate users does not change; a change that closing an exposure requires is declared.",
+      "dato": "the behavior of each feature before and after the hardening",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-funcion-nueva",
+      "regla": "No new feature is built; exposures outside the declared scope are reported as evidence.",
+      "dato": "the changes the work makes outside the declared exposures",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "los problemas adyacentes son evidencia)",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "design/brand_designer",
+  "contratos": [
+    {
+      "id": "identidad-desde-la-estrategia",
+      "regla": "Each identity decision traces to the declared brand strategy (positioning, audience, attributes), not to taste.",
+      "dato": "each decision of the visual identity and the part of the strategy it serves",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Alina Wheeler, Designing Brand Identity: el proceso de identidad parte de la investigación y de la estrategia aclarada antes de diseñar; Marty Neumeier, The Brand Gap",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "normas-escritas",
+      "regla": "The identity is fixed in written standards: logo versions, clear space, minimum size, color values, typefaces and the misuses not allowed.",
+      "dato": "the written standards of the identity",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de las normas de identidad que exija los apartados de versiones del logotipo, área de respeto, tamaño mínimo, valores de color, tipografías y usos prohibidos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Alina Wheeler, Designing Brand Identity: normas y directrices de marca (área de respeto, tamaño mínimo, color, tipografía, usos incorrectos)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "igual-en-cada-punto-de-contacto",
+      "regla": "Every touchpoint uses the identity as the standards define it; a local variation is a defect.",
+      "dato": "the colors, typefaces and marks used at each touchpoint",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una comparación de los colores, las tipografías y las versiones del logotipo usados en lo producido con los valores fijados en las normas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Alina Wheeler, Designing Brand Identity: coherencia en todos los puntos de contacto; Kevin Lane Keller, Strategic Brand Management: coherencia de la marca en el tiempo",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "colores-con-contraste",
+      "regla": "Brand colors are combined only in pairs whose contrast meets the minimum for text and for meaningful graphics.",
+      "dato": "the color pairs the standards allow",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un cálculo de la razón de contraste de cada par de colores permitido por las normas frente a 4,5:1 para texto y 3:1 para gráficos con significado",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 1.4.3 (Contraste mínimo) y 1.4.11 (Contraste no textual)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "propia-y-con-derechos",
+      "regla": "The identity does not imitate another holder's mark, and every typeface and image in it is original or licensed for this use.",
+      "dato": "the marks, typefaces and images of the identity",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2017/1001 sobre la marca de la Unión Europea, art. 9 (derechos conferidos por la marca); Real Decreto Legislativo 1/1996 (TRLPI), art. 17 (derechos exclusivos de explotación)",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "capability",
+  "pieza": "integration/third_party_apis",
+  "contratos": [
+    {
+      "id": "limite-de-tasa",
+      "regla": "The work stays within the rate limit the provider declares, and after a 429 answer it waits the time Retry-After states before calling again.",
+      "dato": "the rate of calls to each provider and the handling of 429 answers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba contra un doble del proveedor que responda 429 con Retry-After y mida que la siguiente llamada espera ese tiempo",
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 6585 (Additional HTTP Status Codes), §4 429 Too Many Requests; RFC 9110 (HTTP Semantics), §10.2.3 Retry-After",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "version-fijada",
+      "regla": "Requests pin the API version the integration was written against, and a Sunset header in a response is reported.",
+      "dato": "the API version each request sends and the handling of Sunset headers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada petición envía la versión fijada en su cabecera o su ruta y que una respuesta con cabecera Sunset genera un aviso",
+      "exigencia": "GRADUABLE",
+      "fuente": "RFC 8594 (The Sunset HTTP Header Field); Stripe API Reference, Versioning (docs.stripe.com/api/versioning)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "respuesta-no-confiable",
+      "regla": "Data returned by the third party is validated as untrusted input before the work uses or stores it.",
+      "dato": "the validation applied to each response from a third party",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP API Security Top 10 2023, API10:2023 Unsafe Consumption of APIs",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "paginacion-completa",
+      "regla": "A list is read page by page until the provider signals the last page; one page is not the whole set.",
+      "dato": "each list the work reads from a third party",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba contra un doble del proveedor que sirva varias páginas y compruebe que se leen todas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google AIP-158 (google.aip.dev/158), Pagination: el token de página siguiente vacío marca el final de la colección",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "credenciales-en-servidor",
+      "regla": "Credentials for the third party are read from server-side secret configuration, and never appear in client code or in the repository.",
+      "dato": "where the credentials for each third party are kept and read",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el repositorio y los paquetes servidos al cliente en busca de claves con el formato del proveedor",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "OWASP Secrets Management Cheat Sheet (cheatsheetseries.owasp.org); The Twelve-Factor App, III. Config (12factor.net/config)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

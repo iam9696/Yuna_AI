@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "engineering/game_engineer",
+  "contratos": [
+    {
+      "id": "presupuesto-de-fotograma",
+      "regla": "Each frame's work fits its time budget on the target hardware; work that does not fit is spread across frames or done ahead of time.",
+      "dato": "the work done in each frame and its measured time on the target hardware",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una captura de perfilado en el hardware objetivo que compare el tiempo de cada fotograma con el presupuesto declarado",
+      "exigencia": "GRADUABLE",
+      "fuente": "Jason Gregory, Game Engine Architecture (CRC Press): el bucle principal y el presupuesto de tiempo por fotograma; Robert Nystrom, Game Programming Patterns, «Game Loop»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "paso-fijo",
+      "regla": "The simulation advances in fixed time steps, decoupled from the rendering rate and from the speed of the machine.",
+      "dato": "how the simulation advances time in each update",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Glenn Fiedler, «Fix Your Timestep!» (gafferongames.com); Robert Nystrom, Game Programming Patterns, «Game Loop»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "simulacion-determinista",
+      "regla": "The simulation is deterministic: the same seed and the same inputs reproduce the same result.",
+      "dato": "the sources of randomness and order in the simulation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "rejugar una secuencia grabada de entradas con la misma semilla dos veces y comparar el estado final",
+      "exigencia": "GRADUABLE",
+      "fuente": "Glenn Fiedler, «Deterministic Lockstep» (gafferongames.com)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "estado-compartido-con-autoridad",
+      "regla": "State shared by several participants has one authoritative holder, the server; what a client sends is a request to act, validated before it takes effect.",
+      "dato": "the messages clients send and how the server applies them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Gabriel Gambetta, «Fast-Paced Multiplayer» (gabrielgambetta.com), parte I: servidor autoritativo; no confiar en el cliente",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "sin-reservas-en-el-bucle",
+      "regla": "No memory is allocated in the frame loop; objects created and destroyed often come from pools prepared ahead of time.",
+      "dato": "the allocations made during each frame",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un perfilador de memoria que cuente las reservas por fotograma una vez cargada la escena",
+      "exigencia": "GRADUABLE",
+      "fuente": "Robert Nystrom, Game Programming Patterns, «Object Pool»",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

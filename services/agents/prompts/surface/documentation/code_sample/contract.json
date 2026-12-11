@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "documentation/code_sample",
+  "contratos": [
+    {
+      "id": "lenguaje-declarado",
+      "regla": "Each sample declares the language it is written in.",
+      "dato": "the code blocks of the documentation and the language each one declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer los bloques de código de las páginas y comprobar que cada uno lleva su lenguaje en la cadena de información o en la clase con prefijo language-",
+      "exigencia": "GRADUABLE",
+      "fuente": "spec.commonmark.org, 4.5 Fenced code blocks: la cadena de información tras la valla nombra el lenguaje; HTML Living Standard (html.spec.whatwg.org), elemento code: el lenguaje se marca con una clase con prefijo language-",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contraste-del-resaltado",
+      "regla": "Every colour of the syntax highlighting has a contrast ratio of at least 4.5:1 against the background of the block.",
+      "dato": "the colours of the highlighted code and the background of its block",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "calcular la razón de contraste de cada color de token del resaltado contra el fondo del bloque, con sus valores calculados en un navegador sin interfaz",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.4.3 (Contrast (Minimum))",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "desplazable-por-teclado",
+      "regla": "A sample wider than its box scrolls inside the box, and that scrolling region can be reached and scrolled by keyboard.",
+      "dato": "the code blocks that overflow their box",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "la regla scrollable-region-focusable de axe-core sobre las páginas con bloques de código desbordados",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.1.1 (Keyboard); Deque axe-core, regla scrollable-region-focusable",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "copiar-con-nombre",
+      "regla": "A copy control, where there is one, has an accessible name, and the completed copy is announced as a status message without moving focus.",
+      "dato": "the copy control of each code block and what it announces",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad: nombre no vacío en el control de copiar y una región de estado que cambia al activarlo sin que cambie el elemento activo",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 4.1.2 (Name, Role, Value) y 4.1.3 (Status Messages)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "codigo-como-texto",
+      "regla": "Code is shown as text that can be selected and copied, never as an image of code.",
+      "dato": "the way each piece of code is shown on the page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "buscar en las páginas imágenes que ocupan el lugar de un bloque de código o cuyo texto alternativo es código",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.4.5 (Images of Text)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

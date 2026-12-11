@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "documentation/sidebar_navigation",
+  "contratos": [
+    {
+      "id": "region-con-nombre",
+      "regla": "The sidebar is a navigation landmark with an accessible name distinct from the other navigation regions of the page.",
+      "dato": "the navigation landmark of the sidebar and its name",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad de cada página: la barra lateral como landmark de navegación con un nombre que no repite el de otra región de navegación",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA 1.2, rol navigation; W3C WAI Page Structure Tutorial, Labeling Regions (w3.org/WAI/tutorials/page-structure/labels/)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "pagina-actual",
+      "regla": "The entry of the page being read is exposed as the current page, and marked by more than its colour.",
+      "dato": "the state of the entry of the current page in the sidebar",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad de cada página: la entrada que apunta a ella, y ninguna otra, expuesta como página actual, con una marca que no sea solo de color",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA 1.2, atributo aria-current (valor page); WCAG 2.2, criterio 1.4.1 (Use of Color)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "secciones-desplegables",
+      "regla": "A collapsible section opens and closes from a button operable by keyboard that exposes whether it is expanded.",
+      "dato": "the control of every collapsible section of the sidebar",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un navegador sin interfaz, enfocar el control de cada sección, activarlo con Intro o Espacio y leer su estado expandido antes y después",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA Authoring Practices Guide, Disclosure (Show/Hide) Pattern (w3.org/WAI/ARIA/apg/patterns/disclosure/); WCAG 2.2, criterios 2.1.1 (Keyboard) y 4.1.2 (Name, Role, Value)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "mismo-orden",
+      "regla": "The entries keep the same relative order on every page.",
+      "dato": "the order of the sidebar entries across the pages of the documentation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer las páginas y comparar el orden de las entradas de la barra lateral en cada una",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.2.3 (Consistent Navigation)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "entradas-declaradas",
+      "regla": "Each entry leads to a page of the documentation that exists; no entry is added for a page the input does not declare.",
+      "dato": "the entries of the sidebar, against the pages the input declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "seguir cada entrada, comprobar que responde sin error y que su destino figura entre las páginas declaradas",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "data/ingestion",
+  "contratos": [
+    {
+      "id": "crudo-conservado",
+      "regla": "Data is stored as received, before any change, together with its source and its time of arrival.",
+      "dato": "the raw copy of each batch or record received, and its source and time of arrival",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar byte a byte lo recibido con la copia en crudo almacenada y comprobar que lleva origen y hora de llegada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Maxime Beauchemin, Functional Data Engineering: a modern paradigm for batch data processing (área de preparación persistente e inmutable); Databricks documentation, medallion lakehouse architecture: la capa bronze guarda los datos tal como llegan",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "invalidos-apartados",
+      "regla": "Each record is checked against the expected schema on entry, and a record that fails is set apart with its reason, neither dropped nor passed on.",
+      "dato": "the records that fail the entry check, and where they end up",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ingerir un lote con registros inválidos conocidos y comprobar que quedan apartados con su motivo y fuera de lo aceptado",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Invalid Message Channel",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reingesta-sin-duplicados",
+      "regla": "Ingesting the same batch twice leaves the same records as ingesting it once.",
+      "dato": "the records accepted after the same batch is ingested more than once",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ingerir dos veces el mismo lote y comparar los registros aceptados con los de una sola ingesta",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Maxime Beauchemin, Functional Data Engineering: tareas idempotentes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "recuentos-cuadrados",
+      "regla": "Each batch records how many records were read, accepted and set apart, and the accepted plus the set apart equal the read.",
+      "dato": "the counts recorded for each ingested batch",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer los recuentos de cada lote y comprobar que aceptados más apartados igualan leídos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Ralph Kimball y Joe Caserta, The Data Warehouse ETL Toolkit: recuentos por carga y dimensión de auditoría",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-transformacion-de-negocio",
+      "regla": "Ingestion receives, checks and stores data, and applies no business transformation to it.",
+      "dato": "the operations ingestion performs on the data",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Databricks documentation, medallion lakehouse architecture: la capa bronze no aplica transformaciones de negocio, que llegan en las capas siguientes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

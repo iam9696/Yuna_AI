@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "engineering/data_engineer",
+  "contratos": [
+    {
+      "id": "ejecucion-repetible",
+      "regla": "Running a pipeline step again on the same input gives the same output and never duplicates data.",
+      "dato": "each pipeline step and its output when run twice on the same input",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar el paso dos veces sobre la misma partición de entrada y comparar recuento y contenido de la salida",
+      "exigencia": "GRADUABLE",
+      "fuente": "Maxime Beauchemin, «Functional Data Engineering — a modern paradigm for batch data processing»: tareas puras e idempotentes que sobrescriben particiones; Martin Kleppmann, Designing Data-Intensive Applications (O'Reilly), cap. 11 «Stream Processing»: idempotencia",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "entrada-contra-su-esquema",
+      "regla": "Data entering a pipeline is checked against its declared schema and expectations; a batch that fails is stopped and set aside, never loaded.",
+      "dato": "each batch the pipeline receives and the checks applied before loading it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una validación del lote contra el esquema declarado antes de la carga, que desvíe a cuarentena el que no pase",
+      "exigencia": "GRADUABLE",
+      "fuente": "Joe Reis y Matt Housley, Fundamentals of Data Engineering (O'Reilly): la calidad de datos dentro de la gestión de datos y DataOps",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "crudo-intacto",
+      "regla": "Raw source data is kept unchanged; corrections and derivations are new outputs, never edits to the raw copy.",
+      "dato": "the raw data the pipeline stores and what writes to it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Nathan Marz y James Warren, Big Data: Principles and best practices of scalable realtime data systems (Manning): el conjunto maestro de datos crudos es inmutable",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "linaje-trazable",
+      "regla": "Every output dataset can be traced to the sources and the version of the transformation that produced it.",
+      "dato": "each output dataset and the record of its origin",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "DAMA International, DAMA-DMBOK (Data Management Body of Knowledge), gestión de metadatos: linaje de datos; Reis y Housley, Fundamentals of Data Engineering (O'Reilly)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "frescura-y-volumen-declarados",
+      "regla": "Each output declares how fresh it must be and how much it should contain; an execution that misses either is reported and never published as current.",
+      "dato": "each output's freshness and volume against its declared expectation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un control tras cada ejecución que compare la marca de tiempo y el recuento de filas de la salida con lo declarado",
+      "exigencia": "GRADUABLE",
+      "fuente": "Barr Moses, Lior Gavish y Molly Vorwerck, Data Quality Fundamentals (O'Reilly): frescura y volumen entre los pilares de la observabilidad de datos",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "capability",
+  "pieza": "data/business_intelligence",
+  "contratos": [
+    {
+      "id": "grano-declarado",
+      "regla": "Each fact table or dataset declares its grain, what one row represents, before any measure is added to it.",
+      "dato": "the grain of each fact table or dataset the reports read",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada modelo de hechos declara su grano y que la combinación de claves de ese grano no se repite en los datos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Ralph Kimball y Margy Ross, The Data Warehouse Toolkit (3.ª ed.), proceso de diseño dimensional en cuatro pasos: declarar el grano",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "agregar-segun-aditividad",
+      "regla": "Only additive measures are summed across every dimension: semi-additive ones, such as balances and stock levels, are not summed over time, and non-additive ones, such as ratios, percentages and distinct counts, are recomputed from their components at each level.",
+      "dato": "the aggregation applied to each measure at each level of a report",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ralph Kimball y Margy Ross, The Data Warehouse Toolkit (3.ª ed.), hechos aditivos, semiaditivos y no aditivos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "dimensiones-conformadas",
+      "regla": "Facts compared or combined in one report share the same dimensions, with the same keys and attribute values.",
+      "dato": "the dimensions joined to each fact a report compares or combines",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ralph Kimball y Margy Ross, The Data Warehouse Toolkit (3.ª ed.), dimensiones conformadas y matriz del bus",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "una-definicion-por-metrica",
+      "regla": "Each metric has one calculation, with its formula, filters and period, and every report that shows the metric uses that one.",
+      "dato": "the calculation of each metric in each report that shows it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la expresión de la métrica en cada informe o consulta que la muestra y listar las que difieren",
+      "exigencia": "GRADUABLE",
+      "fuente": "Ralph Kimball y Margy Ross, The Data Warehouse Toolkit (3.ª ed.), hechos conformados: mismo nombre, misma definición",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "historia-de-la-dimension",
+      "regla": "Each dimension attribute that can change declares whether its history is kept or overwritten, and reports over past periods read it accordingly.",
+      "dato": "each changing attribute of a dimension and the reports over past periods that read it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ralph Kimball y Margy Ross, The Data Warehouse Toolkit (3.ª ed.), dimensiones lentamente cambiantes, tipos 1 y 2",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

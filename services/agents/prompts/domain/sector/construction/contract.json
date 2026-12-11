@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "sector/construction",
+  "contratos": [
+    {
+      "id": "empresa-acreditada-y-clasificada",
+      "regla": "The company is presented as contractor or subcontractor of construction works only as the input declares its entry in the register of accredited companies (REA), and a contractor classification (group, subgroup and category) appears only as the input declares it.",
+      "dato": "the registrations and classifications the artifact attributes to the company",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo del texto que busque menciones del REA o de una clasificación (grupo, subgrupo, categoría) y las compare con las que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 32/2006, reguladora de la subcontratación en el sector de la construcción (inscripción en el Registro de Empresas Acreditadas para intervenir como contratista o subcontratista); Real Decreto 1109/2007 (desarrollo de la Ley 32/2006); Ley 9/2017, de Contratos del Sector Público (clasificación de los empresarios por grupo, subgrupo y categoría)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "limite-de-subcontratacion",
+      "regla": "No subcontract goes beyond the third level, save the one extra level the works direction approves in the exceptional cases the law allows, as the input declares it; neither a self-employed worker nor a company whose contribution is essentially labour subcontracts its part; each subcontract is entered in the work's subcontracting book.",
+      "dato": "the chain of contractors and subcontractors the artifact records or shows for each work",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un recorrido de la cadena de subcontratación registrada que falle a partir del cuarto nivel sin aprobación declarada, o cuando subcontrata un autónomo o una empresa de solo mano de obra",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 32/2006, reguladora de la subcontratación en el sector de la construcción (régimen y límites de la subcontratación; Libro de Subcontratación); Real Decreto 1109/2007 (Libro de Subcontratación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "plan-de-seguridad-antes-de-empezar",
+      "regla": "No work starts before the contractor's health and safety plan is approved, and a health and safety coordinator is appointed for the execution whenever more than one company, or a company and self-employed workers, take part.",
+      "dato": "the start of each work and the safety roles the artifact records or presents",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "titulo-habilitante-declarado",
+      "regla": "The permit each work needs (building licence, responsible declaration or prior communication) is the one the input declares under the regional and municipal rules; the artifact does not state that a work needs no permit unless the input declares it.",
+      "dato": "what the artifact says about the permits of each work",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 7/2015, texto refundido de la Ley de Suelo y Rehabilitación Urbana (actos sujetos a licencia, declaración responsable o comunicación previa); legislación urbanística autonómica y ordenanzas municipales",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "residuos-de-obra-gestionados",
+      "regla": "Each work has its construction and demolition waste management study in the project and the contractor's waste management plan, and its waste is separated by fraction and delivered to an authorised waste manager, with the documents that prove the delivery.",
+      "dato": "the waste handling the artifact records or presents for each work",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 105/2008, producción y gestión de los residuos de construcción y demolición (estudio de gestión en el proyecto, plan del poseedor, entrega a gestor autorizado con acreditación documental); Ley 7/2022, de residuos y suelos contaminados para una economía circular (separación de los residuos de construcción y demolición por fracciones)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Project galleries, before-and-after photos, online quotes, cost calculators, financing, guarantees and certifications appear only as the input declares them; belonging to this sector adds none of them.",
+      "dato": "the services, claims and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

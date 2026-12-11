@@ -1,0 +1,76 @@
+{
+  "eje": "capability",
+  "pieza": "ux/conversion_optimization",
+  "contratos": [
+    {
+      "id": "una-accion-principal",
+      "regla": "Each step has one primary action, visually distinct from its secondary actions.",
+      "dato": "the actions offered on each step of the flow",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM que cuente por paso los controles con el estilo de acción principal y exija exactamente uno",
+      "exigencia": "GRADUABLE",
+      "fuente": "Nielsen Norman Group, Primary & Secondary Actions in Web Forms (nngroup.com)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "campos-minimos",
+      "regla": "A form asks only for the fields its step needs, and marks every optional field as optional.",
+      "dato": "the fields of each form in the flow",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada formulario que liste sus campos y compruebe que los no obligatorios llevan marca de opcional",
+      "exigencia": "GRADUABLE",
+      "fuente": "Baymard Institute, investigación de usabilidad del checkout (número de campos de formulario); Luke Wroblewski, Web Form Design: Filling in the Blanks (Rosenfeld Media)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-cuenta-obligatoria",
+      "regla": "The main task can be completed without creating an account first.",
+      "dato": "the steps that lead to completing the main task",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Baymard Institute, investigación de usabilidad del checkout: la creación de cuenta obligatoria como causa de abandono",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "coste-antes-del-final",
+      "regla": "Every cost and commitment the person takes on is shown before the final confirmation step.",
+      "dato": "the costs and commitments of the flow and the step where each first appears",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Baymard Institute, investigación de usabilidad del checkout: los costes extra inesperados como principal causa de abandono",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mejora-con-experimento",
+      "regla": "A change is called an improvement only from a controlled experiment whose metric and sample size were fixed before it ran.",
+      "dato": "each claim that a change improved conversion",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ron Kohavi, Diane Tang y Ya Xu, Trustworthy Online Controlled Experiments (Cambridge University Press)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-patrones-enganosos",
+      "regla": "No pre-selected add-on, false urgency or wording that shames declining is used to obtain a conversion.",
+      "dato": "the defaults, messages and options shown along the flow",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM que liste las casillas de opciones añadidas marcadas de inicio y los contadores de urgencia del flujo",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Harry Brignull, Deceptive Patterns (deceptive.design); Federal Trade Commission, Bringing Dark Patterns to Light (informe del personal)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "medir-la-tarea-entera",
+      "regla": "A change is measured on the completion of the whole task, not only on the step it touches.",
+      "dato": "the metric each change to the flow is evaluated on",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ron Kohavi, Diane Tang y Ya Xu, Trustworthy Online Controlled Experiments (Cambridge University Press): el criterio global de evaluación (OEC) y las métricas de salvaguarda",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

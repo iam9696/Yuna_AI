@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/health_social_work/elderly_care_home",
+  "contratos": [
+    {
+      "id": "grado-de-dependencia-reconocido",
+      "regla": "A resident's dependency degree, I, II or III, is shown only as recognised by the competent administration and given by the input; the home does not assign or estimate it.",
+      "dato": "the dependency degree the artifact records or shows for each resident",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el grado de dependencia que registra el artefacto para cada residente con el que da la entrada y fallar ante un grado sin resolución declarada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 39/2006, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia (grados I, II y III; reconocimiento de la situación de dependencia por resolución de la administración competente)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tipo-de-plaza",
+      "regla": "Each place is presented as public, publicly arranged (concertada) or private as the input declares, and a private place is not presented as funded by the dependency system.",
+      "dato": "the type and funding the artifact gives to each residential place",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 39/2006, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia (servicio de atención residencial en centros públicos o concertados; prestación económica vinculada al servicio)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-sujeciones-rutinarias",
+      "regla": "No physical or pharmacological restraint is presented as a routine measure of the home; a restraint appears only as an individual, prescribed, recorded and exceptional measure, as the input declares it.",
+      "dato": "every mention or record of physical or pharmacological restraint of a resident",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Fiscalía General del Estado, Instrucción 1/2022, sobre el uso de medios de contención mecánicos o farmacológicos en unidades psiquiátricas o de salud mental y centros residenciales para personas con discapacidad o personas mayores; Consejo Territorial de Servicios Sociales y del SAAD, Acuerdo de 2022 sobre criterios comunes de acreditación y calidad de los centros y servicios",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "ingreso-con-consentimiento",
+      "regla": "An admission is recorded with the consent of the person admitted; a relative's request is not that consent, and an admission without it is recorded only with the court authorisation the input declares.",
+      "dato": "the consent or authorisation the artifact records for each admission",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada ingreso registrado lleva el consentimiento del propio residente o, en su defecto, la autorización judicial que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 1/2000, de Enjuiciamiento Civil, art. 763 (internamiento no voluntario por razón de trastorno psíquico, con autorización judicial); Ley 8/2021, por la que se reforma la legislación civil y procesal para el apoyo a las personas con discapacidad en el ejercicio de su capacidad jurídica",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Visiting schedules, menus, activity calendars, family apps, photos of residents, virtual tours and price calculators appear only as the input declares them; being a care home adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "eje": "role",
+  "pieza": "business_model/fintech/reconciliation_engineer",
+  "contratos": [
+    {
+      "id": "toda-diferencia-explicada",
+      "regla": "Every difference between two records of the same money ends explained by a named cause; none is closed by writing it off or by forcing a match.",
+      "dato": "each difference the reconciliation finds and how it is closed",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las diferencias cerradas que falle ante la que no lleva causa registrada o se cerró con un ajuste sin movimiento de origen",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "COSO, Internal Control — Integrated Framework (2013): las conciliaciones entre las actividades de control, y la investigación de las diferencias que encuentran",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "acuerdo-de-extremo-a-extremo",
+      "regla": "Agreement is shown by comparing the work's records with the external party's own record of the same money; internal records that agree with each other prove nothing.",
+      "dato": "the records each reconciliation compares and whose record each one is",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "J. H. Saltzer, D. P. Reed y D. D. Clark, «End-to-End Arguments in System Design», ACM Transactions on Computer Systems, 1984: la comprobación solo es completa entre los extremos",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "tolerancia-declarada",
+      "regla": "A match within a tolerance is accepted only under a tolerance the owner of the money declared; a match that needs a wider one is a difference.",
+      "dato": "the tolerances the reconciliation applies and who declared each",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar la tolerancia aplicada en cada cuadre con la declarada para esa cuenta y fallar ante el cuadre que la excede o la que no está declarada",
+      "exigencia": "GRADUABLE",
+      "fuente": "COSO, Internal Control — Integrated Framework (2013): la dirección fija los umbrales de las actividades de control y su revisión",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

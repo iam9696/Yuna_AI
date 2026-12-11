@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "cms/ghost",
+  "contratos": [
+    {
+      "id": "content-api-para-leer",
+      "regla": "Published content is read through the Content API with a Content API key, the only Ghost key that may be served to a browser.",
+      "dato": "the API and the key of every read of published content",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código servido al navegador en busca de una clave de la Admin API o de llamadas a /ghost/api/admin/",
+      "exigencia": "GRADUABLE",
+      "fuente": "ghost.org/docs/content-api/: la Content API es de solo lectura y su clave es segura en el navegador",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "admin-api-con-jwt-en-servidor",
+      "regla": "The Admin API is called only from server code, with a short-lived JWT signed with the Admin API key's secret and sent as Authorization: Ghost <token>.",
+      "dato": "every call to the Admin API",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código servido al navegador en busca de @tryghost/admin-api, de una clave de la Admin API o de la cabecera Authorization: Ghost",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "ghost.org/docs/admin-api/, Token authentication: JWT HS256 con el id de la clave como kid, aud /admin/ y caducidad de 5 minutos como máximo",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "relaciones-con-include",
+      "regla": "Authors and tags the code reads are requested with the include parameter; without it a post comes without them.",
+      "dato": "every Content API query whose result the code reads authors or tags from",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ghost.org/docs/content-api/, Parameters: include admite authors y tags",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "filtro-nql",
+      "regla": "Posts are narrowed in the request with the filter parameter in NQL syntax, such as tag:news+featured:true, not by fetching everything and filtering in code.",
+      "dato": "every query that selects a subset of posts, pages, tags or authors",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "ghost.org/docs/content-api/, Filtering: sintaxis NQL del parámetro filter",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "ghost-head-y-ghost-foot",
+      "regla": "A theme's default layout outputs {{ghost_head}} inside head and {{ghost_foot}} before the closing body tag.",
+      "dato": "the default layout template of every theme",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "gscan, el validador de temas de Ghost, señala la ausencia de ghost_head y ghost_foot; ningún runner del repositorio lo ejecuta hoy",
+      "exigencia": "GRADUABLE",
+      "fuente": "ghost.org/docs/themes/helpers/ghost_head_foot/ y github.com/TryGhost/gscan",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "recursos-con-asset",
+      "regla": "Theme files are referenced with the {{asset}} helper, never with hard-coded paths.",
+      "dato": "every reference to a stylesheet, script, image or font of the theme",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las plantillas .hbs en busca de rutas a /assets/ escritas sin el helper asset",
+      "exigencia": "GRADUABLE",
+      "fuente": "ghost.org/docs/themes/helpers/asset/",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

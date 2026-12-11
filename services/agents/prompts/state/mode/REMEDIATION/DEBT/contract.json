@@ -1,0 +1,58 @@
+{
+  "eje": "state",
+  "pieza": "mode/REMEDIATION/DEBT",
+  "contratos": [
+    {
+      "id": "cerrado-o-declarado",
+      "regla": "Each deferred item the directive names is completed, or stays declared with what remains of it.",
+      "dato": "each deferred item the remediation directive names",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "cerrar-haciendo",
+      "regla": "An item is closed only by doing the work it deferred; renaming it, removing its mention or moving it elsewhere does not close it.",
+      "dato": "the change the work makes for each deferred item",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "sin-deuda-nueva",
+      "regla": "Closing an item leaves no new deferral behind: no placeholder, no TODO, no empty stub.",
+      "dato": "the files the work writes while closing deferred items",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear lo escrito en busca de marcadores de trabajo pendiente (TODO, FIXME, marcadores de relleno, cuerpos vacíos)",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "solo-se-difiere-lo-que-no-es-texto",
+      "regla": "Only what cannot be written as text, such as a decision for a person or a binary asset, stays deferred and names what it needs; text the work needs is written.",
+      "dato": "each item the work leaves deferred",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "un modelo de texto sí puede emitir un css, un json o un ts, y diferirlo no compromete",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

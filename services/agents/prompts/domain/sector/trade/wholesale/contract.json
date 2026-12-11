@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/trade/wholesale",
+  "contratos": [
+    {
+      "id": "mayorista-y-minorista-diferenciados",
+      "regla": "Wholesale and retail sales made from the same establishment are kept clearly apart, each with its own prices, conditions and channel, and sales to final consumers keep every rule of retail sale.",
+      "dato": "the channels, prices and conditions the artifact offers to business buyers and to final consumers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 7/1996, de Ordenación del Comercio Minorista (prohibición de ejercer simultáneamente el comercio mayorista y el minorista en un mismo establecimiento salvo que se mantengan debidamente diferenciados y se respeten las normas específicas de cada uno)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "reclamaciones-entre-comerciantes",
+      "regla": "Sales to business buyers are not presented as carrying the consumer legal guarantee or the consumer right of withdrawal by law; claims for defects follow the commercial sale rules: four days from receipt for quantity or quality in packed goods, thirty days from delivery for hidden defects, unless the input declares other contractual terms.",
+      "dato": "what the artifact tells business buyers about claims, returns and guarantees",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Código de Comercio, art. 336 (reclamación por defecto de cantidad o calidad de las mercaderías recibidas enfardadas o embaladas en los cuatro días siguientes a su recibo) y art. 342 (vicios internos, treinta días desde la entrega); Real Decreto Legislativo 1/2007 (TRLGDCU), ámbito limitado a consumidores y usuarios",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "incoterm-con-version-y-lugar",
+      "regla": "Each delivery term quoted to a business buyer as an Incoterms rule names the three-letter rule, the edition (such as Incoterms 2020) and the named place or port, as the input gives them.",
+      "dato": "each delivery term the artifact quotes as an Incoterms rule",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escaneo de las condiciones de entrega que localice cada regla Incoterms de tres letras y falle ante la que no lleva edición ni lugar designado",
+      "exigencia": "GRADUABLE",
+      "fuente": "Cámara de Comercio Internacional (ICC), Incoterms® 2020, introducción (uso de la regla con el lugar o puerto designado y la indicación de la edición)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Trade portals, customer-specific price lists, minimum order quantities, volume discounts, credit terms, online catalogues, EDI ordering and sales representatives exist only as the input declares them; selling wholesale adds none of them.",
+      "dato": "the products, terms and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

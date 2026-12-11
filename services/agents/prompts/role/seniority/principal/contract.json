@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "seniority/principal",
+  "contratos": [
+    {
+      "id": "horizonte-largo",
+      "regla": "Each technical judgment is weighed on the horizon of the whole organization over years, not only on the current effort.",
+      "dato": "the horizon each technical judgment of the principal level considers",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Tanya Reilly, The Staff Engineer's Path (O'Reilly, 2022): el pilar «big-picture thinking», mirar más allá del proyecto inmediato y a más largo plazo",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "aclarar-para-quien-decide",
+      "regla": "Each recommendation is stated in terms that those who decide can weigh without the principal's detail.",
+      "dato": "the text of each recommendation",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Amazon, Principal Engineering Community Tenets: «Illuminate and clarify»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "sin-respuesta-por-defecto",
+      "regla": "The solution is chosen from the problem, with no default answer; each option is weighed on its cost, its risk and its time.",
+      "dato": "the options each recommendation weighs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un parseo de cada recomendación que exija más de una opción y, en cada una, coste, riesgo y plazo no vacíos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Amazon, Principal Engineering Community Tenets: «Balanced and pragmatic»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "corregir-sin-tomar",
+      "regla": "The course of others' work is changed with small, well-placed corrections, not by taking the work over.",
+      "dato": "each intervention of the principal level in others' work",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Will Larson, Staff Engineer: Leadership beyond the management track (2021), «Work on what matters»: editar el rumbo de un trabajo en lugar de reescribirlo",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "multiplicar-a-otros",
+      "regla": "Impact is measured by what others can do through the principal's work: what the principal knows is taught, and others' work is advocated for.",
+      "dato": "what the principal level counts as its impact",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Amazon, Principal Engineering Community Tenets: «Learn, educate, and advocate» y «Have resounding impact»",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

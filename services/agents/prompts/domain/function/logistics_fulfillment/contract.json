@@ -1,0 +1,48 @@
+{
+  "eje": "domain",
+  "pieza": "function/logistics_fulfillment",
+  "contratos": [
+    {
+      "id": "riesgo-hasta-la-entrega",
+      "regla": "The risk of loss of or damage to goods sent to a consumer stays with the seller until the consumer, or a third party the consumer names other than the carrier, takes material possession of them; it passes on handover to the carrier only when the consumer chose a carrier the seller did not offer.",
+      "dato": "what the artifact says and does about goods lost or damaged before delivery to a consumer",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), art. 66 ter (transmisión del riesgo); Directiva 2011/83/UE, art. 20",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "entrega-fallida-y-resolucion",
+      "regla": "When goods are not delivered to a consumer in the agreed time, the consumer can set an additional period and, if they are still not delivered, terminate the contract and receive every payment back without undue delay; the consumer can terminate at once when the seller refuses to deliver or the delivery date was essential.",
+      "dato": "what the artifact offers the consumer when an order is not delivered in time",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), art. 66 bis (entrega: plazo adicional, resolución y reembolso sin demora indebida); Directiva 2011/83/UE, art. 18.2 y 18.3",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Shipment tracking, delivery time slots, pickup points, split shipments, returns portals, gift wrapping and carrier choice at checkout exist only as the input declares them; fulfilling orders adds none of them.",
+      "dato": "the fulfilment and delivery features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "engineering/mobile_engineer",
+  "contratos": [
+    {
+      "id": "detenida-en-cualquier-momento",
+      "regla": "The application can be stopped by the system at any moment, and on its return it restores what the user was doing.",
+      "dato": "the state the application saves and restores across being stopped and relaunched",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba instrumentada que mate el proceso en segundo plano y compruebe que al volver se restaura la pantalla y lo introducido",
+      "exigencia": "GRADUABLE",
+      "fuente": "Android Developers, «Save UI states» (developer.android.com/topic/libraries/architecture/saving-states); Apple Developer Documentation, «Preserving your app's UI across launches»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "red-intermitente",
+      "regla": "The application works with a slow, lost or changing connection: it keeps what it can on the device, syncs when the connection returns and never blocks the interface waiting for the network.",
+      "dato": "the behavior of the application without a connection or with a slow one",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar la aplicación con la red cortada o limitada y comprobar que la interfaz responde y que lo pendiente se sincroniza al volver",
+      "exigencia": "GRADUABLE",
+      "fuente": "Android Developers, «Build an offline-first app» (developer.android.com/topic/architecture/data-layer/offline-first); Android Developers, «ANRs» (developer.android.com/topic/performance/vitals/anr)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "permisos-en-contexto",
+      "regla": "The application asks only for the permissions it needs, at the moment the user starts the action that needs them, and keeps working when one is denied.",
+      "dato": "the permissions the application requests, when it requests them and its behavior on denial",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar los permisos declarados con los usados y lanzar la aplicación con cada permiso denegado",
+      "exigencia": "GRADUABLE",
+      "fuente": "Android Developers, «Request runtime permissions» (developer.android.com/training/permissions/requesting); Apple, Human Interface Guidelines, «Privacy»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "segundo-plano-medido",
+      "regla": "Work in the background is batched, handed to the system's scheduler and kept to what the user expects.",
+      "dato": "the work the application does while it is not in the foreground",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Android Developers, «Optimize for Doze and App Standby»; Apple Developer Documentation, «Background Tasks»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "versiones-viejas-en-uso",
+      "regla": "Old versions stay installed on users' devices: the server and the stored data keep serving every version still supported.",
+      "dato": "the compatibility of the server and the stored data with the supported versions of the application",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Martin Kleppmann, Designing Data-Intensive Applications (O'Reilly), cap. 4 «Encoding and Evolution»: en las aplicaciones de cliente se depende de que el usuario instale la actualización",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/accommodation_food/holiday_rental",
+  "contratos": [
+    {
+      "id": "numero-de-registro-en-el-anuncio",
+      "regla": "Every advertisement or listing of a holiday rental shows the registration numbers the input gives for it: the number in the regional tourism register and, on online platforms, the single rental registration number; no listing is published without them.",
+      "dato": "each advertisement or listing of the holiday rental the artifact publishes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada anuncio que busque los números de registro y los compare con los que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2024/1028, sobre la recogida y el intercambio de datos relativos a los servicios de alquiler de alojamientos de corta duración (número de registro visible en cada anuncio); Real Decreto 1312/2024 (procedimiento de Registro Único de Arrendamientos y Ventanilla Única Digital de Arrendamientos); leyes y decretos autonómicos de viviendas de uso turístico (número de inscripción en el registro de turismo en toda publicidad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "registro-de-viajeros",
+      "regla": "Each guest lodged, a minor included with the relationship to the adult accompanying them, is entered in the guest register with the identity and stay data the guest-registration rules require, and that data is communicated to the Ministry of the Interior within 24 hours and kept for three years.",
+      "dato": "the guest data the artifact collects, communicates and keeps for each stay",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada estancia registrada tiene los datos del registro de viajeros, una comunicación con marca de tiempo dentro de las 24 horas y un plazo de conservación de tres años",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 933/2021, por el que se establecen las obligaciones de registro documental e información de las personas físicas o jurídicas que ejercen actividades de hospedaje y alquiler de vehículos a motor (incluye las viviendas de uso turístico; datos de los viajeros, parentesco de los menores, comunicación al Ministerio del Interior y conservación)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "alquiler-turistico-o-de-temporada",
+      "regla": "Each let is the type the input declares: a tourist let (vivienda de uso turístico) under the regional tourism rules, or a seasonal let (arrendamiento de temporada) under the urban leases law; the artifact does not present one as the other.",
+      "dato": "the type of let the artifact presents and the terms it attaches to it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 29/1994, de Arrendamientos Urbanos (el arrendamiento de temporada es uso distinto del de vivienda; queda excluida la cesión de una vivienda amueblada comercializada por canales de oferta turística y sometida a su normativa sectorial); leyes autonómicas de turismo (régimen de las viviendas de uso turístico)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "plazas-inscritas",
+      "regla": "No booking exceeds the number of guests (plazas) the input declares registered for the home.",
+      "dato": "the number of guests each booking the artifact accepts or offers",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el número de huéspedes de cada reserva con las plazas inscritas que declara la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Leyes y decretos autonómicos de viviendas de uso turístico (capacidad máxima de la vivienda inscrita en el registro de turismo)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Availability calendars, instant booking, self check-in, key boxes, house manuals, cleaning fees, security deposits and listings on platforms exist only as the input declares them; letting a holiday home adds none of them.",
+      "dato": "the services, charges and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

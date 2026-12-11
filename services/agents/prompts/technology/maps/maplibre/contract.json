@@ -1,0 +1,76 @@
+{
+  "eje": "technology",
+  "pieza": "maps/maplibre",
+  "contratos": [
+    {
+      "id": "api-de-maplibre",
+      "regla": "Maps are built with the maplibre-gl package and its maplibregl namespace (maplibregl.Map, maplibregl.Marker); no mapbox-gl import or mapboxgl reference is mixed in.",
+      "dato": "the imports and the namespace of the code that builds maps",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de importaciones de mapbox-gl o referencias a mapboxgl junto a maplibre-gl",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "maplibre.org/maplibre-gl-js/docs (Quickstart y API: paquete maplibre-gl, espacio de nombres maplibregl)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estilo-del-mapa",
+      "regla": "Each map is created with its style option set to a MapLibre Style Spec document, given by URL or as an object.",
+      "dato": "the style option of every map",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "validar el documento de estilo con el validador de la especificación de estilo de MapLibre",
+      "exigencia": "GRADUABLE",
+      "fuente": "maplibre.org/maplibre-gl-js/docs/API (MapOptions, style); maplibre.org/maplibre-style-spec",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "hoja-de-estilos-de-maplibre",
+      "regla": "maplibre-gl.css of the installed maplibre-gl version is loaded wherever a map is shown.",
+      "dato": "the stylesheets loaded by the code that shows a map",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las importaciones y las etiquetas link en busca de maplibre-gl/dist/maplibre-gl.css en el código que crea un mapa",
+      "exigencia": "GRADUABLE",
+      "fuente": "maplibre.org/maplibre-gl-js/docs (Quickstart: se incluye maplibre-gl.css junto al JavaScript)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "contenedor-con-altura",
+      "regla": "The map container has a defined height when the map is created.",
+      "dato": "the element each map is created in",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el DOM renderizado y comprobar que el contenedor del mapa tiene altura mayor que cero al crearse",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "maplibre.org/maplibre-gl-js/docs/API (MapOptions.container y Map.resize(): el mapa toma las dimensiones de su contenedor)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "capas-tras-cargar-estilo",
+      "regla": "Sources and layers are added once the style has loaded, inside a load or style.load handler; addSource or addLayer before that throws Style is not done loading.",
+      "dato": "every addSource and addLayer call and the moment it runs",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una prueba de navegador que cree el mapa y falle si la consola registra Style is not done loading",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "maplibre.org/maplibre-gl-js/docs/API (Map: eventos load y style.load; addSource y addLayer exigen el estilo cargado)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "atribucion-de-las-fuentes",
+      "regla": "Each source of the style declares the attribution its data provider requires, and the attribution control stays on the map; attributionControl: false is not used.",
+      "dato": "the sources of the style and the controls of every map",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear el estilo en busca de fuentes sin attribution y escanear las creaciones de mapa con attributionControl: false",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "maplibre.org/maplibre-style-spec/sources (propiedad attribution); maplibre.org/maplibre-gl-js/docs/API (AttributionControl); openstreetmap.org/copyright: crédito «© OpenStreetMap contributors»",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "mapa-liberado-al-desmontar",
+      "regla": "map.remove() is called when the map's container leaves the page.",
+      "dato": "the teardown of every map",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "maplibre.org/maplibre-gl-js/docs/API (Map.remove(): destruye el mapa y libera sus recursos, el contexto WebGL incluido)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

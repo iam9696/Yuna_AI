@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "backend/spring_boot",
+  "contratos": [
+    {
+      "id": "espacio-jakarta",
+      "regla": "Servlet, validation and persistence APIs are imported from the jakarta.* packages; javax.* imports of those APIs are not used.",
+      "dato": "the imports of every Java or Kotlin file the work writes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los imports en busca de javax.servlet, javax.validation, javax.persistence y javax.annotation; compilar el proyecto con Spring Boot 3 o posterior",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide (Jakarta EE: javax pasa a jakarta)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cadena-de-filtros",
+      "regla": "Web security is configured by a SecurityFilterChain bean built from HttpSecurity; WebSecurityConfigurerAdapter is not used.",
+      "dato": "the security configuration classes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar con Spring Security 6 o posterior: WebSecurityConfigurerAdapter no existe",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.spring.io/spring-security/reference/servlet/configuration/java.html; docs.spring.io/spring-security/reference/migration (Spring Security 6 retira WebSecurityConfigurerAdapter)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "request-matchers",
+      "regla": "Request authorization is declared with authorizeHttpRequests and requestMatchers; authorizeRequests, antMatchers and mvcMatchers are not used.",
+      "dato": "the request authorization rules of each SecurityFilterChain",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar con Spring Security 6 o posterior: antMatchers y mvcMatchers no existen; escanear authorizeRequests",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "docs.spring.io/spring-security/reference/servlet/authorization/authorize-http-requests.html; guía de migración a Spring Security 6 (requestMatchers sustituye a antMatchers y mvcMatchers)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "constructor-con-campos-final",
+      "regla": "Beans receive their dependencies through constructor parameters into final fields; @Autowired on fields is not used.",
+      "dato": "how each component obtains its dependencies",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los campos anotados con @Autowired",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html (Constructor-based or setter-based DI?: se recomienda la inyección por constructor)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cuerpo-con-valid",
+      "regla": "A @RequestBody that carries Bean Validation constraints is annotated with @Valid or @Validated, with spring-boot-starter-validation among the dependencies the DATOS DE LA CORRIDA block declares.",
+      "dato": "the request body parameters of the controllers and the validation starter",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "enviar un cuerpo que incumple las restricciones del DTO y esperar el 400; sin @Valid o sin el starter las anotaciones no se evalúan",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.spring.io/spring-boot/reference/io/validation.html; docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "transaccional-por-proxy",
+      "regla": "@Transactional goes on public methods called from another bean; a call from within the same class does not start a transaction.",
+      "dato": "the methods annotated with @Transactional and how they are called",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html: en modo proxy solo las llamadas externas pasan por el proxy; la autoinvocación no inicia transacción",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

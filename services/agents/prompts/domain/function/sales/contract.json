@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "function/sales",
+  "contratos": [
+    {
+      "id": "oferta-vinculante",
+      "regla": "What an offer, promotion or quotation promises the consumer (price, features, legal or economic conditions, guarantees) carries into the order and the contract, and the contract never gives the consumer less than the offer did.",
+      "dato": "each offer or quotation the artifact makes and the order and contract it produces from it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el precio, las condiciones y las garantías de cada oferta o presupuesto con los del pedido y el contrato generados a partir de ella y fallar ante el que da menos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), art. 61 (integración de la oferta, la promoción y la publicidad en el contrato; prevalece la cláusula más beneficiosa para el consumidor)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "copia-fuera-del-establecimiento",
+      "regla": "A contract concluded with a consumer away from the business premises gives the consumer a copy of the signed contract or its confirmation, on paper or, if the consumer agrees, on another durable medium.",
+      "dato": "the copy or confirmation the artifact gives the consumer for each contract concluded away from the premises",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada contrato marcado como celebrado fuera del establecimiento genera su copia firmada o su confirmación y la entrega en papel o, con el consentimiento registrado, en soporte duradero",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, sobre los derechos de los consumidores, art. 7.2; Real Decreto Legislativo 1/2007 (TRLGDCU), art. 99 (requisitos formales de los contratos celebrados fuera del establecimiento)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "sin-geobloqueo",
+      "regla": "A customer from another EU member state is neither blocked from the online interface nor redirected to another version of it without consent, and is offered the same general conditions of access (prices, terms, accepted payment) for goods, electronically supplied services and services received at a place, whatever the customer's nationality, residence or place of establishment.",
+      "dato": "the access, redirection and general conditions the artifact applies to customers from other member states",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer la interfaz y el pedido con ubicación, dirección y medio de pago de otro Estado miembro y fallar ante el bloqueo, la redirección sin consentimiento o las condiciones distintas",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2018/302, sobre el bloqueo geográfico injustificado, art. 3 (acceso a las interfaces en línea), art. 4 (acceso a los bienes o servicios) y art. 5 (no discriminación por motivos relacionados con el pago)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "precio-personalizado-declarado",
+      "regla": "A price personalised on the basis of automated decision-making is disclosed to the consumer as personalised before the consumer is bound.",
+      "dato": "each price the artifact adapts to the individual consumer and the notice it shows",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 6.1, letra e bis) (información de que el precio se ha personalizado sobre la base de una toma de decisiones automatizada), introducida por la Directiva (UE) 2019/2161",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Quotations, customer price lists, discounts, sales pipelines, commissions, product configurators and online checkout exist only as the input declares them; selling adds none of them.",
+      "dato": "the sales features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

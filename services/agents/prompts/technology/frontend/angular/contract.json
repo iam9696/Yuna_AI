@@ -1,0 +1,76 @@
+{
+  "eje": "technology",
+  "pieza": "frontend/angular",
+  "contratos": [
+    {
+      "id": "componentes-standalone",
+      "regla": "Components, directives and pipes are standalone and list in imports what their template uses; no NgModule declares them.",
+      "dato": "the decorators of each component, directive and pipe and the NgModules of the work",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los decoradores escritos en busca de standalone: false y de clases listadas en declarations de un @NgModule",
+      "exigencia": "GRADUABLE",
+      "fuente": "angular.dev/guide/components/importing: los componentes standalone importan sus dependencias directamente; desde Angular 19 standalone es el valor por defecto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "control-de-flujo-integrado",
+      "regla": "Templates use the built-in control flow blocks @if, @for and @switch, not *ngIf, *ngFor or ngSwitch.",
+      "dato": "the conditionals and loops of each template",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las plantillas escritas en busca de *ngIf, *ngFor y [ngSwitch]",
+      "exigencia": "GRADUABLE",
+      "fuente": "angular.dev/guide/templates/control-flow: los bloques @if, @for y @switch son el control de flujo integrado de las plantillas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "for-con-track",
+      "regla": "Each @for block declares track with an expression that identifies each item.",
+      "dato": "the track expression of each @for block",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar las plantillas con ng build: un @for sin track es error de compilación; ningún runner lo ejecuta hoy",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "angular.dev/guide/templates/control-flow, @for: la expresión track es obligatoria",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "inyectar-con-inject",
+      "regla": "Dependencies are obtained with the inject() function, not through constructor parameters.",
+      "dato": "how each class obtains the services it depends on",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las clases decoradas en busca de parámetros de constructor con tipo de servicio",
+      "exigencia": "GRADUABLE",
+      "fuente": "angular.dev/style-guide: preferir la función inject a la inyección por parámetros del constructor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "estado-en-senales",
+      "regla": "Component state is held in signals (signal, computed), not in plain mutable fields read by the template.",
+      "dato": "the fields of each component that its template reads and that change over time",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "angular.dev/guide/signals: signal y computed avisan a Angular de qué cambió para actualizar la plantilla",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "entradas-y-salidas-como-funciones",
+      "regla": "Component inputs are declared with input() and outputs with output(), not with the @Input and @Output decorators.",
+      "dato": "the inputs and outputs of each component",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear los componentes escritos en busca de los decoradores @Input y @Output",
+      "exigencia": "GRADUABLE",
+      "fuente": "angular.dev/guide/components/inputs y angular.dev/guide/components/outputs: input() y output() declaran entradas y salidas basadas en funciones",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "suscripciones-que-terminan",
+      "regla": "Every Observable subscription a component makes ends when the component is destroyed: through the async pipe, toSignal or takeUntilDestroyed.",
+      "dato": "each subscribe call made by a component and how it ends",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "angular.dev, interoperabilidad con RxJS (@angular/core/rxjs-interop): toSignal y takeUntilDestroyed cancelan la suscripción al destruirse el componente",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

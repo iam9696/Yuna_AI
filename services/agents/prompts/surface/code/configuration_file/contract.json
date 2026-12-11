@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "code/configuration_file",
+  "contratos": [
+    {
+      "id": "validado-al-cargar",
+      "regla": "The file is checked when it is loaded; an unknown key or a value of the wrong type stops the load with an error that names the file, the key and what was expected.",
+      "dato": "the loading of the configuration file and the errors it raises",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cargar un fichero con una clave desconocida y otro con un valor de tipo erróneo, y comprobar que la carga se detiene y que el error nombra el fichero, la clave y lo esperado",
+      "exigencia": "GRADUABLE",
+      "fuente": "James Shore, «Fail Fast», IEEE Software, septiembre-octubre de 2004: el fallo de configuración se detecta al leerla y se informa de forma visible y concreta",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "precedencia-fija",
+      "regla": "Settings resolve in one fixed order, highest first: command-line options, environment variables, the project's file, the user's file, the system-wide file.",
+      "dato": "the sources a setting can come from and which one wins",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "dar a la misma clave un valor distinto en cada fuente y comprobar cuál se aplica al quitar las fuentes de mayor a menor",
+      "exigencia": "GRADUABLE",
+      "fuente": "clig.dev (Command Line Interface Guidelines), Configuration: orden de precedencia de mayor a menor, opciones, variables de entorno, configuración del proyecto, del usuario y del sistema",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "defecto-en-un-sitio",
+      "regla": "The default value of each key is defined in one place, and the documentation of the file states that same default.",
+      "dato": "the default value of each key, in the code and in the documentation",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "extraer los valores por defecto del código y de la documentación del fichero y comparar clave a clave",
+      "exigencia": "GRADUABLE",
+      "fuente": "Andrew Hunt y David Thomas, The Pragmatic Programmer, principio DRY: cada pieza de conocimiento tiene una sola representación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "clave-retirada-con-aviso",
+      "regla": "A key that is renamed or removed keeps working, with a warning that names its replacement, in at least one minor release before a major release drops it.",
+      "dato": "the keys that change name or disappear between releases",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "semver.org, Semantic Versioning 2.0.0, punto 7 y FAQ «How should I handle deprecating functionality?»: lo obsoleto se anuncia en una versión menor antes de quitarlo en una mayor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-credenciales",
+      "regla": "A configuration file that is committed or shipped holds no credential; it can only say where the credential is read from.",
+      "dato": "the values of a configuration file that is committed or shipped",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "un escáner de secretos sobre los ficheros de configuración escritos (patrones de claves y tokens, entropía)",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "MITRE CWE-798, Use of Hard-coded Credentials; OWASP Secrets Management Cheat Sheet (cheatsheetseries.owasp.org)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

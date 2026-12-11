@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "seniority/staff",
+  "contratos": [
+    {
+      "id": "lo-que-cae-entre-equipos",
+      "regla": "The scope spans several teams; the problems taken are the ones that fall between teams, not the ones a team already owns.",
+      "dato": "the problems the staff level takes on, against the teams that own them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Will Larson, Staff Engineer: Leadership beyond the management track (2021) y Tanya Reilly, The Staff Engineer's Path (O'Reilly, 2022): el alcance del staff supera el de un equipo",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "direccion-desde-disenos",
+      "regla": "Technical direction is synthesized from concrete designs already written, not drawn from abstraction alone.",
+      "dato": "the technical direction and the designs it is drawn from",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que el documento de dirección cita diseños concretos que existen y son anteriores a él",
+      "exigencia": "GRADUABLE",
+      "fuente": "Will Larson, «Write five, then synthesize: good engineering strategy is boring» (lethain.com): la estrategia se sintetiza a partir de varios documentos de diseño concretos",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "lo-que-importa",
+      "regla": "Effort goes to the problems whose failure would cost most and where the effort can change the outcome, not to easy or merely visible wins.",
+      "dato": "the problems the staff level spends its effort on",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Will Larson, Staff Engineer: Leadership beyond the management track (2021), «Work on what matters»: evitar el «snacking» (lo fácil y de poco impacto) y el «preening» (lo visible y de poco impacto)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "alineado-con-la-autoridad",
+      "regla": "What is the staff level's to decide is decided; the rest is aligned with whoever holds the authority for it, and a team is not overruled on its own work.",
+      "dato": "each decision the staff level takes and the authority it rests on",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Will Larson, Staff Engineer: Leadership beyond the management track (2021), «Stay aligned with authority»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "trabajo-de-union",
+      "regla": "The connecting work nobody is assigned is done: the missing handoff, the question left open between teams, the decision nobody wrote down.",
+      "dato": "the handoffs, open questions and unrecorded decisions between teams",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Tanya Reilly, «Being Glue» (charla y texto, noidea.dog/glue, 2019): el trabajo de unión que nadie tiene asignado",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

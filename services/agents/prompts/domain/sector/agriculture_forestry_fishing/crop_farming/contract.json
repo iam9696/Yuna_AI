@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/agriculture_forestry_fishing/crop_farming",
+  "contratos": [
+    {
+      "id": "fitosanitario-autorizado-para-el-uso",
+      "regla": "A plant protection product is recommended, planned or recorded only for a crop and use for which the input declares it authorised, with the dose and pre-harvest interval its label sets, as the input gives them.",
+      "dato": "each plant protection product the artifact recommends, plans or records, with its crop, use, dose and pre-harvest interval",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar cada par producto-cultivo con los usos autorizados que da la entrada (o el Registro Oficial de Productos Fitosanitarios) y fallar ante el uso no autorizado o la dosis o el plazo de seguridad distintos de los de la etiqueta",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 1107/2009, relativo a la comercialización de productos fitosanitarios, art. 28 (autorización para la comercialización y la utilización) y art. 55 (utilización conforme a las condiciones de la autorización que figuran en la etiqueta); Real Decreto 1311/2012, marco de actuación para un uso sostenible de los productos fitosanitarios",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "registro-de-tratamientos",
+      "regla": "Each plant protection treatment is recorded with its date, plot, crop, product name and registration number, and the dose applied.",
+      "dato": "the record of each plant protection treatment the artifact keeps",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer los tratamientos registrados y fallar ante el que no tenga fecha, parcela, cultivo, producto con su número de registro o dosis",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (CE) n.º 1107/2009, art. 67 (registros de los usuarios profesionales: nombre del producto, momento y dosis de la aplicación, zona y cultivo); Real Decreto 1311/2012 (registro de tratamientos); Real Decreto 1054/2022, Sistema de información de explotaciones agrícolas y ganaderas y de la producción agraria (cuaderno digital de explotación agrícola)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "pais-de-origen-de-frutas-y-hortalizas",
+      "regla": "Fresh fruit and vegetables offered for sale to the consumer show their country of origin as the input gives it.",
+      "dato": "the country of origin each fresh fruit or vegetable offer shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de cada oferta de fruta u hortaliza fresca que falle si no muestra el país de origen o si este difiere del que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1308/2013, por el que se crea la organización común de mercados de los productos agrarios, art. 76.1 (frutas y hortalizas frescas comercializadas solo con indicación del país de origen); Reglamento Delegado (UE) 2023/2429 (normas de comercialización del sector de las frutas y hortalizas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Crop calendars, irrigation or sensor dashboards, satellite maps of plots, harvest pre-orders, pick-your-own visits and grower profiles exist only as the input declares them; growing crops adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

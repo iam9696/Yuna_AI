@@ -1,0 +1,76 @@
+{
+  "eje": "capability",
+  "pieza": "quality/accessibility_testing",
+  "contratos": [
+    {
+      "id": "accesibilidad-muestra-proceso-completo",
+      "regla": "Include every step of a selected complete user process in the accessibility evaluation sample.",
+      "dato": "coverage of selected user processes in accessibility evaluation",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C WAI, Website Accessibility Conformance Evaluation Methodology; W3C WAI, Selecting Web Accessibility Evaluation Tools",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "accesibilidad-entorno-de-prueba",
+      "regla": "Record the browser and assistive-technology combination used for each accessibility trial.",
+      "dato": "the environment behind accessibility observations",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C WAI, Website Accessibility Conformance Evaluation Methodology; W3C WAI, Selecting Web Accessibility Evaluation Tools",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "accesibilidad-prueba-de-teclado",
+      "regla": "Exercise the selected tasks using only the keyboard and record any operation that cannot be completed.",
+      "dato": "evidence of keyboard operability for selected tasks",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C WAI, Website Accessibility Conformance Evaluation Methodology; W3C WAI, Selecting Web Accessibility Evaluation Tools",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "accesibilidad-prueba-de-lector",
+      "regla": "Exercise selected tasks with a screen reader and record failures in the information or controls available to it.",
+      "dato": "evidence of screen-reader task usability",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C WAI, Website Accessibility Conformance Evaluation Methodology; W3C WAI, Selecting Web Accessibility Evaluation Tools",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "accesibilidad-automatico-no-conformidad",
+      "regla": "A clean automated scan alone is not evidence of accessibility conformance.",
+      "dato": "claims of conformance based on automated scans",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "W3C WAI, Website Accessibility Conformance Evaluation Methodology; W3C WAI, Selecting Web Accessibility Evaluation Tools",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

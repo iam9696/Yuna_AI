@@ -1,0 +1,71 @@
+{
+  "eje": "state",
+  "pieza": "moment/ROLLBACK/MANIFEST_DEFECT",
+  "contratos": [
+    {
+      "id": "todos-los-defectos-listados",
+      "regla": "Every listed defect is fixed in this one answer; none is left for a later attempt.",
+      "dato": "the defects listed in the rejection, against the new answer",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "nada-se-cae",
+      "regla": "Fixing a defect removes nothing that had none; every item without a listed defect is still there.",
+      "dato": "the items of the rejected answer, against those of the new one",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar las identidades de los elementos del intento rechazado y de la re-emisión; falta una sin defecto listado, defecto",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "referencias-cerradas",
+      "regla": "Every reference inside the answer points at an item the answer contains, and no item depends on itself.",
+      "dato": "each reference and dependency between items of the answer",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "total-igual-a-lo-emitido",
+      "regla": "Every total the answer declares equals what it actually contains.",
+      "dato": "each count the answer declares, against the items it emits",
+      "comprueba": "SISTEMA",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    },
+    {
+      "id": "dependencias-conservadas",
+      "regla": "The dependencies the rejected answer declared are kept unless a listed defect names them.",
+      "dato": "the dependencies declared in the rejected answer, against the new one",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "Comprobación determinista del sistema",
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md"
+      ]
+    }
+  ]
+}

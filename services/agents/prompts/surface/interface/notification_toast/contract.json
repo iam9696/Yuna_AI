@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "interface/notification_toast",
+  "contratos": [
+    {
+      "id": "anunciado-sin-foco",
+      "regla": "The toast is exposed as a status message, or as an alert when it reports a failure, without moving focus.",
+      "dato": "the accessibility role of the toast and the focus when it appears",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM: el aviso se inserta en una región de estado o de alerta presente antes del mensaje, y el elemento activo no cambia",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 4.1.3 (Status Messages); WAI-ARIA Authoring Practices Guide, Alert Pattern",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "con-accion-no-caduca",
+      "regla": "A toast that carries an action does not disappear on a timer; it stays until the user acts on it or dismisses it.",
+      "dato": "the lifetime of each toast that carries an action",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "disparar un aviso con acción, esperar sin interactuar y comprobar en el DOM que sigue presente",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.2.1 (Timing Adjustable)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "una-accion",
+      "regla": "A toast carries at most one action besides the control that dismisses it.",
+      "dato": "the controls inside each toast",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "contar en el DOM los controles de cada aviso, sin contar el de descartar",
+      "exigencia": "GRADUABLE",
+      "fuente": "Material Design 3, Snackbar guidelines (m3.material.io/components/snackbar/guidelines)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "no-tapa-el-foco",
+      "regla": "While the toast shows, the element with keyboard focus is never entirely hidden by it.",
+      "dato": "the position of the toast against the focused element",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar en un navegador sin interfaz la caja del aviso con la del elemento enfocado mientras el aviso está visible",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.4.11 (Focus Not Obscured (Minimum))",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "errores-en-su-campo",
+      "regla": "A validation error is never reported only in a toast; it stays next to the field it concerns.",
+      "dato": "where validation errors are reported",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "GOV.UK Design System, componente Notification banner: los errores de validación van en el resumen de errores y en el mensaje del campo, no en un aviso; WCAG 2.2, criterio 3.3.1 (Error Identification)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

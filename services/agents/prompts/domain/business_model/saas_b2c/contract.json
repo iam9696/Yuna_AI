@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "business_model/saas_b2c",
+  "contratos": [
+    {
+      "id": "desistimiento-del-servicio-digital",
+      "regla": "The service starts within the 14-day withdrawal period only at the user's express request; a user who withdraws then pays only for the part already supplied.",
+      "dato": "the start of the service within the withdrawal period and the request the artifact collects",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM del alta que busque la solicitud expresa de empezar dentro del plazo de desistimiento",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva 2011/83/UE, art. 8.8 y art. 14.3; Real Decreto Legislativo 1/2007 (TRLGDCU), arts. 98 y 108.3",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "actualizaciones-y-conformidad",
+      "regla": "The service stays in conformity for the whole contract, and the user is told of and receives the updates, security updates included, that keep it so.",
+      "dato": "the updates the artifact delivers and announces during the contract",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2019/770, sobre contratos de suministro de contenidos y servicios digitales, art. 8.2, letra a), y art. 11.3; transpuesta en el TRLGDCU por el Real Decreto-ley 7/2021",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "modificacion-del-servicio",
+      "regla": "A change beyond what keeps the service in conformity is made only when the contract allows it for a valid reason, at no extra cost and with clear notice; when it harms the user's access or use more than slightly, the user can end the contract free of charge within 30 days.",
+      "dato": "every change to the service that the artifact announces and the options it gives the user",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2019/770, art. 19.1 y art. 19.2",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "recuperar-lo-creado",
+      "regla": "When the contract ends, the user can retrieve the content they provided or created, free of charge, within a reasonable time and in a commonly used machine-readable format.",
+      "dato": "the export the artifact offers when the contract ends",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que existe una exportación gratuita del contenido del usuario y que su formato es de uso común y legible por máquina",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Directiva (UE) 2019/770, art. 16.4; Reglamento (UE) 2016/679 (RGPD), art. 20 para los datos personales",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Plans, trials, social login, notifications, sharing and offline use exist only as the input declares them; selling software as a service to consumers adds none of them.",
+      "dato": "the consumer features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

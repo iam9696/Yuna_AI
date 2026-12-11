@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/agriculture_forestry_fishing/livestock",
+  "contratos": [
+    {
+      "id": "explotacion-y-animales-identificados",
+      "regla": "Each livestock holding is identified by its code in the general register of livestock holdings (REGA), and each animal or group by the identification its species requires (ear tags, electronic identifier, passport or movement document), as the input gives them; no code is invented.",
+      "dato": "the holding code and the animal identifications the artifact records or shows",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer las explotaciones y los animales o lotes registrados y fallar ante el que no tenga código REGA o identificación, o tenga uno distinto del que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2016/429, relativo a las enfermedades transmisibles de los animales (registro de los establecimientos e identificación y registro de los animales terrestres en cautividad); Reglamento Delegado (UE) 2019/2035 (identificación y trazabilidad); Real Decreto 479/2004, por el que se establece y regula el Registro general de explotaciones ganaderas",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "registro-de-medicamentos-veterinarios",
+      "regla": "Each medicine given to a food-producing animal is recorded with its date, the medicine's name, the quantity, the animal or group treated, the prescribing veterinarian and the withdrawal period, as the input gives them.",
+      "dato": "the record of each veterinary medicine given to food-producing animals that the artifact keeps",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer los tratamientos registrados y fallar ante el que no tenga fecha, medicamento, cantidad, animal o lote, veterinario prescriptor o tiempo de espera",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2019/6, sobre medicamentos veterinarios, art. 108 (registros de los propietarios y responsables de animales productores de alimentos); Real Decreto 666/2023 (distribución, prescripción, dispensación y uso de medicamentos veterinarios)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "tiempo-de-espera-cumplido",
+      "regla": "No meat, milk, eggs or honey from a treated animal is delivered for human consumption before the withdrawal period (tiempo de espera) of the medicine given has passed, as the input gives it.",
+      "dato": "the date each product of a treated animal is delivered for consumption, against the treatment date and the withdrawal period",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "sumar a la fecha de cada tratamiento su tiempo de espera y fallar ante la entrega de producto de ese animal o lote anterior a la fecha resultante",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2019/6, sobre medicamentos veterinarios (tiempo de espera: periodo mínimo entre la última administración y la obtención de alimentos del animal); Real Decreto 666/2023",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "metodo-de-cria-del-huevo",
+      "regla": "Eggs are described by farming method only with the method their producer code states (0 organic, 1 free-range, 2 barn, 3 cages) as the input gives it; no term of another method is used for them.",
+      "dato": "each description of the farming method of the eggs the artifact offers, and the producer code that goes with it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "leer el primer dígito del código de productor de cada oferta de huevos y fallar si el término de cría que muestra la oferta no es el de ese dígito",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) n.º 1308/2013, normas de comercialización de los huevos; Reglamento Delegado (UE) 2023/2465, que lo completa en lo relativo a las normas de comercialización de los huevos (código del productor y términos del método de cría)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Farm shops, meat or dairy boxes, farm visits, animal sponsorship, live webcams and herd management dashboards exist only as the input declares them; raising animals adds none of them.",
+      "dato": "the products, services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

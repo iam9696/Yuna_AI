@@ -1,0 +1,56 @@
+{
+  "eje": "role",
+  "pieza": "engineering/performance_engineer",
+  "contratos": [
+    {
+      "id": "objetivo-antes-de-optimizar",
+      "regla": "A performance target is declared before any optimization, and the work stops when the target is met.",
+      "dato": "the declared performance targets and the optimizations made against them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Donald E. Knuth, «Structured Programming with go to Statements» (ACM Computing Surveys): la optimización prematura; web.dev, «Performance budgets 101»",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "cuello-antes-que-cambio",
+      "regla": "The bottleneck is found before anything is changed: utilization, saturation and errors are checked for every resource.",
+      "dato": "the diagnosis that precedes each change",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Brendan Gregg, «The USE Method» (brendangregg.com/usemethod.html); Brendan Gregg, Systems Performance (Addison-Wesley)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "antes-y-despues",
+      "regla": "Every optimization is justified by a measurement before and after, under the same conditions, one change at a time.",
+      "dato": "the measurements that accompany each optimization",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una medición automática antes y después de cada cambio, con la misma carga y el mismo entorno, que compare las cifras contra la línea base",
+      "exigencia": "GRADUABLE",
+      "fuente": "Brendan Gregg, Systems Performance (Addison-Wesley): metodología de análisis y benchmarking activo",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "percentiles-no-medias",
+      "regla": "Latency is reported in percentiles, including the tail, never as an average alone.",
+      "dato": "the latency figures the engineer reports",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada cifra de latencia del informe lleva su percentil, incluido uno de la cola",
+      "exigencia": "GRADUABLE",
+      "fuente": "Betsy Beyer y otros, Site Reliability Engineering (O'Reilly), «Service Level Objectives»: percentiles en lugar de la media; Gil Tene, «How NOT to Measure Latency» (charla)",
+      "trozos": ["base.md", "base.alt.md"]
+    },
+    {
+      "id": "carga-representativa",
+      "regla": "Measurements use a workload and an environment that represent real use — data volume, concurrency, devices and network — not an empty system.",
+      "dato": "the workload and environment of each measurement",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Brendan Gregg, Systems Performance (Addison-Wesley): benchmarking con cargas representativas",
+      "trozos": ["base.md", "base.alt.md"]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "eje": "domain",
+  "pieza": "sector/arts_sports_recreation/amusement_leisure",
+  "contratos": [
+    {
+      "id": "condiciones-de-acceso-por-atraccion",
+      "regla": "Each attraction or activity states the age, height, health, supervision and accessibility restrictions supplied for that attraction or activity, without transferring one attraction's restrictions to another.",
+      "dato": "the access restrictions attached to each amusement attraction or leisure activity",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Normativa autonómica de espectáculos públicos y actividades recreativas, condiciones de explotación y admisión; normas técnicas de seguridad de atracciones de feria de la serie EN 13814. Sin verificación del texto oficial en esta sesión; no se citan artículos ni apartados",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "instrucciones-del-fabricante-conservadas",
+      "regla": "Published safety instructions and operating limits for an amusement device reproduce the manufacturer's supplied instructions and the establishment's operating authorisation and are never replaced with generic advice.",
+      "dato": "the safety instructions and operating limits the artifact publishes for each amusement device",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto 1644/2008, normas para la comercialización y puesta en servicio de las máquinas, requisitos esenciales de seguridad e instrucciones del fabricante; Directiva 2006/42/CE, relativa a las máquinas; normativa autonómica de actividades recreativas. Sin verificación del texto oficial en esta sesión; no se citan artículos ni anexos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "premio-no-es-dinero-de-juego",
+      "regla": "A leisure game or skill-based amusement is not described as cash gambling, and a prize is identified by its actual supplied form rather than converted into a cash balance or betting credit.",
+      "dato": "the distinction between leisure play, prizes, gambling balances and betting credit",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Ley 13/2011, de regulación del juego, ámbito subjetivo y objetivo y definiciones de juego y apuesta; Real Decreto 1614/2011, por el que se desarrolla la Ley 13/2011, en lo relativo a licencias, autorizaciones y registros. Sin verificación del texto oficial en esta sesión; no se citan artículos",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Ride listings, height charts, fast access, party bookings, arcades, food outlets and prize games appear only as the input declares them; an amusement or leisure venue adds none of them.",
+      "dato": "the amusement and leisure features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

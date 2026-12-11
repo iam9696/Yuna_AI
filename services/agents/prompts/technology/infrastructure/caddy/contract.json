@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "infrastructure/caddy",
+  "contratos": [
+    {
+      "id": "sintaxis-v2",
+      "regla": "The configuration is written for Caddy 2; Caddy 1 directives such as proxy and gzip are not used, and their place is taken by reverse_proxy and encode.",
+      "dato": "the directives of the Caddyfile",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar caddy validate sobre el Caddyfile: una directiva desconocida de Caddy 1 hace fallar la validación",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "caddyserver.com/docs/v2-upgrade: correspondencia de las directivas de Caddy 1 con las de Caddy 2 (proxy pasa a reverse_proxy, gzip a encode)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "caddyfile-valido",
+      "regla": "The Caddyfile passes caddy validate.",
+      "dato": "the Caddyfile as Caddy loads it",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar caddy validate --config Caddyfile --adapter caddyfile y exigir código de salida 0",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "caddyserver.com/docs/command-line#caddy-validate",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "caddyfile-formateado",
+      "regla": "The Caddyfile is formatted as caddy fmt writes it.",
+      "dato": "the layout of the Caddyfile",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "ejecutar caddy fmt sobre el Caddyfile y comparar su salida con el fichero; Caddy avisa al cargar un Caddyfile sin formatear",
+      "exigencia": "GRADUABLE",
+      "fuente": "caddyserver.com/docs/command-line#caddy-fmt",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "https-automatico",
+      "regla": "A site addressed by its public domain name relies on automatic HTTPS; no certificate files and no HTTP-to-HTTPS redirect are written by hand for it.",
+      "dato": "the site addresses of the Caddyfile and their tls and redirect directives",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del Caddyfile: los sitios con nombre de dominio público no llevan tls con rutas de certificado ni bloques http:// que solo redirigen a https",
+      "exigencia": "GRADUABLE",
+      "fuente": "caddyserver.com/docs/automatic-https: certificados y redirección de HTTP a HTTPS automáticos para los nombres de host del sitio",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "cabeceras-de-proxy",
+      "regla": "reverse_proxy already sets X-Forwarded-For, X-Forwarded-Proto and X-Forwarded-Host; the Caddyfile adds no header_up for them.",
+      "dato": "the header_up subdirectives of every reverse_proxy",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del Caddyfile en busca de header_up X-Forwarded-For, X-Forwarded-Proto o X-Forwarded-Host",
+      "exigencia": "GRADUABLE",
+      "fuente": "caddyserver.com/docs/caddyfile/directives/reverse_proxy: cabeceras que reverse_proxy añade por defecto",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "orden-de-directivas",
+      "regla": "Within a site block, directives run in Caddy's predefined directive order, not in the order they are written; a different order is imposed with route, or with mutually exclusive handle blocks.",
+      "dato": "the directives of each site block and the order the work expects them to run in",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "caddyserver.com/docs/caddyfile/directives#directive-order; caddyserver.com/docs/caddyfile/directives/route; caddyserver.com/docs/caddyfile/directives/handle",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

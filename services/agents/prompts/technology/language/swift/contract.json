@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "language/swift",
+  "contratos": [
+    {
+      "id": "sin-forzado",
+      "regla": "Optionals are unwrapped with if let, guard let, ?? or optional chaining; force unwrap (!), try! and as! are not used outside tests.",
+      "dato": "every optional value, throwing call and downcast",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "SwiftLint con las reglas force_unwrapping, force_try y force_cast activadas",
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.swift.org/swift-book, The Basics: Optionals y Forced Unwrapping (un ! sobre nil es un error en tiempo de ejecución)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sendable-entre-dominios",
+      "regla": "Values that cross concurrency domains (tasks and actors) are Sendable, and the code compiles in the Swift 6 language mode with no data-race diagnostic.",
+      "dato": "the values passed between tasks and actors and the compiler diagnostics of the code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar con -swift-version 6 y exigir cero errores de aislamiento y de Sendable",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "swift.org/migration/documentation/migrationguide (Migrating to Swift 6, Data Race Safety): en el modo de lenguaje Swift 6 los riesgos de carrera son errores de compilación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "interfaz-en-main-actor",
+      "regla": "Code that updates the user interface is isolated to the main actor: the types that hold interface state are @MainActor.",
+      "dato": "the types and functions that change what the interface shows",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.apple.com/documentation/swift/mainactor",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "structs-por-defecto",
+      "regla": "Data types are structs by default; a class is used only for identity, reference semantics, inheritance or Objective-C interoperability.",
+      "dato": "every type declaration",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "developer.apple.com/documentation/swift/choosing-between-structures-and-classes",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "closures-sin-ciclos",
+      "regla": "An escaping closure that an object stores, directly or through something it owns, captures self as [weak self] or [unowned self].",
+      "dato": "the capture lists of escaping closures kept by their owner",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "docs.swift.org/swift-book, Automatic Reference Counting: Strong Reference Cycles for Closures",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "nombres-api-design",
+      "regla": "Types and protocols are UpperCamelCase, and functions, properties, variables, constants and enum cases are lowerCamelCase.",
+      "dato": "the names declared in the code",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "SwiftLint con las reglas type_name e identifier_name",
+      "exigencia": "GRADUABLE",
+      "fuente": "swift.org/documentation/api-design-guidelines, Conventions: mayúsculas y minúsculas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

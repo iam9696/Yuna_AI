@@ -1,0 +1,106 @@
+{
+  "eje": "surface",
+  "pieza": "web/page/careers",
+  "contratos": [
+    {
+      "id": "ficha-del-puesto",
+      "regla": "Each open position shows its title, its location or remote mode, and how to apply, as the input gives them.",
+      "dato": "the entry of each open position, against the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, datos estructurados JobPosting: title y jobLocation están entre las propiedades obligatorias de una oferta, con la vía remota para los puestos sin lugar físico",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Show for each open position its title, its location or remote mode, and how to apply, as the input gives them.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "sin-puestos-dicho",
+      "regla": "With no open position, the page says so and offers the contact path the input gives.",
+      "dato": "the page when the input lists no open position",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "renderizar la página con una lista vacía de puestos y comprobar en el DOM el texto que lo dice y, si la entrada da un contacto, el enlace a él",
+      "exigencia": "GRADUABLE",
+      "fuente": "Nielsen Norman Group, Designing Empty States in Complex Applications: 3 Guidelines; Jakob Nielsen, 10 Usability Heuristics for User Interface Design, heurística 1 (Visibility of system status)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Say so when there is no open position, and offer the contact path the input gives.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "cerradas-fuera",
+      "regla": "A position that is closed or past its closing date is not shown as open.",
+      "dato": "the positions shown as open, against their status and closing date in the input",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el estado y la fecha de cierre de cada puesto de la entrada con la fecha del día y con los puestos que la página muestra como abiertos",
+      "exigencia": "GRADUABLE",
+      "fuente": "Google Search Central, datos estructurados JobPosting: las ofertas caducadas se retiran o se marcan con su fecha de validez (validThrough)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Show as open no position that is closed or past its closing date.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    },
+    {
+      "id": "condiciones-de-la-entrada",
+      "regla": "Salary, benefits and statements about the workplace appear only as the input states them; none is added for being typical.",
+      "dato": "the conditions and claims of the careers page, against the input",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ],
+      "trozo": "Let salary, benefits and statements about the workplace appear only as the input states them.",
+      "fases": [
+        "1_CORE_LOOP_GOVERNANCE",
+        "1_CORE_LOOP_MATERIALIZATION",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "landing"
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "eje": "technology",
+  "pieza": "styling/mantine",
+  "contratos": [
+    {
+      "id": "proveedor-mantine",
+      "regla": "The app is wrapped at its root in MantineProvider.",
+      "dato": "the root of the component tree",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "localizar MantineProvider en la raíz del árbol de componentes; sin él, los componentes de Mantine fallan al renderizar",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "mantine.dev/theming/mantine-provider: MantineProvider debe envolver la aplicación",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "hojas-importadas",
+      "regla": "The stylesheet of @mantine/core (@mantine/core/styles.css) is imported once at the app root, together with the stylesheet of each Mantine extension package the work uses (@mantine/dates/styles.css).",
+      "dato": "the style imports at the root of the app against the Mantine packages in use",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "cruzar los paquetes @mantine/* importados por el código con los imports de sus styles.css en la raíz",
+      "exigencia": "GRADUABLE",
+      "fuente": "mantine.dev/getting-started: desde Mantine 7 los estilos se importan como ficheros CSS de cada paquete",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "sin-createstyles",
+      "regla": "Custom styles use CSS modules, className, the classNames and styles props or style props; createStyles and the sx prop of Mantine 6 are not used.",
+      "dato": "how the work styles Mantine components",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear el código en busca de createStyles y de la prop sx en componentes de Mantine",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "mantine.dev/guides/6x-to-7x (Migration guide 6.x → 7.x): Mantine 7 retira createStyles y sx junto con Emotion",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "preset-postcss",
+      "regla": "CSS that uses Mantine's PostCSS functions and mixins (rem(), @mixin light, @mixin dark) is processed by postcss-preset-mantine, and is written only when the DATOS DE LA CORRIDA block lists that package among the dependencies.",
+      "dato": "the CSS that uses Mantine functions and mixins, against the dependency list of the run",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las hojas escritas en busca de rem(), em() y @mixin, y comprobar postcss-preset-mantine en la lista de dependencias y en la configuración de PostCSS",
+      "exigencia": "GRADUABLE",
+      "fuente": "mantine.dev/styles/postcss-preset (Mantine PostCSS preset)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "esquema-de-color",
+      "regla": "The color scheme is managed by Mantine: ColorSchemeScript in the document head, and useMantineColorScheme to read or change it.",
+      "dato": "the code that sets, reads and switches the light and dark color scheme",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "mantine.dev/theming/color-schemes (Color schemes): ColorSchemeScript y useMantineColorScheme",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

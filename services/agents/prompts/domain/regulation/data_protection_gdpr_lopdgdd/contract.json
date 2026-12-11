@@ -1,0 +1,90 @@
+{
+  "eje": "domain",
+  "pieza": "regulation/data_protection_gdpr_lopdgdd",
+  "contratos": [
+    {
+      "id": "informacion-en-la-recogida",
+      "regla": "Where personal data is collected, a first layer gives the controller's identity, the purpose and how to exercise the rights, and leads to the full information: legal basis, recipients, retention period, international transfers and the right to complain to the supervisory authority.",
+      "dato": "the information shown at each point where the artifact collects personal data, and the privacy policy it leads to",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada formulario que recoge datos personales que busque los datos de la primera capa y el enlace a la información completa",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Reglamento (UE) 2016/679 (RGPD), art. 13.1 y 13.2; Ley Orgánica 3/2018 (LOPDGDD), art. 11 (información básica por capas)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "consentimiento-por-finalidad",
+      "regla": "Consent is given for each purpose separately, through an unticked control, and the service never depends on consenting to a purpose it does not need.",
+      "dato": "the consent controls of each form and the purposes they cover",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM que compruebe un control por finalidad y que ninguno viene marcado de inicio",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RGPD, art. 4.11, art. 7.4 y considerando 32; LOPDGDD, art. 6.2 y 6.3",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "solo-lo-necesario",
+      "regla": "Each form asks only for the data its declared purpose needs, and by default no personal data is made visible to an indefinite number of people without the person's own action.",
+      "dato": "the fields of each form against its declared purpose, and the default visibility of the personal data the artifact holds",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RGPD, art. 5.1, letra c) (minimización de datos); art. 25.2 (protección de datos por defecto)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "derechos-por-medio-accesible",
+      "regla": "The artifact states an easily accessible means to exercise access, rectification, erasure, objection, restriction and portability, and does not refuse a request for arriving by another means.",
+      "dato": "the means the artifact offers to exercise data protection rights",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura de la política de privacidad y de las páginas públicas que busque el medio para ejercer los derechos",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "RGPD, art. 12.2 y arts. 15 a 21; LOPDGDD, art. 12.2",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "menores-de-catorce",
+      "regla": "Consent from a person under 14 is not valid alone; it needs the holder of parental authority or guardianship.",
+      "dato": "the consent the artifact accepts and the age of who gives it",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "LOPDGDD, art. 7.1 y 7.2; RGPD, art. 8.1 (margen de los Estados miembros sobre la edad)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "These rules apply to the personal data the input declares the artifact handles; no form, field, account or newsletter the input does not declare is added.",
+      "dato": "the personal data the artifact collects, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

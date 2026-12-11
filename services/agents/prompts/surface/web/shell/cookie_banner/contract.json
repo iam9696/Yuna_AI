@@ -1,0 +1,56 @@
+{
+  "eje": "surface",
+  "pieza": "web/shell/cookie_banner",
+  "contratos": [
+    {
+      "id": "botones-con-su-texto",
+      "regla": "Each choice is a button whose visible text says what it does, and its accessible name contains that visible text.",
+      "dato": "the choice controls of the banner",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del árbol de accesibilidad: cada elección es un botón y su nombre accesible contiene su texto visible",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterios 2.5.3 (Label in Name) y 2.4.6 (Headings and Labels)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "operable-por-teclado",
+      "regla": "Every control of the banner is reachable and operable by keyboard.",
+      "dato": "the controls of the banner",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "recorrer el banner con el tabulador en un navegador sin interfaz y activar cada control con Intro o Espacio",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.1.1 (Keyboard)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "dialogo-modal",
+      "regla": "A banner that blocks the page is a modal dialog: focus moves into it, stays inside while it is open, and returns to the page when it closes.",
+      "dato": "the focus while a blocking banner is open and after it closes",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "en un navegador sin interfaz, cargar la página, leer el elemento activo, tabular hasta el final del banner y cerrarlo",
+      "exigencia": "GRADUABLE",
+      "fuente": "WAI-ARIA Authoring Practices Guide, Dialog (Modal) Pattern (w3.org/WAI/ARIA/apg/patterns/dialog-modal/)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "reflujo",
+      "regla": "At a width of 320 CSS pixels, every choice in the banner is reachable without scrolling in two directions.",
+      "dato": "the banner on a narrow viewport",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "renderizar a 320 píxeles CSS de ancho y comprobar que cada control del banner se alcanza sin desplazamiento horizontal",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.4.10 (Reflow)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "foco-no-tapado",
+      "regla": "While it sits over the page, the banner never fully hides the element that has keyboard focus.",
+      "dato": "the position of the banner against the focused element of the page",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "con el banner abierto y no modal, tabular por la página y comprobar que el rectángulo del elemento enfocado no queda entero bajo el del banner",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 2.4.11 (Focus Not Obscured (Minimum)); su documento Understanding cita los avisos de cookies fijos",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

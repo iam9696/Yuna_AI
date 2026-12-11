@@ -1,0 +1,66 @@
+{
+  "eje": "technology",
+  "pieza": "styling/sass",
+  "contratos": [
+    {
+      "id": "compilador-dart-sass",
+      "regla": "Sass is compiled with Dart Sass (the sass or sass-embedded package); node-sass and LibSass are not used.",
+      "dato": "the Sass compiler the build uses",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar en la lista de dependencias y en la configuración de la build que el compilador es sass o sass-embedded y no node-sass",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "sass-lang.com/blog/libsass-is-deprecated: LibSass y node-sass están desaprobados; Dart Sass es la implementación principal",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "use-y-forward",
+      "regla": "Sass files load each other with @use and @forward; @import, deprecated in Dart Sass 1.80.0, is not used.",
+      "dato": "the rules that load other Sass files",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las hojas .scss y .sass escritas en busca de @import de ficheros Sass; Dart Sass emite un aviso de desaprobación por cada uno",
+      "exigencia": "GRADUABLE",
+      "fuente": "sass-lang.com/documentation/breaking-changes/import (Breaking Change: @import and global built-in functions)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "funciones-de-modulo",
+      "regla": "Built-in functions are called through their modules loaded with @use (color.adjust, map.get, string.index, math.percentage); the global names (darken, map-get, str-index, percentage) are not used.",
+      "dato": "every call to a Sass built-in function",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "escanear las hojas escritas en busca de las funciones globales del lenguaje y comprobar el @use \"sass:<módulo>\" de cada llamada con espacio de nombres",
+      "exigencia": "GRADUABLE",
+      "fuente": "sass-lang.com/documentation/modules (Built-In Modules); sass-lang.com/documentation/breaking-changes/import: las funciones globales se desaprueban junto con @import",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "division-con-math-div",
+      "regla": "Division is written with math.div() from sass:math, never with / between two values.",
+      "dato": "every division in the stylesheets",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "compilar con Dart Sass y leer los avisos de desaprobación slash-div; o escanear / entre números o variables fuera de propiedades que lo usan como separador",
+      "exigencia": "GRADUABLE",
+      "fuente": "sass-lang.com/documentation/breaking-changes/slash-div (Breaking Change: Slash as Division)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "anidar-solo-estados",
+      "regla": "Selectors are nested only for pseudo-classes, pseudo-elements and state modifiers of the parent selector (&:hover, &::before, &.is-active); descendant selectors are not built by nesting.",
+      "dato": "the nested rules of the stylesheets",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "parsear las hojas y localizar reglas anidadas cuyo selector no empieza por &: , &:: o &.",
+      "exigencia": "GRADUABLE",
+      "fuente": "Kitty Giraudel, Sass Guidelines (sass-guidelin.es), Selector Nesting",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    },
+    {
+      "id": "variables-configurables",
+      "regla": "A variable a module lets its users configure is declared with !default, and users set it through @use with (...), not by assigning it after loading the module.",
+      "dato": "the configurable variables of each module and the places that set them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "sass-lang.com/documentation/at-rules/use, Configuration: solo las variables con !default se configuran con with",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
+    }
+  ]
+}

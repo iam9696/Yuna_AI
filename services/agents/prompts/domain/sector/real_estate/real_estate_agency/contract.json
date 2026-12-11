@@ -1,0 +1,76 @@
+{
+  "eje": "domain",
+  "pieza": "sector/real_estate/real_estate_agency",
+  "contratos": [
+    {
+      "id": "gastos-de-gestion-al-arrendador",
+      "regla": "In the rental of a home, the agency's management fees and the costs of drawing up the contract are charged to the landlord, not to the tenant.",
+      "dato": "who the artifact charges the agency's fees and the contract costs to in each home rental",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "una lectura del DOM de cada anuncio y de las condiciones de alquiler de vivienda que señale honorarios de la agencia o gastos de formalización cargados al inquilino",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 29/1994, de Arrendamientos Urbanos, en la redacción de la Ley 12/2023, por el derecho a la vivienda (los gastos de gestión inmobiliaria y los de formalización del contrato son a cargo del arrendador)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "intermediacion-sin-titulo-reservado",
+      "regla": "Real estate brokerage is not presented as reserved to a professional title or to membership of an association; a registration in a regional register of real estate agents appears as the input declares it.",
+      "dato": "what the artifact says about the qualifications, memberships and registrations needed to act as a real estate agent",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Real Decreto-ley 4/2000, de medidas urgentes de liberalización en el sector inmobiliario y transportes (la intermediación inmobiliaria se ejerce sin necesidad de título ni de pertenencia a un colegio oficial); registros autonómicos de agentes inmobiliarios, p. ej. el Registro de Agentes Inmobiliarios de Cataluña (Ley 18/2007, del derecho a la vivienda, de Cataluña)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "disponibilidad-real",
+      "regla": "A property is advertised as available only while the input declares it available; one reserved, sold or let is marked as such or withdrawn.",
+      "dato": "the availability each advertisement shows, against the status the input declares",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comparar el estado de cada anuncio con el estado de disponibilidad que da la entrada",
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 3/1991, de Competencia Desleal (actos de engaño sobre la disponibilidad del bien; prácticas señuelo); Directiva 2005/29/CE, relativa a las prácticas comerciales desleales (publicidad señuelo entre las prácticas engañosas en todo caso)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "intermediacion-hipotecaria-registrada",
+      "regla": "The agency is presented as intermediating mortgage loans, beyond introducing a client to a lender, only as the input declares it registered as a real estate credit intermediary or as the appointed representative of one.",
+      "dato": "the mortgage services the artifact offers and the registration it gives the agency for them",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (intermediarios de crédito inmobiliario y representantes designados: inscripción en el registro del Banco de España o de la comunidad autónoma); Directiva 2014/17/UE, sobre los contratos de crédito celebrados con los consumidores para bienes inmuebles de uso residencial (admisión y registro de los intermediarios de crédito)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lo-tipico-no-es-requisito",
+      "regla": "Property search, saved searches and alerts, owner valuation forms, virtual tours, mortgage help and rental guarantee products appear only as the input declares them; being a real estate agency adds none of them.",
+      "dato": "the services and features the artifact contains, against what the input declares",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}

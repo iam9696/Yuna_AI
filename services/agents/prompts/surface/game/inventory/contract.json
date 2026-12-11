@@ -1,0 +1,76 @@
+{
+  "eje": "surface",
+  "pieza": "game/inventory",
+  "contratos": [
+    {
+      "id": "nombre-ademas-del-icono",
+      "regla": "Each item is identified by its name as well as its icon.",
+      "dato": "the presentation of each item in the inventory",
+      "comprueba": "SISTEMA_POSIBLE",
+      "como": "comprobar que cada objeto de la tabla de objetos tiene nombre y que la vista del inventario lo muestra o lo expone junto al icono",
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 1.1.1 (Non-text Content)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "lleno-avisa",
+      "regla": "A full inventory tells the player so, and an item that does not fit is never lost without the player knowing.",
+      "dato": "what happens when the player picks up an item that does not fit",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "OBLIGATORIO",
+      "fuente": "Jakob Nielsen, 10 Usability Heuristics for User Interface Design, heurísticas 1 (Visibility of system status) y 5 (Error prevention)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "desechar-confirma-o-deshace",
+      "regla": "Discarding, selling or destroying an item asks for confirmation or can be undone.",
+      "dato": "the actions that remove an item from the inventory",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "WCAG 2.2, criterio 3.3.4 (Error Prevention (Legal, Financial, Data)): la acción es reversible, se comprueba o se confirma; Jakob Nielsen, 10 Usability Heuristics for User Interface Design, heurística 3 (User control and freedom)",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "toda-entrada-sin-arrastre",
+      "regla": "Moving, using and arranging items works with every input the game supports, without requiring a drag.",
+      "dato": "the inputs that move, use and arrange items",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Game Accessibility Guidelines (gameaccessibilityguidelines.com), Ensure that all key actions can be carried out by digital controls; WCAG 2.2, criterio 2.5.7 (Dragging Movements); Xbox Accessibility Guidelines, Input",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    },
+    {
+      "id": "estado-de-las-reglas",
+      "regla": "Inventory contents, quantities and item effects are held by the game's rules; the inventory displays them and passes on the player's requests.",
+      "dato": "where the contents, quantities and effects of items are decided",
+      "comprueba": "JUEZ",
+      "como": null,
+      "exigencia": "GRADUABLE",
+      "fuente": "Criterio propio del autor",
+      "trozos": [
+        "base.md",
+        "base.alt.md",
+        "judge.md"
+      ]
+    }
+  ]
+}
