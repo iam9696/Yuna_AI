@@ -56,7 +56,7 @@ This framework treats those failures as engineering problems, with rules, contra
 
 The framework is developed with the same approach it applies to its agents.
 
-- **Integration pipeline for agentic workflows.** Several development agents work in parallel, each on an isolated branch with a bounded set of files. Their deliveries are integrated after a series of gates: typecheck, result replay, parity checks, corpus regression and a suite of more than 7,800 automated tests.
+- **Integration pipelines for agentic workflows.** Several development agents work in parallel, each on an isolated branch with a bounded set of files. Their deliveries are integrated after a series of gates: typecheck, result replay, parity checks, corpus regression and a suite of more than 7,800 automated tests.
 - **Fenced working environment.** Isolated working copies, repository zones with a defined owner, and execution state written only by the system, never by hand.
 - **Measurement instruments.** Deterministic detectors that turn a defect found once into a repeatable check, each validated with a negative control.
 - **Reproducible evaluation.** Frozen test data, simulated providers, corpus replay, and every metric compared against the system version that produced it.
@@ -89,13 +89,77 @@ The system is split into two zones:
 
 | Folder | What it holds |
 |---|---|
-| `services/agents/` | The framework's modules. Apart from `prompts/` and the map in `docs/`, each module only carries a `CLAUDE.md` with its file and line counts: the code is not public. |
+| `services/agents/` | The framework's modules. Apart from `prompts/` and the map in `docs/`, each module only carries a `CLAUDE.md` with its file and lines counts: the code is not public. |
 | `services/agents/prompts/` | The prompt corpus, organised by axes: short pieces, each with verifiable contracts and a cited source, combined per task instead of one monolithic prompt per phase. |
 | `.claude/agents/` | The specialised agents that work on the project, each with its own zone and limits. |
 | `.claude/skills/` | Reusable procedures for AI assistants: verification, integration, diagnosis. |
 | `.claude/rules/`, `.claude/hooks/`, `CLAUDE.md` | Repository rules and a hook that blocks manual edits to execution state. |
 | `services/agents/docs/MAPA_BLOQUES.md` | The block-by-block architecture mapping method, with its contents anonymised. |
 | `scripts/visor-3d/` | 3D architecture viewer (React + Three.js), with anonymised data. |
+
+Desglose por módulo (services/agents/)
+
+  📁 application — 9 files, 2965 lines
+     .ts             9 files      2965 lines
+
+  📁 config — 55 files, 10531 lines
+     .ts            55 files     10531 lines
+
+  📁 docs — 86 files, 12800 lines
+     .md            86 files     12800 lines
+
+  📁 engine — 115 files, 42338 lines
+     .ts           115 files     42338 lines
+
+  📁 gateway — 230 files, 33889 lines
+     .test.ts       26 files      8274 lines
+     .ts            83 files     13918 lines
+     .mjs            2 files        25 lines
+     .js           119 files     11672 lines
+
+  📁 governance — 3 files, 578 lines
+     .ts             3 files       578 lines
+
+  📁 indexer — 14 files, 2415 lines
+     .ts            14 files      2415 lines
+
+  📁 interfaces — 9 files, 857 lines
+     .ts             9 files       857 lines
+
+  📁 macro — 5 files, 665 lines
+     .ts             5 files       665 lines
+
+  📁 metrics — 42 files, 7745 lines
+     .ts            42 files      7745 lines
+
+  📁 prompts — 2547 files, 42430 lines
+     .md          2547 files     42430 lines
+
+  📁 providers — 19 files, 2924 lines
+     .ts            19 files      2924 lines
+
+  📁 registry — 29 files, 5047 lines
+     .ts            29 files      5047 lines
+
+  📁 runners — 14 files, 1979 lines
+     .ts            14 files      1979 lines
+
+  📁 runtime — 81 files, 22151 lines
+     .ts            81 files     22151 lines
+
+  📁 schemas — 14 files, 2400 lines
+     .ts            14 files      2400 lines
+
+  📁 scripts — 103 files, 31192 lines
+     .ts            96 files     31114 lines
+     .md             3 files        54 lines
+     .js             4 files        24 lines
+
+  📁 testing — 1116 files, 278895 lines
+     .test.ts      974 files    255662 lines
+     .ts            37 files      9285 lines
+     .md           104 files     13934 lines
+     .mjs            1 files        14 lines
 
 ## Status
 
