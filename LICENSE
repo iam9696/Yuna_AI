@@ -1,5 +1,68 @@
 Copyright (c) 2026 Alsmadi Molina Ismael. All rights reserved.
 
-This repository is published for viewing purposes only. No permission is
-granted to copy, modify, distribute or use any part of its contents without
-the prior written consent of the copyright holder.
+ENGLISH
+
+1. Protected work. This repository is protected as a whole and in its parts:
+   a) the texts of every file;
+   b) the structure of the prompt corpus in services/agents/prompts/, as an
+      original selection and arrangement: the taxonomy of axes and its
+      hierarchy, the layout of each piece (base, alternative, judge and
+      contract files), the schema and fields of the contracts, and the scheme
+      of normative citations;
+   c) the corpus as a database whose contents were obtained and verified with
+      a substantial investment.
+
+2. Permitted. Viewing this repository; reading and studying individual pieces
+   for personal, educational or research purposes; quoting short excerpts with
+   attribution to the author and a link to this repository.
+
+3. Not permitted without the prior written consent of the copyright holder:
+   a) reproducing, adapting, translating or reimplementing the structure
+      described in 1.b, in whole or in a recognisable part, in another corpus,
+      framework or product, whether with these contents or with others;
+   b) extracting or reusing all or a substantial part of the corpus;
+   c) copying, modifying, distributing or making commercial use of any part of
+      the contents.
+
+4. Text and data mining. The rightsholder expressly reserves the use of this
+   work, including its structure and contents, for text and data mining, in
+   accordance with Article 4(3) of Directive (EU) 2019/790 and Article 67 of
+   the Spanish Intellectual Property Law. No licence is granted to train,
+   fine-tune or evaluate machine-learning models with it.
+
+5. Permissions: contact the copyright holder through the author's GitHub
+   profile.
+
+ESPAÑOL
+
+1. Obra protegida. Este repositorio está protegido en su conjunto y en sus
+   partes:
+   a) los textos de cada fichero;
+   b) la estructura del corpus de prompts de services/agents/prompts/, como
+      selección y ordenación originales: la taxonomía de ejes y su jerarquía,
+      la disposición de cada pieza (ficheros base, alternativo, juez y
+      contrato), el esquema y los campos de los contratos y el sistema de citas
+      normativas;
+   c) el corpus como base de datos cuyo contenido se obtuvo y verificó con una
+      inversión sustancial.
+
+2. Permitido. Ver este repositorio; leer y estudiar piezas sueltas con fines
+   personales, educativos o de investigación; citar fragmentos breves
+   indicando el autor y enlazando a este repositorio.
+
+3. No permitido sin el consentimiento previo y por escrito del titular:
+   a) reproducir, adaptar, traducir o reimplementar la estructura descrita en
+      1.b, entera o en una parte reconocible, en otro corpus, framework o
+      producto, con estos contenidos o con otros;
+   b) extraer o reutilizar la totalidad o una parte sustancial del corpus;
+   c) copiar, modificar, distribuir o explotar comercialmente cualquier parte
+      del contenido.
+
+4. Minería de textos y datos. El titular se reserva expresamente el uso de
+   esta obra, estructura y contenido incluidos, para la minería de textos y
+   datos, conforme al artículo 4.3 de la Directiva (UE) 2019/790 y al
+   artículo 67 de la Ley de Propiedad Intelectual. No se concede licencia
+   para entrenar, ajustar ni evaluar modelos de aprendizaje automático con
+   ella.
+
+5. Permisos: contactar con el titular a través del perfil de GitHub del autor.

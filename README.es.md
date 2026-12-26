@@ -106,5 +106,9 @@ El proyecto está en desarrollo activo y el código fuente no es público. Este 
 
 TypeScript · Node.js · Bun · Next.js · Git avanzado (worktrees, integración por lotes) · APIs de LLM (Anthropic, NVIDIA NIM, compatibles con OpenAI) · Ollama · Python · NetworkX
 
+## Licencia
+
+Todos los derechos reservados. Están protegidos los textos, la estructura del corpus de prompts (su taxonomía de ejes, la disposición de cada pieza y el esquema de los contratos) y el corpus como base de datos. Se pueden ver y estudiar piezas sueltas; no se permite reproducir ni reimplementar la estructura, extraer el corpus ni la minería de textos y datos para aprendizaje automático. Ver [`LICENSE`](LICENSE).
+
 ## Contacto
 

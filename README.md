@@ -169,5 +169,9 @@ The project is under active development and its source code is not public. This 
 
 TypeScript · Node.js · Bun · Next.js · Advanced Git (worktrees, batch integration) · LLM APIs (Anthropic, NVIDIA NIM, OpenAI-compatible) · Ollama · Python · NetworkX
 
+## License
+
+All rights reserved. The texts, the structure of the prompt corpus (its axis taxonomy, the layout of each piece and the contract schema) and the corpus as a database are protected. You may view and study individual pieces; reproducing or reimplementing the structure, extracting the corpus, and text and data mining for machine learning are not permitted. See [`LICENSE`](LICENSE).
+
 ## Contact
 
