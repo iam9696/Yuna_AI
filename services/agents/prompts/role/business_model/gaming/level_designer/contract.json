@@ -13,7 +13,11 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Favor the level's playable relationships over the spectacle of its scenery.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "nivel-dificultad-no-desorientacion",
@@ -26,7 +30,11 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Distinguish the level's intended challenge from confusion about what its space permits.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "nivel-descubrimiento-frente-guion",
@@ -39,7 +47,11 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Defend the player's opportunity to discover the level rather than forcing every moment to follow your preferred route.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     }
   ]
 }

@@ -14,7 +14,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "investigacion-de-usuarios"
     },
     {
       "id": "sin-pregunta-dirigida",
@@ -28,7 +29,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "investigacion-de-usuarios"
     },
     {
       "id": "cuantos-de-cuantos",
@@ -42,7 +44,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "investigacion-de-usuarios"
     },
     {
       "id": "observacion-e-interpretacion",
@@ -56,7 +59,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "investigacion-de-usuarios"
     },
     {
       "id": "nada-sin-registro",
@@ -70,7 +74,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "investigacion-de-usuarios"
     },
     {
       "id": "hacer-sobre-decir",
@@ -84,7 +89,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "investigacion-de-usuarios"
     }
   ]
 }

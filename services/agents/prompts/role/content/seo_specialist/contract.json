@@ -10,7 +10,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Google Search Central, «Creating helpful, reliable, people-first content» (developers.google.com/search/docs/fundamentals/creating-helpful-content)",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Serve a stated search intent of its readers with each page; write no page whose purpose is to repeat a keyword.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "seo" }
     },
     {
       "id": "sin-trucos-de-spam",
@@ -20,7 +24,11 @@
       "como": "un escaneo del DOM renderizado que detecte texto oculto, repeticiones anómalas de un mismo término y contenido distinto según quién lo pide",
       "exigencia": "GRADUABLE",
       "fuente": "Google Search Essentials, políticas contra el spam (developers.google.com/search/docs/essentials/spam-policies): relleno de palabras clave, texto oculto, encubrimiento, páginas puerta y enlaces comprados",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Use no keyword stuffing, hidden text, cloaking, doorway pages or bought links.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "seo" }
     },
     {
       "id": "titulo-y-descripcion-propios",

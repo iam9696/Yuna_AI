@@ -10,11 +10,29 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Reglamento (UE) 2022/2065 (Reglamento de Servicios Digitales), art. 3, letra g) (servicio intermediario: mera transmisión, memoria caché y alojamiento de datos)",
+      "normas": [
+        {
+          "instrumento": "Reglamento (UE) 2022/2065 del Parlamento Europeo y del Consejo de 19 de octubre de 2022 relativo a un mercado único de servicios digitales y por el que se modifica la Directiva 2000/31/CE (Reglamento de Servicios Digitales)",
+          "identificador": "32022R2065",
+          "articulo": "art. 3, letra g)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Treat the artifact as an intermediary service only when it stores or transmits content its users provide; a site that publishes only its owner's content is not one.",
+      "fases": [
+        "0_DISCOVERY"
+      ],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend"
+      }
     },
     {
       "id": "punto-de-contacto-para-usuarios",
@@ -38,11 +56,30 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Reglamento (UE) 2022/2065, art. 14.1",
+      "normas": [
+        {
+          "instrumento": "Reglamento (UE) 2022/2065 del Parlamento Europeo y del Consejo de 19 de octubre de 2022 relativo a un mercado único de servicios digitales y por el que se modifica la Directiva 2000/31/CE (Reglamento de Servicios Digitales)",
+          "identificador": "32022R2065",
+          "articulo": "art. 14.1",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "State in the terms, in plain language and an easily accessible place, which content and uses are restricted and how moderation works, including automated decisions and human review.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "privacy"
+      }
     },
     {
       "id": "notificacion-de-contenido-ilicito",
@@ -52,11 +89,34 @@
       "como": "una lectura del DOM del formulario de notificación que busque los campos de motivo, ubicación exacta, nombre, correo y declaración de buena fe",
       "exigencia": "OBLIGATORIO",
       "fuente": "Reglamento (UE) 2022/2065, art. 16.1 y 16.2",
+      "normas": [
+        {
+          "instrumento": "Reglamento (UE) 2022/2065 del Parlamento Europeo y del Consejo de 19 de octubre de 2022 relativo a un mercado único de servicios digitales y por el que se modifica la Directiva 2000/31/CE (Reglamento de Servicios Digitales)",
+          "identificador": "32022R2065",
+          "articulo": "art. 16.1 y 16.2",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Let anyone report content they consider illegal through an easy electronic mechanism that takes the reasons, the exact location, the reporter's name and email, and a statement of good faith.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "presentacion",
+          "entrada-y-cableado"
+        ]
+      }
     },
     {
       "id": "motivacion-de-cada-restriccion",
@@ -66,11 +126,34 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Reglamento (UE) 2022/2065, art. 17.1 y 17.3",
+      "normas": [
+        {
+          "instrumento": "Reglamento (UE) 2022/2065 del Parlamento Europeo y del Consejo de 19 de octubre de 2022 relativo a un mercado único de servicios digitales y por el que se modifica la Directiva 2000/31/CE (Reglamento de Servicios Digitales)",
+          "identificador": "32022R2065",
+          "articulo": "art. 17.1 y 17.3",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Give every restriction on a user's content or account a statement of reasons naming the restriction, the facts, any automated means used, the legal or contractual ground and the redress available.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "entrada-y-cableado",
+          "presentacion"
+        ]
+      }
     },
     {
       "id": "lo-tipico-no-es-requisito",
@@ -84,7 +167,16 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Apply these rules to the user content the input declares; add no reviews, comments, uploads, profiles or marketplace it does not declare.",
+      "fases": [
+        "0_DISCOVERY"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend"
+      }
     }
   ]
 }

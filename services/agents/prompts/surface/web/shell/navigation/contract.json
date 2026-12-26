@@ -10,6 +10,15 @@
       "como": "una lectura del árbol de accesibilidad de cada página: landmarks de navegación presentes y, si hay varios, con nombres accesibles distintos",
       "exigencia": "GRADUABLE",
       "fuente": "WAI-ARIA 1.2, rol navigation; W3C WAI Page Structure Tutorial, Labeling Regions (w3.org/WAI/tutorials/page-structure/labels/)",
+      "normas": [
+        {
+          "instrumento": "Accessible Rich Internet Applications (WAI-ARIA) 1.2",
+          "identificador": "https://www.w3.org/TR/wai-aria-1.2/",
+          "articulo": "S5.4 Definition of Roles, rol navigation",
+          "url": "https://www.w3.org/TR/wai-aria-1.2/",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -17,15 +26,17 @@
       ],
       "trozo": "Make the navigation a navigation landmark, and when a page has more than one, give each a distinct accessible name.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMMERCIAL_UX"
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
       ],
       "tipoDeDato": "UI",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "area": "navegacion"
     },
     {
       "id": "entrada-de-la-pagina-actual",
@@ -35,6 +46,22 @@
       "como": "una lectura del árbol de accesibilidad de cada página: la entrada que apunta a ella, y ninguna otra, expuesta como página actual",
       "exigencia": "GRADUABLE",
       "fuente": "WAI-ARIA 1.2, atributo aria-current (valor page); W3C WAI Menus Tutorial (w3.org/WAI/tutorials/menus/); WCAG 2.2, criterio 1.4.1 (Use of Color)",
+      "normas": [
+        {
+          "instrumento": "Accessible Rich Internet Applications (WAI-ARIA) 1.2",
+          "identificador": "https://www.w3.org/TR/wai-aria-1.2/",
+          "articulo": "S6.7 Definitions of States and Properties, estado aria-current (valor page)",
+          "url": "https://www.w3.org/TR/wai-aria-1.2/",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "1.4.1 Use of Color",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -42,15 +69,17 @@
       ],
       "trozo": "Identify the entry of the page being viewed in its state as the current page, by more than its colour.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMMERCIAL_UX"
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
       ],
       "tipoDeDato": "UI",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "area": "navegacion"
     },
     {
       "id": "submenu-por-teclado",
@@ -60,6 +89,15 @@
       "como": "en un navegador sin interfaz, enfocar el control de cada submenú, activarlo con Intro o Espacio y leer su estado expandido antes y después",
       "exigencia": "GRADUABLE",
       "fuente": "WAI-ARIA Authoring Practices Guide, Disclosure Navigation Menu Example (w3.org/WAI/ARIA/apg/patterns/disclosure/); WCAG 2.2, criterios 2.1.1 (Keyboard) y 4.1.2 (Name, Role, Value)",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "2.1.1 Keyboard; 4.1.2 Name, Role, Value",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html; https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -67,15 +105,18 @@
       ],
       "trozo": "Open and close each submenu from a button operable by keyboard that exposes whether it is expanded.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMMERCIAL_UX"
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
       ],
       "tipoDeDato": "UI",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "clase": "INSTRUCCION",
+      "area": "navegacion"
     },
     {
       "id": "mismo-orden",
@@ -85,6 +126,15 @@
       "como": "recorrer las páginas del sitio y comparar el orden de las entradas de la navegación en cada una",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 3.2.3 (Consistent Navigation)",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "3.2.3 Consistent Navigation",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -92,15 +142,17 @@
       ],
       "trozo": "Keep the entries in the same relative order on every page.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMMERCIAL_UX"
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CLUSTER"
       ],
       "tipoDeDato": "UI",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "area": "navegacion"
     },
     {
       "id": "entradas-declaradas",
@@ -117,15 +169,16 @@
       ],
       "trozo": "Lead each entry to a page the site declares and that exists; add no entry for a section the input does not declare.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
         "2_ECOSYSTEM_COMMERCIAL_UX"
       ],
       "tipoDeDato": "DEC",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "area": "navegacion"
     }
   ]
 }

@@ -10,11 +10,21 @@
       "como": "pedir una dirección inexistente y provocar un fallo del servidor en un entorno de prueba, y leer el estado de cada respuesta: 404 en la primera, 5xx en la segunda, nunca 2xx",
       "exigencia": "GRADUABLE",
       "fuente": "RFC 9110 (HTTP Semantics), §15.5.5 404 Not Found y §15.6.1 500 Internal Server Error; Google Search Central, documentación de los errores soft 404 (una página de error servida con estado de éxito)",
+      "normas": [
+        {
+          "instrumento": "HTTP Semantics",
+          "identificador": "RFC 9110 (STD 97)",
+          "articulo": "§15.5.5 (404 Not Found)",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": ["base.md", "base.alt.md", "judge.md"],
       "trozo": "Carry the status of the failure in the response: not found for an address that does not exist, server error for a failure to serve it, never a success status.",
-      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
       "tipoDeDato": "UI",
-      "aplicabilidad": { "padre": "web", "departamento": "landing" }
+      "aplicabilidad": { "padre": "web", "departamento": "landing" },
+      "area": "pagina-de-error"
     },
     {
       "id": "distingue-las-causas",
@@ -26,9 +36,10 @@
       "fuente": "GOV.UK Design System, patrones «Page not found pages» y «There is a problem with the service pages» (design-system.service.gov.uk/patterns/): páginas y mensajes distintos para cada causa, en lenguaje llano",
       "trozos": ["base.md", "base.alt.md", "judge.md"],
       "trozo": "Tell a missing address apart from a failure of the service: the first says the address does not exist, the second says the service failed and the address is right.",
-      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
       "tipoDeDato": "UI",
-      "aplicabilidad": { "padre": "web", "departamento": "landing" }
+      "aplicabilidad": { "padre": "web", "departamento": "landing" },
+      "area": "pagina-de-error"
     },
     {
       "id": "camino-de-salida",
@@ -40,9 +51,10 @@
       "fuente": "Google Search Central, solución de problemas de errores de rastreo (support.google.com/webmasters/answer/93641): añadir a la página 404 personalizada enlaces a las páginas más populares y un enlace a la página de inicio del sitio; Jakob Nielsen, «Improving the Dreaded 404 Error Message» (nngroup.com): un campo de búsqueda enlazado al buscador del sitio como salida constructiva",
       "trozos": ["base.md", "base.alt.md", "judge.md"],
       "trozo": "Offer a way onward from the error page, at least a link to the home page.",
-      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
       "tipoDeDato": "UI",
-      "aplicabilidad": { "padre": "web", "departamento": "landing" }
+      "aplicabilidad": { "padre": "web", "departamento": "landing" },
+      "area": "pagina-de-error"
     },
     {
       "id": "titulo-del-fallo",
@@ -52,11 +64,21 @@
       "como": "leer el título del documento de la respuesta de error y comprobar que no está vacío ni repite el de la página de inicio",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 2.4.2 (Page Titled)",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "2.4.2 Page Titled",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": ["base.md", "base.alt.md", "judge.md"],
       "trozo": "Name the failure in the document title of the error page.",
-      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
       "tipoDeDato": "UI",
-      "aplicabilidad": { "padre": "web", "departamento": "landing" }
+      "aplicabilidad": { "padre": "web", "departamento": "landing" },
+      "area": "pagina-de-error"
     },
     {
       "id": "en-la-direccion-pedida",
@@ -68,9 +90,10 @@
       "fuente": "Google Search Central, solución de problemas de errores de rastreo (support.google.com/webmasters/answer/93641): el 301 se reserva para páginas que se han mudado o tienen un reemplazo claro, y la página 404 personalizada se sirve con estado 404 en la dirección pedida",
       "trozos": ["base.md", "base.alt.md", "judge.md"],
       "trozo": "Show the error at the requested address; never redirect to, or stand in for, the home page or another page.",
-      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX"],
       "tipoDeDato": "UI",
-      "aplicabilidad": { "padre": "web", "departamento": "landing" }
+      "aplicabilidad": { "padre": "web", "departamento": "landing" },
+      "area": "pagina-de-error"
     }
   ]
 }

@@ -37,7 +37,7 @@
       "comprueba": "JUEZ",
       "como": null,
       "exigencia": "OBLIGATORIO",
-      "fuente": "Criterio propio del autor",
+      "fuente": "Real Decreto 1627/1997, disposiciones mínimas de seguridad y de salud en las obras de construcción (estudio o estudio básico en el proyecto, plan de seguridad y salud aprobado antes del inicio, coordinador en materia de seguridad y salud durante la ejecución, libro de incidencias)",
       "trozos": [
         "base.md",
         "base.alt.md",

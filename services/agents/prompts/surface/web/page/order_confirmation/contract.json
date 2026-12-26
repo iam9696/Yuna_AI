@@ -10,7 +10,27 @@
       "como": "hacer un pedido de prueba en un navegador sin interfaz y comprobar que la página siguiente confirma la recepción con la referencia del pedido registrado",
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva 2000/31/CE (comercio electrónico), art. 11.1: acusar recibo del pedido sin demora y por vía electrónica; Ley 34/2002 (LSSI-CE), art. 28.1: confirmación de la aceptación recibida",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "Directive 2000/31/EC of the European Parliament and of the Council of 8 June 2000 on certain legal aspects of information society services, in particular electronic commerce, in the Internal Market (Directive on electronic commerce)",
+          "identificador": "32000L0031",
+          "articulo": "artículo 11, apartado 1, primer guion",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02000L0031-20240217",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico.",
+          "identificador": "BOE-A-2002-13758",
+          "articulo": "art. 28.1",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758&p=20230509&tn=1",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Confirm as soon as the order is placed that it was received, and show its order reference.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     },
     {
       "id": "resumen-de-lo-registrado",
@@ -20,7 +40,20 @@
       "como": "comparar cada valor del resumen renderizado con el pedido registrado del mismo pedido de prueba",
       "exigencia": "OBLIGATORIO",
       "fuente": "Ley 34/2002 (LSSI-CE), art. 28.1: la confirmación es de la aceptación recibida, es decir, del pedido tal como quedó",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico.",
+          "identificador": "BOE-A-2002-13758",
+          "articulo": "art. 28.1",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758&p=20230509&tn=1",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Show what was ordered — items, quantities, total charged, delivery or collection details — as the recorded order holds them.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     },
     {
       "id": "conservable",
@@ -30,7 +63,20 @@
       "como": "renderizar la página en medio de impresión y comprobar que la referencia y el resumen siguen presentes como texto",
       "exigencia": "OBLIGATORIO",
       "fuente": "Ley 34/2002 (LSSI-CE), art. 28.1: la confirmación por medio equivalente vale siempre que pueda ser archivada por su destinatario",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico.",
+          "identificador": "BOE-A-2002-13758",
+          "articulo": "art. 28.1",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758&p=20230509&tn=1",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Make the confirmation keepable: printed or saved, its content stays complete as text.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     },
     {
       "id": "pago-enmascarado",
@@ -40,7 +86,27 @@
       "como": "un escaneo del texto renderizado en busca de secuencias de dígitos con longitud de número de tarjeta que pasen la comprobación de Luhn",
       "exigencia": "OBLIGATORIO",
       "fuente": "PCI DSS: el número de tarjeta se enmascara al mostrarse y el código de seguridad no se conserva tras la autorización; RGPD, art. 5.1.c (minimización de datos)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "Payment Card Industry Data Security Standard (PCI DSS) Version 4.0.1",
+          "identificador": "PCI DSS v4.0.1",
+          "articulo": "requisito 3.4.1",
+          "url": "https://www.pcisecuritystandards.org/faqs/can-the-full-payment-card-number-be-displayed-within-a-browser-window/",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos)",
+          "identificador": "CELEX 32016R0679",
+          "articulo": "art. 5.1, letra c)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Never show the full card number or the card security code on the page.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     },
     {
       "id": "recarga-sin-efecto",
@@ -50,7 +116,20 @@
       "como": "en un entorno de prueba, recargar la página y volver a ella con el historial, y contar los pedidos y cobros registrados: siguen siendo uno",
       "exigencia": "OBLIGATORIO",
       "fuente": "RFC 9110 (HTTP Semantics), §9.2.1 Safe Methods",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "HTTP Semantics",
+          "identificador": "RFC 9110 (STD 97)",
+          "articulo": "§9.2.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Never place or charge the order again on reloading or returning to the page.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     }
   ]
 }

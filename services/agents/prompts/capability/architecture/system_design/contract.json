@@ -10,7 +10,11 @@
       "como": "parsear los escenarios de calidad y exigir estímulo, respuesta y medida en cada uno",
       "exigencia": "GRADUABLE",
       "fuente": "Len Bass, Paul Clements y Rick Kazman, Software Architecture in Practice: escenarios de atributos de calidad (estímulo, respuesta, medida de la respuesta)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "State each required quality as a scenario with a stimulus, a response and a measure.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["contenido-y-registros", "pruebas"]}
     },
     {
       "id": "componente-oculta-su-decision",
@@ -20,7 +24,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "David L. Parnas, On the Criteria To Be Used in Decomposing Systems into Modules (Communications of the ACM, 1972): ocultación de información",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Hide each component's design decisions behind its declared interface and let others reach its data only through it.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio"]}
     },
     {
       "id": "sin-ciclos-entre-componentes",
@@ -30,7 +38,11 @@
       "como": "un grafo de imports entre componentes con detección de ciclos",
       "exigencia": "GRADUABLE",
       "fuente": "Robert C. Martin, Clean Architecture, cap. 14 Component Coupling: Acyclic Dependencies Principle y Stable Dependencies Principle",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Keep dependencies between components acyclic, pointing toward the more stable component.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CLUSTER"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio"]}
     },
     {
       "id": "decision-registrada",
@@ -40,7 +52,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Michael Nygard, Documenting Architecture Decisions (cognitect.com/blog/2011/11/15/documenting-architecture-decisions)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Record each significant decision with its context, the options considered and its consequences.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "EVI",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["contenido-y-registros"]}
     },
     {
       "id": "sin-componente-sin-requisito",
@@ -50,7 +66,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Martin Fowler, Yagni (martinfowler.com/bliki/Yagni.html)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Add a component only for a declared scenario or requirement; an anticipated need is no reason.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio"]}
     },
     {
       "id": "fallo-parcial-en-la-red",
@@ -60,7 +80,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "L. Peter Deutsch, Fallacies of Distributed Computing: la red no es fiable, la latencia no es cero",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Declare at every network boundary what happens when the other side is slow, unreachable or answers twice.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio", "interfaz-de-api"]}
     }
   ]
 }

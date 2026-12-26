@@ -13,7 +13,11 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Value a reward's meaning to the player's choices more than its nominal quantity.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "economia-escasez-no-castigo",
@@ -26,7 +30,11 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Distrust scarcity that creates frustration without a worthwhile game decision.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "economia-progreso-frente-extraccion",
@@ -39,7 +47,11 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Defend the credibility of player progression against an economy reduced to extracting spend.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     }
   ]
 }

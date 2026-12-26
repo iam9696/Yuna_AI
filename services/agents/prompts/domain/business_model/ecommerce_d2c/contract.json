@@ -10,11 +10,38 @@
       "como": "una lectura del DOM del paso previo a confirmar que busque el plazo de entrega",
       "exigencia": "OBLIGATORIO",
       "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), art. 66 bis.1; Directiva 2011/83/UE, art. 6.1, letra g), y art. 18.1",
+      "normas": [
+        {
+          "instrumento": "Real Decreto Legislativo 1/2007, de 16 de noviembre, por el que se aprueba el texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios y otras leyes complementarias",
+          "identificador": "BOE-A-2007-20555",
+          "articulo": "art. 66 bis.1",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Directive 2011/83/EU of the European Parliament and of the Council of 25 October 2011 on consumer rights, amending Council Directive 93/13/EEC and Directive 1999/44/EC of the European Parliament and of the Council and repealing Council Directive 85/577/EEC and Directive 97/7/EC of the European Parliament and of the Council (Text with EEA relevance)",
+          "identificador": "CELEX 32011L0083 (consolidado 02011L0083-20260927); ELI http://data.europa.eu/eli/dir/2011/83/oj",
+          "articulo": "art. 6.1, letra g), y art. 18.1",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02011L0083-20260927",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "State the delivery time before the order; with no agreed time, deliver without undue delay and within 30 days of the contract.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "restricciones-al-inicio",
@@ -24,11 +51,38 @@
       "como": "una lectura del DOM del primer paso del pedido que busque las restricciones de entrega y los medios de pago",
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva 2011/83/UE, art. 8.3; TRLGDCU, art. 98",
+      "normas": [
+        {
+          "instrumento": "Directive 2011/83/EU of the European Parliament and of the Council of 25 October 2011 on consumer rights, amending Council Directive 93/13/EEC and Directive 1999/44/EC of the European Parliament and of the Council and repealing Council Directive 85/577/EEC and Directive 97/7/EC of the European Parliament and of the Council (Text with EEA relevance)",
+          "identificador": "CELEX 32011L0083 (consolidado 02011L0083-20260927); ELI http://data.europa.eu/eli/dir/2011/83/oj",
+          "articulo": "art. 8.3",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02011L0083-20260927",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Real Decreto Legislativo 1/2007, de 16 de noviembre, por el que se aprueba el texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios y otras leyes complementarias",
+          "identificador": "BOE-A-2007-20555",
+          "articulo": "art. 98",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Show delivery restrictions and the accepted payment methods clearly at the latest when the ordering process starts.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "precio-total-con-envio",
@@ -38,11 +92,38 @@
       "como": "comparar el total mostrado antes de confirmar con el importe que se cobra",
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva 2011/83/UE, art. 6.1, letra e), y art. 6.6; Ley 34/2002 (LSSI-CE), art. 10.1, letra f)",
+      "normas": [
+        {
+          "instrumento": "Directive 2011/83/EU of the European Parliament and of the Council of 25 October 2011 on consumer rights, amending Council Directive 93/13/EEC and Directive 1999/44/EC of the European Parliament and of the Council and repealing Council Directive 85/577/EEC and Directive 97/7/EC of the European Parliament and of the Council (Text with EEA relevance)",
+          "identificador": "CELEX 32011L0083 (consolidado 02011L0083-20260927); ELI http://data.europa.eu/eli/dir/2011/83/oj",
+          "articulo": "art. 6.1, letra e), y art. 6.6",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02011L0083-20260927",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico.",
+          "identificador": "BOE-A-2002-13758",
+          "articulo": "art. 10.1, letra f)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758&p=20230509&tn=1",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Include taxes in the price shown and state the delivery costs before the order; charge no cost not stated before the order.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "excepciones-al-desistimiento",
@@ -52,11 +133,38 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "TRLGDCU, art. 102.1 y art. 103, letras c), d) y e); Directiva 2011/83/UE, art. 9.1 y art. 16, letras c), d) y e)",
+      "normas": [
+        {
+          "instrumento": "Real Decreto Legislativo 1/2007, de 16 de noviembre, por el que se aprueba el texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios y otras leyes complementarias",
+          "identificador": "BOE-A-2007-20555",
+          "articulo": "art. 102.1 y art. 103, letras c), d) y e)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Directive 2011/83/EU of the European Parliament and of the Council of 25 October 2011 on consumer rights, amending Council Directive 93/13/EEC and Directive 1999/44/EC of the European Parliament and of the Council and repealing Council Directive 85/577/EEC and Directive 97/7/EC of the European Parliament and of the Council (Text with EEA relevance)",
+          "identificador": "CELEX 32011L0083 (consolidado 02011L0083-20260927); ELI http://data.europa.eu/eli/dir/2011/83/oj",
+          "articulo": "art. 9.1 y art. 16, letras c), d) y e)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02011L0083-20260927",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Give every product the 14-day withdrawal right except those the law excludes, and let the product state its exception.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "coste-de-devolucion",
@@ -66,11 +174,37 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "TRLGDCU, art. 108.1; Directiva 2011/83/UE, art. 6.1, letra i), y art. 14.1",
+      "normas": [
+        {
+          "instrumento": "Real Decreto Legislativo 1/2007, de 16 de noviembre, por el que se aprueba el texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios y otras leyes complementarias",
+          "identificador": "BOE-A-2007-20555",
+          "articulo": "art. 108.1",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Directive 2011/83/EU of the European Parliament and of the Council of 25 October 2011 on consumer rights, amending Council Directive 93/13/EEC and Directive 1999/44/EC of the European Parliament and of the Council and repealing Council Directive 85/577/EEC and Directive 97/7/EC of the European Parliament and of the Council (Text with EEA relevance)",
+          "identificador": "CELEX 32011L0083 (consolidado 02011L0083-20260927); ELI http://data.europa.eu/eli/dir/2011/83/oj",
+          "articulo": "art. 6.1, letra i), y art. 14.1",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02011L0083-20260927",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Put the direct cost of returning goods on the buyer only when told before the order; without that information, the seller bears it.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "lo-tipico-no-es-requisito",
@@ -84,7 +218,16 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Let products, customer accounts, wishlists, reviews, newsletters and free returns exist only as the input declares them; selling direct adds none of them.",
+      "fases": [
+        "0_DISCOVERY"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     }
   ]
 }

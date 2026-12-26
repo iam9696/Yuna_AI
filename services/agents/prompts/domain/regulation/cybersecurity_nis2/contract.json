@@ -10,11 +10,30 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva (UE) 2022/2555 (NIS2), art. 2.1 (ámbito por tipo de entidad de los anexos I y II y tamaño de mediana empresa) y art. 3 (entidades esenciales e importantes)",
+      "normas": [
+        {
+          "instrumento": "Directiva (UE) 2022/2555 del Parlamento Europeo y del Consejo de 14 de diciembre de 2022 relativa a las medidas destinadas a garantizar un elevado nivel común de ciberseguridad en toda la Unión, por la que se modifican el Reglamento (UE) n.o 910/2014 y la Directiva (UE) 2018/1972 y por la que se deroga la Directiva (UE) 2016/1148 (Directiva SRI 2)",
+          "identificador": "32022L2555",
+          "articulo": "art. 2.1 y art. 3",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Apply these measures only to an entity the input declares essential or important; neither sector nor size makes it one by assumption.",
+      "fases": [
+        "0_DISCOVERY"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend"
+      },
+      "area": "cyber"
     },
     {
       "id": "autenticacion-multifactor",
@@ -24,11 +43,34 @@
       "como": "un recorrido del inicio de sesión de cada cuenta administrativa que compruebe que pide un segundo factor antes de dar acceso",
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva (UE) 2022/2555 (NIS2), art. 21.2, letra j) (uso de soluciones de autenticación multifactorial o de autenticación continua, cuando proceda)",
+      "normas": [
+        {
+          "instrumento": "Directiva (UE) 2022/2555 del Parlamento Europeo y del Consejo de 14 de diciembre de 2022 relativa a las medidas destinadas a garantizar un elevado nivel común de ciberseguridad en toda la Unión, por la que se modifican el Reglamento (UE) n.o 910/2014 y la Directiva (UE) 2018/1972 y por la que se deroga la Directiva (UE) 2016/1148 (Directiva SRI 2)",
+          "identificador": "32022L2555",
+          "articulo": "art. 21.2, letra j)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Use multi-factor authentication for administrative access to the artifact.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "configuracion-e-infraestructura"
+        ]
+      },
+      "area": "cyber"
     },
     {
       "id": "cifrado-en-transito",
@@ -38,11 +80,42 @@
       "como": "un escaneo de las direcciones que el artefacto sirve y consume que marque las que no van cifradas",
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva (UE) 2022/2555 (NIS2), art. 21.2, letra h) (políticas y procedimientos sobre la utilización de criptografía y, cuando proceda, de cifrado); Reglamento de Ejecución (UE) 2024/2690, punto 9.2, letra a) (medidas criptográficas necesarias para proteger los activos, incluidos los datos en tránsito)",
+      "normas": [
+        {
+          "instrumento": "Directiva (UE) 2022/2555 del Parlamento Europeo y del Consejo de 14 de diciembre de 2022 relativa a las medidas destinadas a garantizar un elevado nivel común de ciberseguridad en toda la Unión, por la que se modifican el Reglamento (UE) n.o 910/2014 y la Directiva (UE) 2018/1972 y por la que se deroga la Directiva (UE) 2016/1148 (Directiva SRI 2)",
+          "identificador": "32022L2555",
+          "articulo": "art. 21.2, letra h)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Reglamento de Ejecución (UE) 2024/2690 de la Comisión de 17 de octubre de 2024 por el que se establecen las disposiciones de aplicación de la Directiva (UE) 2022/2555 en lo que respecta a los requisitos técnicos y metodológicos de las medidas para la gestión de riesgos de ciberseguridad y en el que se detallan los casos en que un incidente se considera significativo con respecto a los proveedores de servicios de DNS, los registros de nombres de dominio de primer nivel, los proveedores de servicios de computación en nube, los proveedores de servicios de centro de datos, los proveedores de redes de distribución de contenidos, los proveedores de servicios gestionados, los proveedores de servicios de seguridad gestionados, los proveedores de mercados en línea, motores de búsqueda en línea y plataformas de servicios de redes sociales, y los proveedores de servicios de confianza",
+          "identificador": "32024R2690",
+          "articulo": "punto 9.2, letra a)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R2690",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Encrypt every network exchange the artifact performs or accepts.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "logica-de-negocio",
+          "configuracion-e-infraestructura"
+        ]
+      },
+      "area": "cyber"
     },
     {
       "id": "registro-de-eventos-de-seguridad",
@@ -52,11 +125,42 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva (UE) 2022/2555 (NIS2), art. 21.2, letra b) (gestión de incidentes); Reglamento de Ejecución (UE) 2024/2690, anexo, sección 3.2 (supervisión y registro)",
+      "normas": [
+        {
+          "instrumento": "Directiva (UE) 2022/2555 del Parlamento Europeo y del Consejo de 14 de diciembre de 2022 relativa a las medidas destinadas a garantizar un elevado nivel común de ciberseguridad en toda la Unión, por la que se modifican el Reglamento (UE) n.o 910/2014 y la Directiva (UE) 2018/1972 y por la que se deroga la Directiva (UE) 2016/1148 (Directiva SRI 2)",
+          "identificador": "32022L2555",
+          "articulo": "art. 21.2, letra b)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Reglamento de Ejecución (UE) 2024/2690 de la Comisión de 17 de octubre de 2024 por el que se establecen las disposiciones de aplicación de la Directiva (UE) 2022/2555 en lo que respecta a los requisitos técnicos y metodológicos de las medidas para la gestión de riesgos de ciberseguridad y en el que se detallan los casos en que un incidente se considera significativo con respecto a los proveedores de servicios de DNS, los registros de nombres de dominio de primer nivel, los proveedores de servicios de computación en nube, los proveedores de servicios de centro de datos, los proveedores de redes de distribución de contenidos, los proveedores de servicios gestionados, los proveedores de servicios de seguridad gestionados, los proveedores de mercados en línea, motores de búsqueda en línea y plataformas de servicios de redes sociales, y los proveedores de servicios de confianza",
+          "identificador": "32024R2690",
+          "articulo": "anexo, sección 3.2",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R2690",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Record the security events — sign-ins, failed sign-ins, permission changes — with time, actor and outcome.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "interfaz-de-api",
+          "logica-de-negocio"
+        ]
+      },
+      "area": "cyber"
     },
     {
       "id": "canal-de-vulnerabilidades",
@@ -66,11 +170,35 @@
       "como": "una lectura de las páginas públicas que busque el contacto o el formulario para notificar vulnerabilidades",
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva (UE) 2022/2555 (NIS2), art. 21.2, letra e) (seguridad en la adquisición, el desarrollo y el mantenimiento de los sistemas, incluida la gestión y divulgación de las vulnerabilidades); considerando 58 (procedimientos para recibir de terceros información sobre las vulnerabilidades)",
+      "normas": [
+        {
+          "instrumento": "Directiva (UE) 2022/2555 del Parlamento Europeo y del Consejo de 14 de diciembre de 2022 relativa a las medidas destinadas a garantizar un elevado nivel común de ciberseguridad en toda la Unión, por la que se modifican el Reglamento (UE) n.o 910/2014 y la Directiva (UE) 2018/1972 y por la que se deroga la Directiva (UE) 2016/1148 (Directiva SRI 2)",
+          "identificador": "32022L2555",
+          "articulo": "art. 21.2, letra e); considerando 58",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Publish a way for anyone to report a vulnerability in the artifact.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "entrada-y-cableado",
+          "presentacion"
+        ]
+      },
+      "area": "cyber"
     },
     {
       "id": "lo-tipico-no-es-requisito",
@@ -84,7 +212,17 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Apply these rules to the functions the artifact has; add no incident-reporting module, monitoring console or security feature the input does not declare.",
+      "fases": [
+        "0_DISCOVERY"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend"
+      },
+      "area": "cyber"
     }
   ]
 }

@@ -14,7 +14,22 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Give each figure what it measures, its unit and the period it covers.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "presentacion"
+        ]
+      }
     },
     {
       "id": "sin-decoracion",
@@ -28,7 +43,22 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Carry no decoration on the dashboard that holds no data.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "presentacion"
+        ]
+      }
     },
     {
       "id": "al-detalle",
@@ -42,7 +72,22 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Lead each figure to the view that holds its detail, among the views the input declares.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "presentacion"
+        ]
+      }
     },
     {
       "id": "estado-no-solo-color",
@@ -52,11 +97,35 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 1.4.1 (Use of Color); Stephen Few, Information Dashboard Design: entre los errores comunes, el uso indebido o excesivo del color",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "1.4.1 Use of Color",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Never convey a good, bad or alert status by colour alone.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "presentacion"
+        ]
+      }
     },
     {
       "id": "cifras-calculadas-fuera",
@@ -70,7 +139,22 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Show figures computed elsewhere from the data the input declares; decide no business rules here and show no sample figures.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "entrada-y-cableado",
+          "logica-de-negocio"
+        ]
+      }
     }
   ]
 }

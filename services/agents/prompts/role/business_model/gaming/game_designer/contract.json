@@ -13,7 +13,11 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Favor meaningful player choices over a longer list of game mechanics.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "diseno-juego-experiencia-real",
@@ -26,7 +30,11 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Distrust your intended game experience when players repeatedly experience something else.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "diseno-juego-coherencia-frente-moda",
@@ -39,7 +47,11 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Protect the game's core experience from a fashionable mechanic that pulls play away from it.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     }
   ]
 }

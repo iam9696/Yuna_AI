@@ -20,7 +20,7 @@ cualquier conversación, construye un modelo mental del sistema leyendo la arqui
 la documentación interna:
 
 - `ARQUITECTURA_MODULOS.md`, `ESTRUCTURA.md`, `API_REFERENCE.md`,
-  `FLUJO_ROLLBACK_Y_PERSISTENCIA.md`, `MAPA_ANIDAMIENTOS_Y_REFLUJOS.md`
+  `FLUJO_ROLLBACK_Y_PERSISTENCIA.md`, `MAPA_CONCEPTUAL.md`
 - `MAPA_CONCEPTUAL.md` — su sección «Lo que NO está implementado, por mucho que aparezca en la
   documentación» es la que separa lo que YA existe de lo que solo está planeado o es una brecha
   conocida

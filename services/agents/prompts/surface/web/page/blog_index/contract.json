@@ -10,11 +10,32 @@
       "como": "una lectura del DOM: por cada entrada, un enlace a su artículo cuyo texto es el título del artículo",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 2.4.4 (Link Purpose (In Context))",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "2.4.4 Link Purpose (In Context)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Link each entry to its article through its title, and make the link text that title.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "editorial"
+      }
     },
     {
       "id": "paginas-con-direccion",
@@ -28,7 +49,18 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Give each page of a split list its own address, and make opening that address load that page directly.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "editorial"
+      }
     },
     {
       "id": "no-solo-por-fecha",
@@ -42,7 +74,19 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Offer the topics the input assigns to the articles as a way to browse; never leave the date as the only way through the list.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "editorial"
+      }
     },
     {
       "id": "entradas-de-la-entrada",
@@ -56,7 +100,18 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Read the articles, never author them: take each entry's title, date and summary from its article in the input, and let no summary say what the article does not.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "editorial"
+      }
     }
   ]
 }

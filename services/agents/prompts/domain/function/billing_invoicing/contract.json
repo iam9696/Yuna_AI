@@ -10,11 +10,30 @@
       "como": "recorrer las facturas simplificadas emitidas y fallar ante la que supera 400 euros con IVA, o 3.000 euros cuando la entrada declara una actividad de las del límite mayor",
       "exigencia": "OBLIGATORIO",
       "fuente": "Real Decreto 1619/2012, Reglamento por el que se regulan las obligaciones de facturación, art. 4 (facturas simplificadas: límite general de 400 euros, IVA incluido, y de 3.000 euros para las actividades que enumera)",
+      "normas": [
+        {
+          "instrumento": "Real Decreto 1619/2012, de 30 de noviembre, por el que se aprueba el Reglamento por el que se regulan las obligaciones de facturación.",
+          "identificador": "BOE-A-2012-14696",
+          "articulo": "art. 4",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Issue a simplified invoice only within the regulation's amount limits, and a full invoice beyond them.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "contenido-de-la-simplificada",
@@ -24,11 +43,30 @@
       "como": "un parseo de cada factura simplificada emitida que compruebe la presencia de cada dato obligatorio",
       "exigencia": "OBLIGATORIO",
       "fuente": "Real Decreto 1619/2012, art. 7.1 (contenido de la factura simplificada)",
+      "normas": [
+        {
+          "instrumento": "Real Decreto 1619/2012, de 30 de noviembre, por el que se aprueba el Reglamento por el que se regulan las obligaciones de facturación.",
+          "identificador": "BOE-A-2012-14696",
+          "articulo": "art. 7.1",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Carry on each simplified invoice its number within its series, its issue date, the operation date when it differs, the issuer's tax identification number and name, the identification of the goods or services, the tax rate and the total.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "plazo-de-expedicion",
@@ -38,11 +76,30 @@
       "como": "comparar la fecha de expedición de cada factura con la de la operación y, cuando el destinatario es empresario o profesional, con el día 16 del mes siguiente al devengo",
       "exigencia": "OBLIGATORIO",
       "fuente": "Real Decreto 1619/2012, art. 11 (plazo para la expedición de las facturas)",
+      "normas": [
+        {
+          "instrumento": "Real Decreto 1619/2012, de 30 de noviembre, por el que se aprueba el Reglamento por el que se regulan las obligaciones de facturación.",
+          "identificador": "BOE-A-2012-14696",
+          "articulo": "art. 11",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Issue the invoice when the operation is carried out; for a business or professional recipient, before the 16th day of the month after the tax became due.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "mencion-de-exencion-o-regimen",
@@ -52,11 +109,30 @@
       "como": "recorrer las facturas con cuota cero o con un régimen declarado en la entrada y fallar ante la que no lleva la referencia a la exención o la mención del régimen",
       "exigencia": "OBLIGATORIO",
       "fuente": "Real Decreto 1619/2012, art. 6.1 (contenido de la factura: referencia a las disposiciones de la exención y menciones de la inversión del sujeto pasivo y de los regímenes especiales)",
+      "normas": [
+        {
+          "instrumento": "Real Decreto 1619/2012, de 30 de noviembre, por el que se aprueba el Reglamento por el que se regulan las obligaciones de facturación.",
+          "identificador": "BOE-A-2012-14696",
+          "articulo": "art. 6.1",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Cite on an exempt invoice the provision that exempts it, and carry on a reverse-charge or special-scheme invoice the mention the regulation sets for it, as the input declares the scheme.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "lo-tipico-no-es-requisito",
@@ -70,7 +146,16 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Let recurring billing, payment links, payment reminders, multi-currency invoices, customer billing portals and automatic submission to the tax administration exist only as the input declares them; issuing invoices adds none of them.",
+      "fases": [
+        "0_DISCOVERY"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     }
   ]
 }

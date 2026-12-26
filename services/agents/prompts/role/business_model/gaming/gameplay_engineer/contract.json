@@ -13,7 +13,11 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Favor the player's felt control over elegance in the gameplay implementation.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "game-programming" }
     },
     {
       "id": "jugabilidad-ejecucion-no-sensacion",
@@ -26,7 +30,11 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Distrust a mechanically correct action as proof that the game communicates the intended response to the player.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "game-programming" }
     },
     {
       "id": "jugabilidad-intencion-diseno",
@@ -39,7 +47,11 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Defend the intended player action against changing its behavior merely to simplify the implementation.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "game-programming" }
     }
   ]
 }

@@ -37,7 +37,7 @@ Toda transición pasa por validación determinista antes de comprometerse.
   determinista del sistema («artifact schema» (schemas)), nunca una
   respuesta del modelo; no bloquea la fase:
   `WorkflowStateMachine::evaluateTransition` lo avanza como un
-  `CONDITIONAL` y los dos schedulers dejan su fila en el cubo
+  `CONDITIONAL` y el scheduler deja su fila en el cubo
   (`conditional_reevaluations.jsonl`, `INACTIVE` con el valor leído como
   campo negativo). El de la coherencia del Quality
   Gate: «gate sin veredicto real» (fallo de llamada o eco de plantilla). El
@@ -50,8 +50,7 @@ Toda transición pasa por validación determinista antes de comprometerse.
   hace el runtime con él:
   - El artefacto `QUALITY_GATE_FINAL` se persiste `APPROVED` con
     `rejection: null`; el veredicto viaja íntegro en `rawContent`
-    («scheduler» (runtime), ídem
-    «scheduler via»).
+    («scheduler» (runtime)).
   - «state validator» lo registra como
     `QUALITY_GATE_COHERENCE_FAIL` con severidad `WARNING`; no pone
     `valid: false`.

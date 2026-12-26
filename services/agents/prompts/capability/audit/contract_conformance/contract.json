@@ -10,7 +10,8 @@
       "como": "extraer de la especificación las frases con palabras clave normativas en mayúsculas y cruzarlas con las comprobaciones ejecutadas; las que no tengan comprobación salen como no probadas",
       "exigencia": "GRADUABLE",
       "fuente": "RFC 2119 (Key words for use in RFCs to Indicate Requirement Levels); RFC 8174 (las palabras clave son normativas solo en mayúsculas)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "auditoria-de-contratos"
     },
     {
       "id": "errores-declarados",
@@ -20,7 +21,8 @@
       "como": "pruebas que provoquen cada respuesta de error declarada y validen su código y su cuerpo contra la especificación",
       "exigencia": "GRADUABLE",
       "fuente": "OpenAPI Specification (spec.openapis.org/oas/latest), Responses Object: cada código de respuesta declarado con su esquema",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "auditoria-de-contratos"
     },
     {
       "id": "comportamiento-no-declarado",
@@ -30,7 +32,8 @@
       "como": "validar las respuestas registradas contra el esquema cerrado (sin propiedades adicionales) y listar las operaciones expuestas que la especificación no declara",
       "exigencia": "GRADUABLE",
       "fuente": "Titus Winters, Tom Manshreck y Hyrum Wright, Software Engineering at Google (O'Reilly, 2020), Hyrum's Law: todo comportamiento observable acaba teniendo quien dependa de él",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "auditoria-de-contratos"
     },
     {
       "id": "ejecutado-contra-la-especificacion",
@@ -40,7 +43,8 @@
       "como": "validar las peticiones y respuestas que registra una prueba contra los esquemas de la especificación",
       "exigencia": "GRADUABLE",
       "fuente": "OpenAPI Specification (spec.openapis.org/oas/latest), Schema Object; JSON Schema Validation, draft 2020-12 (json-schema.org)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "auditoria-de-contratos"
     },
     {
       "id": "version-nombrada",
@@ -50,7 +54,8 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Semantic Versioning 2.0.0 (semver.org), puntos 1 y 8: la API pública se declara y una versión mayor nueva marca un cambio incompatible",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "auditoria-de-contratos"
     },
     {
       "id": "ambiguedad-nombrada",
@@ -60,7 +65,8 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "ISO/IEC/IEEE 29148:2018, características de un requisito bien formado: inequívoco y verificable",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "auditoria-de-contratos"
     }
   ]
 }

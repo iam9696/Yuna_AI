@@ -10,11 +10,30 @@
       "como": "una lectura del DOM que compruebe que desde todas las páginas se llega a los datos del prestador y que están todos",
       "exigencia": "OBLIGATORIO",
       "fuente": "Ley 34/2002 (LSSI-CE), art. 10.1, letras a) a e)",
+      "normas": [
+        {
+          "instrumento": "Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico.",
+          "identificador": "BOE-A-2002-13758",
+          "articulo": "art. 10.1, letras a) a e)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758&p=20230509&tn=1",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Keep the provider's name, address, email, tax identification number and registry entry available permanently, easily, directly and free of charge, with the authorization or professional association data the activity requires.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "privacy"
+      }
     },
     {
       "id": "precio-con-impuestos-y-envio",

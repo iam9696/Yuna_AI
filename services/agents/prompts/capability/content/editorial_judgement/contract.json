@@ -10,7 +10,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Nielsen Norman Group, «Inverted Pyramid: Writing for Comprehension» (nngroup.com/articles/inverted-pyramid)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Put the most important information first, with what follows adding detail in descending order of importance.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "CON",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "cortar-lo-que-sobra",
@@ -20,7 +24,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "William Strunk Jr. y E. B. White, The Elements of Style: «Omit needless words»",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Cut a sentence, paragraph or section that adds nothing the reader needs.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "CON",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "estilo-uniforme",
@@ -30,7 +38,11 @@
       "como": "escanear el texto en busca de variantes de un mismo término, nombre o formato de fecha o de número y listar las que conviven",
       "exigencia": "GRADUABLE",
       "fuente": "The Chicago Manual of Style, apartado de corrección de manuscritos (manuscript editing): la coherencia de estilo como tarea del editor",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Follow one style throughout for spelling, capitalization, numbers, dates and names: the style guide the input declares, or one chosen and kept.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CLUSTER"],
+      "tipoDeDato": "CON",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "hecho-con-fuente",
@@ -40,7 +52,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Bill Kovach y Tom Rosenstiel, The Elements of Journalism: la esencia del periodismo es una disciplina de verificación",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Make every factual statement traceable to a source the input provides; cut a statement without one or mark it as unverified.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "EVI",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "cita-atribuida",
@@ -50,7 +66,11 @@
       "como": "localizar cada pasaje entre comillas y comprobar que lleva atribución en la misma frase o en la contigua",
       "exigencia": "GRADUABLE",
       "fuente": "Society of Professional Journalists, SPJ Code of Ethics (spj.org/ethicscode.asp): «Never plagiarize. Always attribute.»",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Name who said or wrote every quotation and every borrowed idea.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "EVI",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "hecho-y-opinion-distinguibles",
@@ -60,7 +80,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "SPJ Code of Ethics: distinguir la defensa de una postura de la información; el análisis y el comentario se etiquetan y no tergiversan los hechos ni el contexto",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Keep facts, claims attributed to someone and the text's own opinion distinguishable to the reader.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "CON",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     }
   ]
 }

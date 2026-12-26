@@ -13,7 +13,11 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Give the live players' trust priority over a short-lived event spike.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "operacion-juego-poblacion-completa",
@@ -26,7 +30,11 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Distrust a live-game change judged only from its most active players.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "operacion-juego-ritmo-sostenible",
@@ -39,7 +47,11 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Favor a live-game cadence that players can live with over uninterrupted pressure to return.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     }
   ]
 }

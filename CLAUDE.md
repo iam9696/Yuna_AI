@@ -25,6 +25,14 @@ su carpeta y no se repiten aquí.
 - **La propiedad de un fichero es por su lógica, no por su carpeta.** Un script que mide el engine es
   del dueño del engine aunque viva en `services/agents/scripts/`. *Coste:* el cambio lo hace quien no
   sabe qué se rompe.
+- **La lógica nueva va a su sede, no al fichero desde donde se llama.** Un orquestador, un host o una
+  raíz de composición (`BookOrchestrator.ts`, `run-via.ts`, `container.ts` y sus semejantes en
+  cualquier módulo) solo gana la llamada. Lo que decide, compone o calcula vive en el módulo de su
+  responsabilidad y, si no existe, se crea junto a sus hermanos. En el orquestador solo queda lo que es
+  suyo de verdad: el orden de las etapas y el paso de una a otra. Un encargo que deja tocar uno de esos
+  ficheros nombra en su conjunto de escritura el módulo donde va la lógica. *Coste:* el fichero que
+  llama acaba con la lógica de todos, cada limpieza se deshace en pocas semanas y el siguiente cambio no
+  sabe qué pieza es de quién.
 - **Las rutas del framework y de los proyectos se resuelven con `FrameworkPaths` («paths» (core)),
   nunca a mano ni contra el directorio de trabajo.** `FrameworkPaths.data()` colapsa la cadena `core`
   en la raíz del proyecto y rechaza un proyecto vacío. *Coste:* una ruta armada a mano escribe en una

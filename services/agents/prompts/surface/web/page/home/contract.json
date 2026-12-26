@@ -17,15 +17,17 @@
       ],
       "trozo": "State at the start of the home page, in the words of the input, who runs the site and what it offers.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMMERCIAL_UX"
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
       ],
       "tipoDeDato": "UI",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "area": "portada"
     },
     {
       "id": "secciones-a-un-paso",
@@ -42,15 +44,17 @@
       ],
       "trozo": "Make every main section of the site reachable from the home page in one step.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMMERCIAL_UX"
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_BOOK"
       ],
       "tipoDeDato": "UI",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "area": "portada"
     },
     {
       "id": "titulo-con-el-nombre",
@@ -60,6 +64,15 @@
       "como": "leer el título del documento de la página de inicio y compararlo con el nombre del sitio que declara la entrada",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 2.4.2 (Page Titled)",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "2.4.2 Page Titled",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -67,15 +80,17 @@
       ],
       "trozo": "Name the site in the document title of the home page.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMMERCIAL_UX"
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
       ],
       "tipoDeDato": "UI",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "area": "portada"
     },
     {
       "id": "contenido-de-la-entrada",
@@ -92,15 +107,16 @@
       ],
       "trozo": "Put on the home page only what the input gives — every claim, figure, image and highlight; add nothing typical of the sector.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
         "2_ECOSYSTEM_COMMERCIAL_UX"
       ],
       "tipoDeDato": "DEC",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "area": "portada"
     }
   ]
 }

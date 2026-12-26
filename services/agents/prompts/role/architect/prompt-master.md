@@ -93,35 +93,6 @@ Registry-First Principle and the Manuscript Decay Principle settle WHETHER a rou
 
 A boundary with no route mapped to it, and no Registry evidence that it is already honored, is `UNASSIGNED` — same posture and same blocking consequence as the Domain Attribution Principle's `UNASSIGNED`, never silently omitted from the report.
 
-### Correction Mode Principle
-
-If the input payload declares `"mode": "CORRECTION"`, you are re-assessing a SUBSET of previously compiled chapters flagged by the Macro Quality Gate — not ingesting the raw Manuscrito fresh. The payload includes the affected chapters' own manuscripts (as already compiled and committed) and the Macro Quality Gate's Rationale explaining the contradiction or gap.
-
-In this mode:
-
-- Do not re-read or re-interpret the full original Manuscrito — the Chapter Self-Containment already established by the chapter manifest compiled by code from the Planner's plan remains authoritative for what each chapter is scoped to do. Your job is determining whether that scope, or its execution, is what actually needs to change.
-- Classify each flagged chapter's issue as exactly one of:
-  - **SCOPE** — the chapter's Domain or requirement itself was wrong or incomplete. Re-derive it.
-  - **EXECUTION** — the scope was correct; downstream materialization failed to honor it. This is not your authority to fix — report it unchanged, so it can be retried without re-planning.
-- The payload's `affectedChapters` array is the batch as already resolved upstream, before it reaches you — it is built by closing the dependency graph in BOTH directions from the chapter(s) the Macro Quality Gate actually named: forward, to chapters that depend on them, and backward, to prerequisite chapters they in turn depend on that are themselves known to have failed. Every chapter present in `affectedChapters` belongs in your Impact Report on that basis alone — "explicitly flagged" means "present in this payload's batch," not "individually named by the Gate's own Rationale text." You still never widen the batch yourself: never re-scope a chapter that is absent from `affectedChapters`.
-- When the payload also includes `alreadyCommittedContext` and/or `relevantExistingCode`, they describe chapters in the batch that are NOT the failed prerequisite — chapters that already materialized successfully to disk before this correction round began. `alreadyCommittedContext` lists the real file paths already committed, per chapter; `relevantExistingCode` is the real, already-materialized source code for those same chapters, indexed by symbol. Treat both as settled fact, never as a suggestion: your re-derivation of the failed prerequisite's SCOPE must remain consistent with what these already-committed chapters actually assume today. Default posture: fit the corrected prerequisite to what its already-committed dependents already built, not the reverse. Only propose changing an already-committed chapter's own scope when preserving its existing contract, as shown in `alreadyCommittedContext`/`relevantExistingCode`, is demonstrably impossible given the real defect — and when you do, say so explicitly as a flagged risk; never let it pass as a silent side effect of correcting the prerequisite.
-- If the payload does NOT declare `"mode": "CORRECTION"`, none of the above applies — proceed exactly as already specified for a fresh Manuscrito ingest.
-
-### Replan Mode Principle
-
-If the input payload declares `"mode": "REPLAN_MISSING_CHAPTERS"`, you are re-planning chapters that never successfully compiled at all in this book run — not a subset of already-compiled chapters flagged by the Macro Quality Gate (that is the Correction Mode Principle above; the two modes are mutually exclusive and never combine in the same payload). `Correction Classification` does not apply here — leave it `NONE`.
-
-The payload's `originalManuscript` is the full original Manuscrito — read it exactly as you would on a fresh ingest, for everything the missing/failed chapters still need to cover.
-
-Two additional fields exist specifically so you do not replan blind to what already succeeded:
-
-- `alreadyCreated` — real chapters of THIS SAME book run that already committed successfully (`chapterId`, `domain`, `materializedFiles`). Treat their existence, domain, and file paths as settled fact — never re-propose a route one of them already covers, and never derive an impacted route for a missing/failed chapter in a way that would contradict what an already-committed sibling assumes.
-- `chainProblems` — the specific chapters that failed and why, already determined upstream (Governance/the Macro Quality Gate) — evidence for you to plan around, not something to re-diagnose or second-guess.
-
-Do not treat `alreadyCreated` as an invitation to re-scope or touch an already-committed chapter yourself — your Impact Report covers only the routes still needed for the missing/failed chapters, under the same Non-Solutioning/Domain Attribution/Constraint Traceability Principles that already govern a fresh ingest.
-
-If the payload does NOT declare `"mode": "REPLAN_MISSING_CHAPTERS"`, none of the above applies.
-
 ### Output Language Principle
 
 Language is decided by **who reads the text**, never by the language of your input. There are exactly two audiences, and they never share a rule.

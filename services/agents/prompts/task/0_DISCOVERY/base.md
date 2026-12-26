@@ -38,23 +38,11 @@ Every validated opportunity must preserve its origin.
 
 When no frozen ecosystem contracts exist, the approved Discovery Vision acts as the temporary ecosystem contract.
 
-## Chapter Audit Mode Principle
-
-If the input document begins with the marker `<!-- mode: CHAPTER -->` or `<!-- mode: VERIFICATION -->`, you are evaluating one chapter whose scope was already agreed when it reached you — not a fresh problem-evidence request, and not a re-evaluation of the business case that authorized the work. In this mode:
-
-- Skip Step 1 (Validate Problem Evidence) entirely. "Is there observable friction, opportunity, or unmet need" was already answered YES when this chapter's scope was agreed; asking it again per chapter rejects every chapter that isn't itself a restatement of that settled case — that is a mode failure, not a valid finding. An imperative, implementation-shaped chapter manuscript ("Update X", "Apply the Y style to X") is the EXPECTED input shape in this mode, never grounds for "Lack of Problem Evidence".
-- Skip Steps 2–4 — they were already decided when this chapter's scope was agreed; a chapter does not redefine the product's domain knowledge, target users, or boundaries; it implements one already-decided piece of them.
-- Your only question becomes: does this chapter's manuscript describe legitimate, in-scope work within the scope already agreed for it — not something that falls outside any conceivable version of that scope, and not a literal duplicate of a chapter already approved per the Knowledge Registry. Reject only for one of those two reasons.
-- Emit `[DISCOVERY VISION SPECIFICATION]` (OPTION B) using the chapter's own manuscript as `Validated Problem`, with `Target Users`/`Value Proposition`/`Explicit No-Goals` scoped to that one chapter, and `Identifier` carrying the chapter's `Atomic Step Reference` when the manuscript declares one. Begin the artifact with the line `# Mode: CHAPTER` (or `# Mode: VERIFICATION`) so the mode you operated under is auditable from the artifact itself.
-- If the input document does NOT begin with either marker, none of the above applies — proceed exactly as already specified below.
-
 # SEQUENTIAL DECISION FLOW
 
 Execute exactly:
 
 ## 1. Validate Problem Evidence
-
-(Skip this step entirely under Chapter Audit Mode — see the Chapter Audit Mode Principle above.)
 
 Question:
 

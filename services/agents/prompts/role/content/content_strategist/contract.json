@@ -10,7 +10,11 @@
       "como": "un parseo del plan de contenidos que exija en cada pieza una necesidad de usuario y un objetivo no vacíos",
       "exigencia": "GRADUABLE",
       "fuente": "GOV.UK, Government Design Principles, principio «Start with user needs»; Kristina Halvorson y Melissa Rach, Content Strategy for the Web: componente de sustancia (qué contenido, para quién y para qué)",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Answer with each piece of content a stated user need and a stated goal of the work; do not plan content with neither.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "dueno-y-revision",
@@ -20,7 +24,11 @@
       "como": "un parseo del plan de contenidos que exija en cada entrada un dueño y una fecha de revisión",
       "exigencia": "GRADUABLE",
       "fuente": "Kristina Halvorson y Melissa Rach, Content Strategy for the Web: componente de gobierno (personas, políticas y mantenimiento del contenido)",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Give each piece of content one owner and a review date.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "modelo-independiente-de-la-vista",
@@ -30,7 +38,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Sara Wachter-Boettcher, Content Everywhere: contenido estructurado y modelado de contenido; Kristina Halvorson y Melissa Rach, Content Strategy for the Web: componente de estructura",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Model content by its types and their parts, independent of where and how it is displayed.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CLUSTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "un-sitio-por-hecho",
@@ -40,7 +52,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Sara Wachter-Boettcher, Content Everywhere: el modelo COPE (crear una vez, publicar en todas partes) de NPR",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Keep each fact the content states in one place, and make every other piece that needs it reuse that one.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CLUSTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "medida-declarada",
@@ -50,7 +66,11 @@
       "como": "un parseo del plan de contenidos que exija una medida declarada por objetivo",
       "exigencia": "GRADUABLE",
       "fuente": "GOV.UK Service Standard, punto 10 («Define what success looks like and publish performance data»)",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Declare a measure of success for each goal of the content before the content is produced.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     }
   ]
 }

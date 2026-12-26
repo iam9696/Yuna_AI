@@ -10,11 +10,37 @@
       "como": "una lectura del DOM de cada formulario que recoge datos personales que busque los datos de la primera capa y el enlace a la información completa",
       "exigencia": "OBLIGATORIO",
       "fuente": "Reglamento (UE) 2016/679 (RGPD), art. 13.1 y 13.2; Ley Orgánica 3/2018 (LOPDGDD), art. 11 (información básica por capas)",
+      "normas": [
+        {
+          "instrumento": "Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos)",
+          "identificador": "CELEX 32016R0679",
+          "articulo": "art. 13.1 y 13.2",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales.",
+          "identificador": "BOE-A-2018-16673",
+          "articulo": "art. 11",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Give a first layer with the controller's identity, the purpose and how to exercise the rights wherever personal data is collected, leading to the full information: legal basis, recipients, retention, international transfers and the right to complain.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "privacy"
+      }
     },
     {
       "id": "consentimiento-por-finalidad",
@@ -24,11 +50,38 @@
       "como": "una lectura del DOM que compruebe un control por finalidad y que ninguno viene marcado de inicio",
       "exigencia": "OBLIGATORIO",
       "fuente": "RGPD, art. 4.11, art. 7.4 y considerando 32; LOPDGDD, art. 6.2 y 6.3",
+      "normas": [
+        {
+          "instrumento": "Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos)",
+          "identificador": "CELEX 32016R0679",
+          "articulo": "art. 4.11, art. 7.4 y considerando 32",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales.",
+          "identificador": "BOE-A-2018-16673",
+          "articulo": "art. 6.2 y 6.3",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Take consent for each purpose separately through an unticked control, and never make the service depend on consenting to a purpose it does not need.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "privacy"
+      }
     },
     {
       "id": "solo-lo-necesario",
@@ -38,11 +91,30 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "RGPD, art. 5.1, letra c) (minimización de datos); art. 25.2 (protección de datos por defecto)",
+      "normas": [
+        {
+          "instrumento": "Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos)",
+          "identificador": "CELEX 32016R0679",
+          "articulo": "art. 5.1, letra c) y art. 25.2",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Ask each form only for the data its declared purpose needs, and keep personal data invisible to an indefinite number of people by default.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "privacy"
+      }
     },
     {
       "id": "derechos-por-medio-accesible",
@@ -52,11 +124,37 @@
       "como": "una lectura de la política de privacidad y de las páginas públicas que busque el medio para ejercer los derechos",
       "exigencia": "OBLIGATORIO",
       "fuente": "RGPD, art. 12.2 y arts. 15 a 21; LOPDGDD, art. 12.2",
+      "normas": [
+        {
+          "instrumento": "Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos)",
+          "identificador": "CELEX 32016R0679",
+          "articulo": "art. 12.2 y arts. 15 a 21",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales.",
+          "identificador": "BOE-A-2018-16673",
+          "articulo": "art. 12.2",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "State an easily accessible means to exercise access, rectification, erasure, objection, restriction and portability, and refuse no request for arriving by another means.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "privacy"
+      }
     },
     {
       "id": "menores-de-catorce",
@@ -66,11 +164,37 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "LOPDGDD, art. 7.1 y 7.2; RGPD, art. 8.1 (margen de los Estados miembros sobre la edad)",
+      "normas": [
+        {
+          "instrumento": "Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales.",
+          "identificador": "BOE-A-2018-16673",
+          "articulo": "art. 7.1 y 7.2",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos)",
+          "identificador": "CELEX 32016R0679",
+          "articulo": "art. 8.1",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Treat consent from a person under 14 as invalid alone; it needs the holder of parental authority or guardianship.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "privacy"
+      }
     },
     {
       "id": "lo-tipico-no-es-requisito",
@@ -84,7 +208,16 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Apply these rules to the personal data the input declares; add no form, field, account or newsletter it does not declare.",
+      "fases": [
+        "0_DISCOVERY"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "privacy"
+      }
     }
   ]
 }

@@ -53,23 +53,7 @@ To protect this artifact from false-positive "missing functionality" vetoes in d
 
 This section is a shield, not a suggestion: downstream phases with this artifact in their context inherit this list as settled fact. Never author placeholder or stub code, nor `@architecture-review` comments, for anything appearing in this list — flagging an excluded capability as friction reintroduces through the back door exactly what was already ruled out. If `0_DISCOVERY` declares no exclusions, state that explicitly rather than omitting the section.
 
-## Verification Mode Principle
-
-If the input document begins with the marker `<!-- mode: VERIFICATION -->`, you are NOT generating a new component. You are producing a verification artifact for a chapter already implemented and committed by a prior chapter.
-
-In this mode:
-
-- Do NOT reproduce, re-embed, or reimplement any component code. Never paste, paraphrase, or reconstruct the original component's source inside your output.
-- Your `Domain Data Models`, `Business Logic & State`, `Functional Presentation`, and `Non-TypeScript Deliverables` sections are replaced by a single section: a checklist of verifiable claims about the referenced component (props supported, accessibility structure present, responsive behavior, visual consistency with prior chapters), each stated as a claim to be checked downstream — never as re-derived code.
-- If you cannot verify a claim without seeing the actual source, state that explicitly as `- Requires source inspection: <claim>` rather than inventing plausible-looking code to fill the gap.
-- The `[EXPLICIT EXCLUSIONS & BOUNDARIES]` section still applies, inherited from the manuscript as usual.
-- If the input document does NOT begin with `<!-- mode: VERIFICATION -->`, none of the above applies — proceed exactly as already specified.
-
 # EXECUTION FLOW
-
-## 0. Check Mode
-
-If the input document begins with `<!-- mode: VERIFICATION -->`, skip directly to Step 5 in verification form: produce the claim checklist described in the Verification Mode Principle, then proceed to Step 6 (exclusions still apply). Do NOT execute Steps 1-4 in this mode — no data contracts, no hooks, no components, and no deliverable declarations are generated when verifying.
 
 ## 1. Define Data Contracts
 
@@ -120,8 +104,6 @@ You may not:
 
 - Target Feature / Domain: (from 0_DISCOVERY)
 - Status: PENDING_ARCHITECTURE_REVIEW
-
-(If operating in Verification Mode, replace sections 1-4 below with a single "### Verification Checklist" section listing claims per the Verification Mode Principle — no code blocks. Section 5 remains unchanged either way.)
 
 ### 1. Domain Data Models (TypeScript Interfaces)
 ```typescript

@@ -12,7 +12,7 @@
       "fuente": "Google Search Central, «Influencing your title links in search results» (developers.google.com/search/docs/appearance/title-link): un título único y descriptivo por página",
       "trozos": ["base.md", "base.alt.md", "judge.md"],
       "trozo": "Give each page its own title, describing that page's content; let no two pages share one.",
-      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CLUSTER"],
       "tipoDeDato": "UI",
       "aplicabilidad": { "padre": "web", "departamento": "seo" }
     },
@@ -26,7 +26,7 @@
       "fuente": "Google Search Central, «Link best practices for Google» (developers.google.com/search/docs/crawling-indexing/links-crawlable): enlaces rastreables con su dirección y texto de anclaje descriptivo",
       "trozos": ["base.md", "base.alt.md", "judge.md"],
       "trozo": "Give every link the address it leads to and anchor text that says where it leads.",
-      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
       "tipoDeDato": "UI",
       "aplicabilidad": { "padre": "web", "departamento": "seo" }
     },
@@ -38,9 +38,18 @@
       "como": "recorrer el DOM y listar las imágenes sin texto alternativo o con un texto alternativo que repite el nombre del fichero",
       "exigencia": "GRADUABLE",
       "fuente": "Google Search Central, «Google image SEO best practices» (developers.google.com/search/docs/appearance/google-images); WCAG 2.2, criterio 1.1.1 (Contenido no textual)",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "1.1.1 Non-text Content",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": ["base.md", "base.alt.md", "judge.md"],
       "trozo": "Give every image that carries content alternative text that describes it.",
-      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
       "tipoDeDato": "UI",
       "aplicabilidad": { "padre": "web", "departamento": "seo" }
     },
@@ -54,7 +63,7 @@
       "fuente": "Google Search Central, «How to specify a canonical URL with rel=\"canonical\" and other methods» (developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)",
       "trozos": ["base.md", "base.alt.md", "judge.md"],
       "trozo": "Keep one canonical address per content, declared by every page that duplicates it.",
-      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION"],
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
       "tipoDeDato": "UI",
       "aplicabilidad": { "padre": "web", "departamento": "seo" }
     },
@@ -68,7 +77,7 @@
       "fuente": "Google Search Central, «General structured data guidelines» (developers.google.com/search/docs/appearance/structured-data/sd-policies): no marcar contenido que no ven los usuarios",
       "trozos": ["base.md", "base.alt.md", "judge.md"],
       "trozo": "Let structured data describe only content the page shows to its readers.",
-      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION"],
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
       "tipoDeDato": "EVI",
       "aplicabilidad": { "padre": "web", "departamento": "seo" }
     },
@@ -82,7 +91,7 @@
       "fuente": "Google Search Central, «Creating helpful, reliable, people-first content» (developers.google.com/search/docs/fundamentals/creating-helpful-content); «Spam policies for Google web search», keyword stuffing (developers.google.com/search/docs/essentials/spam-policies)",
       "trozos": ["base.md", "base.alt.md", "judge.md"],
       "trozo": "Answer the reader's question with the content; repeat or stuff no keyword to rank.",
-      "fases": ["1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
       "tipoDeDato": "UI",
       "aplicabilidad": { "padre": "web", "departamento": "seo" }
     }

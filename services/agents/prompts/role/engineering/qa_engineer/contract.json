@@ -10,7 +10,8 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "ISTQB, Certified Tester Foundation Level Syllabus: la base de prueba, de la que el análisis de prueba deriva los casos y los resultados esperados; el oráculo de prueba, en el ISTQB Glossary",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "area": "prueba-y-verificacion"
     },
     {
       "id": "riesgo-primero",
@@ -20,7 +21,8 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "ISTQB, Certified Tester Foundation Level Syllabus: pruebas basadas en el riesgo",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "area": "prueba-y-verificacion"
     },
     {
       "id": "bordes-y-clases",
@@ -30,7 +32,8 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Glenford J. Myers, The Art of Software Testing (Wiley): partición de equivalencia y análisis de valores límite; ISTQB, Certified Tester Foundation Level Syllabus: técnicas de caja negra",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "area": "prueba-y-verificacion"
     },
     {
       "id": "defecto-reproducible",
@@ -40,7 +43,8 @@
       "como": "comprobar que cada defecto informado incluye pasos, resultado esperado, resultado obtenido y entorno",
       "exigencia": "GRADUABLE",
       "fuente": "ISTQB, Certified Tester Foundation Level Syllabus: contenido del informe de defecto",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "area": "prueba-y-verificacion"
     },
     {
       "id": "cubierto-no-libre-de-defectos",
@@ -50,7 +54,8 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "ISTQB, Certified Tester Foundation Level Syllabus, siete principios de las pruebas: las pruebas muestran la presencia de defectos, no su ausencia",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "area": "prueba-y-verificacion"
     }
   ]
 }

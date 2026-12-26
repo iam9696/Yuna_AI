@@ -10,7 +10,20 @@
       "como": "recorrer el DOM y listar los botones y enlaces cuyo texto accesible está vacío o coincide con una lista cerrada de etiquetas genéricas",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterios 2.4.4 (Propósito de los enlaces, en contexto) y 2.4.6 (Encabezados y etiquetas)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "2.4.4 Link Purpose (In Context); 2.4.6 Headings and Labels",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html; https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Name what each button and link does or where it leads; never let a generic label such as \"Click here\" or \"Submit\" stand alone.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "etiqueta-visible-en-el-campo",
@@ -20,7 +33,20 @@
       "como": "recorrer el DOM y listar los campos de entrada sin una etiqueta asociada con texto visible, o cuyo único texto es el de marcador de posición",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 3.3.2 (Etiquetas o instrucciones); Nielsen Norman Group, «Placeholders in Form Fields Are Harmful» (nngroup.com/articles/form-design-placeholders)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "3.3.2 Labels or Instructions",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Give every input field a visible label that stays while the field is filled; never use placeholder text as the label.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "error-que-ayuda",
@@ -30,7 +56,20 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Nielsen Norman Group, «Error-Message Guidelines» (nngroup.com/articles/error-message-guidelines); WCAG 2.2, criterios 3.3.1 (Identificación de errores) y 3.3.3 (Sugerencias ante errores)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "3.3.1 Error Identification; 3.3.3 Error Suggestion",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html; https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Say in an error message what went wrong and how to fix it, in plain words, next to where it happened, without blaming the user.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "vacio-con-salida",
@@ -40,7 +79,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Nielsen Norman Group, «Designing Empty States in Complex Applications: 3 Guidelines» (nngroup.com/articles/empty-state-interface-design)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Say in an empty state why there is nothing to show and what the user can do next.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "palabras-del-usuario",
@@ -50,7 +93,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Jakob Nielsen, «10 Usability Heuristics for User Interface Design» (nngroup.com/articles/ten-usability-heuristics), heurística 2: Match between the system and the real world",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Write interface text with the words its users use, not the internal names of the system.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "un-nombre-por-cosa",
@@ -60,7 +107,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Jakob Nielsen, «10 Usability Heuristics for User Interface Design», heurística 4: Consistency and standards",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Give one thing one name across the interface, and let one name never mean two things.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_BOOK"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     }
   ]
 }

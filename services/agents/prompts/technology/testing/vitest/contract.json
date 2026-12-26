@@ -9,7 +9,7 @@
       "comprueba": "SISTEMA_POSIBLE",
       "como": "un glob sobre los ficheros de test escritos; `vitest run` no falla por un fichero que no recoge, lo salta",
       "exigencia": "GRADUABLE",
-      "fuente": "Criterio propio del autor",
+      "fuente": "vitest.dev/config/include: el patrón por defecto es **/*.{test,spec}.?(c|m)[jt]s?(x)",
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -23,7 +23,7 @@
       "comprueba": "SISTEMA",
       "como": "Comprobación determinista del sistema",
       "exigencia": "GRADUABLE",
-      "fuente": "Criterio propio del autor",
+      "fuente": "vitest.dev/config/globals: `globals` es false por defecto",
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -37,7 +37,7 @@
       "comprueba": "SISTEMA",
       "como": "el runner de vitest: sin entorno DOM, `document` no existe y el test cae; un entorno no instalado tumba la carga de la suite",
       "exigencia": "GRADUABLE",
-      "fuente": "jsdom y happy-dom son paquetes aparte",
+      "fuente": "vitest.dev/config/environment: el entorno por defecto es 'node'; jsdom y happy-dom son paquetes aparte",
       "trozos": [
         "base.md",
         "base.alt.md",

@@ -10,11 +10,42 @@
       "como": "una lectura del DOM: el propósito de entrada declarado en cada campo de credenciales y ningún manejador que bloquee pegar o autocompletar",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterios 1.3.5 (Identify Input Purpose) y 3.3.8 (Accessible Authentication (Minimum)); NIST SP 800-63B: los verificadores deberían permitir pegar en el campo del secreto memorizado",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "1.3.5 Identify Input Purpose; 3.3.8 Accessible Authentication (Minimum)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html; https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "NIST Special Publication 800-63B, Digital Identity Guidelines: Authentication and Lifecycle Management",
+          "identificador": "NIST SP 800-63B",
+          "articulo": "Seccion 5.1.1.2 Memorized Secret Verifiers: Verifiers SHOULD permit claimants to use paste functionality when entering a memorized secret, since this facilitates the use of password managers, which are widely used and in many cases increase the likelihood that users will choose stronger memorized secrets",
+          "url": "https://pages.nist.gov/800-63-3/sp800-63b.html",
+          "vigencia": "SUSTITUIDA_POR NIST SP 800-63-4"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Expose the input purpose of the credential fields and let a password manager paste and fill them.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "presentacion"
+        ]
+      }
     },
     {
       "id": "mostrar-la-contrasena",
@@ -24,11 +55,35 @@
       "como": "una lectura del DOM: un control junto al campo de contraseña que, al activarse, muestra el texto escrito",
       "exigencia": "GRADUABLE",
       "fuente": "NIST SP 800-63B, verificadores de secretos memorizados: ofrecer mostrar el secreto en lugar de puntos o asteriscos; GOV.UK Design System, componente Password input",
+      "normas": [
+        {
+          "instrumento": "NIST Special Publication 800-63B, Digital Identity Guidelines: Authentication and Lifecycle Management",
+          "identificador": "NIST SP 800-63B",
+          "articulo": "Seccion 5.1.1.2 Memorized Secret Verifiers: the verifier SHOULD offer an option to display the secret rather than a series of dots or asterisks until it is entered",
+          "url": "https://pages.nist.gov/800-63-3/sp800-63b.html",
+          "vigencia": "SUSTITUIDA_POR NIST SP 800-63-4"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Give the password field a control that shows what the user typed before sending it.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "presentacion"
+        ]
+      }
     },
     {
       "id": "no-revela-la-cuenta",
@@ -42,7 +97,21 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Answer a failed sign-in and a recovery request the same way whether the account exists or not.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "interfaz-de-api"
+        ]
+      }
     },
     {
       "id": "sin-prueba-cognitiva",
@@ -52,11 +121,35 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 3.3.8 (Accessible Authentication (Minimum))",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "3.3.8 Accessible Authentication (Minimum)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Ask no transcription or puzzle at any step unless another way without that test is offered.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "presentacion"
+        ]
+      }
     },
     {
       "id": "metodos-declarados",
@@ -70,7 +163,21 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Offer only the access methods the input declares; add no sign-up, third-party sign-in or recovery it does not declare.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "entrada-y-cableado"
+        ]
+      }
     }
   ]
 }

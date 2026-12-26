@@ -10,7 +10,11 @@
       "como": "leer los ajustes de audio y comprobar que música, efectos, voz e interfaz tienen cada uno su control, unido a su propio canal de mezcla",
       "exigencia": "GRADUABLE",
       "fuente": "Game Accessibility Guidelines (gameaccessibilityguidelines.com): «Provide separate volume controls or mutes for effects, speech and background / music»",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Give music, sound effects, speech and interface sounds separate volume controls.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "game-programming" }
     },
     {
       "id": "control-del-audio-automatico",
@@ -20,7 +24,20 @@
       "como": "un navegador sin interfaz que liste el audio que arranca solo y dura más de tres segundos y compruebe que hay un control que lo detiene o baja su volumen",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 1.4.2 (Control del audio)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "1.4.2 Audio Control",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Let audio that plays on its own for more than three seconds be paused or stopped, or its volume set independently of the system volume.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "game-programming" }
     },
     {
       "id": "no-solo-por-sonido",
@@ -30,7 +47,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Game Accessibility Guidelines (gameaccessibilityguidelines.com): «Ensure no essential information is conveyed by sounds alone»; WCAG 2.2, criterio 1.3.3 (Características sensoriales)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Convey no information the user needs by sound alone; give every sound that carries meaning a visual equivalent.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "sonoridad-medida",
@@ -40,7 +61,20 @@
       "como": "medir la sonoridad integrada y el pico verdadero de cada recurso con un medidor conforme a ITU-R BS.1770 (por ejemplo, el filtro ebur128 de FFmpeg) y compararlos con el objetivo declarado",
       "exigencia": "GRADUABLE",
       "fuente": "Recomendación ITU-R BS.1770 (algoritmos de medida de la sonoridad y del pico verdadero); EBU R 128 (normalización de la sonoridad)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "EBU R 128 Loudness normalisation and permitted maximum level of audio signals (Recomendación EBU, Ginebra, nov. 2023, v5)",
+          "identificador": "EBU R 128 (2023, v5)",
+          "articulo": "puntos h) y m) de la Recomendación: Target Level de −23,0 LUFS y True Peak no superior a −1 dBTP, con medida en LUFS conforme a ITU-R BS.1770",
+          "url": "https://tech.ebu.ch/docs/r/r128.pdf",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Mix each asset to one shared loudness target measured in LUFS, the one the input declares, and let none clip.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "arte" }
     },
     {
       "id": "habla-subtitulada",
@@ -50,7 +84,20 @@
       "como": "cruzar cada recurso de voz con las entradas de subtítulos y listar las líneas sin subtítulo o sin hablante",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 1.2.2 (Subtítulos, grabados) y su documento Understanding: los subtítulos recogen el diálogo, quién habla y los sonidos con significado; Game Accessibility Guidelines: «Provide subtitles for all important speech»",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "1.2.2 Captions (Prerecorded)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Give speech subtitles or captions that identify the speaker, and caption sounds that carry meaning too.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "CON",
+      "aplicabilidad": { "padre": "web", "departamento": "narrative" }
     }
   ]
 }

@@ -17,15 +17,16 @@
       ],
       "trozo": "Show only the contact channels the input gives — email, phone, address, opening hours — exactly as it gives them.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
         "2_ECOSYSTEM_COMMERCIAL_UX"
       ],
       "tipoDeDato": "DEC",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "area": "contacto"
     },
     {
       "id": "datos-como-texto",
@@ -35,6 +36,15 @@
       "como": "comprobar que cada dato de contacto de la entrada aparece como texto en el DOM",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 1.4.5 (Images of Text)",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "1.4.5 Images of Text",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/images-of-text.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -42,15 +52,17 @@
       ],
       "trozo": "Give the contact details as text, never only as an image of text.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMMERCIAL_UX"
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
       ],
       "tipoDeDato": "UI",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "area": "contacto"
     },
     {
       "id": "envio-con-resultado",
@@ -60,6 +72,15 @@
       "como": "enviar el formulario con éxito y con un fallo simulado y leer del árbol de accesibilidad un mensaje de estado con el resultado de cada envío",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterios 4.1.3 (Status Messages) y 3.3.1 (Error Identification)",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "4.1.3 Status Messages; 3.3.1 Error Identification",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html; https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -67,15 +88,17 @@
       ],
       "trozo": "Report as a status message, when the form is sent, whether the message was sent or failed.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMMERCIAL_UX"
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
       ],
       "tipoDeDato": "UI",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "area": "contacto"
     },
     {
       "id": "campos-minimos",
@@ -92,15 +115,16 @@
       ],
       "trozo": "Ask in the contact form only for what is needed to answer the message.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
         "2_ECOSYSTEM_COMMERCIAL_UX"
       ],
       "tipoDeDato": "DEC",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "area": "contacto"
     },
     {
       "id": "sin-promesas-no-declaradas",
@@ -117,15 +141,16 @@
       ],
       "trozo": "Let response times, live chat, booking and callbacks appear only when the input declares them.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
         "2_ECOSYSTEM_COMMERCIAL_UX"
       ],
       "tipoDeDato": "DEC",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "area": "contacto"
     }
   ]
 }

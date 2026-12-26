@@ -14,7 +14,20 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Open the page by saying who the operator is and what it does, in one or two sentences, before history, values or team.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "brand"
+      },
+      "area": "presentacion-personal"
     },
     {
       "id": "hechos-de-la-entrada",
@@ -28,7 +41,19 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "State on the page only the facts the input gives — names, dates, figures, people, clients, awards; add none.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "brand"
+      },
+      "area": "presentacion-personal"
     },
     {
       "id": "fotos-con-alternativa",
@@ -38,11 +63,33 @@
       "como": "una lectura del DOM: toda imagen con texto alternativo, vacío solo en las marcadas como decorativas",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 1.1.1 (Non-text Content); W3C WAI Images Tutorial (w3.org/WAI/tutorials/images/)",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "1.1.1 Non-text Content",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Give a photo of people or places a text alternative saying who or what it shows; hide a decorative image from assistive technology.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "brand"
+      },
+      "area": "presentacion-personal"
     },
     {
       "id": "camino-al-contacto",
@@ -56,7 +103,20 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Lead the page to the contact details or to the contact page.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "brand"
+      },
+      "area": "presentacion-personal"
     },
     {
       "id": "presenta-no-transacciona",
@@ -70,7 +130,19 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Present the operator on the page; leave purchase, booking and account actions to the surfaces that own them.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "brand"
+      },
+      "area": "presentacion-personal"
     }
   ]
 }

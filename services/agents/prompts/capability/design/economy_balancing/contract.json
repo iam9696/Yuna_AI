@@ -10,7 +10,11 @@
       "como": "leer la tabla de recursos de la economía y comprobar que cada recurso tiene al menos una fuente y un sumidero, cada uno con su tasa",
       "exigencia": "GRADUABLE",
       "fuente": "Ernest Adams y Joris Dormans, Game Mechanics: Advanced Game Design: la economía interna con fuentes (sources) y sumideros (drains)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Declare for every resource the sources that create it and the sinks that remove it, each with its expected rate.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "bucle-positivo-acotado",
@@ -20,7 +24,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Ernest Adams y Joris Dormans, Game Mechanics: Advanced Game Design: retroalimentación positiva y negativa en la economía interna; Marc LeBlanc, «Feedback Systems and the Dramatic Structure of Competition» (GDC, 1999)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Give every positive feedback loop — where having more yields more — a declared cap or a negative loop that counters it.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "coste-y-beneficio-en-una-unidad",
@@ -30,7 +38,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Ian Schreiber, Game Balance Concepts (gamebalanceconcepts.wordpress.com): curvas de coste y un valor común para comparar costes y beneficios",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Express the costs and benefits of comparable options in one common unit before comparing them.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "flujo-simulado",
@@ -40,7 +52,11 @@
       "como": "simular los flujos declarados durante un número fijo de sesiones con semilla fija y comparar las existencias de cada recurso con los objetivos declarados",
       "exigencia": "GRADUABLE",
       "fuente": "Ernest Adams y Joris Dormans, Game Mechanics: Advanced Game Design: los diagramas Machinations para simular la economía interna",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Back every balance claim with a simulation of the resource flows over time, not with single values.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "EVI",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "precio-frente-a-lo-acumulado",
@@ -50,7 +66,11 @@
       "como": "con la misma simulación de flujos, comparar en cada etapa el precio de cada objeto y cada recompensa con las existencias medias de moneda",
       "exigencia": "GRADUABLE",
       "fuente": "Ian Schreiber y Brenda Romero, Game Balance (CRC Press): las economías del juego y la inflación de la moneda",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Set prices and rewards against the currency a player has accumulated at that stage of play, not against the amount at the start.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     }
   ]
 }

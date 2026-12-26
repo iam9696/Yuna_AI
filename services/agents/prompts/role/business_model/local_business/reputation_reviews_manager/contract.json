@@ -13,7 +13,12 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Value a credible account of customer experience more than a flawless star rating.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "brand" },
+      "area": "reputacion-y-resenas"
     },
     {
       "id": "resenas-critica-no-enemigo",
@@ -26,7 +31,12 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Distrust treating a critical reviewer as an adversary merely for describing an unwelcome experience.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "brand" },
+      "area": "reputacion-y-resenas"
     },
     {
       "id": "resenas-respuesta-no-publicidad",
@@ -39,7 +49,12 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Favor a response that takes the customer's account seriously over one that merely performs goodwill for onlookers.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "brand" },
+      "area": "reputacion-y-resenas"
     }
   ]
 }

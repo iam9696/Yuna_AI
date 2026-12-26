@@ -14,7 +14,20 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Place the logo only in the versions the identity declares, with its clear space, at no less than its minimum size, never distorted, recolored or rotated.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_BOOK"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "brand"
+      },
+      "area": "identidad-visual"
     },
     {
       "id": "paleta-con-sus-papeles",
@@ -28,7 +41,20 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Take the colors from the declared palette, each in the role the identity gives it.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_BOOK"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "brand"
+      },
+      "area": "identidad-visual"
     },
     {
       "id": "tipografias-declaradas",
@@ -42,7 +68,20 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Use only the declared typefaces and weights, each in the role the identity assigns it.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_BOOK"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "brand"
+      },
+      "area": "identidad-visual"
     },
     {
       "id": "imagen-de-un-solo-estilo",
@@ -56,7 +95,20 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Keep photography, illustration and icons to the one style the identity declares for each.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_BOOK"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "brand"
+      },
+      "area": "identidad-visual"
     },
     {
       "id": "nada-deducido-del-sector",
@@ -70,7 +122,19 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Build the identity only from what the input declares about the brand — its name, audience and values; infer nothing about it from its sector or from similar brands.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "brand"
+      },
+      "area": "identidad-visual"
     },
     {
       "id": "marca-reconocible-reducida",
@@ -84,7 +148,20 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Keep the mark recognizable at its smallest size of use and in a single color.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "brand"
+      },
+      "area": "identidad-visual"
     }
   ]
 }

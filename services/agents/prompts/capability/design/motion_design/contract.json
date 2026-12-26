@@ -10,7 +10,12 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Material Design, Motion (material.io): el movimiento es informativo, enfocado y expresivo",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Make each motion explain a change — where something came from, where it went or what caused it; remove motion that explains nothing.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "game-programming" },
+      "area": "movimiento"
     },
     {
       "id": "aceleracion-natural",
@@ -20,7 +25,12 @@
       "como": "leer la curva de aceleración de cada transición de posición declarada y listar las lineales",
       "exigencia": "GRADUABLE",
       "fuente": "Frank Thomas y Ollie Johnston, The Illusion of Life: Disney Animation: el principio «Slow in and slow out»",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Speed up and slow down an element that moves across the screen; never let it travel at constant speed.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "game-programming" },
+      "area": "movimiento"
     },
     {
       "id": "duracion-breve",
@@ -30,7 +40,12 @@
       "como": "leer la duración de cada transición declarada en los estilos y listar las que quedan fuera del intervalo",
       "exigencia": "GRADUABLE",
       "fuente": "Nielsen Norman Group, «Executing UX Animations: Duration and Motion Characteristics» (nngroup.com/articles/animation-duration): entre 100 y 500 ms según el tamaño y la distancia del cambio",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Keep interface transitions between 100 and 500 milliseconds, longer for larger or more distant moves.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "game-programming" },
+      "area": "movimiento"
     },
     {
       "id": "reducir-movimiento",
@@ -40,7 +55,28 @@
       "como": "un navegador sin interfaz que emule la preferencia de movimiento reducido (prefers-reduced-motion: reduce) y liste las animaciones de desplazamiento, escala o giro que siguen activas",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 2.3.3 (Animación desde interacciones); W3C, Media Queries Level 5, característica prefers-reduced-motion",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "2.3.3 Animation from Interactions",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Media Queries Level 5",
+          "identificador": "https://www.w3.org/TR/mediaqueries-5/",
+          "articulo": "S12.1 Detecting the desire for less motion on the page: the prefers-reduced-motion feature",
+          "url": "https://www.w3.org/TR/mediaqueries-5/",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "When the user's system asks for reduced motion, remove motion that is not essential or replace it with a fade.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "game-programming" },
+      "area": "movimiento"
     },
     {
       "id": "pausar-lo-que-dura",
@@ -50,7 +86,21 @@
       "como": "un navegador sin interfaz que liste las animaciones que arrancan solas y duran más de cinco segundos o son infinitas, y compruebe que hay un control que las detiene",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 2.2.2 (Poner en pausa, detener, ocultar)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "2.2.2 Pause, Stop, Hide",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Let motion that starts on its own and lasts more than five seconds be paused, stopped or hidden.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "game-programming" },
+      "area": "movimiento"
     },
     {
       "id": "sin-destellos",
@@ -60,7 +110,21 @@
       "como": "un analizador de fotosensibilidad que cuente los destellos por segundo de cada animación capturada",
       "exigencia": "OBLIGATORIO",
       "fuente": "WCAG 2.2, criterios 2.3.1 (Tres destellos o por debajo del umbral) y 2.3.2 (Tres destellos)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "2.3.1 Three Flashes or Below Threshold; 2.3.2 Three Flashes",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html; https://www.w3.org/WAI/WCAG22/Understanding/three-flashes.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Flash nothing more than three times in any one-second period.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "game-programming" },
+      "area": "movimiento"
     }
   ]
 }

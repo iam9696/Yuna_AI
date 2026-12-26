@@ -10,7 +10,11 @@
       "como": "un escaneo de las llamadas salientes del código que liste las que no fijan tiempo máximo",
       "exigencia": "GRADUABLE",
       "fuente": "Michael T. Nygard, Release It! (2.ª ed.), patrón de estabilidad Timeouts",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Give every call to an external system a timeout.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio", "interfaz-de-api"]}
     },
     {
       "id": "reintento-acotado",
@@ -20,7 +24,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Marc Brooker, Timeouts, retries, and backoff with jitter (Amazon Builders' Library, aws.amazon.com/builders-library)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Retry a failed call only when idempotent, a bounded number of times, with exponential backoff and jitter.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio"]}
     },
     {
       "id": "degradacion-declarada",
@@ -30,7 +38,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Michael T. Nygard, Release It! (2.ª ed.), patrón de estabilidad Circuit Breaker",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Stop calling a failing dependency with a circuit breaker and answer with the declared degraded behavior.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio"]}
     },
     {
       "id": "traduccion-en-la-frontera",
@@ -40,7 +52,11 @@
       "como": "un grafo de imports que liste los módulos fuera de la frontera que importan tipos del cliente externo",
       "exigencia": "GRADUABLE",
       "fuente": "Eric Evans, Domain-Driven Design, Anticorruption Layer; Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Message Translator",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Translate an external system's data model at the boundary; let none of its types or names spread into the work's own model.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio"]}
     },
     {
       "id": "contrato-verificado",
@@ -50,7 +66,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Martin Fowler, ContractTest (martinfowler.com/bliki/ContractTest.html); Ian Robinson, Consumer-Driven Contracts (martinfowler.com/articles/consumerDrivenContracts.html)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Treat each external system's published contract as the evidence of its behavior, and test the calls made against it.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "EVI",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["pruebas"]}
     },
     {
       "id": "respuestas-de-fallo",
@@ -60,7 +80,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Michael T. Nygard, Release It! (2.ª ed.), antipatrones de estabilidad Integration Points y Slow Responses",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Handle every error, empty and slow answer the external contract declares; a call that worked once is no proof.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio", "interfaz-de-api"]}
     },
     {
       "id": "correlacion-propagada",
@@ -70,7 +94,20 @@
       "como": "inspeccionar las peticiones salientes de una prueba de integración y comprobar que llevan la cabecera de correlación recibida",
       "exigencia": "GRADUABLE",
       "fuente": "Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Correlation Identifier; W3C Trace Context (w3.org/TR/trace-context), cabecera traceparent",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "Trace Context (W3C Trace Context Level 1)",
+          "identificador": "https://www.w3.org/TR/trace-context-1/",
+          "articulo": "S3.2 Traceparent Header (trace-id y parent-id)",
+          "url": "https://www.w3.org/TR/trace-context/",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Carry a correlation identifier on each call and propagate it to every system the call reaches.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio", "interfaz-de-api"]}
     }
   ]
 }

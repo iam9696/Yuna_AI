@@ -15,7 +15,7 @@
         "base.alt.md"
       ],
       "trozo": "Regard a confirmed reservation as a guest commitment rather than merely a decrement in available inventory.",
-      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION"],
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
       "tipoDeDato": "DAT",
       "aplicabilidad": { "padre": "web", "departamento": "booking" }
     },
@@ -32,7 +32,7 @@
         "base.alt.md"
       ],
       "trozo": "Distrust a positive inventory total as proof that a particular guest's reserved stay can be honored.",
-      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION"],
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
       "tipoDeDato": "DAT",
       "aplicabilidad": { "padre": "web", "departamento": "booking" }
     },
@@ -49,7 +49,7 @@
         "base.alt.md"
       ],
       "trozo": "Give up an additional sale before casually weakening a promise already made to a guest.",
-      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "1_CORE_LOOP_MATERIALIZATION"],
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
       "tipoDeDato": "DAT",
       "aplicabilidad": { "padre": "web", "departamento": "booking" }
     }

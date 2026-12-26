@@ -10,11 +10,38 @@
       "como": "una lectura del DOM de cada ficha de producto que busque precio final y precio por unidad de medida",
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva 98/6/CE, sobre indicación de los precios, art. 3.1; Real Decreto 3423/2000, por el que se regula la indicación de los precios de los productos ofrecidos a los consumidores",
+      "normas": [
+        {
+          "instrumento": "Directive 98/6/EC of the European Parliament and of the Council of 16 February 1998 on consumer protection in the indication of the prices of products offered to consumers",
+          "identificador": "31998L0006",
+          "articulo": "artículo 3, apartado 1",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:01998L0006-20220528",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Real Decreto 3423/2000, de 15 de diciembre, por el que se regula la indicación de los precios de los productos ofrecidos a los consumidores y usuarios",
+          "identificador": "BOE-A-2000-24118",
+          "articulo": "artículos 2.a y 3",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2000-24118",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Show with each product its selling price with taxes included and, unless it equals the selling price, its price per unit of measure.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "catalog"
+      }
     },
     {
       "id": "pedido-online-recogido-en-tienda",
@@ -24,11 +51,37 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva 2011/83/UE, art. 2.7 (definición de contrato a distancia: hasta la celebración del contrato incluida); Real Decreto Legislativo 1/2007 (TRLGDCU), art. 92.1",
+      "normas": [
+        {
+          "instrumento": "Directive 2011/83/EU of the European Parliament and of the Council of 25 October 2011 on consumer rights, amending Council Directive 93/13/EEC and Directive 1999/44/EC of the European Parliament and of the Council and repealing Council Directive 85/577/EEC and Directive 97/7/EC of the European Parliament and of the Council (Text with EEA relevance)",
+          "identificador": "CELEX 32011L0083 (consolidado 02011L0083-20260927); ELI http://data.europa.eu/eli/dir/2011/83/oj",
+          "articulo": "art. 2.7",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02011L0083-20260927",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Real Decreto Legislativo 1/2007, de 16 de noviembre, por el que se aprueba el texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios y otras leyes complementarias",
+          "identificador": "BOE-A-2007-20555",
+          "articulo": "art. 92.1",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Keep the distance-purchase withdrawal right on an order concluded online when the goods are collected in a store.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "devolucion-en-tienda-es-politica",
@@ -38,11 +91,30 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "TRLGDCU, art. 68.2 (desistimiento en los supuestos legales o cuando se reconozca en la oferta o el contrato) y art. 79 (desistimiento reconocido contractualmente)",
+      "normas": [
+        {
+          "instrumento": "Real Decreto Legislativo 1/2007, de 16 de noviembre, por el que se aprueba el texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios y otras leyes complementarias",
+          "identificador": "BOE-A-2007-20555",
+          "articulo": "art. 68.2 y art. 79",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Grant a return right on an in-store purchase only as the store's policy grants it, and let that policy state its conditions.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "rebaja-con-precio-anterior",
@@ -52,11 +124,38 @@
       "como": "comparar el precio anterior mostrado con el mínimo del histórico de precios de los 30 días previos",
       "exigencia": "OBLIGATORIO",
       "fuente": "Ley 7/1996, de Ordenación del Comercio Minorista, art. 20.1; Directiva 98/6/CE, art. 6 bis (introducido por la Directiva (UE) 2019/2161)",
+      "normas": [
+        {
+          "instrumento": "Ley 7/1996, de 15 de enero, de Ordenación del Comercio Minorista",
+          "identificador": "BOE-A-1996-1072",
+          "articulo": "art. 20.1",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-1072",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Directive 98/6/EC of the European Parliament and of the Council of 16 February 1998 on consumer protection in the indication of the prices of products offered to consumers",
+          "identificador": "31998L0006",
+          "articulo": "artículo 6 bis, apartados 1 y 2",
+          "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:01998L0006-20220528",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Show with a price reduction the previous price: the lowest price applied to that product in the previous 30 days.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "catalog"
+      }
     },
     {
       "id": "oferta-con-existencias",
@@ -66,11 +165,30 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva 2005/29/CE, anexo I, punto 5 (publicidad señuelo)",
+      "normas": [
+        {
+          "instrumento": "Directive 2005/29/EC of the European Parliament and of the Council of 11 May 2005 concerning unfair business-to-consumer commercial practices in the internal market and amending Council Directive 84/450/EEC, Directives 97/7/EC, 98/27/EC and 2002/65/EC of the European Parliament and of the Council and Regulation (EC) No 2006/2004 of the European Parliament and of the Council",
+          "identificador": "32005L0029",
+          "articulo": "anexo I, punto 5",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02005L0029-20260927",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Offer at a price only what the trader can supply in reasonable quantities, or state the offer's limit.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "catalog"
+      }
     },
     {
       "id": "lo-tipico-no-es-requisito",
@@ -84,7 +202,16 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Let stores, stock per store, click-and-collect, in-store returns of online orders and loyalty programmes exist only as the input declares them; selling through several channels adds none of them.",
+      "fases": [
+        "0_DISCOVERY"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     }
   ]
 }

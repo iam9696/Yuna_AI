@@ -10,7 +10,11 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Stripe API Reference, Idempotent requests (docs.stripe.com/api/idempotent_requests): reintentar una operación sin repetir su efecto; Michael T. Nygard, Release It! Design and Deploy Production-Ready Software (Pragmatic Bookshelf, 2.ª ed.): los puntos de integración fallan y el diseño cuenta con ello",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Choose the correct charge over the shorter path to the order: a buyer charged twice, charged an amount they were not shown, or charged with no order is a worse outcome than a lost sale.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     },
     {
       "id": "desde-donde-se-abandona",
@@ -20,7 +24,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Baymard Institute, Checkout Usability (baymard.com/research/checkout-usability): investigación de las causas por las que se abandona el proceso de compra",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Read the purchase path from where buyers leave it or where it fails, not from the purchase that succeeds.",
+      "fases": ["1_CORE_LOOP_DISCOVERY"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     },
     {
       "id": "condiciones-ya-decididas",
@@ -30,7 +38,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Eric Evans, Domain-Driven Design: Tackling Complexity in the Heart of Software (Addison-Wesley, 2003): contextos delimitados, cada modelo con su dueño y su frontera",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Apply on the purchase path the amounts, conditions and availability their owners already decided; decide none of them on the path.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     },
     {
       "id": "cada-paso-se-gana",
@@ -40,7 +52,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Baymard Institute, Checkout Usability (baymard.com/research/checkout-usability): la longitud del proceso y el número de campos entre las causas de abandono",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Make every step, field and interruption the buyer meets earn its place, and accept more work behind the path to remove one in front of it.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     }
   ]
 }

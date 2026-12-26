@@ -10,11 +10,32 @@
       "como": "un parseo del texto de cada precio renderizado: moneda presente y unidad o periodo junto al importe",
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva 2011/83/UE (derechos de los consumidores), art. 6.1.e: en un contrato de suscripción, el precio total incluye los costes totales por periodo de facturación",
+      "normas": [
+        {
+          "instrumento": "Directive 2011/83/EU of the European Parliament and of the Council of 25 October 2011 on consumer rights",
+          "identificador": "32011L0083",
+          "articulo": "artículo 6, apartado 1, letra e)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011L0083-20220528",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "State with each price its currency and what it pays for: the unit, or the billing period of a subscription.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "subscription"
+      }
     },
     {
       "id": "impuestos-y-cargos",
@@ -24,11 +45,31 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva 2011/83/UE, art. 6.1.e: precio total con impuestos incluidos y, en su caso, los gastos adicionales",
+      "normas": [
+        {
+          "instrumento": "Directive 2011/83/EU of the European Parliament and of the Council of 25 October 2011 on consumer rights, amending Council Directive 93/13/EEC and Directive 1999/44/EC of the European Parliament and of the Council and repealing Council Directive 85/577/EEC and Directive 97/7/EC of the European Parliament and of the Council (Text with EEA relevance)",
+          "identificador": "CELEX 32011L0083 (consolidado 02011L0083-20260927); ELI http://data.europa.eu/eli/dir/2011/83/oj",
+          "articulo": "art. 6.1.e",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02011L0083-20260927",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Say with each price whether it includes taxes, and state with it any additional charge, as the input declares them.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "subscription"
+      }
     },
     {
       "id": "inclusion-en-texto",
@@ -38,11 +79,32 @@
       "como": "una lectura del DOM de la comparación: cada celda con texto o con un icono de alternativa no vacía",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterios 1.1.1 (Non-text Content) y 1.4.1 (Use of Color)",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "1.1.1 Non-text Content; 1.4.1 Use of Color",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html; https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Give whether each plan includes each feature in text or by an icon with a text alternative, never by colour alone.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "subscription"
+      }
     },
     {
       "id": "accion-por-plan",
@@ -52,11 +114,32 @@
       "como": "leer el nombre accesible de cada acción de plan y comprobar que contiene el nombre de su plan o que ninguna se repite",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterios 2.4.4 (Link Purpose (In Context)) y 2.4.6 (Headings and Labels)",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "2.4.4 Link Purpose (In Context); 2.4.6 Headings and Labels",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html; https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Make each plan's action identifiable, from its text or its accessible name, as acting on that plan.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "subscription"
+      }
     },
     {
       "id": "precios-de-la-entrada",
@@ -66,11 +149,31 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva 2005/29/CE (prácticas comerciales desleales), art. 6.1.d: acción engañosa sobre el precio o su modo de cálculo",
+      "normas": [
+        {
+          "instrumento": "Directive 2005/29/EC of the European Parliament and of the Council of 11 May 2005 concerning unfair business-to-consumer commercial practices in the internal market and amending Council Directive 84/450/EEC, Directives 97/7/EC, 98/27/EC and 2002/65/EC of the European Parliament and of the Council and Regulation (EC) No 2006/2004 of the European Parliament and of the Council",
+          "identificador": "32005L0029",
+          "articulo": "artículo 6, apartado 1, letra d)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02005L0029-20260927",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Take every plan, price, feature and limit from the input; invent, estimate or round none, and mark no plan as recommended unless the input marks it.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "subscription"
+      }
     }
   ]
 }

@@ -10,6 +10,15 @@
       "como": "una lectura del DOM del paso previo a confirmar que busque precio, depósito y condiciones de cancelación, y que ninguna casilla de pago adicional esté marcada de inicio",
       "exigencia": "OBLIGATORIO",
       "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), art. 60.1 (información previa) y art. 60 bis (consentimiento expreso para pagos adicionales)",
+      "normas": [
+        {
+          "instrumento": "Real Decreto Legislativo 1/2007, de 16 de noviembre, por el que se aprueba el texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios y otras leyes complementarias",
+          "identificador": "BOE-A-2007-20555",
+          "articulo": "art. 60.1 y art. 60 bis",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -17,11 +26,9 @@
       ],
       "trozo": "Show price, deposit, cancellation terms and any no-show charge before the booking is confirmed; never take an extra payment from a pre-selected option.",
       "fases": [
-        "0_DISCOVERY",
         "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMPLIANCE"
+        "2_ECOSYSTEM_COMMERCIAL_UX"
       ],
       "tipoDeDato": "CON",
       "aplicabilidad": {
@@ -37,6 +44,22 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "TRLGDCU, art. 97.1 (información sobre el desistimiento) y art. 103, letra l) (servicios de esparcimiento con fecha específica); Directiva 2011/83/UE, art. 8.8 y art. 16, letra l)",
+      "normas": [
+        {
+          "instrumento": "Real Decreto Legislativo 1/2007, de 16 de noviembre, por el que se aprueba el texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios y otras leyes complementarias",
+          "identificador": "BOE-A-2007-20555",
+          "articulo": "art. 97.1 y art. 103, letra l)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Directive 2011/83/EU of the European Parliament and of the Council of 25 October 2011 on consumer rights, amending Council Directive 93/13/EEC and Directive 1999/44/EC of the European Parliament and of the Council and repealing Council Directive 85/577/EEC and Directive 97/7/EC of the European Parliament and of the Council (Text with EEA relevance)",
+          "identificador": "CELEX 32011L0083 (consolidado 02011L0083-20260927); ELI http://data.europa.eu/eli/dir/2011/83/oj",
+          "articulo": "art. 8.8 y art. 16, letra l)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02011L0083-20260927",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -44,11 +67,9 @@
       ],
       "trozo": "State whether the right of withdrawal applies to each booking made at a distance; leisure services with a specific date carry none, and services started inside the withdrawal period start only at the client's express request.",
       "fases": [
-        "0_DISCOVERY",
         "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMPLIANCE"
+        "2_ECOSYSTEM_COMMERCIAL_UX"
       ],
       "tipoDeDato": "CON",
       "aplicabilidad": {
@@ -64,6 +85,15 @@
       "como": "comparar los campos del formulario de reserva con los campos que declara la entrada",
       "exigencia": "OBLIGATORIO",
       "fuente": "Reglamento (UE) 2016/679 (RGPD), art. 9.1 (categorías especiales: datos de salud) y art. 5.1, letra c) (minimización)",
+      "normas": [
+        {
+          "instrumento": "Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos)",
+          "identificador": "CELEX 32016R0679",
+          "articulo": "art. 9.1 y art. 5.1, letra c)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -71,11 +101,9 @@
       ],
       "trozo": "Ask about the reason for a health visit only what the input declares.",
       "fases": [
-        "0_DISCOVERY",
         "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMPLIANCE"
+        "2_ECOSYSTEM_COMMERCIAL_UX"
       ],
       "tipoDeDato": "UI",
       "aplicabilidad": {
@@ -91,6 +119,15 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Ley 34/2002 (LSSI-CE), anexo, letra f) (definición de comunicación comercial) y art. 21.1",
+      "normas": [
+        {
+          "instrumento": "Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico.",
+          "identificador": "BOE-A-2002-13758",
+          "articulo": "anexo, letra f) y art. 21.1",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758&p=20230509&tn=1",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -98,11 +135,9 @@
       ],
       "trozo": "Carry the appointment and nothing promotional in every reminder.",
       "fases": [
-        "0_DISCOVERY",
         "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMPLIANCE"
+        "2_ECOSYSTEM_COMMERCIAL_UX"
       ],
       "tipoDeDato": "CON",
       "aplicabilidad": {
@@ -125,11 +160,7 @@
       ],
       "trozo": "Include deposits, no-show charges, reminders and online payment only where the input declares them; being appointment-based adds none of them.",
       "fases": [
-        "0_DISCOVERY",
-        "1_CORE_LOOP_DISCOVERY",
-        "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMPLIANCE"
+        "0_DISCOVERY"
       ],
       "tipoDeDato": "DEC",
       "aplicabilidad": {

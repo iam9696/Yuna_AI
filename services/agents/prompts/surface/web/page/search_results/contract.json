@@ -14,7 +14,19 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Show the query that produced the page inside an editable search field.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "catalog"
+      }
     },
     {
       "id": "numero-anunciado",
@@ -24,11 +36,32 @@
       "como": "buscar y filtrar en un navegador sin interfaz y leer el recuento mostrado y el contenido de la región de estado",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 4.1.3 (Status Messages); su documento Understanding pone el ejemplo del mensaje con el número de resultados de una búsqueda",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "4.1.3 Status Messages",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "State the number of results, and announce it as a status message when results change without a full page load.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "catalog"
+      }
     },
     {
       "id": "lista-de-resultados",
@@ -38,11 +71,32 @@
       "como": "una lectura del DOM: los resultados son elementos de una lista y cada uno tiene un enlace con texto no vacío hacia su elemento",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterios 1.3.1 (Info and Relationships) y 2.4.4 (Link Purpose (In Context))",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "1.3.1 Info and Relationships; 2.4.4 Link Purpose (In Context)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html; https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Form the results as a list, and make each result's title a link that names the item it leads to.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "catalog"
+      }
     },
     {
       "id": "consulta-en-la-direccion",
@@ -56,7 +110,18 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Carry the query, its filters, its sort order and the page of results in the address.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "catalog"
+      }
     },
     {
       "id": "solo-lo-encontrado",
@@ -70,7 +135,18 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Show as results only the entries the search returned; add, promote or invent none.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "catalog"
+      }
     }
   ]
 }

@@ -10,7 +10,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Kevin Lynch, The Image of the City: sendas, bordes, barrios, nodos e hitos; Christopher W. Totten, An Architectural Approach to Level Design: la orientación del jugador en el espacio",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Let the player tell where to go next from what the level shows — landmarks, light, paths — not from text alone.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "ensenar-antes-de-exigir",
@@ -20,7 +24,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Christopher W. Totten, An Architectural Approach to Level Design: enseñar las mecánicas con el propio espacio del nivel",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Introduce each mechanic first in a situation where failing costs little, before the level requires it under pressure.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "tension-y-descanso",
@@ -30,7 +38,11 @@
       "como": "trazar la intensidad declarada de cada tramo a lo largo del recorrido y comprobar que tras cada pico hay un tramo de intensidad menor",
       "exigencia": "GRADUABLE",
       "fuente": "Michael Booth, «The AI Systems of Left 4 Dead» (AIIDE, 2009): el ciclo de tensión del AI Director (subida, pico y descanso); Christopher W. Totten, An Architectural Approach to Level Design: el ritmo del nivel",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Alternate stretches of tension and rest in the level; follow each peak of intensity with a lower stretch.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "medidas-del-personaje",
@@ -40,7 +52,11 @@
       "como": "comparar cada hueco y cada saliente de los datos del nivel con las métricas de movimiento declaradas del personaje",
       "exigencia": "GRADUABLE",
       "fuente": "Christopher W. Totten, An Architectural Approach to Level Design: las métricas del personaje como medida del espacio",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Build distances, heights and gaps from the movement metrics of the player's character: its jump length, jump height and speed.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "todo-alcanzable-sin-atasco",
@@ -50,7 +66,11 @@
       "como": "modelar el nivel como grafo de zonas con sus llaves y cerraduras y recorrerlo desde el inicio para listar las zonas obligatorias inalcanzables y los estados sin salida",
       "exigencia": "GRADUABLE",
       "fuente": "Joris Dormans, «Adventures in Level Design: Generating Missions and Spaces for Action Adventure Games» (Workshop on Procedural Content Generation in Games, 2010): misiones y espacios como grafos con llaves y cerraduras",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Keep every required area reachable from the start, and leave no state of the level without a way forward or back.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     }
   ]
 }

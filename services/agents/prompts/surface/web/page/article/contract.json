@@ -10,11 +10,32 @@
       "como": "extraer del DOM el árbol de encabezados: un único encabezado principal con el título y ningún salto de nivel",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterios 1.3.1 (Info and Relationships) y 2.4.6 (Headings and Labels); W3C WAI Page Structure Tutorial, Headings (w3.org/WAI/tutorials/page-structure/headings/)",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "1.3.1 Info and Relationships; 2.4.6 Headings and Labels",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html; https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Give the article one main heading, its title, and nest its sections in heading order without skipping levels.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "editorial"
+      }
     },
     {
       "id": "autor-y-fechas",
@@ -28,7 +49,18 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Show the author and the publication date as the input gives them, and the update date as well when the input gives one.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "editorial"
+      }
     },
     {
       "id": "cuerpo-de-la-entrada",
@@ -42,7 +74,18 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Make the body exactly the text the input supplies; add no paragraph, quote, figure or source to it.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "editorial"
+      }
     },
     {
       "id": "imagenes-con-alternativa",
@@ -52,11 +95,32 @@
       "como": "una lectura del DOM: toda imagen con texto alternativo, vacío solo en las marcadas como decorativas",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 1.1.1 (Non-text Content); W3C WAI Images Tutorial (w3.org/WAI/tutorials/images/)",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "1.1.1 Non-text Content",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Give an image that carries information a text alternative with that information; hide a decorative image from assistive technology.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "editorial"
+      }
     },
     {
       "id": "bloques-declarados",
@@ -70,7 +134,18 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Show comments, sharing buttons, related articles and sign-up boxes only when the input declares them.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "editorial"
+      }
     }
   ]
 }

@@ -14,7 +14,19 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Give the story a protagonist who wants something, and something that stands in the way.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "narrative"
+      },
+      "area": "narrativa"
     },
     {
       "id": "causa-no-sucesion",
@@ -28,7 +40,19 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Make each event follow from the one before it as its consequence or its obstacle, not merely after it in time.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "narrative"
+      },
+      "area": "narrativa"
     },
     {
       "id": "principio-medio-y-fin",
@@ -42,7 +66,19 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Give the story a beginning that sets up a situation, a middle that puts it at stake and an end that resolves it with a change.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "narrative"
+      },
+      "area": "narrativa"
     },
     {
       "id": "un-solo-nucleo",
@@ -56,7 +92,19 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Carry one core point in the story, one the reader can restate in a single sentence.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "narrative"
+      },
+      "area": "narrativa"
     },
     {
       "id": "hechos-de-la-entrada",
@@ -70,7 +118,18 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Let a story presented as real use only the events, people, figures and words the input states; dramatize nothing into fact.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "EVI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "narrative"
+      },
+      "area": "narrativa"
     },
     {
       "id": "detalle-concreto",
@@ -84,7 +143,19 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Carry each point of the story on a concrete person, scene, action or detail, not on abstract adjectives.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "narrative"
+      },
+      "area": "narrativa"
     }
   ]
 }

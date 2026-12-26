@@ -10,7 +10,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Martin Kleppmann, Designing Data-Intensive Applications, cap. 2: un identificador sin significado para las personas nunca necesita cambiar",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Identify records by a key with no meaning to people; a value people can change is never the primary key.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["modelo-y-datos"]}
     },
     {
       "id": "dinero-exacto",
@@ -20,7 +24,11 @@
       "como": "escanear los tipos de columna y de campo de los importes y listar los de coma flotante binaria",
       "exigencia": "OBLIGATORIO",
       "fuente": "David Goldberg, What Every Computer Scientist Should Know About Floating-Point Arithmetic (ACM Computing Surveys, 1991): la coma flotante binaria no representa exactamente fracciones decimales como 0,1",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Store money as exact decimals or integers of the smallest unit, never as binary floating point.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["modelo-y-datos"]}
     },
     {
       "id": "instante-con-desfase",
@@ -30,7 +38,20 @@
       "como": "escanear los tipos de columna y de campo de fecha y hora y listar los que no llevan zona ni desfase",
       "exigencia": "GRADUABLE",
       "fuente": "RFC 3339 (Date and Time on the Internet: Timestamps), §4.2 Local Offsets y §4.4 Unqualified Local Time",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "Date and Time on the Internet: Timestamps",
+          "identificador": "RFC 3339",
+          "articulo": "§4.2",
+          "url": "https://www.rfc-editor.org/rfc/rfc3339.txt",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Store points in time in UTC or with their UTC offset, never as zoneless local time.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["modelo-y-datos"]}
     },
     {
       "id": "un-hecho-un-sitio",
@@ -40,7 +61,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "E. F. Codd, Further Normalization of the Data Base Relational Model (1971), tercera forma normal; Martin Kleppmann, Designing Data-Intensive Applications, cap. 2 (normalización frente a duplicación)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Store each fact in one place; a copy elsewhere exists only for a declared access pattern and declares what keeps it in step.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CLUSTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["modelo-y-datos"]}
     },
     {
       "id": "integridad-en-el-esquema",
@@ -50,7 +75,11 @@
       "como": "parsear el esquema y listar las entidades sin clave primaria y las referencias sin clave foránea",
       "exigencia": "GRADUABLE",
       "fuente": "C. J. Date, An Introduction to Database Systems, restricciones de integridad: claves candidatas y claves foráneas",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Declare keys, uniqueness, required values and references as schema constraints; application-code validation alone guarantees nothing.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["modelo-y-datos"]}
     },
     {
       "id": "evolucion-compatible",
@@ -60,7 +89,11 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Danilo Sato, ParallelChange (martinfowler.com/bliki/ParallelChange.html): expand, migrate, contract; Martin Kleppmann, Designing Data-Intensive Applications, cap. 4 (compatibilidad hacia atrás y hacia delante)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Keep deployed code working through schema changes: add the new shape first, migrate the data, remove the old shape last.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["modelo-y-datos"]}
     }
   ]
 }

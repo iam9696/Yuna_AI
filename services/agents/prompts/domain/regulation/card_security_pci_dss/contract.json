@@ -10,11 +10,30 @@
       "como": "un escaneo de los almacenes, registros y mensajes que busque códigos de verificación, datos de banda y bloques PIN tras la autorización",
       "exigencia": "OBLIGATORIO",
       "fuente": "PCI DSS v4.0.1 (PCI Security Standards Council), requisito 3.3.1 y sus subrequisitos 3.3.1.1 a 3.3.1.3",
+      "normas": [
+        {
+          "instrumento": "Payment Card Industry Data Security Standard (PCI DSS) Version 4.0.1",
+          "identificador": "PCI DSS v4.0.1",
+          "articulo": "requisito 3.3.1 y subrequisitos 3.3.1.1 a 3.3.1.3",
+          "url": "https://www.pcisecuritystandards.org/faqs/are-merchants-allowed-to-request-card-verification-codes-values-from-cardholders/",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Never keep sensitive authentication data — full track data, the card verification code, the PIN or PIN block — after authorisation, not even encrypted.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "numero-enmascarado",
@@ -24,11 +43,31 @@
       "como": "una lectura del DOM y de las plantillas que busque secuencias de dígitos de tarjeta sin enmascarar",
       "exigencia": "OBLIGATORIO",
       "fuente": "PCI DSS v4.0.1, requisito 3.4.1",
+      "normas": [
+        {
+          "instrumento": "Payment Card Industry Data Security Standard (PCI DSS) Version 4.0.1",
+          "identificador": "PCI DSS v4.0.1",
+          "articulo": "requisito 3.4.1",
+          "url": "https://www.pcisecuritystandards.org/faqs/can-the-full-payment-card-number-be-displayed-within-a-browser-window/",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Mask the card number whenever it is displayed: at most the issuer identification number and the last four digits visible, more only on a declared business need.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "numero-ilegible-al-guardar",
@@ -38,11 +77,30 @@
       "como": "un escaneo de almacenes, registros y mensajes que busque números de tarjeta válidos por la comprobación de Luhn",
       "exigencia": "OBLIGATORIO",
       "fuente": "PCI DSS v4.0.1, requisito 3.5.1",
+      "normas": [
+        {
+          "instrumento": "Payment Card Industry Data Security Standard (PCI DSS) Version 4.0.1",
+          "identificador": "PCI DSS v4.0.1",
+          "articulo": "requisito 3.5.1",
+          "url": "https://www.pcisecuritystandards.org/faqs/how-can-an-entity-meet-pci-dss-requirements-for-pan-masking-and-truncation-if-it-has-migrated-to-8-digit-bins/",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Render the card number unreadable wherever it is stored, logs and messages included: truncation, one-way hashing of the whole number, tokens or strong cryptography.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "cifrado-en-transito",
@@ -52,11 +110,30 @@
       "como": "comprobar que todo destino al que se envían datos de tarjeta solo acepta conexiones cifradas con protocolos robustos",
       "exigencia": "OBLIGATORIO",
       "fuente": "PCI DSS v4.0.1, requisito 4.2.1",
+      "normas": [
+        {
+          "instrumento": "Payment Card Industry Data Security Standard (PCI DSS) Version 4.0.1",
+          "identificador": "PCI DSS v4.0.1",
+          "articulo": "requisito 4.2.1",
+          "url": "https://www.pcisecuritystandards.org/faqs/can-unencrypted-pans-be-sent-over-e-mail-instant-messaging-sms-or-chat/",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Protect the card number with strong cryptography whenever it travels over open, public networks.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "scripts-de-la-pagina-de-pago",
@@ -66,11 +143,30 @@
       "como": "listar los scripts que carga cada página de pago y compararlos con un inventario autorizado y sus huellas de integridad",
       "exigencia": "OBLIGATORIO",
       "fuente": "PCI DSS v4.0.1, requisitos 6.4.3 y 11.6.1 (obligatorios desde el 31 de marzo de 2025)",
+      "normas": [
+        {
+          "instrumento": "Payment Card Industry Data Security Standard (PCI DSS) Version 4.0.1",
+          "identificador": "PCI DSS v4.0.1",
+          "articulo": "requisitos 6.4.3 y 11.6.1",
+          "url": "https://www.pcisecuritystandards.org/faqs/how-does-an-e-commerce-merchant-meet-the-saq-a-eligibility-criteria-for-scripts/",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Make every script that runs in the consumer's browser on a card-collecting page authorised, listed with its justification and checked for integrity, and detect unauthorised changes to that page.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "lo-tipico-no-es-requisito",
@@ -84,7 +180,16 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Let card data appear only as far as the input declares it is handled; add no card storage, saved cards or card fields.",
+      "fases": [
+        "0_DISCOVERY"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     }
   ]
 }

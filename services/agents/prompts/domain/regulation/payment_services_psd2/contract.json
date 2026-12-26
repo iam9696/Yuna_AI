@@ -10,11 +10,44 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva (UE) 2015/2366 (PSD2), art. 4, punto 30 (autenticación reforzada de cliente), art. 97.1, letra b), y art. 97.2 (vinculación dinámica); Reglamento Delegado (UE) 2018/389, arts. 10 a 18 (exenciones a criterio del proveedor); Real Decreto-ley 19/2018 de servicios de pago",
+      "normas": [
+        {
+          "instrumento": "Directive (EU) 2015/2366 of the European Parliament and of the Council of 25 November 2015 on payment services in the internal market, amending Directives 2002/65/EC, 2009/110/EC and 2013/36/EU and Regulation (EU) No 1093/2010, and repealing Directive 2007/64/EC",
+          "identificador": "32015L2366",
+          "articulo": "art. 4, punto 30; art. 97.1, letra b); art. 97.2",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32015L2366",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Commission Delegated Regulation (EU) 2018/389 of 27 November 2017 supplementing Directive (EU) 2015/2366 of the European Parliament and of the Council with regard to regulatory technical standards for strong customer authentication and common and secure open standards of communication",
+          "identificador": "32018R0389",
+          "articulo": "arts. 10 a 18",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32018R0389",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Real Decreto-ley 19/2018, de 23 de noviembre, de servicios de pago y otras medidas urgentes en materia financiera.",
+          "identificador": "BOE-A-2018-16036",
+          "articulo": "art. 68",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16036",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Run every electronic payment the payer initiates through the provider's strong customer authentication, linked to the amount and the payee; never skip, imitate or replace it, and leave any exemption to the providers.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "bloqueo-del-importe-exacto",
@@ -24,11 +57,30 @@
       "como": "comparar en cada solicitud de bloqueo el importe pedido con el importe aceptado por el pagador",
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva (UE) 2015/2366 (PSD2), art. 75.1 y 75.2",
+      "normas": [
+        {
+          "instrumento": "Directive (EU) 2015/2366 of the European Parliament and of the Council of 25 November 2015 on payment services in the internal market, amending Directives 2002/65/EC, 2009/110/EC and 2013/36/EU and Regulation (EU) No 1093/2010, and repealing Directive 2007/64/EC",
+          "identificador": "32015L2366",
+          "articulo": "art. 75.1 y 75.2",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32015L2366",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "When the final amount is unknown as the payer consents, have the payer agree to the exact amount to block, block nothing above it, and pass the final amount on as soon as it is known.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "sin-recargo-por-medio-de-pago",
@@ -38,11 +90,45 @@
       "como": "una lectura del DOM del pago que compare el total por cada medio de pago y compruebe que cualquier diferencia se muestra antes de iniciarlo",
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva (UE) 2015/2366 (PSD2), art. 62.4 y art. 60.1; Reglamento (UE) 2015/751 (tasas de intercambio de las tarjetas); Reglamento (UE) 260/2012 (transferencias y adeudos domiciliados en euros)",
+      "normas": [
+        {
+          "instrumento": "Directive (EU) 2015/2366 of the European Parliament and of the Council of 25 November 2015 on payment services in the internal market, amending Directives 2002/65/EC, 2009/110/EC and 2013/36/EU and Regulation (EU) No 1093/2010, and repealing Directive 2007/64/EC",
+          "identificador": "32015L2366",
+          "articulo": "art. 62.4 y art. 60.1",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32015L2366",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Regulation (EU) 2015/751 of the European Parliament and of the Council of 29 April 2015 on interchange fees for card-based payment transactions",
+          "identificador": "32015R0751",
+          "articulo": null,
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32015R0751",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Regulation (EU) No 260/2012 of the European Parliament and of the Council of 14 March 2012 establishing technical and business requirements for credit transfers and direct debits in euro and amending Regulation (EC) No 924/2009",
+          "identificador": "32012R0260",
+          "articulo": null,
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32012R0260",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Add no surcharge for paying with a consumer card or with a euro credit transfer or direct debit; show the payer any other charge or reduction tied to a payment method before the payment starts.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "cobro-por-proveedor-autorizado",
@@ -52,11 +138,30 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva (UE) 2015/2366 (PSD2), art. 11.1 (autorización como entidad de pago), art. 37.1 (prohibición de prestar servicios de pago sin serlo) y art. 3, letra b) (exclusión del agente comercial)",
+      "normas": [
+        {
+          "instrumento": "Directive (EU) 2015/2366 of the European Parliament and of the Council of 25 November 2015 on payment services in the internal market, amending Directives 2002/65/EC, 2009/110/EC and 2013/36/EU and Regulation (EU) No 1093/2010, and repealing Directive 2007/64/EC",
+          "identificador": "32015L2366",
+          "articulo": "art. 11.1; art. 37.1; art. 3, letra b)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32015L2366",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Collect payments as the payee through an authorised payment service provider; hold funds for no one and move no money between users.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     },
     {
       "id": "lo-tipico-no-es-requisito",
@@ -70,7 +175,16 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Apply these rules to the payments the input declares; add no payment method, stored payment credential, wallet or recurring charge the input does not declare.",
+      "fases": [
+        "0_DISCOVERY"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "payments"
+      }
     }
   ]
 }

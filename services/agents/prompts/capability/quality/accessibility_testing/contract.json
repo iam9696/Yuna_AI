@@ -14,7 +14,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "verificacion-de-accesibilidad"
     },
     {
       "id": "accesibilidad-entorno-de-prueba",
@@ -28,7 +29,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "verificacion-de-accesibilidad"
     },
     {
       "id": "accesibilidad-prueba-de-teclado",
@@ -42,7 +44,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "verificacion-de-accesibilidad"
     },
     {
       "id": "accesibilidad-prueba-de-lector",
@@ -56,7 +59,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "verificacion-de-accesibilidad"
     },
     {
       "id": "accesibilidad-automatico-no-conformidad",
@@ -70,7 +74,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "verificacion-de-accesibilidad"
     }
   ]
 }

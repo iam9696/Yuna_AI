@@ -10,7 +10,11 @@
       "como": "listar las métricas que exporta cada servicio y exigir una de latencia, una de tráfico, una de errores y una de saturación",
       "exigencia": "GRADUABLE",
       "fuente": "Betsy Beyer et al. (eds.), Site Reliability Engineering (O'Reilly), capítulo Monitoring Distributed Systems: The Four Golden Signals",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Measure latency, traffic, errors and saturation for each user-facing service.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio", "configuracion-e-infraestructura"]}
     },
     {
       "id": "contexto-propagado",
@@ -20,7 +24,11 @@
       "como": "una prueba que siga una petición y compruebe que cada llamada saliente lleva la cabecera traceparent con el mismo trace-id",
       "exigencia": "GRADUABLE",
       "fuente": "W3C Recommendation, Trace Context (w3.org/TR/trace-context): cabeceras traceparent y tracestate",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Carry the request's trace context to every service it reaches.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio", "interfaz-de-api"]}
     },
     {
       "id": "sin-secretos-en-los-registros",
@@ -30,7 +38,20 @@
       "como": "escanear las llamadas de registro en busca de campos con nombres sensibles y los registros emitidos en las pruebas en busca de patrones de secretos",
       "exigencia": "OBLIGATORIO",
       "fuente": "OWASP Logging Cheat Sheet (cheatsheetseries.owasp.org): datos que se excluyen de los registros; CWE-532, Insertion of Sensitive Information into Log File",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "CWE-532: Insertion of Sensitive Information into Log File (Common Weakness Enumeration)",
+          "identificador": "CWE-532",
+          "articulo": "Description: the product writes sensitive information to a log file; potential mitigations: consider seriously the sensitivity of the information written into log files y do not write secrets into the log files",
+          "url": "https://cwe.mitre.org/data/definitions/532.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Keep passwords, tokens, session identifiers, keys and unneeded personal data out of the logs.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio"]}
     },
     {
       "id": "registros-estructurados",
@@ -40,7 +61,20 @@
       "como": "parsear como objeto cada evento de registro emitido en las pruebas y exigir los campos de hora, severidad e identificador de traza o de petición",
       "exigencia": "GRADUABLE",
       "fuente": "OpenTelemetry, Logs Data Model (opentelemetry.io/docs/specs/otel/logs/data-model): campos Timestamp, SeverityText, TraceId y SpanId",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "OpenTelemetry Logs Data Model (especificacion, estado Stable)",
+          "identificador": "https://opentelemetry.io/docs/specs/otel/logs/data-model/",
+          "articulo": "Log and Event Record Definition: campos Timestamp, SeverityText, TraceId y SpanId",
+          "url": "https://opentelemetry.io/docs/specs/otel/logs/data-model/",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Emit logs as structured events with named fields: timestamp, severity and the trace or request identifier.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio"]}
     },
     {
       "id": "latencia-en-percentiles",
@@ -50,7 +84,11 @@
       "como": "leer la definición de las métricas de latencia y exigir un histograma o percentiles declarados",
       "exigencia": "GRADUABLE",
       "fuente": "Beyer et al. (eds.), Site Reliability Engineering, capítulo Service Level Objectives (agregación por distribución y percentiles) y capítulo Monitoring Distributed Systems (la cola de la latencia)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Report latency as percentiles of its distribution, never only as an average.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio", "configuracion-e-infraestructura"]}
     },
     {
       "id": "alerta-accionable",
@@ -60,7 +98,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Beyer et al. (eds.), Site Reliability Engineering, capítulo Monitoring Distributed Systems: síntomas frente a causas y avisos accionables; Rob Ewaschuk, My Philosophy on Alerting",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Fire alerts only on symptoms users feel that call for an action; a condition needing no action is not an alert.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     }
   ]
 }

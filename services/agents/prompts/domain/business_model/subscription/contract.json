@@ -10,11 +10,38 @@
       "como": "una lectura del DOM del paso de pedido que busque, junto al control, precio por período, duración, renovación y duración mínima",
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva 2011/83/UE, art. 8.2 y art. 6.1, letras a), e), o) y p); Real Decreto Legislativo 1/2007 (TRLGDCU), art. 98.2",
+      "normas": [
+        {
+          "instrumento": "Directive 2011/83/EU of the European Parliament and of the Council of 25 October 2011 on consumer rights, amending Council Directive 93/13/EEC and Directive 1999/44/EC of the European Parliament and of the Council and repealing Council Directive 85/577/EEC and Directive 97/7/EC of the European Parliament and of the Council (Text with EEA relevance)",
+          "identificador": "CELEX 32011L0083 (consolidado 02011L0083-20260927); ELI http://data.europa.eu/eli/dir/2011/83/oj",
+          "articulo": "art. 8.2 y art. 6.1, letras a), e), o) y p)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02011L0083-20260927",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Real Decreto Legislativo 1/2007, de 16 de noviembre, por el que se aprueba el texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios y otras leyes complementarias",
+          "identificador": "BOE-A-2007-20555",
+          "articulo": "art. 98.2",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Show clearly and prominently right before the order the main characteristics, the price per billing period, the duration, the renewal terms and any minimum duration.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "subscription"
+      }
     },
     {
       "id": "alta-inequivoca",
@@ -24,11 +51,38 @@
       "como": "una lectura del DOM de las compras puntuales que compruebe que ninguna casilla de suscripción viene marcada de inicio",
       "exigencia": "OBLIGATORIO",
       "fuente": "TRLGDCU, art. 62.1 y art. 60 bis; Directiva 2011/83/UE, art. 22",
+      "normas": [
+        {
+          "instrumento": "Real Decreto Legislativo 1/2007, de 16 de noviembre, por el que se aprueba el texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios y otras leyes complementarias",
+          "identificador": "BOE-A-2007-20555",
+          "articulo": "art. 62.1 y art. 60 bis",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Directive 2011/83/EU of the European Parliament and of the Council of 25 October 2011 on consumer rights, amending Council Directive 93/13/EEC and Directive 1999/44/EC of the European Parliament and of the Council and repealing Council Directive 85/577/EEC and Directive 97/7/EC of the European Parliament and of the Council (Text with EEA relevance)",
+          "identificador": "CELEX 32011L0083 (consolidado 02011L0083-20260927); ELI http://data.europa.eu/eli/dir/2011/83/oj",
+          "articulo": "art. 22",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02011L0083-20260927",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Enrol no one through a one-off purchase or a pre-selected option; enrolment is an unequivocal act of the subscriber.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "subscription"
+      }
     },
     {
       "id": "baja-como-el-alta",
@@ -38,11 +92,31 @@
       "como": "comparar el canal y el número de pasos del alta con los de la baja",
       "exigencia": "OBLIGATORIO",
       "fuente": "TRLGDCU, art. 62.3",
+      "normas": [
+        {
+          "instrumento": "Real Decreto Legislativo 1/2007, de 16 de noviembre, por el que se aprueba el texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios y otras leyes complementarias",
+          "identificador": "BOE-A-2007-20555",
+          "articulo": "art. 62.3",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Let the subscriber cancel the same way the subscription was taken out, with no penalty and no onerous burden, and set no clause of excessive duration that blocks cancelling.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "subscription"
+      }
     },
     {
       "id": "cambio-de-precio-con-aviso",
@@ -52,11 +126,37 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva 93/13/CEE, sobre cláusulas abusivas, anexo, punto 1, letra j), y punto 2, letra b); TRLGDCU, art. 85",
+      "normas": [
+        {
+          "instrumento": "Council Directive 93/13/EEC of 5 April 1993 on unfair terms in consumer contracts",
+          "identificador": "31993L0013",
+          "articulo": "anexo, punto 1, letra j), y punto 2, letra b)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:01993L0013-20220528",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Real Decreto Legislativo 1/2007, de 16 de noviembre, por el que se aprueba el texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios y otras leyes complementarias",
+          "identificador": "BOE-A-2007-20555",
+          "articulo": "art. 85",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Notify a price change in a subscription of indefinite duration with reasonable notice, and let the subscriber cancel before it applies.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "subscription"
+      }
     },
     {
       "id": "lo-tipico-no-es-requisito",
@@ -70,7 +170,16 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Let plans, trials, pauses, gift subscriptions, renewal reminders and loyalty discounts exist only as the input declares them; being a subscription adds none of them.",
+      "fases": [
+        "0_DISCOVERY"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "subscription"
+      }
     }
   ]
 }

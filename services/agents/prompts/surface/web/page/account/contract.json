@@ -10,11 +10,35 @@
       "como": "pedir la página o enviar un cambio con el identificador de otro usuario en la dirección o en el cuerpo y comprobar que se rechaza o se ignora",
       "exigencia": "OBLIGATORIO",
       "fuente": "OWASP Top 10:2021, A01 Broken Access Control; OWASP Authorization Cheat Sheet (referencias directas inseguras a objetos)",
+      "normas": [
+        {
+          "instrumento": "OWASP Top 10:2021",
+          "identificador": "OWASP Top 10:2021",
+          "articulo": "A01:2021 Broken Access Control, description: permitting viewing or editing someone else's account by providing its unique identifier (insecure direct object references); how to prevent: model access controls should enforce record ownership",
+          "url": "https://top10.owasp.org/2021/A01_2021-Broken_Access_Control/",
+          "vigencia": "SUSTITUIDA_POR OWASP Top 10:2025"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Show and change only the signed-in user's data; never take the user from the address or a form field.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "interfaz-de-api",
+          "entrada-y-cableado"
+        ]
+      }
     },
     {
       "id": "reautenticar-lo-sensible",
@@ -28,7 +52,22 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Ask for the current password before changing the email, the password or another sign-in factor.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "interfaz-de-api",
+          "entrada-y-cableado"
+        ]
+      }
     },
     {
       "id": "cerrar-sesion-visible",
@@ -42,7 +81,22 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Keep a visible sign-out control reachable from the account page.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "presentacion"
+        ]
+      }
     },
     {
       "id": "irreversible-confirmado",
@@ -52,11 +106,36 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 3.3.4 (Error Prevention (Legal, Financial, Data))",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "3.3.4 Error Prevention (Legal, Financial, Data)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Ask for confirmation before deleting the account or any change that cannot be reversed.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "presentacion",
+          "entrada-y-cableado"
+        ]
+      }
     },
     {
       "id": "secciones-declaradas",
@@ -70,7 +149,21 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Show orders, bookings, subscriptions, saved addresses and payment methods only when the input declares them.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "entrada-y-cableado"
+        ]
+      }
     }
   ]
 }

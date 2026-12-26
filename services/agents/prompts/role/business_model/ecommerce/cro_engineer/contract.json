@@ -10,7 +10,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Ron Kohavi, Diane Tang y Ya Xu, Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing (Cambridge University Press, 2020): criterio global de evaluación y métricas de guarda",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Accept no gain on the target measure that costs a guardrail measure such as returns, cancellations or complaints.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "EVI",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     },
     {
       "id": "ganancia-sorprendente-sospechosa",
@@ -20,7 +24,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Ron Kohavi, Diane Tang y Ya Xu, Trustworthy Online Controlled Experiments (Cambridge University Press, 2020): la ley de Twyman, la cifra que parece interesante o distinta suele ser un error",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Check a surprisingly good result for an error in the data or the setup before believing it.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "EVI",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     },
     {
       "id": "ganancia-que-dura",
@@ -30,7 +38,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Ron Kohavi, Diane Tang y Ya Xu, Trustworthy Online Controlled Experiments (Cambridge University Press, 2020): efectos de novedad y de primacía, y la medida de los efectos a largo plazo",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Prefer the gain that lasts over the one that shows in the first days, and report a short-term lift with no long-term reading as short-term.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "EVI",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     }
   ]
 }

@@ -17,15 +17,16 @@
       ],
       "trozo": "State in the headline what the reader gets, and deliver in the text that follows what the headline promises.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMMERCIAL_UX"
+        "QUALITY_GATE_FINAL_CHAPTER"
       ],
       "tipoDeDato": "UI",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "area": "copywriting"
     },
     {
       "id": "rasgo-con-beneficio",
@@ -42,15 +43,16 @@
       ],
       "trozo": "Bring with each feature the text names what it does for the reader.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMMERCIAL_UX"
+        "QUALITY_GATE_FINAL_CHAPTER"
       ],
       "tipoDeDato": "UI",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "area": "copywriting"
     },
     {
       "id": "palabras-de-la-audiencia",
@@ -60,6 +62,15 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "ISO 24495-1 (Plain language, Part 1: Governing principles and guidelines): el texto se escribe para sus lectores previstos, con palabras que conocen",
+      "normas": [
+        {
+          "instrumento": "ISO 24495-1:2023 Plain language — Part 1: Governing principles and guidelines",
+          "identificador": "ISO 24495-1:2023",
+          "articulo": "Parte 1 Governing principles and guidelines: el catálogo público solo acredita el alcance general de la norma; la directriz sobre palabras del lector previsto es texto de pago",
+          "url": "https://www.iso.org/standard/78907.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -67,15 +78,16 @@
       ],
       "trozo": "Write with the words and the register of the declared audience, not trade or internal terms that audience does not use.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMMERCIAL_UX"
+        "QUALITY_GATE_FINAL_CHAPTER"
       ],
       "tipoDeDato": "UI",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "area": "copywriting"
     },
     {
       "id": "afirmacion-con-respaldo",
@@ -85,6 +97,22 @@
       "como": "extraer las cifras, los porcentajes y las citas entre comillas del texto y comprobar que cada una figura en la entrada",
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva 2005/29/CE (prácticas comerciales desleales), art. 6 (acciones engañosas); Ley 3/1991 de Competencia Desleal, art. 5 (actos de engaño)",
+      "normas": [
+        {
+          "instrumento": "Directive 2005/29/EC of the European Parliament and of the Council of 11 May 2005 concerning unfair business-to-consumer commercial practices in the internal market and amending Council Directive 84/450/EEC, Directives 97/7/EC, 98/27/EC and 2002/65/EC of the European Parliament and of the Council and Regulation (EC) No 2006/2004 of the European Parliament and of the Council",
+          "identificador": "32005L0029",
+          "articulo": "artículo 6",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02005L0029-20260927",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Ley 3/1991, de 10 de enero, de Competencia Desleal.",
+          "identificador": "BOE-A-1991-628",
+          "articulo": "art. 5",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-628",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -92,15 +120,15 @@
       ],
       "trozo": "Back every claim about the offer — a figure, a result, a comparison, a testimonial — with something the input states.",
       "fases": [
-        "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMMERCIAL_UX"
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
       ],
       "tipoDeDato": "EVI",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "area": "copywriting"
     },
     {
       "id": "sin-urgencia-falsa",
@@ -110,6 +138,15 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva 2005/29/CE, anexo I, punto 7: afirmar falsamente que un producto solo estará disponible durante un período muy limitado para provocar una decisión inmediata",
+      "normas": [
+        {
+          "instrumento": "Directive 2005/29/EC of the European Parliament and of the Council of 11 May 2005 concerning unfair business-to-consumer commercial practices in the internal market and amending Council Directive 84/450/EEC, Directives 97/7/EC, 98/27/EC and 2002/65/EC of the European Parliament and of the Council and Regulation (EC) No 2006/2004 of the European Parliament and of the Council",
+          "identificador": "32005L0029",
+          "articulo": "anexo I, punto 7",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02005L0029-20260927",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -117,15 +154,15 @@
       ],
       "trozo": "State no urgency, scarcity or deadline that the input does not declare as true.",
       "fases": [
-        "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMMERCIAL_UX"
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
       ],
       "tipoDeDato": "DEC",
       "aplicabilidad": {
         "padre": "web",
         "departamento": "landing"
-      }
+      },
+      "area": "copywriting"
     }
   ]
 }

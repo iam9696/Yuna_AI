@@ -10,11 +10,38 @@
       "como": "una lectura del paso de alta que busque cómo se ganan los puntos, su valor, qué se canjea, la caducidad y el coste de pertenencia, y del área del socio que compruebe que las condiciones siguen enlazadas",
       "exigencia": "OBLIGATORIO",
       "fuente": "Directiva 2005/29/CE, relativa a las prácticas comerciales desleales, art. 7 (omisiones engañosas); Ley 3/1991, de Competencia Desleal, art. 7 (omisiones engañosas)",
+      "normas": [
+        {
+          "instrumento": "Directive 2005/29/EC of the European Parliament and of the Council of 11 May 2005 concerning unfair business-to-consumer commercial practices in the internal market and amending Council Directive 84/450/EEC, Directives 97/7/EC, 98/27/EC and 2002/65/EC of the European Parliament and of the Council and Regulation (EC) No 2006/2004 of the European Parliament and of the Council",
+          "identificador": "32005L0029",
+          "articulo": "artículo 7",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02005L0029-20260927",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Ley 3/1991, de 10 de enero, de Competencia Desleal.",
+          "identificador": "BOE-A-1991-628",
+          "articulo": "art. 7",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-628",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Tell the member before joining how points or rewards are earned, what they are worth, what they can be redeemed for, when they expire and any cost of membership, and keep the same terms reachable afterwards.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "subscription"
+      }
     },
     {
       "id": "cambio-con-motivo-y-aviso",
@@ -24,11 +51,37 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Real Decreto Legislativo 1/2007 (TRLGDCU), art. 85.3 (cláusulas abusivas: reservar al empresario la modificación unilateral del contrato sin motivos válidos especificados en él); Directiva 93/13/CEE, sobre cláusulas abusivas, anexo, punto 1, letra j)",
+      "normas": [
+        {
+          "instrumento": "Real Decreto Legislativo 1/2007, de 16 de noviembre, por el que se aprueba el texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios y otras leyes complementarias",
+          "identificador": "BOE-A-2007-20555",
+          "articulo": "art. 85.3",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Council Directive 93/13/EEC of 5 April 1993 on unfair terms in consumer contracts",
+          "identificador": "31993L0013",
+          "articulo": "anexo, punto 1, letra j)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:01993L0013-20220528",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Change the programme terms unilaterally only for a valid reason the terms themselves state, and tell members of the change before it applies.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "subscription"
+      }
     },
     {
       "id": "lo-tipico-no-es-requisito",
@@ -42,7 +95,16 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Let tiers, points balances, digital cards, birthday rewards, referral bonuses, partner rewards and gamified challenges exist only as the input declares them; running a loyalty programme adds none of them.",
+      "fases": [
+        "0_DISCOVERY"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "subscription"
+      }
     }
   ]
 }

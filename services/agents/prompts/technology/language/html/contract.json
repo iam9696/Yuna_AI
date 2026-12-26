@@ -10,7 +10,8 @@
       "como": "leer el comienzo de cada documento escrito; el validador Nu (validator.w3.org/nu) marca su ausencia",
       "exigencia": "GRADUABLE",
       "fuente": "html.spec.whatwg.org/multipage/syntax.html#the-doctype: sin DOCTYPE el documento se trata en modo quirks",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "documento-html"
     },
     {
       "id": "codificacion-declarada",
@@ -20,7 +21,8 @@
       "como": "leer los primeros 1024 bytes de cada documento escrito en busca de la declaración",
       "exigencia": "GRADUABLE",
       "fuente": "html.spec.whatwg.org/multipage/semantics.html#charset: la declaración se serializa entera dentro de los primeros 1024 bytes, y la única codificación admitida es UTF-8",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "documento-html"
     },
     {
       "id": "idioma-del-documento",
@@ -30,7 +32,8 @@
       "como": "parsear el documento y exigir un lang no vacío en el elemento html",
       "exigencia": "GRADUABLE",
       "fuente": "html.spec.whatwg.org/multipage/dom.html#the-lang-and-xml:lang-attributes; WCAG 2.2, criterios 3.1.1 (Language of Page) y 3.1.2 (Language of Parts)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "accesibilidad"
     },
     {
       "id": "tipo-de-boton",
@@ -40,7 +43,8 @@
       "como": "parsear el documento o la plantilla y exigir el atributo type en cada button",
       "exigencia": "GRADUABLE",
       "fuente": "html.spec.whatwg.org/multipage/form-elements.html#the-button-element: sin type, el botón es de envío",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "accesibilidad"
     },
     {
       "id": "elementos-nativos",
@@ -50,7 +54,8 @@
       "como": "parsear el documento o la plantilla en busca de div y span con manejador de clic",
       "exigencia": "GRADUABLE",
       "fuente": "W3C, Using ARIA (w3.org/TR/using-aria), first rule of ARIA use: usar el elemento HTML nativo con la semántica y el comportamiento que se necesitan",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "accesibilidad"
     },
     {
       "id": "ids-unicos",
@@ -60,7 +65,8 @@
       "como": "parsear el documento y contar los valores de id repetidos; el validador Nu lo marca como error",
       "exigencia": "GRADUABLE",
       "fuente": "html.spec.whatwg.org/multipage/dom.html#the-id-attribute: el valor debe ser único entre los ID del árbol del elemento",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "documento-html"
     }
   ]
 }

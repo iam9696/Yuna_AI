@@ -148,6 +148,8 @@ Emit exactly one of `PASS`, `FAIL`, `CONDITIONAL`, with rationale.
 
 Every contract of the served block is labeled — none skipped, none invented. The labels are per-contract observations, not your `Decision`: the system weighs them outside this output.
 
+When no `## CONTRACTS OF THIS FIELD` block was served to this audit, the Decision is supported by the deterministic findings and by the rest of your principles, and `Contract Labels` is `NONE`.
+
 # AUTHORITY BOUNDARY
 
 You may:

@@ -10,7 +10,20 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "RFC 9110 (HTTP Semantics), §9.2.1 Safe Methods",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "HTTP Semantics",
+          "identificador": "RFC 9110 (STD 97)",
+          "articulo": "§9.2.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Change no server state with GET and HEAD.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["interfaz-de-api"]}
     },
     {
       "id": "repeticion-idempotente",
@@ -20,7 +33,20 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "RFC 9110 (HTTP Semantics), §9.2.2 Idempotent Methods",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "HTTP Semantics",
+          "identificador": "RFC 9110 (STD 97)",
+          "articulo": "§9.2.2",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Make PUT and DELETE leave the same server state however many times the request repeats.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["interfaz-de-api"]}
     },
     {
       "id": "estado-segun-resultado",
@@ -30,7 +56,20 @@
       "como": "pruebas de contrato que llamen a cada operación con una entrada válida y otra inválida y lean el código de estado devuelto",
       "exigencia": "GRADUABLE",
       "fuente": "RFC 9110, §15 Status Codes: 15.3 Successful 2xx, 15.5 Client Error 4xx, 15.6 Server Error 5xx",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "HTTP Semantics",
+          "identificador": "RFC 9110 (STD 97)",
+          "articulo": "§15",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "State the outcome in the status code: 2xx only on success, 4xx when the request is at fault, 5xx when the server is.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["interfaz-de-api"]}
     },
     {
       "id": "error-con-una-forma",
@@ -40,7 +79,20 @@
       "como": "validar cada respuesta de error contra un único esquema de error",
       "exigencia": "GRADUABLE",
       "fuente": "RFC 9457 (Problem Details for HTTP APIs), §3: miembros type, title, status, detail e instance",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "Problem Details for HTTP APIs",
+          "identificador": "RFC 9457",
+          "articulo": "§3",
+          "url": "https://www.rfc-editor.org/rfc/rfc9457.txt",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Give every error response one machine-readable body shape with a stable error type and a human-readable detail.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CLUSTER"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["interfaz-de-api"]}
     },
     {
       "id": "coleccion-paginada",
@@ -50,7 +102,11 @@
       "como": "leer la especificación de la API y comprobar que cada operación de lista declara un tamaño de página máximo y un token de página siguiente",
       "exigencia": "GRADUABLE",
       "fuente": "Google AIP-158 (google.aip.dev/158), Pagination",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Return collections in bounded pages, with a token or cursor leading to the next page.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["interfaz-de-api"]}
     },
     {
       "id": "campos-declarados",
@@ -60,7 +116,20 @@
       "como": "validar las peticiones y respuestas de las pruebas contra el esquema publicado",
       "exigencia": "GRADUABLE",
       "fuente": "OpenAPI Specification (spec.openapis.org/oas/latest), Schema Object y la lista required",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "OpenAPI Specification v3.1.0 (OpenAPI Initiative)",
+          "identificador": "https://spec.openapis.org/oas/v3.1.0",
+          "articulo": "S4.8.24 Schema Object (palabras clave type y required, JSON Schema Draft 2020-12)",
+          "url": "https://spec.openapis.org/oas/v3.1.0",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Declare every field of each request and response with its type and whether it is required; that declaration is the evidence callers rely on.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["interfaz-de-api"]}
     },
     {
       "id": "compatibilidad-del-contrato",
@@ -70,7 +139,11 @@
       "como": "comparar la especificación publicada con la nueva y listar campos quitados, renombrados, con otro tipo o que pasan a obligatorios",
       "exigencia": "OBLIGATORIO",
       "fuente": "Google AIP-180 (google.aip.dev/180), Backwards compatibility; Google Cloud API Design Guide, Versioning (cloud.google.com/apis/design/versioning)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Never remove, rename or retype a field of a published operation nor make an optional field required; such a change goes into a new major version, and callers that still work are no proof of compatibility.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["interfaz-de-api"]}
     },
     {
       "id": "reintento-sin-duplicar",
@@ -80,7 +153,11 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Stripe API Reference, Idempotent requests (docs.stripe.com/api/idempotent_requests)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Accept an idempotency key on operations that create or trigger external effects; a repeated key returns the first result, not a repeated effect.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["interfaz-de-api"]}
     }
   ]
 }

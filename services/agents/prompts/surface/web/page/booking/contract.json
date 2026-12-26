@@ -17,8 +17,8 @@
       ],
       "trozo": "Offer for choice only the slots the availability data marks as free; taken and past slots are not selectable.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
         "2_ECOSYSTEM_COMMERCIAL_UX"
       ],
       "tipoDeDato": "UI",
@@ -35,6 +35,15 @@
       "como": "elegir fecha y hueco solo con teclado en un navegador sin interfaz y leer del árbol de accesibilidad el nombre de cada hueco",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterios 2.1.1 (Keyboard) y 4.1.2 (Name, Role, Value); WAI-ARIA Authoring Practices Guide, Date Picker Dialog Example",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "2.1.1 Keyboard; 4.1.2 Name, Role, Value",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html; https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -42,9 +51,10 @@
       ],
       "trozo": "Make the date and slot controls work by keyboard, and give each slot's accessible name its date and time.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMMERCIAL_UX"
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
       ],
       "tipoDeDato": "UI",
       "aplicabilidad": {
@@ -60,6 +70,15 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 3.3.4 (Error Prevention (Legal, Financial, Data)): los datos se revisan y corrigen antes de finalizar; GOV.UK Design System, patrón Check answers",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "3.3.4 Error Prevention (Legal, Financial, Data)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -67,9 +86,10 @@
       ],
       "trozo": "Show a summary of the service, date, time, place and any cost before the booking is confirmed, with each one changeable.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMMERCIAL_UX"
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
       ],
       "tipoDeDato": "UI",
       "aplicabilidad": {
@@ -92,9 +112,10 @@
       ],
       "trozo": "State in the confirmation what was booked, when and where, with the booking reference when there is one.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
-        "2_ECOSYSTEM_COMMERCIAL_UX"
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
       ],
       "tipoDeDato": "UI",
       "aplicabilidad": {
@@ -117,8 +138,8 @@
       ],
       "trozo": "Book only what the availability data allows; payment, account creation and reminders appear only when the input declares them.",
       "fases": [
+        "1_CORE_LOOP_DISCOVERY",
         "1_CORE_LOOP_GOVERNANCE",
-        "1_CORE_LOOP_MATERIALIZATION",
         "2_ECOSYSTEM_COMMERCIAL_UX"
       ],
       "tipoDeDato": "DEC",

@@ -10,7 +10,27 @@
       "como": "una prueba contra un doble del proveedor que responda 429 con Retry-After y mida que la siguiente llamada espera ese tiempo",
       "exigencia": "GRADUABLE",
       "fuente": "RFC 6585 (Additional HTTP Status Codes), §4 429 Too Many Requests; RFC 9110 (HTTP Semantics), §10.2.3 Retry-After",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "Additional HTTP Status Codes",
+          "identificador": "RFC 6585",
+          "articulo": "§4 (429 Too Many Requests)",
+          "url": "https://www.rfc-editor.org/rfc/rfc6585.txt",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "HTTP Semantics",
+          "identificador": "RFC 9110 (STD 97)",
+          "articulo": "§10.2.3",
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Stay within the provider's rate limit; after a 429, wait the Retry-After time before calling again.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio"]}
     },
     {
       "id": "version-fijada",
@@ -20,7 +40,20 @@
       "como": "comprobar que cada petición envía la versión fijada en su cabecera o su ruta y que una respuesta con cabecera Sunset genera un aviso",
       "exigencia": "GRADUABLE",
       "fuente": "RFC 8594 (The Sunset HTTP Header Field); Stripe API Reference, Versioning (docs.stripe.com/api/versioning)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "The Sunset HTTP Header Field",
+          "identificador": "RFC 8594",
+          "articulo": "completa",
+          "url": "https://www.rfc-editor.org/rfc/rfc8594.txt",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Pin the API version the integration was written against, and report any Sunset header in a response.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio", "configuracion-e-infraestructura"]}
     },
     {
       "id": "respuesta-no-confiable",
@@ -30,7 +63,11 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "OWASP API Security Top 10 2023, API10:2023 Unsafe Consumption of APIs",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Validate third-party data as untrusted input before using or storing it.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio"]}
     },
     {
       "id": "paginacion-completa",
@@ -40,7 +77,11 @@
       "como": "una prueba contra un doble del proveedor que sirva varias páginas y compruebe que se leen todas",
       "exigencia": "GRADUABLE",
       "fuente": "Google AIP-158 (google.aip.dev/158), Pagination: el token de página siguiente vacío marca el final de la colección",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Read lists page by page until the provider signals the last page; one page is not the whole set.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio"]}
     },
     {
       "id": "credenciales-en-servidor",
@@ -50,7 +91,11 @@
       "como": "escanear el repositorio y los paquetes servidos al cliente en busca de claves con el formato del proveedor",
       "exigencia": "OBLIGATORIO",
       "fuente": "OWASP Secrets Management Cheat Sheet (cheatsheetseries.owasp.org); The Twelve-Factor App, III. Config (12factor.net/config)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Read third-party credentials from server-side secret configuration; they never appear in client code or the repository.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     }
   ]
 }

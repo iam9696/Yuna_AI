@@ -14,7 +14,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "investigacion-de-requisitos"
     },
     {
       "id": "requisito-singular",
@@ -28,7 +29,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "investigacion-de-requisitos"
     },
     {
       "id": "necesidad-no-solucion",
@@ -42,7 +44,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "investigacion-de-requisitos"
     },
     {
       "id": "trazado-a-la-entrada",
@@ -56,7 +59,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "investigacion-de-requisitos"
     },
     {
       "id": "vago-como-pregunta",
@@ -70,7 +74,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "investigacion-de-requisitos"
     },
     {
       "id": "conflicto-sin-elegir",
@@ -84,7 +89,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "investigacion-de-requisitos"
     }
   ]
 }

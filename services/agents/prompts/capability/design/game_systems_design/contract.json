@@ -10,7 +10,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Katie Salen y Eric Zimmerman, Rules of Play: Game Design Fundamentals: las reglas son explícitas e inequívocas, compartidas, fijas, vinculantes y repetibles",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "State each mechanic's inputs, rule and outcome precisely enough to be computed without interpretation.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "mecanica-con-experiencia",
@@ -20,7 +24,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Robin Hunicke, Marc LeBlanc y Robert Zubek, «MDA: A Formal Approach to Game Design and Game Research» (AAAI Workshop on Challenges in Game AI, 2004)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "State the intended player experience, and have each mechanic name the experience it serves; remove a mechanic that serves none.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "sin-opcion-dominante",
@@ -30,7 +38,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Sid Meier, «Interesting Decisions» (GDC, 2012); Ian Schreiber y Brenda Romero, Game Balance (CRC Press): las estrategias dominantes",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Leave no option or strategy better than every other at equal cost; each has a situation where another is the better choice.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "azar-declarado",
@@ -40,7 +52,11 @@
       "como": "leer cada tabla de resultados aleatorios y comprobar que cada resultado declara su probabilidad y que las de cada tabla suman 1",
       "exigencia": "GRADUABLE",
       "fuente": "Ian Schreiber, Game Balance Concepts (gamebalanceconcepts.wordpress.com): probabilidad y azar; axiomas de Kolmogorov: la probabilidad del espacio muestral es 1",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "State the probabilities of every random outcome, and make the probabilities of each draw add up to one.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "jugado-no-supuesto",
@@ -50,7 +66,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Tracy Fullerton, Game Design Workshop: el enfoque centrado en el juego (playcentric) y las pruebas de juego",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Count a system as working only after it has been played; the numbers of the design are not proof.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "EVI",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     },
     {
       "id": "respuesta-perceptible",
@@ -60,7 +80,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Jesse Schell, The Art of Game Design: A Book of Lenses: la lente de la retroalimentación (Feedback)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Give every action of the player feedback the player can perceive, and show every change of state that matters to a decision.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "game-design" }
     }
   ]
 }

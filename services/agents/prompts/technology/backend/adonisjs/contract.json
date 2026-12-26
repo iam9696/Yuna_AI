@@ -51,7 +51,7 @@
       "comprueba": "SISTEMA_POSIBLE",
       "como": "escanear el código en busca de process.env y comparar las claves de env.get con las declaradas en Env.create",
       "exigencia": "GRADUABLE",
-      "fuente": "Criterio propio del autor",
+      "fuente": "docs.adonisjs.com/guides/getting-started/environment-variables: validación en start/env.ts con Env.create y lectura con env.get",
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -65,7 +65,7 @@
       "comprueba": "SISTEMA_POSIBLE",
       "como": "Comprobación determinista del sistema",
       "exigencia": "GRADUABLE",
-      "fuente": "Criterio propio del autor",
+      "fuente": "docs.adonisjs.com/guides/basics/middleware: registro en start/kernel.ts y middleware con nombre",
       "trozos": [
         "base.md",
         "base.alt.md",

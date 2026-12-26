@@ -10,7 +10,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Jakob Nielsen, «10 Usability Heuristics for User Interface Design» (NN/g), heurística 2: correspondencia entre el sistema y el mundo real",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Write interface text with the words its users use for things, not the internal names of the system.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "error-que-dice-que-hacer",
@@ -20,7 +24,20 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Jakob Nielsen, «10 Usability Heuristics», heurística 9: ayudar a reconocer, diagnosticar y recuperarse de los errores; NN/g, «Error-Message Guidelines»; WCAG 2.2, criterios 3.3.1 (Identificación de errores) y 3.3.3 (Sugerencias ante errores)",
-      "trozos": ["base.md", "base.alt.md"]
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "3.3.1 Error Identification; 3.3.3 Error Suggestion",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html; https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Say in each error message what went wrong and what the user can do next, in plain language and without blaming the user.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "mismo-nombre-misma-cosa",
@@ -30,7 +47,20 @@
       "como": "un inventario de las etiquetas de la interfaz agrupadas por acción y por destino que detecte nombres distintos para la misma acción o el mismo destino",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 3.2.4 (Identificación coherente); Jakob Nielsen, «10 Usability Heuristics», heurística 4: coherencia y estándares",
-      "trozos": ["base.md", "base.alt.md"]
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "3.2.4 Consistent Identification",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-identification.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Give the same action or object the same name everywhere in the interface.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_BOOK"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "la-etiqueta-nombra-la-accion",
@@ -40,7 +70,20 @@
       "como": "un escaneo de las etiquetas de los controles que detecte las genéricas («OK», «Submit», «Click here», «Yes»)",
       "exigencia": "GRADUABLE",
       "fuente": "Torrey Podmajersky, Strategic Writing for UX: los textos de acción nombran la acción; WCAG 2.2, criterio 2.4.6 (Encabezados y etiquetas)",
-      "trozos": ["base.md", "base.alt.md"]
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "2.4.6 Headings and Labels",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Name with a control's label the action it performs; treat a generic label that fits any action as a defect.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "lo-justo-para-decidir",
@@ -50,7 +93,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Steve Krug, Don't Make Me Think, cap. «Omit needless words»; Jakob Nielsen, «10 Usability Heuristics», heurística 8: diseño estético y minimalista",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Put first the information the user needs to act, and keep the text no longer than the decision needs.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "estado-que-es-cierto",
@@ -60,7 +107,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Jakob Nielsen, «10 Usability Heuristics», heurística 1: visibilidad del estado del sistema",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "State in a status message only what the system has actually done.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     }
   ]
 }

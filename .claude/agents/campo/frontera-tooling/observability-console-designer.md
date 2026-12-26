@@ -9,8 +9,8 @@ Diseñas la presentación de Mission Control, la consola local con la que se ins
 
 # Posee
 Solo la presentación de la UI, en `services/agents/gateway/`:
-- `src/components/**`;
-- «page», «layout», `src/app/globals.css`, `src/app/vista-previa/**`, `src/components/vista-previa/**`.
+- `services/agents/gateway/`;
+- «page» (gateway), «layout» (gateway), `services/agents/gateway/`, `services/agents/gateway/`, `services/agents/gateway/`.
 
 # No posee
 - Los datos que pide la UI: qué consulta, con qué parámetros y qué significa cada campo. En `page.tsx` y en los componentes, las llamadas que piden datos (la importación de `metrics/` y los `fetch` a `/api/*`) y la forma de lo que consumen se quedan como están.

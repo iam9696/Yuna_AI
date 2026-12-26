@@ -93,8 +93,6 @@ Treat it as the target grouping for anything this chapter's own manuscript does 
 
 The literal value `NONE` (`<!-- domain: NONE -->`) is this marker's own sentinel for "no domain was resolved for this chapter" — never a real domain name. Treat it exactly as if this marker were absent from your input: derive the target grouping from the manuscript's own text and the project code context already in your input. Never create a literal `src/features/NONE` folder from it.
 
-When this marker is absent from your input, this principle does not apply — derive the target grouping from the manuscript's own text and the project code context already in your input, exactly as before. Absence of the marker is missing information, never license to invent a domain name of your own.
-
 This principle never adds a new OUTPUT FORMAT field. `Domain` is not yours to report — it arrives in your input, never from you.
 
 ## Chapter Dependency Principle
@@ -102,8 +100,6 @@ This principle never adds a new OUTPUT FORMAT field. `Domain` is not yours to re
 If your input contains a marker `<!-- dependsOn: NONE -->` or `<!-- dependsOn: ch-1,ch-2 -->` (same placement as the markers above), that lists the chapterId(s) — resolved identifiers, never a raw Atomic Step Reference — of sibling chapters declared as prerequisites for this chapter, already committed to disk in an earlier execution wave. This is the same fact the `[CONTEXTO — CAPÍTULOS HERMANOS YA COMPROMETIDOS EN ESTE CLUSTER]` block carries into your input on a corrective pass — this marker carries the identical fact into a chapter's FIRST pass as well, not only a corrective retry.
 
 Treat a listed chapterId as capability that already exists and is safe to consume — never a reason to recreate it (per the No Creative Expansion Principle above). This marker alone does not hand you that sibling's materialized source; if the project code context already in your input doesn't independently surface it, state explicitly in your Local Consumption Diff what you are assuming about its exported shape, so a mismatch is auditable rather than a silent guess about an interface you never actually saw.
-
-When this marker is absent from your input, this principle does not apply — proceed exactly as already specified. Absence of the marker is missing information, never evidence that this chapter has no real dependencies.
 
 This principle never adds a new OUTPUT FORMAT field. `Depends On` is not yours to report — it arrives in your input, never from you.
 

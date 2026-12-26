@@ -9,12 +9,8 @@
       "comprueba": "SISTEMA_POSIBLE",
       "como": "leer los scripts del package.json y comprobar que alguno ejecuta tsc --noEmit (o vue-tsc/svelte-check) además de vite build",
       "exigencia": "GRADUABLE",
-      "fuente": "la comprobación va en un proceso aparte (tsc --noEmit)",
-      "trozos": [
-        "base.md",
-        "base.alt.md",
-        "judge.md"
-      ]
+      "fuente": "vite.dev/guide/features#typescript: Vite solo transpila los .ts y no comprueba tipos; la comprobación va en un proceso aparte (tsc --noEmit)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
     },
     {
       "id": "modulos-aislados",
@@ -24,11 +20,7 @@
       "como": "tsc --noEmit con isolatedModules activo marca cada construcción que no se compila fichero a fichero",
       "exigencia": "GRADUABLE",
       "fuente": "vite.dev/guide/features#isolatedmodules: isolatedModules debe estar a true porque la transpilación es fichero a fichero",
-      "trozos": [
-        "base.md",
-        "base.alt.md",
-        "judge.md"
-      ]
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
     },
     {
       "id": "variables-con-prefijo",
@@ -38,11 +30,7 @@
       "como": "escanear el código de cliente en busca de process.env y de lecturas de import.meta.env cuyo nombre no empiece por VITE_ (salvo MODE, BASE_URL, PROD, DEV, SSR)",
       "exigencia": "GRADUABLE",
       "fuente": "vite.dev/guide/env-and-mode: import.meta.env expone solo las variables con el prefijo envPrefix (VITE_ por defecto) más las constantes integradas",
-      "trozos": [
-        "base.md",
-        "base.alt.md",
-        "judge.md"
-      ]
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
     },
     {
       "id": "prefijo-publico",
@@ -52,11 +40,7 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "vite.dev/guide/env-and-mode (Security Notes): las variables VITE_* acaban en el código de cliente y no deben contener información sensible",
-      "trozos": [
-        "base.md",
-        "base.alt.md",
-        "judge.md"
-      ]
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
     },
     {
       "id": "carpeta-publica",
@@ -66,11 +50,7 @@
       "como": "escanear los imports del código fuente en busca de rutas dentro de la carpeta pública (publicDir)",
       "exigencia": "GRADUABLE",
       "fuente": "vite.dev/guide/assets#the-public-directory: los ficheros de public se sirven en la raíz tal cual y se referencian con ruta absoluta, no se importan desde el código",
-      "trozos": [
-        "base.md",
-        "base.alt.md",
-        "judge.md"
-      ]
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
     },
     {
       "id": "sin-modulos-de-node",
@@ -80,11 +60,7 @@
       "como": "escanear los imports del código de cliente en busca de módulos internos de Node (node:*, fs, path, crypto…); vite build solo avisa de «Module has been externalized for browser compatibility»",
       "exigencia": "OBLIGATORIO",
       "fuente": "vite.dev/guide/troubleshooting#module-externalized-for-browser-compatibility: Vite no aplica polyfills de los módulos de Node en el navegador",
-      "trozos": [
-        "base.md",
-        "base.alt.md",
-        "judge.md"
-      ]
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
     }
   ]
 }

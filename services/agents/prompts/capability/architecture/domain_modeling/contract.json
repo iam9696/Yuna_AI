@@ -14,7 +14,21 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Name the model's types, operations and states with the input's terms, one meaning per term in its context.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "QUALITY_GATE_FINAL_CLUSTER"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "logica-de-negocio"
+        ]
+      }
     },
     {
       "id": "invariante-en-un-agregado",
@@ -28,7 +42,21 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Enforce every-moment rules inside one aggregate and change one aggregate per transaction; rules across aggregates converge afterwards.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "logica-de-negocio"
+        ]
+      }
     },
     {
       "id": "referencia-por-identidad",
@@ -42,7 +70,21 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Refer to another aggregate by its identity, never by holding the aggregate itself.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "logica-de-negocio"
+        ]
+      }
     },
     {
       "id": "valor-inmutable",
@@ -56,7 +98,21 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Make value objects immutable and compared by their attributes; compare entities by their identity.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "logica-de-negocio"
+        ]
+      }
     },
     {
       "id": "invariante-declarada",
@@ -70,7 +126,20 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Model as invariants only the rules the input states; a rule usual in the subject the input does not state is not modeled.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "logica-de-negocio"
+        ]
+      }
     },
     {
       "id": "logica-en-el-modelo",
@@ -84,7 +153,21 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Keep domain rules in the domain model, not in request handlers or persistence code; a schema or payload is not the model.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "logica-de-negocio"
+        ]
+      }
     },
     {
       "id": "contexto-delimitado",
@@ -98,7 +181,21 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Put a term used in two senses in two bounded contexts, crossing them only through explicit translation.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "QUALITY_GATE_FINAL_CLUSTER"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "backend",
+        "tipoDePaso": [
+          "logica-de-negocio"
+        ]
+      }
     }
   ]
 }

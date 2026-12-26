@@ -9,7 +9,7 @@
       "comprueba": "SISTEMA_POSIBLE",
       "como": "Comprobación determinista del sistema",
       "exigencia": "OBLIGATORIO",
-      "fuente": "Criterio propio del autor",
+      "fuente": "Real Decreto 1086/2020, por el que se regulan y flexibilizan determinadas condiciones de aplicación de las disposiciones de la Unión Europea en materia de higiene de la producción y comercialización de los productos alimenticios, art. 30.8 (operadores obligados, entre ellos los encargos para grupos o eventos de más de 40 personas) y art. 30.10 (ración individual de como mínimo 100 g, claramente identificada y fechada, a 4 °C o menos o a -18 °C o menos, durante un mínimo de siete días), en la redacción del Real Decreto 1021/2022",
       "trozos": [
         "base.md",
         "base.alt.md",

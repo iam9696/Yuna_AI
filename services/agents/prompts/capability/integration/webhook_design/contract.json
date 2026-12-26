@@ -10,7 +10,27 @@
       "como": "recalcular el HMAC de una entrega registrada con el secreto del endpoint y compararlo con la firma enviada",
       "exigencia": "OBLIGATORIO",
       "fuente": "Standard Webhooks Specification (standardwebhooks.com): cabeceras webhook-id, webhook-timestamp y webhook-signature; RFC 2104 (HMAC: Keyed-Hashing for Message Authentication)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "Standard Webhooks Specification 1.0.0 (Open source tools and guidelines for sending webhooks easily, securely and reliably)",
+          "identificador": "https://www.standardwebhooks.com/",
+          "articulo": "Signature scheme: contenido firmado msg_id.timestamp.payload y cabeceras webhook-id, webhook-timestamp, webhook-signature",
+          "url": "https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "HMAC: Keyed-Hashing for Message Authentication",
+          "identificador": "RFC 2104",
+          "articulo": "completa",
+          "url": "https://www.rfc-editor.org/rfc/rfc2104.txt",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Sign each delivery with a secret per endpoint, over its event identifier, timestamp and raw body.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["interfaz-de-api"]}
     },
     {
       "id": "reintentos-del-emisor",
@@ -20,7 +40,20 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Standard Webhooks Specification (standardwebhooks.com): reintentos con espera exponencial; Stripe Docs, Webhooks (docs.stripe.com/webhooks): reintentos automáticos durante un periodo acotado",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "Standard Webhooks Specification 1.0.0 (Open source tools and guidelines for sending webhooks easily, securely and reliably)",
+          "identificador": "https://www.standardwebhooks.com/",
+          "articulo": "Operational considerations: Deliverability and reliability (reintentos y visibilidad de fallos)",
+          "url": "https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Retry failed or timed-out deliveries with exponential backoff over a bounded period, then mark them failed where the owner can find them.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["logica-de-negocio", "interfaz-de-api"]}
     },
     {
       "id": "responder-rapido",
@@ -30,7 +63,11 @@
       "como": "medir el tiempo de respuesta del receptor ante una entrega válida y comprobar que no crece con el trabajo que la entrega dispara",
       "exigencia": "GRADUABLE",
       "fuente": "Stripe Docs, Webhooks (docs.stripe.com/webhooks): devolver un 2xx rápido antes de la lógica compleja; GitHub Docs, Best practices for using webhooks (docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Answer 2xx as soon as the delivery is verified and recorded; do the heavy processing afterwards from a queue.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["interfaz-de-api"]}
     },
     {
       "id": "verificar-antes-de-procesar",
@@ -40,7 +77,20 @@
       "como": "enviar al receptor entregas con la firma alterada y con una marca de tiempo vieja y comprobar que se rechazan sin efecto",
       "exigencia": "OBLIGATORIO",
       "fuente": "Stripe Docs, Webhooks (docs.stripe.com/webhooks): verificación de firma sobre el cuerpo crudo y tolerancia de la marca de tiempo contra la repetición; Standard Webhooks Specification (standardwebhooks.com)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "Standard Webhooks Specification 1.0.0 (Open source tools and guidelines for sending webhooks easily, securely and reliably)",
+          "identificador": "https://www.standardwebhooks.com/",
+          "articulo": "Verifying signatures (verificacion de firma sobre el cuerpo crudo)",
+          "url": "https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Verify the signature over the raw body in constant time and reject timestamps outside the tolerance window before parsing or acting on the payload.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["interfaz-de-api"]}
     },
     {
       "id": "duplicados-por-identificador",
@@ -50,7 +100,11 @@
       "como": "entregar dos veces el mismo evento y comprobar que el efecto ocurre una sola vez",
       "exigencia": "OBLIGATORIO",
       "fuente": "Stripe Docs, Webhooks (docs.stripe.com/webhooks): gestión de eventos duplicados; Gregor Hohpe y Bobby Woolf, Enterprise Integration Patterns, Idempotent Receiver",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Record each processed event identifier; a repeated delivery has no second effect.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["interfaz-de-api"]}
     },
     {
       "id": "sin-orden-garantizado",
@@ -60,7 +114,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Stripe Docs, Webhooks (docs.stripe.com/webhooks): no se garantiza que los eventos se entreguen en el orden en que se generan",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Rely on no delivery order; each event carries its time, and where order matters read the current state from the sender.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["interfaz-de-api"]}
     }
   ]
 }

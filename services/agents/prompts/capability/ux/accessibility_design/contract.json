@@ -10,7 +10,8 @@
       "como": "calcular en el DOM renderizado la razón de contraste del borde y de cada estado de los controles frente al color contiguo",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 1.4.11 Non-text Contrast",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "accesibilidad"
     },
     {
       "id": "tamano-del-objetivo",
@@ -20,7 +21,8 @@
       "como": "medir en el DOM renderizado la caja de cada control y la distancia a sus vecinos",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 2.5.8 Target Size (Minimum)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "accesibilidad"
     },
     {
       "id": "reflujo-y-texto-ampliado",
@@ -30,7 +32,8 @@
       "como": "renderizar cada página a 320 px de ancho y con el texto al 200 % y comprobar que no aparece desplazamiento horizontal ni contenido recortado",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterios 1.4.10 Reflow y 1.4.4 Resize Text",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "accesibilidad"
     },
     {
       "id": "etiqueta-visible-en-el-nombre",
@@ -40,7 +43,8 @@
       "como": "una lectura del DOM que exija una etiqueta visible por campo y compare el nombre accesible de cada control con su texto visible",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterios 3.3.2 Labels or Instructions y 2.5.3 Label in Name",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "accesibilidad"
     },
     {
       "id": "contraste-del-texto",
@@ -50,7 +54,8 @@
       "como": "calcular la razón de contraste de cada par de color de texto y fondo en el DOM renderizado",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 1.4.3 Contrast (Minimum)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "accesibilidad"
     },
     {
       "id": "no-solo-el-color",
@@ -60,7 +65,8 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 1.4.1 Use of Color",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "accesibilidad"
     },
     {
       "id": "foco-visible",
@@ -70,7 +76,8 @@
       "como": "recorrer cada página con el tabulador en un navegador sin interfaz y comparar cada elemento con y sin foco y frente al contenido que lo cubre",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterios 2.4.7 Focus Visible y 2.4.11 Focus Not Obscured (Minimum)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "accesibilidad"
     }
   ]
 }

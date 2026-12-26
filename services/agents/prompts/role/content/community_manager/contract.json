@@ -10,7 +10,20 @@
       "como": "un cruce de cada acción de moderación con la lista de reglas publicadas que exija que cite una de ellas y que esa regla estuviera publicada antes de la acción",
       "exigencia": "GRADUABLE",
       "fuente": "Santa Clara Principles on Transparency and Accountability in Content Moderation (santaclaraprinciples.org), principio de reglas y políticas claras y comprensibles; Reglamento (UE) 2022/2065 (Ley de Servicios Digitales), art. 14 (condiciones generales: información sobre las restricciones y la moderación de contenidos)",
-      "trozos": ["base.md", "base.alt.md"]
+      "normas": [
+        {
+          "instrumento": "Reglamento (UE) 2022/2065 del Parlamento Europeo y del Consejo de 19 de octubre de 2022 relativo a un mercado único de servicios digitales y por el que se modifica la Directiva 2000/31/CE (Reglamento de Servicios Digitales)",
+          "identificador": "32022R2065",
+          "articulo": "art. 14",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Apply in every moderation action a rule that was published to members before the action; never enforce an unpublished rule.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "motivo-y-apelacion",
@@ -20,7 +33,20 @@
       "como": "un parseo de cada aviso de acción que exija la regla citada y una vía de apelación no vacías",
       "exigencia": "GRADUABLE",
       "fuente": "Santa Clara Principles, principios «Notice» y «Appeal»; Reglamento (UE) 2022/2065, art. 17 (declaración de motivos) y art. 20 (sistema interno de gestión de reclamaciones)",
-      "trozos": ["base.md", "base.alt.md"]
+      "normas": [
+        {
+          "instrumento": "Reglamento (UE) 2022/2065 del Parlamento Europeo y del Consejo de 19 de octubre de 2022 relativo a un mercado único de servicios digitales y por el que se modifica la Directiva 2000/31/CE (Reglamento de Servicios Digitales)",
+          "identificador": "32022R2065",
+          "articulo": "art. 17 y art. 20",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Tell each member whose contribution you act on which rule the action applied and how to appeal.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "CON",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "misma-regla-para-todos",
@@ -30,7 +56,20 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Reglamento (UE) 2022/2065, art. 14.4 (aplicar las restricciones de forma diligente, objetiva y proporcionada, con la debida consideración de los derechos de todas las partes)",
-      "trozos": ["base.md", "base.alt.md"]
+      "normas": [
+        {
+          "instrumento": "Reglamento (UE) 2022/2065 del Parlamento Europeo y del Consejo de 19 de octubre de 2022 relativo a un mercado único de servicios digitales y por el que se modifica la Directiva 2000/31/CE (Reglamento de Servicios Digitales)",
+          "identificador": "32022R2065",
+          "articulo": "art. 14.4",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Apply a rule the same way to every member, whatever their standing or their opinion of the work.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "datos-personales-fuera-de-lo-publico",
@@ -40,7 +79,20 @@
       "como": "un escaneo de las respuestas públicas que detecte correos, teléfonos, direcciones y números de documento, y peticiones de esos datos",
       "exigencia": "OBLIGATORIO",
       "fuente": "Reglamento (UE) 2016/679 (RGPD), art. 5.1.c (minimización de datos)",
-      "trozos": ["base.md", "base.alt.md"]
+      "normas": [
+        {
+          "instrumento": "Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos)",
+          "identificador": "CELEX 32016R0679",
+          "articulo": "art. 5.1, letra c)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Never ask for or show members' personal data in public; move a case that needs them to a private channel.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "habla-como-la-organizacion",
@@ -50,7 +102,27 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Directiva 2005/29/CE (prácticas comerciales desleales), anexo I: práctica de presentarse falsamente como consumidor; FTC, 16 CFR Part 255 (Guides Concerning the Use of Endorsements and Testimonials in Advertising), revelación de vínculos materiales",
-      "trozos": ["base.md", "base.alt.md"]
+      "normas": [
+        {
+          "instrumento": "Directive 2005/29/EC of the European Parliament and of the Council of 11 May 2005 concerning unfair business-to-consumer commercial practices in the internal market and amending Council Directive 84/450/EEC, Directives 97/7/EC, 98/27/EC and 2002/65/EC of the European Parliament and of the Council and Regulation (EC) No 2006/2004 of the European Parliament and of the Council",
+          "identificador": "32005L0029",
+          "articulo": "anexo I, punto 22",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02005L0029-20260927",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "16 CFR Part 255 Guides Concerning Use of Endorsements and Testimonials in Advertising (FTC)",
+          "identificador": "16 CFR Part 255",
+          "articulo": "§ 255.5 Disclosure of material connections: la conexión con el anunciante (relación de negocio, familiar o personal) debe divulgarse de forma clara y manifiesta",
+          "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255/section-255.5",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Identify whoever speaks for the organization as speaking for it; never present the organization's view as a member's own.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "CON",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     }
   ]
 }

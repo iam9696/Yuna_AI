@@ -10,11 +10,33 @@
       "como": "una lectura del DOM: toda imagen de obra con alternativa de texto no vacía y distinta del nombre del fichero",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 1.1.1 (Non-text Content); W3C WAI Images Tutorial, Informative Images (w3.org/WAI/tutorials/images/informative/)",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "1.1.1 Non-text Content",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Give each image of a work a text alternative that says what it shows.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "brand"
+      },
+      "area": "galeria-de-obras"
     },
     {
       "id": "abre-por-teclado",
@@ -24,11 +46,33 @@
       "como": "recorrer la galería con el tabulador en un navegador sin interfaz y leer el nombre accesible de cada elemento enfocado",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterios 2.1.1 (Keyboard) y 4.1.2 (Name, Role, Value)",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "2.1.1 Keyboard; 4.1.2 Name, Role, Value",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html; https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Make each work in the gallery a link or button operable by keyboard, with an accessible name that names the work.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "brand"
+      },
+      "area": "galeria-de-obras"
     },
     {
       "id": "vista-ampliada",
@@ -42,7 +86,20 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Keep focus inside the enlarged view, close it with Escape, and return focus to the work that opened it.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "brand"
+      },
+      "area": "galeria-de-obras"
     },
     {
       "id": "filtro-anunciado",
@@ -52,11 +109,33 @@
       "como": "activar un filtro en un navegador sin interfaz y leer el estado del control y el contenido de la región de estado",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterios 4.1.2 (Name, Role, Value) y 4.1.3 (Status Messages)",
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "4.1.2 Name, Role, Value; 4.1.3 Status Messages",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html; https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Expose which gallery filter is active, and announce the number of works it leaves as a status message.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX",
+        "QUALITY_GATE_FINAL_CHAPTER"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "brand"
+      },
+      "area": "galeria-de-obras"
     },
     {
       "id": "obras-de-la-entrada",
@@ -70,7 +149,19 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Show only the works the input supplies, with the titles, credits and descriptions it gives; let no placeholder or stock image stand in for a work.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "brand"
+      },
+      "area": "galeria-de-obras"
     }
   ]
 }

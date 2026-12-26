@@ -10,7 +10,20 @@
       "como": "escanear los tipos de los importes en el código y en los esquemas y fallar con tipos de coma flotante o sin código de moneda",
       "exigencia": "OBLIGATORIO",
       "fuente": "ISO 4217 (códigos de moneda y decimales de la unidad menor); Stripe Docs, Currencies (docs.stripe.com/currencies): importes en la unidad más pequeña de la moneda; Martin Fowler, Patterns of Enterprise Application Architecture, Money",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "ISO 4217:2015 Codes for the representation of currencies",
+          "identificador": "ISO 4217:2015",
+          "articulo": "Alcance (vista previa pública ISO/OBP): estructura del código alfabético de tres letras y numérico de tres dígitos para monedas; la tabla de unidad menor está en el texto de pago",
+          "url": "https://www.iso.org/standard/64758.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Hold amounts as integers in the minor unit of their currency, with the ISO 4217 currency code; never let floating-point numbers hold money.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     },
     {
       "id": "importe-del-servidor",
@@ -20,7 +33,11 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "OWASP Web Security Testing Guide, Business Logic Testing: manipulación de los datos que el cliente envía, precio incluido",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Compute the amount charged on the server from the order; never take it from what the client sends.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     },
     {
       "id": "clave-de-idempotencia",
@@ -30,7 +47,11 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Stripe API Reference, Idempotent requests (docs.stripe.com/api/idempotent_requests)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Carry an idempotency key on every request that creates a charge, payment or refund, and reuse it on every retry of the same operation.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     },
     {
       "id": "confirmacion-del-servidor",
@@ -40,7 +61,11 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Stripe Docs, Fulfill orders (docs.stripe.com/checkout/fulfillment): el cliente puede no llegar a la página de éxito; se cumple el pedido desde el evento del servidor",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Fulfill an order only on a payment confirmation the server receives from the provider, through a verified event or a server-side query, never on the client's return to a success page.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     },
     {
       "id": "todos-los-estados",
@@ -49,8 +74,12 @@
       "comprueba": "JUEZ",
       "como": null,
       "exigencia": "GRADUABLE",
-      "fuente": "Stripe Docs, How PaymentIntents work (docs.stripe.com/payments/paymentintents/lifecycle); Directiva (UE) 2015/2366 (PSD2), art. 97: autenticación reforzada de cliente",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "fuente": "Stripe Docs, How PaymentIntents work (docs.stripe.com/payments/paymentintents/lifecycle)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Handle every payment state the provider declares — pending, requiring customer authentication, failed, canceled, refunded, disputed — not only success.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     },
     {
       "id": "datos-de-tarjeta-fuera",
@@ -60,7 +89,20 @@
       "como": "escanear el código del servidor y los registros en busca de números que pasen la comprobación de Luhn y de campos propios de número, caducidad o código de seguridad de tarjeta",
       "exigencia": "OBLIGATORIO",
       "fuente": "PCI DSS v4.0, requisito 3 (proteger los datos de cuenta almacenados); PCI SSC, Self-Assessment Questionnaire A, criterios de elegibilidad",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "Payment Card Industry Data Security Standard (PCI DSS) Version 4.0",
+          "identificador": "PCI DSS v4.0",
+          "articulo": "requisito 3",
+          "url": "https://www.pcisecuritystandards.org/faqs/what-is-the-maximum-period-of-time-that-cardholder-data-can-be-stored/",
+          "vigencia": "SUSTITUIDA_POR PCI DSS v4.0.1"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Take card data only into the provider's hosted fields or page; never let it pass through, be logged by or be stored on the work's own servers.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     }
   ]
 }

@@ -10,7 +10,11 @@
       "como": "aplicar la definición y volver a calcular los cambios: el segundo cálculo debe salir vacío",
       "exigencia": "GRADUABLE",
       "fuente": "Kief Morris, Infrastructure as Code (O'Reilly): idempotencia de la aplicación de definiciones",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Make applying the same definition twice cause no change the second time.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     },
     {
       "id": "mismas-definiciones-por-entorno",
@@ -20,7 +24,11 @@
       "como": "comprobar que cada entorno instancia los mismos módulos y que lo que cambia entre ellos vive solo en sus parámetros declarados",
       "exigencia": "GRADUABLE",
       "fuente": "Kief Morris, Infrastructure as Code (O'Reilly): pilas reutilizables configuradas por parámetros; The Twelve-Factor App, X. Dev/prod parity (12factor.net/dev-prod-parity)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Build every environment from the same definitions, differing only in declared parameters.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CLUSTER"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     },
     {
       "id": "versiones-fijadas",
@@ -30,7 +38,11 @@
       "como": "parsear las definiciones y exigir una restricción de versión en cada módulo y proveedor que reutilizan",
       "exigencia": "GRADUABLE",
       "fuente": "HashiCorp, Terraform documentation, Version Constraints (developer.hashicorp.com/terraform/language/expressions/version-constraints)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Pin every reused module and provider to an exact or bounded version.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     },
     {
       "id": "cambios-revisados-antes",
@@ -40,7 +52,11 @@
       "como": "exigir que cada aplicación lleve un plan guardado y aprobado y que lo aplicado coincida con ese plan",
       "exigencia": "GRADUABLE",
       "fuente": "HashiCorp, Terraform documentation, terraform plan (developer.hashicorp.com/terraform/cli/commands/plan); Kief Morris, Infrastructure as Code (O'Reilly): revisión de cambios en el pipeline",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Preview every change as the set the tool will make, and review that preview before applying it.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "EVI",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     },
     {
       "id": "todo-en-codigo",
@@ -50,7 +66,11 @@
       "como": "cruzar el inventario real de recursos con los declarados en el código versionado y listar los que no tienen definición",
       "exigencia": "GRADUABLE",
       "fuente": "Kief Morris, Infrastructure as Code (O'Reilly): definir todo como código y no hacer cambios fuera de él",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Define every piece of infrastructure in version-controlled code; make no change by hand outside it.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     },
     {
       "id": "deriva-corregida-en-codigo",
@@ -60,7 +80,11 @@
       "como": "un cálculo periódico de cambios contra la infraestructura real que avise de toda diferencia con la definición",
       "exigencia": "GRADUABLE",
       "fuente": "Kief Morris, Infrastructure as Code (O'Reilly): deriva de configuración (configuration drift)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Compare the real infrastructure with its definition and correct every difference through the code.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     }
   ]
 }

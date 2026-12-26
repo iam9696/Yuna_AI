@@ -13,7 +13,8 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "area": "auditoria"
     },
     {
       "id": "evidencia-localizable",
@@ -26,7 +27,8 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "area": "auditoria"
     },
     {
       "id": "no-verificado-no-es-conforme",
@@ -39,7 +41,8 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "area": "auditoria"
     },
     {
       "id": "independencia",
@@ -52,7 +55,8 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "area": "auditoria"
     },
     {
       "id": "riesgo-primero",
@@ -65,7 +69,8 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "area": "auditoria"
     },
     {
       "id": "criterio-ambiguo",
@@ -78,7 +83,8 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "area": "auditoria"
     }
   ]
 }

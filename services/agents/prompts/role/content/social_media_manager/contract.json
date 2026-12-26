@@ -10,7 +10,34 @@
       "como": "un cruce del plan de publicaciones con las marcadas como patrocinadas que exija la etiqueta de publicidad en el texto de cada una",
       "exigencia": "OBLIGATORIO",
       "fuente": "Ley 34/2002 (LSSI-CE), art. 20.1 (las comunicaciones comerciales por vía electrónica son claramente identificables como tales); Directiva 2005/29/CE, anexo I (contenido editorial pagado sin indicarlo); FTC, 16 CFR Part 255, revelación de vínculos materiales",
-      "trozos": ["base.md", "base.alt.md"]
+      "normas": [
+        {
+          "instrumento": "Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico.",
+          "identificador": "BOE-A-2002-13758",
+          "articulo": "art. 20.1",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758&p=20230509&tn=1",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Directive 2005/29/EC of the European Parliament and of the Council of 11 May 2005 concerning unfair business-to-consumer commercial practices in the internal market and amending Council Directive 84/450/EEC, Directives 97/7/EC, 98/27/EC and 2002/65/EC of the European Parliament and of the Council and Regulation (EC) No 2006/2004 of the European Parliament and of the Council",
+          "identificador": "32005L0029",
+          "articulo": "anexo I, punto 11",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02005L0029-20260927",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "16 CFR Part 255 Guides Concerning Use of Endorsements and Testimonials in Advertising (FTC)",
+          "identificador": "16 CFR Part 255",
+          "articulo": "§ 255.5 Disclosure of material connections: el pago, monetario o en especie (productos gratis o con descuento, acceso anticipado u otros beneficios), debe divulgarse de forma clara y manifiesta",
+          "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255/section-255.5",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Label paid, sponsored or incentivized content as such in the post itself.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "CON",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "afirmacion-con-respaldo",
@@ -20,7 +47,20 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Directiva 2005/29/CE (prácticas comerciales desleales), art. 6 (acciones engañosas)",
-      "trozos": ["base.md", "base.alt.md"]
+      "normas": [
+        {
+          "instrumento": "Directive 2005/29/EC of the European Parliament and of the Council of 11 May 2005 concerning unfair business-to-consumer commercial practices in the internal market and amending Council Directive 84/450/EEC, Directives 97/7/EC, 98/27/EC and 2002/65/EC of the European Parliament and of the Council and Regulation (EC) No 2006/2004 of the European Parliament and of the Council",
+          "identificador": "32005L0029",
+          "articulo": "artículo 6",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02005L0029-20260927",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Trace every claim a post makes about the product to the input; invent no figure, testimonial or benefit.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "EVI",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "derechos-de-lo-publicado",
@@ -30,7 +70,27 @@
       "como": "un cruce de cada recurso del plan de publicaciones con un registro de licencias que exija una licencia que cubra el canal y el uso",
       "exigencia": "GRADUABLE",
       "fuente": "Real Decreto Legislativo 1/1996 (Texto Refundido de la Ley de Propiedad Intelectual), art. 17 (derechos exclusivos de explotación); Directiva 2001/29/CE, arts. 2 (reproducción) y 3 (comunicación al público)",
-      "trozos": ["base.md", "base.alt.md"]
+      "normas": [
+        {
+          "instrumento": "Real Decreto Legislativo 1/1996, de 12 de abril, por el que se aprueba el texto refundido de la Ley de Propiedad Intelectual, regularizando, aclarando y armonizando las disposiciones legales vigentes sobre la materia.",
+          "identificador": "BOE-A-1996-8930",
+          "articulo": "art. 17",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Directive 2001/29/EC of the European Parliament and of the Council of 22 May 2001 on the harmonisation of certain aspects of copyright and related rights in the information society",
+          "identificador": "32001L0029",
+          "articulo": "artículos 2 y 3",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02001L0029-20190606",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Publish only an image, clip, track or quotation whose license or permission covers this use.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "EVI",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "alternativa-y-subtitulos",
@@ -40,7 +100,20 @@
       "como": "un parseo de cada publicación del plan que exija texto alternativo por imagen y subtítulos por vídeo",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterios 1.1.1 (Contenido no textual) y 1.2.2 (Subtítulos, grabado)",
-      "trozos": ["base.md", "base.alt.md"]
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "1.1.1 Non-text Content; 1.2.2 Captions (Prerecorded)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html; https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Give each image that carries information a text alternative, and each video with speech captions.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     },
     {
       "id": "una-sola-voz-en-un-incidente",
@@ -50,7 +123,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "W. Timothy Coombs, Ongoing Crisis Communication: Planning, Managing, and Responding: respuesta rápida, exacta y coherente; hablar con una sola voz",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Make every post during an incident follow the one statement agreed by its owner; let no post contradict it or get ahead of it.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "editorial" }
     }
   ]
 }

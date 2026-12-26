@@ -10,7 +10,8 @@
       "como": "escanear las hojas escritas en busca de !important; la regla declaration-no-important de Stylelint",
       "exigencia": "GRADUABLE",
       "fuente": "developer.mozilla.org/docs/Web/CSS/Specificity, The !important exception: usarlo para ganar a la especificidad se desaconseja",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "identidad-visual"
     },
     {
       "id": "selectores-de-clase",
@@ -20,7 +21,8 @@
       "como": "las reglas selector-max-id con valor 0 y selector-no-qualifying-type de Stylelint sobre las hojas escritas",
       "exigencia": "GRADUABLE",
       "fuente": "Harry Roberts, CSS Guidelines (cssguidelin.es), Specificity: IDs in CSS y Qualifying Selectors",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "identidad-visual"
     },
     {
       "id": "tamano-de-texto-relativo",
@@ -30,7 +32,8 @@
       "como": "escanear las declaraciones font-size con unidad px; la regla declaration-property-unit-disallowed-list de Stylelint",
       "exigencia": "GRADUABLE",
       "fuente": "developer.mozilla.org/docs/Web/CSS/font-size, Accessibility concerns: un tamaño en px no sigue el tamaño de letra que elige el usuario",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "jerarquia-visual"
     },
     {
       "id": "propiedades-logicas",
@@ -40,7 +43,8 @@
       "como": "escanear las declaraciones con left o right en el nombre o el valor (margin-left, padding-right, text-align: left, float: left)",
       "exigencia": "GRADUABLE",
       "fuente": "developer.mozilla.org/docs/Web/CSS/CSS_logical_properties_and_values (CSS logical properties and values)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "jerarquia-visual"
     },
     {
       "id": "maquetacion-flex-grid",
@@ -50,7 +54,8 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "developer.mozilla.org/docs/Learn/CSS/CSS_layout/Floats: con flexbox y grid, float vuelve a su uso original de hacer fluir el texto alrededor",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "jerarquia-visual"
     }
   ]
 }

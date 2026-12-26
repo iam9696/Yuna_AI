@@ -10,7 +10,20 @@
       "como": "una lectura del árbol de accesibilidad: cada elección es un botón y su nombre accesible contiene su texto visible",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterios 2.5.3 (Label in Name) y 2.4.6 (Headings and Labels)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "2.5.3 Label in Name; 2.4.6 Headings and Labels",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html; https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Make each banner choice a button whose visible text says what it does, with that visible text in its accessible name.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "privacy" }
     },
     {
       "id": "operable-por-teclado",
@@ -20,7 +33,20 @@
       "como": "recorrer el banner con el tabulador en un navegador sin interfaz y activar cada control con Intro o Espacio",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 2.1.1 (Keyboard)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "2.1.1 Keyboard",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Make every control of the banner reachable and operable by keyboard.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "privacy" }
     },
     {
       "id": "dialogo-modal",
@@ -30,7 +56,11 @@
       "como": "en un navegador sin interfaz, cargar la página, leer el elemento activo, tabular hasta el final del banner y cerrarlo",
       "exigencia": "GRADUABLE",
       "fuente": "WAI-ARIA Authoring Practices Guide, Dialog (Modal) Pattern (w3.org/WAI/ARIA/apg/patterns/dialog-modal/)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Treat a blocking banner as a modal dialog: move focus into it, keep it inside while open, and return it to the page on close.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "privacy" }
     },
     {
       "id": "reflujo",
@@ -40,7 +70,20 @@
       "como": "renderizar a 320 píxeles CSS de ancho y comprobar que cada control del banner se alcanza sin desplazamiento horizontal",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 1.4.10 (Reflow)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "1.4.10 Reflow",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Keep every banner choice reachable without two-direction scrolling at a width of 320 CSS pixels.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "privacy" }
     },
     {
       "id": "foco-no-tapado",
@@ -50,7 +93,20 @@
       "como": "con el banner abierto y no modal, tabular por la página y comprobar que el rectángulo del elemento enfocado no queda entero bajo el del banner",
       "exigencia": "GRADUABLE",
       "fuente": "WCAG 2.2, criterio 2.4.11 (Focus Not Obscured (Minimum)); su documento Understanding cita los avisos de cookies fijos",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "«Web Content Accessibility Guidelines (WCAG) 2.2» (W3C Recommendation, 5 de octubre de 2023; versión vigente con errata de 12 de diciembre de 2024)",
+          "identificador": "https://www.w3.org/TR/WCAG22/",
+          "articulo": "2.4.11 Focus Not Obscured (Minimum)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Never fully hide the focused element of the page under the banner.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "2_ECOSYSTEM_COMMERCIAL_UX", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "UI",
+      "aplicabilidad": { "padre": "web", "departamento": "privacy" }
     }
   ]
 }

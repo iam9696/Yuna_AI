@@ -10,7 +10,20 @@
       "como": "comparar la frecuencia programada de las copias de cada almacén con el objetivo de punto de recuperación declarado para él",
       "exigencia": "GRADUABLE",
       "fuente": "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems: definiciones de recovery point objective y recovery time objective",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "NIST Special Publication 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems",
+          "identificador": "NIST SP 800-34 Rev. 1",
+          "articulo": "Seccion 3.2.1 (RTO defines the maximum amount of time that a system resource can remain unavailable, y RPO represents the point in time, prior to a disruption, to which data can be recovered given the most recent backup copy) y control CP-9 del anexo (backups at organization-defined frequency consistent with recovery time and recovery point objectives)",
+          "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Declare each data store's recovery point and recovery time objectives, and meet the recovery point with the backup frequency.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     },
     {
       "id": "copia-cifrada",
@@ -20,7 +33,20 @@
       "como": "leer la configuración de cada destino de copia y exigir el cifrado activo y una política de acceso no más amplia que la del almacén de origen",
       "exigencia": "OBLIGATORIO",
       "fuente": "CISA, #StopRansomware Guide: copias cifradas y fuera de línea; ISO/IEC 27002:2022, control 8.13 Information backup",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "ISO/IEC 27002:2022 Information security, cybersecurity and privacy protection — Information security controls",
+          "identificador": "ISO/IEC 27002:2022",
+          "articulo": "Control 8.13 Information backup",
+          "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/Journal%202025.pdf",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Encrypt the backups and restrict access to them as tightly as to the data they hold.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     },
     {
       "id": "retencion-declarada",
@@ -30,7 +56,20 @@
       "como": "listar las copias de cada destino y comprobar que ninguna supera la retención declarada",
       "exigencia": "GRADUABLE",
       "fuente": "ISO/IEC 27002:2022, control 8.13 Information backup: periodo de retención de las copias",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "ISO/IEC 27002:2022 Information security, cybersecurity and privacy protection — Information security controls",
+          "identificador": "ISO/IEC 27002:2022",
+          "articulo": "Control 8.13 Information backup",
+          "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/Journal%202025.pdf",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Declare each backup's retention period and delete copies past it.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     },
     {
       "id": "procedimiento-escrito",
@@ -40,7 +79,20 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "NIST SP 800-34 Rev. 1: procedimientos de recuperación documentados en el plan de contingencia del sistema",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "NIST Special Publication 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems",
+          "identificador": "NIST SP 800-34 Rev. 1",
+          "articulo": "Seccion 4.3.2 Recovery Procedures: recovery procedures should be written in a straightforward, step-by-step style, no procedural steps should be assumed or omitted, y a checklist format is useful for documenting the sequential recovery procedures",
+          "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Write each store's restore procedure in ordered steps someone other than its author can follow.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["contenido-y-registros"]}
     },
     {
       "id": "restauracion-probada",
@@ -50,7 +102,20 @@
       "como": "exigir, por almacén, un registro de restauración de prueba posterior a la última copia, con su duración comparada con el objetivo de tiempo de recuperación",
       "exigencia": "GRADUABLE",
       "fuente": "NIST SP 800-34 Rev. 1: pruebas y ejercicios del plan; Beyer, Jones, Petoff y Murphy (eds.), Site Reliability Engineering (O'Reilly), capítulo Data Integrity: What You Read Is What You Write",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "NIST Special Publication 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems",
+          "identificador": "NIST SP 800-34 Rev. 1",
+          "articulo": "Seccion 3.5 Plan Testing, Training, and Exercises (TT&E): plans are exercised to validate their content and system components tested to ensure operability; CP-9(1) y CP-9(2) del anexo: tests backup information to verify media reliability and information integrity, using a sample of backup information in the restoration of selected system functions as part of contingency plan testing",
+          "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Count a backup as recovery only after a tested, timed restore against the recovery time objective.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "EVI",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["pruebas"]}
     },
     {
       "id": "copia-fuera-de-alcance",
@@ -60,7 +125,20 @@
       "como": "leer los destinos de copia y sus políticas de acceso y comprobar que hay uno fuera del sitio primario que ninguna credencial de producción puede borrar ni modificar",
       "exigencia": "GRADUABLE",
       "fuente": "CISA, #StopRansomware Guide: copias fuera de línea; ISO/IEC 27002:2022, control 8.13 Information backup: copias en un lugar remoto",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "normas": [
+        {
+          "instrumento": "ISO/IEC 27002:2022 Information security, cybersecurity and privacy protection — Information security controls",
+          "identificador": "ISO/IEC 27002:2022",
+          "articulo": "Control 8.13 Information backup",
+          "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/Journal%202025.pdf",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Keep at least one copy outside the primary site and beyond the reach of credentials that can delete or alter the primary data.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     }
   ]
 }

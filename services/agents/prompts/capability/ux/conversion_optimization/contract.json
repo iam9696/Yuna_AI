@@ -10,7 +10,8 @@
       "como": "una lectura del DOM que cuente por paso los controles con el estilo de acción principal y exija exactamente uno",
       "exigencia": "GRADUABLE",
       "fuente": "Nielsen Norman Group, Primary & Secondary Actions in Web Forms (nngroup.com)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "optimizacion-de-conversion"
     },
     {
       "id": "campos-minimos",
@@ -20,7 +21,8 @@
       "como": "una lectura del DOM de cada formulario que liste sus campos y compruebe que los no obligatorios llevan marca de opcional",
       "exigencia": "GRADUABLE",
       "fuente": "Baymard Institute, investigación de usabilidad del checkout (número de campos de formulario); Luke Wroblewski, Web Form Design: Filling in the Blanks (Rosenfeld Media)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "optimizacion-de-conversion"
     },
     {
       "id": "sin-cuenta-obligatoria",
@@ -30,7 +32,8 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Baymard Institute, investigación de usabilidad del checkout: la creación de cuenta obligatoria como causa de abandono",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "optimizacion-de-conversion"
     },
     {
       "id": "coste-antes-del-final",
@@ -40,7 +43,8 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Baymard Institute, investigación de usabilidad del checkout: los costes extra inesperados como principal causa de abandono",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "optimizacion-de-conversion"
     },
     {
       "id": "mejora-con-experimento",
@@ -50,7 +54,8 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Ron Kohavi, Diane Tang y Ya Xu, Trustworthy Online Controlled Experiments (Cambridge University Press)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "optimizacion-de-conversion"
     },
     {
       "id": "sin-patrones-enganosos",
@@ -60,7 +65,8 @@
       "como": "una lectura del DOM que liste las casillas de opciones añadidas marcadas de inicio y los contadores de urgencia del flujo",
       "exigencia": "OBLIGATORIO",
       "fuente": "Harry Brignull, Deceptive Patterns (deceptive.design); Federal Trade Commission, Bringing Dark Patterns to Light (informe del personal)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "optimizacion-de-conversion"
     },
     {
       "id": "medir-la-tarea-entera",
@@ -70,7 +76,8 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Ron Kohavi, Diane Tang y Ya Xu, Trustworthy Online Controlled Experiments (Cambridge University Press): el criterio global de evaluación (OEC) y las métricas de salvaguarda",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "area": "optimizacion-de-conversion"
     }
   ]
 }

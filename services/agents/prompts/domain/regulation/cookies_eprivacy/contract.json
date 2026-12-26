@@ -10,11 +10,37 @@
       "como": "un navegador sin interfaz que cargue la página sin aceptar y liste lo almacenado",
       "exigencia": "OBLIGATORIO",
       "fuente": "Ley 34/2002 (LSSI-CE), art. 22.2; Directiva 2002/58/CE, art. 5.3",
+      "normas": [
+        {
+          "instrumento": "Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico.",
+          "identificador": "BOE-A-2002-13758",
+          "articulo": "art. 22.2",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758&p=20230509&tn=1",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Directive 2002/58/EC of the European Parliament and of the Council of 12 July 2002 concerning the processing of personal data and the protection of privacy in the electronic communications sector (Directive on privacy and electronic communications)",
+          "identificador": "32002L0058",
+          "articulo": "artículo 5, apartado 3",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02002L0058-20091219",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Store or read nothing beyond the strictly necessary on the visitor's device before the visitor accepts it.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "privacy"
+      }
     },
     {
       "id": "exentas-solo-las-necesarias",
@@ -24,11 +50,30 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "LSSI-CE, art. 22.2, segundo párrafo (exención); Grupo de Trabajo del Artículo 29, Dictamen 04/2012 sobre la exención del consentimiento de cookies; AEPD, Guía sobre el uso de las cookies (actualización de julio de 2023)",
+      "normas": [
+        {
+          "instrumento": "Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico.",
+          "identificador": "BOE-A-2002-13758",
+          "articulo": "art. 22.2, tercer párrafo",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758&p=20230509&tn=1",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Exempt only the storage the requested service cannot work without; analytics, advertising, personalization and third-party embeds that store data are not exempt.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "privacy"
+      }
     },
     {
       "id": "acto-afirmativo",
@@ -38,11 +83,38 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "RGPD, art. 4.11 y considerando 32; TJUE, asunto C-673/17 (Planet49), 2019; AEPD, Guía sobre el uso de las cookies (actualización de julio de 2023)",
+      "normas": [
+        {
+          "instrumento": "Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos)",
+          "identificador": "CELEX 32016R0679",
+          "articulo": "art. 4.11 y considerando 32",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Sentencia del Tribunal de Justicia de la Unión Europea (Gran Sala) de 1 de octubre de 2019, Verbraucherzentrale Bundesverband/Planet49, asunto C-673/17",
+          "identificador": "asunto C-673/17 (ECLI:EU:C:2019:801)",
+          "articulo": "parte dispositiva, apartado 1",
+          "url": "https://juris.curia.europa.eu/juris/document/document.jsf?text=&docid=218462&pageIndex=0&doclang=EN&mode=DOC&dir=&occ=first&part=1",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Record consent only as a clear affirmative act; pre-ticked options, scrolling, continued browsing and closing the notice are not consent.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "privacy"
+      }
     },
     {
       "id": "rechazar-igual-que-aceptar",
@@ -56,7 +128,18 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Offer rejecting as directly as accepting in the first layer, at the same level and with the same prominence.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "privacy"
+      }
     },
     {
       "id": "informacion-por-capas",
@@ -66,11 +149,38 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "LSSI-CE, art. 22.2 (información clara y completa); RGPD, arts. 12 y 13; AEPD, Guía sobre el uso de las cookies (actualización de julio de 2023), información por capas",
+      "normas": [
+        {
+          "instrumento": "Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico.",
+          "identificador": "BOE-A-2002-13758",
+          "articulo": "art. 22.2",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758&p=20230509&tn=1",
+          "vigencia": "VIGENTE"
+        },
+        {
+          "instrumento": "Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos)",
+          "identificador": "CELEX 32016R0679",
+          "articulo": "arts. 12.1, 13.1 y 13.2",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Say in the first layer what is stored, for what purposes and whether third parties store it, and lead to a second layer listing each cookie or category with its purpose, owner and duration.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "CON",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "privacy"
+      }
     },
     {
       "id": "retirar-cuando-quiera",
@@ -80,11 +190,31 @@
       "como": "comprobar que el control existe en todas las páginas y reabre la elección",
       "exigencia": "OBLIGATORIO",
       "fuente": "RGPD, art. 7.3; AEPD, Guía sobre el uso de las cookies (actualización de julio de 2023), revocación",
+      "normas": [
+        {
+          "instrumento": "Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos)",
+          "identificador": "CELEX 32016R0679",
+          "articulo": "art. 7.3",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+          "vigencia": "VIGENTE"
+        }
+      ],
       "trozos": [
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Let the visitor change or withdraw the choice at any moment, as easily as it was given, from a control that stays reachable.",
+      "fases": [
+        "1_CORE_LOOP_DISCOVERY",
+        "1_CORE_LOOP_GOVERNANCE",
+        "2_ECOSYSTEM_COMMERCIAL_UX"
+      ],
+      "tipoDeDato": "UI",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "privacy"
+      }
     },
     {
       "id": "lo-tipico-no-es-requisito",
@@ -98,7 +228,16 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "trozo": "Include analytics, tracking and any other storage or notice feature only as the input declares; the rules apply to what the artifact actually stores.",
+      "fases": [
+        "0_DISCOVERY"
+      ],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": {
+        "padre": "web",
+        "departamento": "privacy"
+      }
     }
   ]
 }

@@ -10,7 +10,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "PortSwigger Web Security Academy, Business logic vulnerabilities: aplicación defectuosa de las reglas de negocio, cupones que se alternan y se acumulan sin límite",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Judge each promotion by how it combines with every other promotion that can apply at the same time, never alone.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     },
     {
       "id": "limite-declarado",
@@ -20,7 +24,11 @@
       "como": "un escaneo de las definiciones de promoción que falle ante la que no declara fecha de fin, tope de usos ni a quién se aplica",
       "exigencia": "GRADUABLE",
       "fuente": "PortSwigger Web Security Academy, Business logic vulnerabilities: el beneficio que se puede repetir sin límite como fallo de lógica",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Treat a promotion with no declared limit of time, quantity or beneficiaries as unfinished.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     },
     {
       "id": "decision-comercial-ajena",
@@ -30,7 +38,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Eric Evans, Domain-Driven Design: Tackling Complexity in the Heart of Software (Addison-Wesley, 2003): las reglas del negocio se destilan con los expertos del dominio y el código las expresa",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Take which discounts exist, for whom and how much as a received business decision; make it exact and bounded, never chosen here.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "payments" }
     }
   ]
 }

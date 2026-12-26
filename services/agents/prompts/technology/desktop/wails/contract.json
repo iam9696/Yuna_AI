@@ -23,7 +23,7 @@
       "comprueba": "SISTEMA_POSIBLE",
       "como": "Invocar las funciones de runtime desde el código y verificar el contexto recibido del ciclo de vida.",
       "exigencia": "OBLIGATORIO",
-      "fuente": "wails.io/docs/reference/options, OnStartup",
+      "fuente": "wails.io/docs/reference/runtime/intro; wails.io/docs/reference/options, OnStartup",
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -51,7 +51,7 @@
       "comprueba": "JUEZ",
       "como": null,
       "exigencia": "GRADUABLE",
-      "fuente": "Criterio propio del autor",
+      "fuente": "wails.io/docs/reference/runtime/events, EventsOn",
       "trozos": [
         "base.md",
         "base.alt.md",

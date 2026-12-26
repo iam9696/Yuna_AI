@@ -10,7 +10,11 @@
       "como": "comprobar que existe un presupuesto declarado con un umbral de alerta por debajo del total",
       "exigencia": "GRADUABLE",
       "fuente": "AWS Well-Architected Framework, Cost Optimization Pillar: Practice Cloud Financial Management (presupuestos y previsiones); FinOps Foundation, FinOps Framework (finops.org/framework): presupuestos y previsión",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Declare a budget for spending with an alert that fires before it is exceeded.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     },
     {
       "id": "ciclo-de-vida-del-dato",
@@ -20,7 +24,11 @@
       "como": "leer la configuración de cada almacén y exigir una regla de ciclo de vida que mueva o borre los datos por antigüedad",
       "exigencia": "GRADUABLE",
       "fuente": "AWS Well-Architected Framework, Cost Optimization Pillar: Cost-effective resources (gestión del ciclo de vida de los datos y niveles de almacenamiento)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Move stored data to cheaper tiers or delete it according to the declared lifecycle.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura", "modelo-y-datos"]}
     },
     {
       "id": "sin-recursos-ociosos",
@@ -30,7 +38,11 @@
       "como": "cruzar el inventario de recursos con sus métricas de uso y listar los que no registran uso en el periodo medido",
       "exigencia": "GRADUABLE",
       "fuente": "AWS Well-Architected Framework, Cost Optimization Pillar: Expenditure and usage awareness (retirada de recursos) y Manage demand and supply resources",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Remove resources nothing uses, and run resources needed part of the time only while needed.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura", "logica-de-negocio"]}
     },
     {
       "id": "coste-atribuido",
@@ -40,7 +52,11 @@
       "como": "leer las definiciones de recursos y exigir en cada una las etiquetas de propietario y de propósito",
       "exigencia": "GRADUABLE",
       "fuente": "AWS Well-Architected Framework, Cost Optimization Pillar: Expenditure and usage awareness (etiquetas de asignación de costes); FinOps Foundation, FinOps Framework: capacidad Allocation",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Tag every resource with the owner and purpose its cost is attributed to.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     },
     {
       "id": "tamano-medido",
@@ -50,7 +66,11 @@
       "como": "comparar la capacidad asignada con la utilización medida en un periodo representativo y listar la que queda muy por encima",
       "exigencia": "GRADUABLE",
       "fuente": "AWS Well-Architected Framework, Cost Optimization Pillar: Cost-effective resources (dimensionar según datos de uso)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Size capacity from measured utilization, never from what feels safe or unmeasured estimates.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     },
     {
       "id": "ahorro-que-no-rompe",
@@ -60,7 +80,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "AWS Well-Architected Framework: los compromisos entre pilares (cost optimization frente a reliability, performance efficiency y security)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Accept no saving that breaks a declared reliability, performance or security requirement.",
+      "fases": ["1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend" }
     }
   ]
 }

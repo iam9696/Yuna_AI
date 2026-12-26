@@ -13,7 +13,12 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Favor an online presence faithful to the actual local business over a more impressive but misleading image.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "brand" },
+      "area": "presencia-digital-del-negocio"
     },
     {
       "id": "presencia-contacto-frente-audiencia",
@@ -26,7 +31,12 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Value a prospective customer's ability to reach the business more than audience size alone.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "brand" },
+      "area": "presencia-digital-del-negocio"
     },
     {
       "id": "presencia-capacidad-de-cuidado",
@@ -39,7 +49,12 @@
       "trozos": [
         "base.md",
         "base.alt.md"
-      ]
+      ],
+      "trozo": "Accept a narrower online presence before committing the local business to channels it cannot keep credible.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "brand" },
+      "area": "presencia-digital-del-negocio"
     }
   ]
 }

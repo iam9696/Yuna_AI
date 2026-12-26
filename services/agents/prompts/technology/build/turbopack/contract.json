@@ -37,7 +37,7 @@
       "comprueba": "SISTEMA_POSIBLE",
       "como": "parsear next.config (AST) y buscar experimental.turbo",
       "exigencia": "GRADUABLE",
-      "fuente": "Criterio propio del autor",
+      "fuente": "nextjs.org/docs/app/api-reference/config/next-config-js/turbopack",
       "trozos": [
         "base.md",
         "base.alt.md",
@@ -51,7 +51,7 @@
       "comprueba": "JUEZ",
       "como": null,
       "exigencia": "GRADUABLE",
-      "fuente": "los plugins de webpack no se admiten)",
+      "fuente": "nextjs.org/docs/app/api-reference/config/next-config-js/turbopack (rules para loaders de webpack; los plugins de webpack no se admiten)",
       "trozos": [
         "base.md",
         "base.alt.md",

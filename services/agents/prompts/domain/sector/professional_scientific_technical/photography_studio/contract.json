@@ -14,7 +14,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "fotografia-de-estudio"
     },
     {
       "id": "consentimiento-del-menor",
@@ -28,7 +29,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "fotografia-de-estudio"
     },
     {
       "id": "consentimiento-revocable",
@@ -42,7 +44,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "fotografia-de-estudio"
     },
     {
       "id": "lo-tipico-no-es-requisito",
@@ -56,7 +59,8 @@
         "base.md",
         "base.alt.md",
         "judge.md"
-      ]
+      ],
+      "area": "fotografia-de-estudio"
     }
   ]
 }

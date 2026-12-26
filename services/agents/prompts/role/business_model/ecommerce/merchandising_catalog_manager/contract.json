@@ -10,7 +10,20 @@
       "como": "un escaneo del catálogo que agrupe los registros por su identificador de artículo y marque los grupos con más de un registro y los registros con más de un identificador",
       "exigencia": "GRADUABLE",
       "fuente": "GS1 General Specifications: el GTIN identifica de forma única cada artículo comercial",
-      "trozos": ["base.md", "base.alt.md"]
+      "normas": [
+        {
+          "instrumento": "GS1 General Specifications Standard, versión 26.0 ratificada (foundational GS1 standard that defines how identification keys, data attributes and barcodes must be used in business applications)",
+          "identificador": "GS1 General Specifications, versión 26.0 (ene. 2026)",
+          "articulo": "sección 1.3.1 Trade items – Global Trade Item Number (GTIN) y 1.3.1.1 (el GTIN es el identificador GS1 de cada producto/servicio made-to-stock), con las reglas de asignación de 4.2.3",
+          "url": "https://www.gs1.org/standards/barcodes-epcrfid-id-keys/gs1-general-specifications",
+          "vigencia": "VIGENTE"
+        }
+      ],
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Keep one record for one sellable item and one sellable item per record; treat a duplicated or merged record as a defect of the catalog.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CLUSTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "catalog" }
     },
     {
       "id": "atributos-comparables",
@@ -20,7 +33,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Louis Rosenfeld, Peter Morville y Jorge Arango, Information Architecture: For the Web and Beyond (O'Reilly, 4.ª ed., 2015): clasificación por facetas",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Favor attributes and categories that let buyers compare and filter items across the catalog over descriptions that read well one by one.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CLUSTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "catalog" }
     },
     {
       "id": "precio-y-existencias-ajenos",
@@ -30,7 +47,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Eric Evans, Domain-Driven Design: Tackling Complexity in the Heart of Software (Addison-Wesley, 2003): contextos delimitados, cada modelo con su dueño y su frontera",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "trozo": "Take prices, promotions and stock levels from their owners; describe the items and set none of them.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "catalog" }
     }
   ]
 }

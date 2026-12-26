@@ -9,12 +9,8 @@
       "comprueba": "SISTEMA_POSIBLE",
       "como": "leer las tareas de deno.json y las órdenes deno de los scripts en busca de -A, --allow-all o --allow-* sin lista",
       "exigencia": "OBLIGATORIO",
-      "fuente": "cada --allow-* admite una lista de hosts o rutas",
-      "trozos": [
-        "base.md",
-        "base.alt.md",
-        "judge.md"
-      ]
+      "fuente": "docs.deno.com/runtime/fundamentals/security: sin permisos no hay acceso a red, ficheros ni entorno; cada --allow-* admite una lista de hosts o rutas",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
     },
     {
       "id": "especificadores-de-paquete",
@@ -23,12 +19,8 @@
       "comprueba": "SISTEMA_POSIBLE",
       "como": "deno check falla ante un especificador desnudo que no resuelve ni el mapa de imports ni el package.json",
       "exigencia": "GRADUABLE",
-      "fuente": "Criterio propio del autor",
-      "trozos": [
-        "base.md",
-        "base.alt.md",
-        "judge.md"
-      ]
+      "fuente": "docs.deno.com/runtime/fundamentals/modules (npm:, jsr: e imports de deno.json); docs.deno.com/runtime/fundamentals/node (los módulos internos de Node llevan el prefijo node:)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
     },
     {
       "id": "extension-en-imports",
@@ -37,12 +29,8 @@
       "comprueba": "SISTEMA_POSIBLE",
       "como": "deno check falla con «Module not found» ante un import local sin extensión",
       "exigencia": "GRADUABLE",
-      "fuente": "Criterio propio del autor",
-      "trozos": [
-        "base.md",
-        "base.alt.md",
-        "judge.md"
-      ]
+      "fuente": "docs.deno.com/runtime/fundamentals/modules: los imports locales llevan la extensión del fichero",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
     },
     {
       "id": "comprobacion-de-tipos",
@@ -51,12 +39,8 @@
       "comprueba": "SISTEMA_POSIBLE",
       "como": "leer las tareas de deno.json y el CI y exigir deno check sobre el punto de entrada",
       "exigencia": "GRADUABLE",
-      "fuente": "deno check sí",
-      "trozos": [
-        "base.md",
-        "base.alt.md",
-        "judge.md"
-      ]
+      "fuente": "docs.deno.com/runtime/fundamentals/typescript: deno run no comprueba tipos por defecto; deno check sí",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
     },
     {
       "id": "lock-congelado",
@@ -65,12 +49,8 @@
       "comprueba": "SISTEMA_POSIBLE",
       "como": "un glob sobre deno.lock y una lectura de las órdenes del CI; con --frozen, Deno sale con error si el lockfile está desfasado",
       "exigencia": "GRADUABLE",
-      "fuente": "Criterio propio del autor",
-      "trozos": [
-        "base.md",
-        "base.alt.md",
-        "judge.md"
-      ]
+      "fuente": "docs.deno.com/runtime/fundamentals/modules (integrity checking and lock files: deno.lock y --frozen)",
+      "trozos": ["base.md", "base.alt.md", "judge.md"]
     }
   ]
 }

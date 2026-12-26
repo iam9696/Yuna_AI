@@ -10,7 +10,8 @@
       "como": "un parseo del plan de estudio que exija una pregunta de investigación, la decisión que informa y el método elegido",
       "exigencia": "GRADUABLE",
       "fuente": "Erika Hall, Just Enough Research; Christian Rohrer, «When to Use Which User-Experience Research Methods» (NN/g)",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "area": "investigacion-de-usuarios"
     },
     {
       "id": "conducta-sobre-opinion",
@@ -20,7 +21,8 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Jakob Nielsen, «First Rule of Usability? Don't Listen to Users» (NN/g); Rob Fitzpatrick, The Mom Test",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "area": "investigacion-de-usuarios"
     },
     {
       "id": "sin-preguntas-que-inducen",
@@ -30,7 +32,8 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "NN/g, «Avoid Leading Questions to Get Better Insights from Participants»; Steve Portigal, Interviewing Users",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "area": "investigacion-de-usuarios"
     },
     {
       "id": "hallazgo-con-su-base",
@@ -40,7 +43,8 @@
       "como": "un parseo del informe que exija en cada hallazgo el número de participantes, las tareas y la evidencia citada",
       "exigencia": "GRADUABLE",
       "fuente": "ISO/IEC 25062:2006, Common Industry Format (CIF) for usability test reports: participantes, tareas y resultados declarados",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "area": "investigacion-de-usuarios"
     },
     {
       "id": "consentimiento-y-minimos",
@@ -50,7 +54,8 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "ICC/ESOMAR International Code on Market, Opinion and Social Research and Data Analytics: transparencia, consentimiento y protección de los datos de los participantes; Reglamento (UE) 2016/679 (RGPD), art. 5.1.c (minimización de datos)",
-      "trozos": ["base.md", "base.alt.md"]
+      "trozos": ["base.md", "base.alt.md"],
+      "area": "investigacion-de-usuarios"
     }
   ]
 }

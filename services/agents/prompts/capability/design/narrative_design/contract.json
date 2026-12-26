@@ -10,7 +10,11 @@
       "como": "en el grafo narrativo, comprobar que cada opción de una elección lleva a un nodo distinto o fija un estado que algún nodo posterior lee",
       "exigencia": "GRADUABLE",
       "fuente": "Katie Salen y Eric Zimmerman, Rules of Play: Game Design Fundamentals: el juego significativo (meaningful play), con la relación entre acción y resultado discernible e integrada",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Give every choice offered to the player a consequence the player can perceive; a choice without one is not offered as a choice.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "narrative" }
     },
     {
       "id": "coherente-con-el-estado",
@@ -20,7 +24,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Emily Short, «Beyond Branching: Quality-Based, Salience-Based, and Waypoint Narrative Structures» (emshort.blog, 2016): la narración gobernada por el estado acumulado del jugador",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Make every line and event agree with the state the player has created: what they know, what they chose and what they did.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CLUSTER"],
+      "tipoDeDato": "CON",
+      "aplicabilidad": { "padre": "web", "departamento": "narrative" }
     },
     {
       "id": "relato-y-mecanica-de-acuerdo",
@@ -30,7 +38,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Clint Hocking, «Ludonarrative Dissonance in Bioshock» (Click Nothing, clicknothing.typepad.com, 2007)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Keep what the story says about a character or the world in agreement with what the mechanics make the player do.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_BOOK"],
+      "tipoDeDato": "CON",
+      "aplicabilidad": { "padre": "web", "departamento": "narrative" }
     },
     {
       "id": "contado-por-el-entorno",
@@ -40,7 +52,11 @@
       "como": null,
       "exigencia": "GRADUABLE",
       "fuente": "Henry Jenkins, «Game Design as Narrative Architecture» (en First Person, MIT Press, 2004): la narración ambiental",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Carry the story by spaces, objects and actions as well as by text and dialogue.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "CON",
+      "aplicabilidad": { "padre": "web", "departamento": "narrative" }
     },
     {
       "id": "ramas-que-terminan",
@@ -50,7 +66,11 @@
       "como": "recorrer el grafo narrativo desde el inicio y listar los nodos inalcanzables y los caminos que se cortan sin llegar a un final",
       "exigencia": "GRADUABLE",
       "fuente": "inkle, «Writing with Ink» (documentación de ink, github.com/inkle/ink): el compilador avisa de los cabos sueltos (loose ends) del flujo; Sam Kabo Ashwell, «Standard Patterns in Choice-Based Games» (heterogenoustasks.wordpress.com, 2015)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Keep every node of the narrative reachable from the start, and every path from it reaching an ending.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE", "QUALITY_GATE_FINAL_CHAPTER"],
+      "tipoDeDato": "DAT",
+      "aplicabilidad": { "padre": "web", "departamento": "narrative" }
     }
   ]
 }

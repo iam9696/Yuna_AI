@@ -10,7 +10,11 @@
       "como": "escanear el artefacto en busca de valores propios de un entorno (hosts, puertos, credenciales) fijados dentro de él",
       "exigencia": "GRADUABLE",
       "fuente": "The Twelve-Factor App, III. Config (12factor.net/config)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Take configuration that varies between environments from the environment, never from the artifact.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     },
     {
       "id": "salud-antes-del-trafico",
@@ -20,7 +24,11 @@
       "como": "leer la definición del despliegue y exigir una comprobación de salud previa al tráfico y fases con un criterio de parada por errores",
       "exigencia": "GRADUABLE",
       "fuente": "Betsy Beyer et al. (eds.), The Site Reliability Workbook (O'Reilly), capítulo Canarying Releases",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Give a new version traffic only after its health check passes, and roll it out in stages that stop when errors rise.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     },
     {
       "id": "esquema-compatible",
@@ -30,7 +38,11 @@
       "como": null,
       "exigencia": "OBLIGATORIO",
       "fuente": "Danilo Sato, ParallelChange (martinfowler.com/bliki/ParallelChange.html): expandir y contraer; Scott W. Ambler y Pramod J. Sadalage, Refactoring Databases (Addison-Wesley): periodo de transición",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Ship schema changes that work with both the previous and the new version of the code.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "DEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["modelo-y-datos", "configuracion-e-infraestructura"]}
     },
     {
       "id": "todo-versionado-y-automatico",
@@ -40,7 +52,11 @@
       "como": "comprobar que cada despliegue lo lanza el pipeline desde una revisión del control de versiones y que su definición no contiene pasos manuales",
       "exigencia": "GRADUABLE",
       "fuente": "Jez Humble y David Farley, Continuous Delivery (Addison-Wesley): mantener todo en el control de versiones y automatizar el despliegue",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Keep everything a deployment needs in version control and run it with no manual step.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     },
     {
       "id": "un-solo-build",
@@ -50,7 +66,11 @@
       "como": "comparar el resumen criptográfico del artefacto desplegado en cada entorno con el del artefacto que pasó las pruebas",
       "exigencia": "GRADUABLE",
       "fuente": "Jez Humble y David Farley, Continuous Delivery (Addison-Wesley): Only build your binaries once",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Deploy the build that passed the tests, promoted unchanged between environments and never rebuilt per environment.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     },
     {
       "id": "vuelta-atras",
@@ -60,7 +80,11 @@
       "como": "comprobar que el artefacto anterior sigue disponible y que el procedimiento de vuelta atrás lo despliega sin compilar",
       "exigencia": "GRADUABLE",
       "fuente": "Jez Humble y David Farley, Continuous Delivery (Addison-Wesley): vuelta atrás de un despliegue (rolling back)",
-      "trozos": ["base.md", "base.alt.md", "judge.md"]
+      "trozos": ["base.md", "base.alt.md", "judge.md"],
+      "trozo": "Give every deployment a way back to the previous version that needs no new build.",
+      "fases": ["1_CORE_LOOP_DISCOVERY", "1_CORE_LOOP_GOVERNANCE"],
+      "tipoDeDato": "TEC",
+      "aplicabilidad": { "padre": "web", "departamento": "backend", "tipoDePaso": ["configuracion-e-infraestructura"]}
     }
   ]
 }
